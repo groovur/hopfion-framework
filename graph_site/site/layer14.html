@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 14: Q_group = 10 as the holonomy order; the two φ routes</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex here">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 14</p>
+  <h1>Layer 14: Q_group = 10 as the holonomy order; the two φ routes</h1>
+<p class="trackline"><span class="track-pill tk-vortex">Holonomy Q_group = 10 &amp; WZW k = 3 synthesis</span></p>  <p class="counts">10 nodes —
+<span class="pill st-proven">9 PROVEN</span><span class="pill st-defined">1 DEFINED</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="root.html">Root</a> <a href="layer04.html">Layer 4</a> <a href="layer05.html">Layer 5</a> <a href="layer06.html">Layer 6</a> <a href="layer08.html">Layer 8</a> <a href="layer13.html">Layer 13</a></div>
+    <div><b>Used by</b> <a href="layer15.html">Layer 15</a> <a href="layer16.html">Layer 16</a></div>
+  </div>
+  <ol class="toc"><li><a href="#holonomy_phase_period_10">holonomy_phase_period_10</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#Z10_quotient_bundle_chern_10">Z10_quotient_bundle_chern_10</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#Q_group_is_holonomy_order">Q_group_is_holonomy_order</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#phi_routes_coincide">phi_routes_coincide</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#circle_locus_selects_inverse_phi">circle_locus_selects_inverse_phi</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#locus_at_holonomy_angle_is_golden_triangle">locus_at_holonomy_angle_is_golden_triangle</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#golden_torus_two_tube_partition">golden_torus_two_tube_partition</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#golden_torus_is_golden_section_of_S3">golden_torus_is_golden_section_of_S3</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#projected_hopf_torus_R2_minus_a2">projected_hopf_torus_R2_minus_a2</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#self_reciprocal_torus_is_golden">self_reciprocal_torus_is_golden</a> <span class="mini st-proven">PROVEN</span></li></ol>
+<div class="figs"><figure class="fig"><a href="fig/circle_locus.html" target="_blank" rel="noopener"><img src="fig/circle_locus.png" alt="The rotate-and-shrink chain and its endpoint circle (circle_locus_selects_inverse_phi). The viewer varies $r$ and $\theta$; at $r=1/\varphi$ the locus has radius $|d_0|$ and centre $\varphi d_0$, and at $\theta=\pi/5$ start, centre and endpoint form the golden triangle." loading="lazy"></a><figcaption>The rotate-and-shrink chain and its endpoint circle (circle_locus_selects_inverse_phi). The viewer varies $r$ and $\theta$; at $r=1/\varphi$ the locus has radius $|d_0|$ and centre $\varphi d_0$, and at $\theta=\pi/5$ start, centre and endpoint form the golden triangle. <a href="fig/circle_locus.html" target="_blank" rel="noopener">Open the interactive view →</a></figcaption></figure></div></div>
+<section class="node kind-derived st-proven" id="holonomy_phase_period_10">
+  <div class="nhead">
+    <a class="nname" href="#holonomy_phase_period_10">holonomy_phase_period_10</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">bf9a7d5285c6</span>
+  </div>
+  <div class="tex">With $q=e^{i\pi/5}$ ($k=3$), the phase $q^{Q_H}$ of an integer Hopf charge $Q_H$ satisfies $q^{Q_H+10}=q^{Q_H}$, and no smaller positive shift leaves every $q^{Q_H}$ unchanged: the phase repeats with period exactly $10=\mathrm{ord}(q)=Q_{group}$. $q^2=e^{2\pi i/5}$, the $2\pi/5$ rotation angle that the order-10 lift halves, has order 5, so it cannot carry period 10: $Q_{group}=10$ requires $q=e^{i\pi/5}$, not $e^{2\pi i/5}$.</div>
+  <details class="plain"><summary>plain statement</summary><p>with q = e^{i pi/5} (layer 8, k = 3), the phase q^{Q_H} of an integer Hopf charge Q_H satisfies q^{Q_H+10} = q^{Q_H}, and no smaller positive shift leaves every q^{Q_H} unchanged: the phase repeats with period exactly 10 = ord(q) = Q_group. q^2 = e^{2 pi i/5}, the 2 pi/5 rotation angle that the order-10 lift halves, has order 5, so it cannot carry period 10: Q_group = 10 requires q = e^{i pi/5}, not e^{2 pi i/5}</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#q_matches_2I_trace">q_matches_2I_trace</a><span class="lay">Layer 8</span>, <a href="layer05.html#Q_group">Q_group</a><span class="lay">Layer 5</span>, <a href="layer06.html#order10_elements_rotate_by_2pi_over_5">order10_elements_rotate_by_2pi_over_5</a><span class="lay">Layer 6</span></dd><dt>Used by</dt><dd><a href="layer14.html#Q_group_is_holonomy_order">Q_group_is_holonomy_order</a><span class="lay">Layer 14</span>, <a href="layer14.html#locus_at_holonomy_angle_is_golden_triangle">locus_at_holonomy_angle_is_golden_triangle</a><span class="lay">Layer 14</span></dd>    <dt>Check</dt><dd class="check">q^10 = 1; q^m != 1 for m = 1..9; (q^2)^5 = 1, (q^2)^m != 1 for m = 1..4</dd>
+<dt>Proof</dt><dd><code>proof/layer14.py:43</code>      <details class="code"><summary>show the check code</summary><pre>                check=lambda: ((True, &#39;q^10 = 1; q^m != 1 for m = 1..9; (q^2)^5 = 1, (q^2)^m != 1 for m = 1..4&#39;)
+                               if sp.simplify(q ** 10 - 1) == 0 and all(sp.simplify(q ** m - 1) != 0 for m in range(1, 10))
+                               and sp.simplify(q ** 10 - 1) == 0 and all(sp.simplify(q ** (2 * m) - 1) != 0 for m in range(1, 5))
+                               else (False, &#39;no&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="Z10_quotient_bundle_chern_10">
+  <div class="nhead">
+    <a class="nname" href="#Z10_quotient_bundle_chern_10">Z10_quotient_bundle_chern_10</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">d3ddc2b70c2f</span>
+  </div>
+  <div class="tex">The cyclic group $\mathbb Z_{10}=\{e^{2\pi im/10}\}$ acting on $S^3$ by $z\to wz$ moves along the Hopf fibres ($\mathbf n$ unchanged) and acts freely; the quotient $S^3/\mathbb Z_{10}=L(10,1)$ is a circle bundle over $S^2$. The Hopf bundle has Chern number 1 ($\int F/2\pi$ over $S^2$ with the layer-4 connection); dividing the fibre period by 10 multiplies the normalised curvature by 10, so the quotient bundle has Chern number 10.</div>
+  <details class="plain"><summary>plain statement</summary><p>the cyclic group Z_10 = {e^{2 pi i m/10}} acting on S^3 by z -&gt; w z moves along the Hopf fibres (n unchanged) and acts freely; the quotient S^3/Z_10 = L(10,1) is a circle bundle over S^2. The Hopf bundle has Chern number 1 (int F/2pi over S^2 with the layer-4 connection); dividing the fibre period by 10 multiplies the normalised curvature by 10, so the quotient bundle has Chern number 10</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$w=e^{2\pi im/10}$ multiplies both $z_1,z_2$ by the same phase, i.e. moves $\xi_1,\xi_2$ together along the fibre: $\mathbf n(wz)=\mathbf n(z)$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>In the section $\xi_1=0$ the connection is $A=\sin^2\eta\,d\xi_2$, so $F=dA=2\sin\eta\cos\eta\,d\eta\wedge d\xi_2$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$c_1=\dfrac1{2\pi}\displaystyle\int_{S^2}F=\frac1{2\pi}\int_0^{2\pi}\!\!\int_0^{\pi/2}2\sin\eta\cos\eta\,d\eta\,d\xi_2=1$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>In $S^3/\mathbb Z_{10}$ the fibre has period $2\pi/10$; the connection normalised to that period is $10A$, so the quotient bundle has $c_1=10$.</li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#hopf_map_is_FN_field">hopf_map_is_FN_field</a><span class="lay">Layer 4</span>, <a href="layer04.html#hopf_fibers">hopf_fibers</a><span class="lay">Layer 4</span>, <a href="layer04.html#hopf_connection">hopf_connection</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer14.html#Q_group_is_holonomy_order">Q_group_is_holonomy_order</a><span class="lay">Layer 14</span>, <a href="layer15.html#k3_identification_is_series_convention">k3_identification_is_series_convention</a><span class="lay">Layer 15</span></dd>    <dt>Check</dt><dd class="check">n(w z) - n(z) = 0; Hopf bundle c1 = 1; quotient c1 = 10 c1 = 10</dd>
+<dt>Proof</dt><dd><code>proof/layer14.py:57</code> · <code>chk_lens()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_lens():
+    invariant = (nvec(w10 * zv) - nvec(zv)).norm() ** 2                # Z_10 acts along the fibres: n unchanged
+    # Hopf bundle Chern number: in the section xi1 = 0 the connection (layer 4) is A = sin^2 eta d xi2, F = 2 sin cos d eta ^ d xi2
+    c1 = sp.integrate(sp.integrate(2 * sp.sin(eta) * sp.cos(eta), (eta, 0, sp.pi / 2)), (x2, 0, 2 * sp.pi)) / (2 * sp.pi)
+    ok = sp.simplify(invariant) == 0 and sp.simplify(c1 - 1) == 0
+    return (True if ok else None, f&#39;n(w z) - n(z) = {sp.simplify(invariant)}; Hopf bundle c1 = {c1}; quotient c1 = 10 c1 = {10 * c1}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-authordefinition st-defined" id="Q_group_is_holonomy_order">
+  <div class="nhead">
+    <a class="nname" href="#Q_group_is_holonomy_order">Q_group_is_holonomy_order</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">AUTHOR-DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">ad99971b3c04</span>
+  </div>
+  <div class="tex">$Q_{\mathrm{group}}=10$ (layer 5) is physically identified as the order of the holonomy phase $q^{Q_H}$ carried by the Hopf invariant $Q_H$ (the self-linking number = abelian Chern–Simons helicity, an Aharonov–Bohm quantity rather than a local energy density), equivalently the Chern number of the $\mathbb Z_{10}$-quotient Hopf bundle $L(10,1)$, and not the value of $Q_H$ itself (the two-tube density-feedback hopfion has $Q_H=1$, labelled $Q_{DFH}=2$).</div>
+  <details class="plain"><summary>plain statement</summary><p>Q_group = 10 (defined in layer 5 as max_{g in 2I} ord(g)) is physically identified as the order of the holonomy phase q^{Q_H} carried by the Hopf invariant Q_H (the self-linking number = abelian Chern-Simons helicity, an Aharonov-Bohm quantity rather than a local energy density), equivalently the Chern number of the Z_10-quotient Hopf bundle L(10,1), and NOT the value of Q_H itself (the two-tube density-feedback Hopfion has Q_H = 1, labelled Q_DFH = 2 in layer 4)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer14.html#holonomy_phase_period_10">holonomy_phase_period_10</a><span class="lay">Layer 14</span>, <a href="layer14.html#Z10_quotient_bundle_chern_10">Z10_quotient_bundle_chern_10</a><span class="lay">Layer 14</span>, <a href="root.html#FN_field_and_hopf_invariant">FN_field_and_hopf_invariant</a><span class="lay">Root</span>, <a href="layer04.html#Q_DFH_label">Q_DFH_label</a><span class="lay">Layer 4</span>, <a href="layer13.html#hopf_charge_under_gamma_field">hopf_charge_under_gamma_field</a><span class="lay">Layer 13</span></dd><dt>Used by</dt><dd><a href="layer16.html#T_CMB_sets_condensate_scale">T_CMB_sets_condensate_scale</a><span class="lay">Layer 16</span></dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="phi_routes_coincide">
+  <div class="nhead">
+    <a class="nname" href="#phi_routes_coincide">phi_routes_coincide</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">1b19510c6fb2</span>
+  </div>
+  <div class="tex">With $k=3$ fixed by $\mathrm{ord}(q)=2(k+2)=Q_{\mathrm{group}}=10$ (forcing_identification), $\dim_q(\tfrac12)=\sin(2\pi/5)/\sin(\pi/5)=q+1/q=2\cos(\pi/5)$, which is the same expression as the $2I$ character on its order-10 elements (the lifts of the $C_5$ rotations): the two &#34;routes&#34; to $\varphi$ are one fact, independent only if $k=3$ were fixed without $Q_{\mathrm{group}}$.</div>
+  <details class="plain"><summary>plain statement</summary><p>with k = 3 fixed by ord(q) = 2(k+2) = Q_group = 10 (layer 8, forcing_identification), dim_q(1/2) = sin(2pi/5)/sin(pi/5) = q + 1/q = 2 cos(pi/5), which is the same expression as the 2I character on its order-10 elements (the lifts of the C5 rotations): the two &#34;routes&#34; to phi are one fact, independent only if k = 3 were fixed without Q_group</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#SU2_3_modular_S">SU2_3_modular_S</a><span class="lay">Layer 8</span>, <a href="layer08.html#q_matches_2I_trace">q_matches_2I_trace</a><span class="lay">Layer 8</span>, <a href="layer08.html#forcing_identification">forcing_identification</a><span class="lay">Layer 8</span>, <a href="layer06.html#phi_in_2I">phi_in_2I</a><span class="lay">Layer 6</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer14.py:89</code>      <details class="code"><summary>show the check code</summary><pre>              check=lambda: zero(sp.sin(2 * sp.pi / 5) / sp.sin(sp.pi / 5) - 2 * sp.cos(sp.pi / 5)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="circle_locus_selects_inverse_phi">
+  <div class="nhead">
+    <a class="nname" href="#circle_locus_selects_inverse_phi">circle_locus_selects_inverse_phi</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">4cb7c60e2eed</span>
+  </div>
+  <div class="tex">A chain of steps, each the previous one scaled by $r&lt;1$ and rotated by $\theta$, ends at $P=d_0/(1-r\,e^{i\theta})$; as $\theta$ varies, $P$ traces the circle
+\[\Bigl|\,P-\frac{d_0}{1-r^2}\Bigr|=\frac{|d_0|\,r}{1-r^2}.\]
+The radius equals the first step $|d_0|$ iff $r=1-r^2$, i.e. $r^2+r=1$, whose positive root is $r=1/\varphi$ (the golden equation); then the centre is $\varphi\,d_0$: $|P-\varphi\,d_0|=|d_0|$. $\varphi$ is the unique self-similar ratio for which the rotate-and-shrink locus has radius equal to its first step.</div>
+  <details class="plain"><summary>plain statement</summary><p>a chain of steps, each the previous one scaled by r &lt; 1 and rotated by theta, ends at P = d0/(1 - r e^{i theta}); as theta varies, P traces the circle with centre d0/(1 - r^2) and radius |d0| r/(1 - r^2). The radius equals the first step |d0| iff r = 1 - r^2, i.e. r^2 + r = 1, whose positive root is r = 1/phi (layer 6&#39;s golden equation); then the centre is phi d0: |P - phi d0| = |d0|. phi is the unique self-similar ratio for which the rotate-and-shrink locus has radius equal to its first step</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Steps $d_0,\,d_0w,\,d_0w^2,\dots$ with $w=re^{i\theta}$, $|w|&lt;1$: the endpoint is the geometric sum $P=d_0/(1-w)$. Take $d_0=1$ (the result scales with $d_0$).</li><li>With $c=\dfrac{1}{1-r^2}$: $\ P-c=\dfrac{(1-r^2)-(1-re^{i\theta})}{(1-re^{i\theta})(1-r^2)}=\dfrac{r\,(e^{i\theta}-r)}{(1-re^{i\theta})(1-r^2)}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$|e^{i\theta}-r|^2=1-2r\cos\theta+r^2=|1-re^{i\theta}|^2$, so the fraction has modulus $\dfrac{r}{1-r^2}$: $\ |P-c|=\dfrac{r}{1-r^2}$ for every $\theta$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Radius equal to the first step: $\dfrac{r}{1-r^2}=1\iff r^2+r-1=0\iff r=\dfrac{\sqrt5-1}{2}=\dfrac1\varphi$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Then $1-r^2=1-\dfrac1{\varphi^2}=\dfrac1\varphi$, so the centre is $c=\dfrac{d_0}{1/\varphi}=\varphi\,d_0$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer06.html#golden_equation">golden_equation</a><span class="lay">Layer 6</span></dd><dt>Used by</dt><dd><a href="layer14.html#golden_torus_two_tube_partition">golden_torus_two_tube_partition</a><span class="lay">Layer 14</span>, <a href="layer14.html#locus_at_holonomy_angle_is_golden_triangle">locus_at_holonomy_angle_is_golden_triangle</a><span class="lay">Layer 14</span></dd>    <dt>Check</dt><dd class="check">|P - c|^2 - R^2 = 0; R = 1 at r = [-1/2 + sqrt(5)/2]; centre at r = 1/phi minus phi = 0</dd>
+<dt>Proof</dt><dd><code>proof/layer14.py:99</code> · <code>chk_circle()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_circle():
+    dev = sp.simplify(sp.expand_complex(sp.expand((Pinf - c_loc) * sp.conjugate(Pinf - c_loc))) - R_loc ** 2)
+    roots = sp.solve(sp.Eq(R_loc, 1), rr)
+    ctr = sp.simplify(c_loc.subs(rr, 1 / PHI14) - PHI14)
+    ok = dev == 0 and roots == [sp.sqrt(5) / 2 - sp.Rational(1, 2)] and ctr == 0
+    return (True if ok else None, f&#39;|P - c|^2 - R^2 = {dev}; R = 1 at r = {roots}; centre at r = 1/phi minus phi = {ctr}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="locus_at_holonomy_angle_is_golden_triangle">
+  <div class="nhead">
+    <a class="nname" href="#locus_at_holonomy_angle_is_golden_triangle">locus_at_holonomy_angle_is_golden_triangle</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">011ff9b915b5</span>
+  </div>
+  <div class="tex">With rotation angle $\theta=\pi/5$, i.e. step factor $w=q/\varphi$ with $q=e^{i\pi/5}$ (the holonomy phase): $|1-q/\varphi|=1/\varphi$, so the chain endpoint is at distance $\varphi|d_0|$ from the start; start, centre ($\varphi d_0$) and endpoint form the golden triangle (sides $\varphi,\varphi,1$; apex angle $\pi/5$ at the start). $w^{10}=\varphi^{-10}&gt;0$: the chain turns once in exactly $\mathrm{ord}(q)=10$ steps.</div>
+  <details class="plain"><summary>plain statement</summary><p>with rotation angle theta = pi/5, i.e. step factor w = q/phi with q = e^{i pi/5} (the holonomy phase of layer 14): |1 - q/phi| = 1/phi, so the chain endpoint is at distance phi|d0| from the start; start, centre (phi d0) and endpoint form the golden triangle (sides phi, phi, 1; apex angle pi/5 at the start). w^10 = phi^-10 &gt; 0: the chain turns once in exactly ord(q) = 10 steps</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$|1-q/\varphi|^2=\Big(1-\dfrac{\cos\frac\pi5}{\varphi}\Big)^2+\dfrac{\sin^2\frac\pi5}{\varphi^2}=1-\dfrac{2\cos\frac\pi5}{\varphi}+\dfrac{1}{\varphi^2}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\cos\frac\pi5=\dfrac\varphi2$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>So $|1-q/\varphi|^2=1-1+\dfrac1{\varphi^2}=\dfrac1{\varphi^2}$, and $|P|=\dfrac{1}{|1-q/\varphi|}=\varphi$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Triangle start, centre, endpoint: sides $\varphi,\varphi,1$. Law of cosines at the start: $\cos A=\dfrac{\varphi^2+\varphi^2-1}{2\varphi^2}=1-\dfrac{1}{2\varphi^2}=\dfrac\varphi2=\cos\frac\pi5$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$w^{10}=\dfrac{q^{10}}{\varphi^{10}}$ and $q^{10}=e^{2\pi i}=1$: $w^{10}=\varphi^{-10}$, real and positive <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer14.html#circle_locus_selects_inverse_phi">circle_locus_selects_inverse_phi</a><span class="lay">Layer 14</span>, <a href="layer14.html#holonomy_phase_period_10">holonomy_phase_period_10</a><span class="lay">Layer 14</span></dd>    <dt>Check</dt><dd class="check">|1 - q/phi|^2 - 1/phi^2 = 0; cos(apex) - cos(pi/5) = 0; (q/phi)^10 - phi^-10 = 0</dd>
+<dt>Proof</dt><dd><code>proof/layer14.py:119</code> · <code>chk_golden_triangle()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_golden_triangle():
+    cr, si = sp.cos(sp.pi / 5), sp.sin(sp.pi / 5)                     # q = e^{i pi/5}
+    mod2 = sp.radsimp(sp.expand((1 - cr / PHI14) ** 2 + (si / PHI14) ** 2))   # |1 - q/phi|^2
+    d1 = sp.simplify(mod2 - 1 / PHI14 ** 2)                           # =&gt; |P| = 1/|1 - q/phi| = phi
+    # triangle start (0), centre (phi), endpoint P: sides |P| = phi, |centre| = phi, |P - centre| = 1 (layer-14 circle),
+    # so by the law of cosines the apex angle A at the start has cos A = (phi^2 + phi^2 - 1)/(2 phi^2)
+    d2 = sp.simplify((2 * PHI14 ** 2 - 1) / (2 * PHI14 ** 2) - cr)     # apex angle = pi/5
+    w10 = sp.simplify(sp.expand(((cr + sp.I * si) / PHI14) ** 10, complex=True) - PHI14 ** -10)
+    ok = d1 == 0 and d2 == 0 and sp.simplify(sp.nsimplify(w10)) == 0
+    return (True if ok else None, f&#39;|1 - q/phi|^2 - 1/phi^2 = {d1}; cos(apex) - cos(pi/5) = {d2}; (q/phi)^10 - phi^-10 = {w10}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="golden_torus_two_tube_partition">
+  <div class="nhead">
+    <a class="nname" href="#golden_torus_two_tube_partition">golden_torus_two_tube_partition</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">31aa705628f6</span>
+  </div>
+  <div class="tex">On the Hopf level torus $\sin\eta_0=1/\varphi$ in $S^3$, the inner and outer tube volume fractions are $1/\varphi^2$ and $1/\varphi$ ($r^2+r=1$, $r=1/\varphi$); $(f_{\mathrm{in}}f_{\mathrm{out}})^2=\varphi^{-6}$ and $\sin^4\theta=16\,(f_{\mathrm{in}}f_{\mathrm{out}})^2=16/\varphi^6$ there (pure $S^3$ geometry; the Skyrme coupling $\lambda=\varphi^6$ comes from <code>lambda_geometric_scale_postulate</code> in layer 8).</div>
+  <details class="plain"><summary>plain statement</summary><p>on the Hopf level torus sin eta0 = 1/phi in S^3, the inner and outer tube volume fractions are 1/phi^2 and 1/phi (r^2 + r = 1, r = 1/phi, matching the circle-locus identity); (f_in f_out)^2 = phi^-6 and the two-tube weight sin^4 theta = 16 (f_in f_out)^2 = 16/phi^6 there (pure S^3 geometry; the Skyrme coupling lambda = phi^6 is fixed independently by lambda_geometric_scale_postulate in layer 8)</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Take the level torus with $\sin\eta_0=1/\varphi$; the inner tube fraction is $\sin^2\eta_0=1/\varphi^2$.</li><li>Outer fraction: $\cos^2\eta_0=1-\dfrac{1}{\varphi^2}=\dfrac{\varphi^2-1}{\varphi^2}=\dfrac{\varphi}{\varphi^2}=\dfrac1\varphi$ (using $\varphi^2=\varphi+1$) <span class="ok" title="checked by the build (exact)">✓</span></li><li>So $\dfrac1{\varphi^2}+\dfrac1\varphi=1$: with $r=1/\varphi$, $r^2+r=1$ (the circle-locus identity) <span class="ok" title="checked by the build (exact)">✓</span></li><li>$f_{\mathrm{in}}f_{\mathrm{out}}=\dfrac1{\varphi^2}\cdot\dfrac1\varphi=\dfrac1{\varphi^3}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$(f_{\mathrm{in}}f_{\mathrm{out}})^2=\Big(\dfrac1{\varphi^3}\Big)^2=\dfrac1{\varphi^6}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\sin^4\theta=16\,(f_{\mathrm{in}}f_{\mathrm{out}})^2=\dfrac{16}{\varphi^6}$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span>, <a href="layer04.html#sin4_is_tube_product_squared">sin4_is_tube_product_squared</a><span class="lay">Layer 4</span>, <a href="layer06.html#golden_equation">golden_equation</a><span class="lay">Layer 6</span>, <a href="layer14.html#circle_locus_selects_inverse_phi">circle_locus_selects_inverse_phi</a><span class="lay">Layer 14</span></dd><dt>Used by</dt><dd><a href="layer14.html#golden_torus_is_golden_section_of_S3">golden_torus_is_golden_section_of_S3</a><span class="lay">Layer 14</span>, <a href="layer14.html#self_reciprocal_torus_is_golden">self_reciprocal_torus_is_golden</a><span class="lay">Layer 14</span></dd>    <dt>Check</dt><dd class="check">outer - 1/phi = 0; (f_in f_out)^2 - phi^-6 = 0; sin^4 theta - 16/phi^6 = 0</dd>
+<dt>Proof</dt><dd><code>proof/layer14.py:140</code> · <code>chk_golden_partition()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_golden_partition():
+    rg = 1 / PHI14                                                     # sin eta0 = 1/phi
+    inner, outer = rg ** 2, 1 - rg ** 2                                # layer-4 tube fractions sin^2 eta0, cos^2 eta0
+    d1 = sp.simplify(outer - rg)                                       # outer = 1/phi  (r^2 + r = 1)
+    d2 = sp.simplify((inner * outer) ** 2 - PHI14 ** -6)               # (f_in f_out)^2 = phi^-6
+    d3 = sp.simplify(16 * (inner * outer) ** 2 - 16 / PHI14 ** 6)      # sin^4 theta = 16 (f_in f_out)^2 = 16/phi^6
+    ok = d1 == 0 and d2 == 0 and d3 == 0
+    return (True if ok else None, f&#39;outer - 1/phi = {d1}; (f_in f_out)^2 - phi^-6 = {d2}; sin^4 theta - 16/phi^6 = {d3}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="golden_torus_is_golden_section_of_S3">
+  <div class="nhead">
+    <a class="nname" href="#golden_torus_is_golden_section_of_S3">golden_torus_is_golden_section_of_S3</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">ea00263fcb98</span>
+  </div>
+  <div class="tex">The level torus divides $S^3$ into the inner and outer tubes with volume fractions $\sin^2\eta$ and $\cos^2\eta$. Whole : outer $=$ outer : inner (division in extreme and mean ratio) holds iff $\cos^4\eta=\sin^2\eta$, i.e. $\cos^2\eta=\sin\eta$, i.e. $s^2+s-1=0$ with $s=\sin\eta$: $s=1/\varphi$, the golden torus; the common ratio is $\varphi$.</div>
+  <details class="plain"><summary>plain statement</summary><p>the level torus divides S^3 into the inner and outer tubes with volume fractions sin^2 eta and cos^2 eta. whole : outer = outer : inner (division in extreme and mean ratio) holds iff cos^4 eta = sin^2 eta, i.e. cos^2 eta = sin eta, i.e. s^2 + s - 1 = 0 with s = sin eta: s = 1/phi, the golden torus; the common ratio is phi</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Whole : outer $=1:\cos^2\eta$; outer : inner $=\cos^2\eta:\sin^2\eta$. Equal iff $\cos^4\eta=\sin^2\eta$, i.e. $\cos^2\eta=\sin\eta$ (both positive).</li><li>With $s=\sin\eta$: $1-s^2=s$, i.e. $s^2+s-1=0$, positive root $s=\dfrac{\sqrt5-1}2=\dfrac1\varphi$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Then outer $=\cos^2\eta_0=\dfrac1\varphi$, inner $=\dfrac1{\varphi^2}$, and both ratios equal $\varphi$: $\dfrac{1}{1/\varphi}=\varphi$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\dfrac{1/\varphi}{1/\varphi^2}=\varphi$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span>, <a href="layer14.html#golden_torus_two_tube_partition">golden_torus_two_tube_partition</a><span class="lay">Layer 14</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer14.py:172</code>      <details class="code"><summary>show the check code</summary><pre>              check=lambda: zero(sp.simplify(sp.solve(sp.Eq(1 - ss ** 2, ss), ss)[0] - 1 / PHI14) ** 2
+                                 + sp.simplify(1 / (1 / PHI14) - (1 / PHI14) / (1 / PHI14 ** 2)) ** 2
+                                 + sp.simplify(1 / (1 / PHI14) - PHI14) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="projected_hopf_torus_R2_minus_a2">
+  <div class="nhead">
+    <a class="nname" href="#projected_hopf_torus_R2_minus_a2">projected_hopf_torus_R2_minus_a2</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">5f837a68723a</span>
+  </div>
+  <div class="tex">Stereographic projection of the unit $S^3$ from $(z_1,z_2)=(0,i)$: the fibre $z_2=0$ goes to the unit circle (the core circle of the inner tube; the other fibre $z_1=0$ goes to the axis) and the level torus $|z_2|=\sin\eta$ to a torus of revolution about it with ring radius $R=1/\cos\eta$ and tube radius $a=\tan\eta$. For every $\eta$: $R^2-a^2=1$, $a/R=\sin\eta$, and the inner and outer edges $r_{\mathrm{in}}=R-a$, $r_{\mathrm{out}}=R+a$ are inverse in the core circle, $r_{\mathrm{in}}r_{\mathrm{out}}=1$.</div>
+  <details class="plain"><summary>plain statement</summary><p>stereographic projection of the unit S^3 from the point (z1, z2) = (0, i): the fibre z2 = 0 goes to the unit circle (the core circle of the inner tube; the other fibre z1 = 0 goes to the axis) and the level torus |z2| = sin eta to a torus of revolution about it with ring radius R = 1/cos eta and tube radius a = tan eta. For every eta: R^2 - a^2 = 1, a/R = sin eta, and the inner and outer edges r_in = R - a, r_out = R + a are inverse in the core circle, r_in r_out = 1</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Slice $x_2=0$ of the level torus: $(x_1,x_3,x_4)=(\cos\eta,\ \sin\eta\cos t,\ \sin\eta\sin t)$; projection from $x_4=1$: $X=\dfrac{x_1}{1-x_4}$, $Z=\dfrac{x_3}{1-x_4}$.</li><li>$\Big(X-\dfrac1{\cos\eta}\Big)^2+Z^2=\tan^2\eta$ for every $t$: a circle of centre $R=\dfrac1{\cos\eta}$ and radius $a=\tan\eta$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$R^2-a^2=\dfrac{1}{\cos^2\eta}-\dfrac{\sin^2\eta}{\cos^2\eta}=\dfrac{\cos^2\eta}{\cos^2\eta}=1$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\dfrac aR=\tan\eta\cos\eta=\sin\eta$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$r_{\mathrm{in}}\,r_{\mathrm{out}}=(R-a)(R+a)=R^2-a^2=1$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer14.html#self_reciprocal_torus_is_golden">self_reciprocal_torus_is_golden</a><span class="lay">Layer 14</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer14.py:193</code>      <details class="code"><summary>show the check code</summary><pre>              [L4.N_tubes], check=lambda: zero(sp.simplify((_X - R_h) ** 2 + _Z ** 2 - a_h ** 2) ** 2
+                                               + sp.simplify(R_h ** 2 - a_h ** 2 - 1) ** 2 + sp.simplify(a_h / R_h - sp.sin(eta)) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="self_reciprocal_torus_is_golden">
+  <div class="nhead">
+    <a class="nname" href="#self_reciprocal_torus_is_golden">self_reciprocal_torus_is_golden</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">2c8ec8e895a9</span>
+  </div>
+  <div class="tex">Among the projected level tori ($R^2-a^2=1$) the one whose tube radius is the reciprocal of its ring radius, $aR=1$, has $x=R^2$ solving $x^2-x-1=0$: $R^2=\varphi$, $a^2=1/\varphi$, $a/R=\sin\eta_0=1/\varphi$ (the golden torus of the two-tube partition). Its edges are $r_{\mathrm{in}}=\varphi^{-3/2}$, $r_{\mathrm{out}}=\varphi^{3/2}$: $r_{\mathrm{out}}/r_{\mathrm{in}}=\varphi^3$ and $(r_{\mathrm{out}}/r_{\mathrm{in}})^2=\varphi^6$ (pure Hopf-torus geometry; not selected by the relaxed soliton energy functional).</div>
+  <details class="plain"><summary>plain statement</summary><p>among the projected level tori (R^2 - a^2 = 1) the one whose tube radius is the reciprocal of its ring radius, a R = 1, has x = R^2 solving x^2 - x - 1 = 0: R^2 = phi, a^2 = 1/phi, a/R = sin eta0 = 1/phi (the golden torus of the two-tube partition). Its edges are r_in = phi^(-3/2), r_out = phi^(3/2): r_out/r_in = phi^3 and (r_out/r_in)^2 = phi^6 (pure Hopf-torus geometry; not selected by the relaxed soliton energy functional)</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Put $a=1/R$ in $R^2-a^2=1$: $R^2-\dfrac1{R^2}=1$; with $x=R^2$: $x^2-x-1=0$, positive root $x=\varphi$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>So $R=\sqrt\varphi$, $a=\dfrac1{\sqrt\varphi}$, and $\dfrac aR=\dfrac1\varphi=\sin\eta_0$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$r_{\mathrm{in}}=R-a=\dfrac{\varphi-1}{\sqrt\varphi}=\dfrac{1/\varphi}{\sqrt\varphi}=\varphi^{-3/2}$ (using $\varphi-1=1/\varphi$) <span class="ok" title="checked by the build (exact)">✓</span></li><li>$r_{\mathrm{out}}=R+a=\dfrac{\varphi+1}{\sqrt\varphi}=\dfrac{\varphi^2}{\sqrt\varphi}=\varphi^{3/2}$ (using $\varphi+1=\varphi^2$) <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\dfrac{r_{\mathrm{out}}}{r_{\mathrm{in}}}=\varphi^{3}$, $\ \Big(\dfrac{r_{\mathrm{out}}}{r_{\mathrm{in}}}\Big)^2=\varphi^6$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer14.html#projected_hopf_torus_R2_minus_a2">projected_hopf_torus_R2_minus_a2</a><span class="lay">Layer 14</span>, <a href="layer14.html#golden_torus_two_tube_partition">golden_torus_two_tube_partition</a><span class="lay">Layer 14</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer14.py:212</code>      <details class="code"><summary>show the check code</summary><pre>                 check=lambda: zero(sp.simplify(sp.solve(sp.Eq(xx - 1 / xx, 1), xx)[0] - PHI14) ** 2
+                                    + sp.simplify(_ag / _Rg - 1 / PHI14) ** 2
+                                    + sp.simplify(((_Rg + _ag) / (_Rg - _ag)) ** 2 - PHI14 ** 6) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<p class="pager"><a href="layer13.html">← Layer 13: The swap: tube exchange, SU(2) path, mixing-angle field</a><a class="right" href="layer15.html">Layer 15: The WZW level k = 3 and the Pentagon unification (k + 2 = 5) →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

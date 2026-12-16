@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 1: Density feedback</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root here">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 1</p>
+  <h1>Layer 1: Density feedback</h1>
+<p class="trackline"><span class="track-pill tk-root">Faddeev–Niemi root &amp; density feedback</span></p>  <p class="counts">5 nodes —
+<span class="pill st-proven">4 PROVEN</span><span class="pill st-defined">1 DEFINED</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="root.html">Root</a></div>
+    <div><b>Used by</b> <a href="layer02.html">Layer 2</a> <a href="layer03.html">Layer 3</a> <a href="layer09.html">Layer 9</a> <a href="layer11.html">Layer 11</a> <a href="layer12.html">Layer 12</a> <a href="layer16.html">Layer 16</a> <a href="layer17.html">Layer 17</a> <a href="layer20.html">Layer 20</a> <a href="layer21.html">Layer 21</a> <a href="layer22.html">Layer 22</a> <a href="layer23.html">Layer 23</a></div>
+  </div>
+  <ol class="toc"><li><a href="#density_feedback">density_feedback</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#fb_recovers_FN">fb_recovers_FN</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#fb_saturates">fb_saturates</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#fb_scaling">fb_scaling</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#fb_virial">fb_virial</a> <span class="mini st-proven">PROVEN</span></li></ol>
+</div>
+<section class="node kind-authordefinition st-defined" id="density_feedback">
+  <div class="nhead">
+    <a class="nname" href="#density_feedback">density_feedback</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">AUTHOR-DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">c3f00c72f8e3</span>
+  </div>
+  <div class="tex">\[E_2\to E_{2,\mathrm{fb}}=\int\frac{g^2(\partial\mathbf n)^2}{1+\beta(\partial\mathbf n)^2}\]
+The FN gradient density is saturated by density feedback; $\beta&gt;0$ is a free coupling of dimension length$^2$. Stated motivation: a chameleon scalar coupled to field gradients, effective mass $m(\rho)\sim\rho$, screens short-wavelength fluctuations; at lowest order a factor $1/(1+\beta\rho_{\mathrm{field}})$ on the gradient energy with $\rho_{\mathrm{field}}\sim(\partial\mathbf n)^2$. $E_4$ and the Hopf invariant are unchanged.</div>
+  <details class="plain"><summary>plain statement</summary><p>E2 -&gt; E2_fb = int g^2 (d n)^2 / (1 + beta (d n)^2): the FN gradient density is saturated by density feedback; beta &gt; 0 is a free coupling of dimension length^2. Stated motivation: a chameleon scalar coupled to field gradients, effective mass m(rho) ~ rho, screens short-wavelength fluctuations; at lowest order a factor 1/(1 + beta rho_field) on the gradient energy with rho_field ~ (d n)^2. E4 and the Hopf invariant are unchanged.</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_hamiltonian">FN_hamiltonian</a><span class="lay">Root</span>, <a href="root.html#FN_E2_in_UV">FN_E2_in_UV</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer11.html#J2iso_is_FN_E2">J2iso_is_FN_E2</a><span class="lay">Layer 11</span>, <a href="layer17.html#abanov_wiegmann_worldsheet_wzw_and_no_go">abanov_wiegmann_worldsheet_wzw_and_no_go</a><span class="lay">Layer 17</span>, <a href="layer23.html#c2_radial_modulus_legendre_eft_hedron_and_gl_type2">c2_radial_modulus_legendre_eft_hedron_and_gl_type2</a><span class="lay">Layer 23</span>, <a href="layer21.html#canonical_kessence_momentum_symplectic_and_wald_entropy">canonical_kessence_momentum_symplectic_and_wald_entropy</a><span class="lay">Layer 21</span>, <a href="layer09.html#chain_is_physical">chain_is_physical</a><span class="lay">Layer 9</span>, <a href="layer03.html#different_amplitude_order">different_amplitude_order</a><span class="lay">Layer 3</span>, <a href="layer01.html#fb_recovers_FN">fb_recovers_FN</a><span class="lay">Layer 1</span>, <a href="layer01.html#fb_saturates">fb_saturates</a><span class="lay">Layer 1</span>, <a href="layer01.html#fb_scaling">fb_scaling</a><span class="lay">Layer 1</span>, <a href="layer01.html#fb_virial">fb_virial</a><span class="lay">Layer 1</span>, <a href="layer21.html#hopf_flux_lll_goldstone_wilczek_wzw_theorem">hopf_flux_lll_goldstone_wilczek_wzw_theorem</a><span class="lay">Layer 21</span>, <a href="layer21.html#hopf_pushforward_frozen_bell_nogo_and_bidirectional_malus">hopf_pushforward_frozen_bell_nogo_and_bidirectional_malus</a><span class="lay">Layer 21</span>, <a href="layer21.html#hopfion_skyrmion_isomorphism_and_weyl_phase_softening">hopfion_skyrmion_isomorphism_and_weyl_phase_softening</a><span class="lay">Layer 21</span>, <a href="layer22.html#kessence_sound_speed_scalar_tensor_einstein_and_bianchi">kessence_sound_speed_scalar_tensor_einstein_and_bianchi</a><span class="lay">Layer 22</span>, <a href="layer02.html#parent_gives_feedback">parent_gives_feedback</a><span class="lay">Layer 2</span>, <a href="layer02.html#parent_lagrangian">parent_lagrangian</a><span class="lay">Layer 2</span>, <a href="layer16.html#radial_pohozaev_equivalence">radial_pohozaev_equivalence</a><span class="lay">Layer 16</span>, <a href="layer21.html#screened_bell_cptp_decoherence_cmb_floor_and_no_dir_denom">screened_bell_cptp_decoherence_cmb_floor_and_no_dir_denom</a><span class="lay">Layer 21</span>, <a href="layer20.html#semidirac_adjoint_Cl3_polyakov_transition">semidirac_adjoint_Cl3_polyakov_transition</a><span class="lay">Layer 20</span>, <a href="layer12.html#trivial_vacuum_global_minimum">trivial_vacuum_global_minimum</a><span class="lay">Layer 12</span>, <a href="layer17.html#unweighted_thin_torus_skyrme_virial_and_pohozaev">unweighted_thin_torus_skyrme_virial_and_pohozaev</a><span class="lay">Layer 17</span></dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="fb_recovers_FN">
+  <div class="nhead">
+    <a class="nname" href="#fb_recovers_FN">fb_recovers_FN</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">54bb6c7db35e</span>
+  </div>
+  <div class="tex">$\beta\to0$ recovers the FN $E_2$ density exactly; to first order the $E_{2,\mathrm{fb}}$ density $=(\partial\mathbf n)^2-\beta(\partial\mathbf n)^4+O(\beta^2)$.</div>
+  <details class="plain"><summary>plain statement</summary><p>beta -&gt; 0 recovers the FN E2 density exactly; to first order E2_fb density = (d n)^2 - beta (d n)^4 + O(beta^2)</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Geometric series in $\beta\kappa$: $\dfrac{\kappa}{1+\beta\kappa}=\kappa\,(1-\beta\kappa+\beta^2\kappa^2-\dots)$; to first order $\kappa-\beta\kappa^2$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>At $\beta=0$ every correction vanishes: the density is exactly $\kappa=(\partial\mathbf n)^2$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer01.html#density_feedback">density_feedback</a><span class="lay">Layer 1</span></dd><dt>Used by</dt><dd><a href="layer03.html#same_derivative_order">same_derivative_order</a><span class="lay">Layer 3</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer1.py:35</code>      <details class="code"><summary>show the check code</summary><pre>             [N_fb], check=lambda: zero(sp.limit(fb, b, 0) - k + (sp.series(fb, b, 0, 2).removeO() - (k - b * k ** 2))))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="fb_saturates">
+  <div class="nhead">
+    <a class="nname" href="#fb_saturates">fb_saturates</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">14c634cf2d4a</span>
+  </div>
+  <div class="tex">The feedback density is increasing in $(\partial\mathbf n)^2$ and bounded:
+\[\frac1\beta-\frac{(\partial\mathbf n)^2}{1+\beta(\partial\mathbf n)^2}=\frac{1}{\beta\,(1+\beta(\partial\mathbf n)^2)}&gt;0,\]
+with limit $1/\beta$ as $(\partial\mathbf n)^2\to\infty$ (no ultraviolet growth of the gradient energy).</div>
+  <details class="plain"><summary>plain statement</summary><p>the feedback density is increasing in (d n)^2 and bounded: 1/beta - (d n)^2/(1+beta (d n)^2) = 1/(beta(1+beta (d n)^2)) &gt; 0, with limit 1/beta as (d n)^2 -&gt; infinity (no ultraviolet growth of the gradient energy)</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$\dfrac{d}{d\kappa}\,\dfrac{\kappa}{1+\beta\kappa}=\dfrac{(1+\beta\kappa)-\beta\kappa}{(1+\beta\kappa)^2}=\dfrac{1}{(1+\beta\kappa)^2}&gt;0$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\dfrac1\beta-\dfrac{\kappa}{1+\beta\kappa}=\dfrac{(1+\beta\kappa)-\beta\kappa}{\beta(1+\beta\kappa)}=\dfrac{1}{\beta(1+\beta\kappa)}&gt;0$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>As $\kappa\to\infty$ the difference $\to0$: the density approaches $1/\beta$ from below <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer01.html#density_feedback">density_feedback</a><span class="lay">Layer 1</span></dd><dt>Used by</dt><dd><a href="layer03.html#feedback_anisotropic_stiffness">feedback_anisotropic_stiffness</a><span class="lay">Layer 3</span>, <a href="layer02.html#parent_born_infeld_bound">parent_born_infeld_bound</a><span class="lay">Layer 2</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer1.py:40</code>      <details class="code"><summary>show the check code</summary><pre>             [N_fb], check=lambda: zero((sp.diff(fb, k) - 1 / (1 + b * k) ** 2) ** 2
+                                        + (1 / b - fb - 1 / (b * (1 + b * k))) ** 2 + (sp.limit(fb, k, sp.oo) - 1 / b) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="fb_scaling">
+  <div class="nhead">
+    <a class="nname" href="#fb_scaling">fb_scaling</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">cd20228886b8</span>
+  </div>
+  <div class="tex">Under $x\to sx$: $(\partial\mathbf n)^2\to s^{-2}(\partial\mathbf n)^2$, $d^3x\to s^3d^3x$, so $E_{2,\mathrm{fb}}[\beta]\to s\,E_{2,\mathrm{fb}}[\beta/s^2]$: $\beta$ carries length$^2$ and the FN scaling $E_2\to sE_2$ holds only together with $\beta\to s^2\beta$.</div>
+  <details class="plain"><summary>plain statement</summary><p>under x -&gt; s x: (d n)^2 -&gt; s^-2 (d n)^2, d^3x -&gt; s^3 d^3x, so E2_fb[beta] -&gt; s E2_fb[beta/s^2]: beta carries length^2 and the FN scaling E2 -&gt; s E2 holds only together with beta -&gt; s^2 beta</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Under $x\to sx$: $\kappa\to\kappa/s^2$ and $d^3x\to s^3d^3x$, so the density per original volume is $s^3\,\dfrac{\kappa/s^2}{1+\beta\kappa/s^2}=s\,\dfrac{\kappa}{1+(\beta/s^2)\,\kappa}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>That is $s$ times the feedback density with $\beta/s^2$: $E_{2,\mathrm{fb}}[\beta]\to s\,E_{2,\mathrm{fb}}[\beta/s^2]$. With $\beta\to s^2\beta$ as well, the FN scaling $s\,E_2$ returns <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer01.html#density_feedback">density_feedback</a><span class="lay">Layer 1</span>, <a href="root.html#FN_scaling_from_derivative_count">FN_scaling_from_derivative_count</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer12.html#E_fb_scale_invariance_condition">E_fb_scale_invariance_condition</a><span class="lay">Layer 12</span>, <a href="layer01.html#fb_virial">fb_virial</a><span class="lay">Layer 1</span>, <a href="layer12.html#feedback_derrick_balance">feedback_derrick_balance</a><span class="lay">Layer 12</span>, <a href="layer22.html#vainshtein_chameleon_screening_halo_geff_and_scale_modulus">vainshtein_chameleon_screening_halo_geff_and_scale_modulus</a><span class="lay">Layer 22</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer1.py:48</code>      <details class="code"><summary>show the check code</summary><pre>             [N_fb, R.N_deg], check=lambda: zero(s ** 3 * (k / s ** 2) / (1 + b * k / s ** 2) - s * k / (1 + (b / s ** 2) * k)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="fb_virial">
+  <div class="nhead">
+    <a class="nname" href="#fb_virial">fb_virial</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">a8ae25658b0e</span>
+  </div>
+  <div class="tex">Stationarity under dilation (FN virial $E_2=E_4$, modified):
+\[\int\frac{g^2(\partial\mathbf n)^2\,\bigl(1+3\beta(\partial\mathbf n)^2\bigr)}{\bigl(1+\beta(\partial\mathbf n)^2\bigr)^2}=E_4;\]
+at $\beta=0$ this is FN&#39;s $E_2=E_4$.</div>
+  <details class="plain"><summary>plain statement</summary><p>stationarity under dilation (FN virial E2 = E4, modified): int g^2 (d n)^2 (1 + 3 beta (d n)^2)/(1 + beta (d n)^2)^2 = E4; at beta = 0 this is FN&#39;s E2 = E4</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Under $x\to sx$ with $\beta$ fixed: $(\partial\mathbf n)^2\to s^{-2}(\partial\mathbf n)^2$, $d^3x\to s^3\,d^3x$. Writing $\kappa=(\partial\mathbf n)^2$, the feedback density per original volume becomes $s^3\,\dfrac{g^2\kappa/s^2}{1+\beta\kappa/s^2}=\dfrac{s\,g^2\kappa}{1+\beta\kappa/s^2}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\dfrac{d}{ds}\Big[\dfrac{s\,g^2\kappa}{1+\beta\kappa/s^2}\Big]_{s=1}=\dfrac{g^2\kappa}{1+\beta\kappa}+\dfrac{2\beta g^2\kappa^2}{(1+\beta\kappa)^2}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$=\dfrac{g^2\kappa\,(1+\beta\kappa)+2\beta g^2\kappa^2}{(1+\beta\kappa)^2}=\dfrac{g^2\kappa\,(1+3\beta\kappa)}{(1+\beta\kappa)^2}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$E_4\to E_4/s$, so $\dfrac{d}{ds}\big[E_4/s\big]_{s=1}=-E_4$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Stationarity at $s=1$: $\displaystyle\int\frac{g^2\kappa\,(1+3\beta\kappa)}{(1+\beta\kappa)^2}-E_4=0$, the modified virial.</li><li>At $\beta=0$ the integrand is $g^2\kappa$: FN&#39;s $E_2=E_4$. <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer01.html#density_feedback">density_feedback</a><span class="lay">Layer 1</span>, <a href="layer01.html#fb_scaling">fb_scaling</a><span class="lay">Layer 1</span>, <a href="root.html#FN_scaling_virial">FN_scaling_virial</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer12.html#feedback_derrick_balance">feedback_derrick_balance</a><span class="lay">Layer 12</span>, <a href="layer17.html#unpinned_H_monotonicity_and_derrick_obstruction">unpinned_H_monotonicity_and_derrick_obstruction</a><span class="lay">Layer 17</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer1.py:57</code>      <details class="code"><summary>show the check code</summary><pre>             check=lambda: zero((virial_density - g ** 2 * k * (1 + 3 * b * k) / (1 + b * k) ** 2) ** 2
+                                + (virial_density.subs(b, 0) - g ** 2 * k) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<p class="pager"><a href="root.html">← Root: Faddeev &amp; Niemi (root)</a><a class="right" href="layer02.html">Layer 2: Parent Lagrangian →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

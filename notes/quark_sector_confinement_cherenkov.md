@@ -1,5 +1,8 @@
 # Quark sector: condensate-Cherenkov, confinement kinematics, the T(2,n) tower
 
+> **STATUS UPDATE (2026-12-15) `[E/O]`:** The linear-in-$X$ sound speed claim $c_s = c/\varphi$ used in §§1–3 below was **RETIRED** in Paper VII (`P7:rem:cs_de`) and Paper XVIII (`P18:rem:cherenkov_confinement`): the linear-in-$X$ scalar-tensor magnitude mode has exact $c_s = c$, while a subluminal sound speed $c_s^2(\dot\rho^2) = (1 - \beta^*\dot\rho^2)/(1 + 3\beta^*\dot\rho^2) < 1$ occurs only on timelike nonlinear $k$-essence backgrounds (unfixed value, no longer pinned to $1/\varphi$). Consequently, §§1–3 remain strictly a speculative conditional remark (`P18:rem:cherenkov_confinement`).  
+> **QGP & Lobe-Binding Update (§5):** Direct 3D dynamical $\mathbb{C}^2$ radial-modulus tests (`notes/two_tube_swap_solver.md` `(aaa)`–`(bbb)`) now show that at Paper XXII's QGP transition density $\beta^*\rho_c(T_c) \sim 15$, ambient density feedback cuts the $Q_H=3$ trefoil's creation energy by **$-46.3\%$** and swells its equilibrium radius by **$+82\%$** ($\sim 6\times$ volume), while attractive opposite-phase $R_z(\pi)$ lobe-to-lobe contact lowers energy by **$-4.6\%$ to $-5.3\%$** and narrows `tref/ring` by **$-24\%$** (`1.81 → 1.38`), though `E(trefoil)` remains above `3 E(Q1)` (`1.31–1.37×`, consistent with $m_p \gg 3 m_e$).
+
 Session 2026-09-02/03. Thread from the "snake.png" wake artifact → magnitude-mode Cherenkov →
 confinement dynamics → the torus-knot tower. Epistemic tags per CLAUDE.md §6.
 Scripts: `papers/src_paper18/cherenkov_confinement.py`, `.../bounded_motion_cherenkov.py`.

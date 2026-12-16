@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 11: The functional (one profile, two tubes)</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke here">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 11</p>
+  <h1>Layer 11: The functional (one profile, two tubes)</h1>
+<p class="trackline"><span class="track-pill tk-smoke">The smoke ring: functional, Derrick balance &amp; swap</span></p>  <p class="counts">9 nodes —
+<span class="pill st-proven">6 PROVEN</span><span class="pill st-defined">3 DEFINED</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="root.html">Root</a> <a href="layer01.html">Layer 1</a> <a href="layer02.html">Layer 2</a> <a href="layer04.html">Layer 4</a></div>
+    <div><b>Used by</b> <a href="layer12.html">Layer 12</a> <a href="layer13.html">Layer 13</a> <a href="layer16.html">Layer 16</a> <a href="layer17.html">Layer 17</a> <a href="layer22.html">Layer 22</a> <a href="layer23.html">Layer 23</a></div>
+  </div>
+  <ol class="toc"><li><a href="#equivariant_axisymmetric_reduction">equivariant_axisymmetric_reduction</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#grad_Phi_is_A">grad_Phi_is_A</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#boundary_conditions">boundary_conditions</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#J2iso_is_FN_E2">J2iso_is_FN_E2</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#J4_is_FN_E4">J4_is_FN_E4</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#J2a_weight">J2a_weight</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#J2a_weight_is_tube_product_squared">J2a_weight_is_tube_product_squared</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#functional_scaling">functional_scaling</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#hopfion_is_vortex_profile_is_smoke_ring">hopfion_is_vortex_profile_is_smoke_ring</a> <span class="mini st-defined">DEFINED</span></li></ol>
+<div class="figs"><figure class="fig"><a href="fig/torus_field.html" target="_blank" rel="noopener"><img src="fig/torus_fields.png" alt="The smoke ring: energy profiles $f(r,z)$ in Paper I&#39;s panels and orientation ($z$ across, $r$ up; equal axes; native grid, no resampling): $f$ with the $f=\pi/2$ tube, the isotropic gradient density $|\nabla\mathbf n|^2$, and the $J_{2a}$ two-tube overlap integrand $\sin^4 f |\nabla\mathbf n|^2$. Rows: Equivariant m(r,z), 256² unweighted J₄ (V ≈ φ); Old saddle snapshot (Paper I, step 878). The top row is the smooth, 3D-stable 256² equivariant $\mathbf m(r,z)\in S^2$ soliton with unweighted $J_4=\int F^2$ and free poloidal phase (two_tube_axi_s2.py, notes (nn)–(oo)); the second row is Paper I&#39;s historical step-878 checkerboard snapshot for comparison." loading="lazy"></a><figcaption>The smoke ring: energy profiles $f(r,z)$ in Paper I&#39;s panels and orientation ($z$ across, $r$ up; equal axes; native grid, no resampling): $f$ with the $f=\pi/2$ tube, the isotropic gradient density $|\nabla\mathbf n|^2$, and the $J_{2a}$ two-tube overlap integrand $\sin^4 f |\nabla\mathbf n|^2$. Rows: Equivariant m(r,z), 256² unweighted J₄ (V ≈ φ); Old saddle snapshot (Paper I, step 878). The top row is the smooth, 3D-stable 256² equivariant $\mathbf m(r,z)\in S^2$ soliton with unweighted $J_4=\int F^2$ and free poloidal phase (two_tube_axi_s2.py, notes (nn)–(oo)); the second row is Paper I&#39;s historical step-878 checkerboard snapshot for comparison. <a href="fig/torus_field.html" target="_blank" rel="noopener">Open the interactive view →</a></figcaption></figure><figure class="fig"><a href="fig/hopf_fibration.html" target="_blank" rel="noopener"><img src="fig/hopf_fibration.png" alt="The vortex: Hopf fibres on nested level tori, the inner core (gold) and outer core (teal). The 3D viewer overlays the smoke ring (the energy profile, layer 11) on the vortex, sets the level $\eta_0$, shows the inner and outer tube fractions $\sin^2\eta_0$ and $\cos^2\eta_0$ ($1/\varphi^2$ and $1/\varphi$ at $\sin\eta_0=1/\varphi$), and can draw the golden companion circle of every fibre." loading="lazy"></a><figcaption>The vortex: Hopf fibres on nested level tori, the inner core (gold) and outer core (teal). The 3D viewer overlays the smoke ring (the energy profile, layer 11) on the vortex, sets the level $\eta_0$, shows the inner and outer tube fractions $\sin^2\eta_0$ and $\cos^2\eta_0$ ($1/\varphi^2$ and $1/\varphi$ at $\sin\eta_0=1/\varphi$), and can draw the golden companion circle of every fibre. <a href="fig/hopf_fibration.html" target="_blank" rel="noopener">Open the interactive view →</a></figcaption></figure></div></div>
+<section class="node kind-derived st-proven" id="equivariant_axisymmetric_reduction">
+  <div class="nhead">
+    <a class="nname" href="#equivariant_axisymmetric_reduction">equivariant_axisymmetric_reduction</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">6a584c4f7cc4</span>
+  </div>
+  <div class="tex">Exact $SO(2)$-equivariant reduction: $\mathbf n(r,z,\varphi)=R_3(m_a\varphi)\,\mathbf m(r,z)$ with $|\mathbf m(r,z)|=1$ (two scalar functions: polar angle $f(r,z)$ and free poloidal phase $\chi_{\mathrm{field}}(r,z)$; $m_a=1$ for $Q_{DFH}=2$, FN $Q_H=1$). Because $R_3$ is orthogonal and fixes $\mathbf e_3$, $n_3=m_3$, $w=1-m_3^2$, $|\nabla\mathbf n|^2$, and $F^2$ are strictly independent of $\varphi$; one 2D unit-vector field carries both complementary tubes with no fixed $R_0$. The one-function form $\Phi=\chi_{\mathrm{geom}}+\varphi$ ($\chi_{\mathrm{geom}}=\operatorname{atan2}(z,r-R_0)$) is a fixed-phase ansatz, not exact.</div>
+  <details class="plain"><summary>plain statement</summary><p>exact SO(2)-equivariant reduction: n(r, z, varphi) = R3(m_a varphi) m(r, z) with unit vector m(r, z) in S^2 (2 scalar functions: polar angle f(r, z) and free poloidal phase chi_field(r, z); m_a = 1 for Q_DFH = 2 / FN Q_H = 1). Because R3 is orthogonal and fixes e3, n3 = m3, w = 1 - m3^2, |dn|^2, and F^2 are strictly independent of varphi; one 2D unit-vector field carries both complementary tubes (layer 4) with no fixed core radius R0. The one-function form Phi = chi_geom + varphi (chi_geom = atan2(z, r - R0)) is a fixed-phase ansatz, not exact (the stationary free phase deviates from chi_geom by 0.334 rad RMS / 43 deg max)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_unknot">FN_unknot</a><span class="lay">Root</span>, <a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span>, <a href="layer04.html#tube_cores_link">tube_cores_link</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer13.html#azimuthal_average_with_gamma">azimuthal_average_with_gamma</a><span class="lay">Layer 13</span>, <a href="layer11.html#boundary_conditions">boundary_conditions</a><span class="lay">Layer 11</span>, <a href="layer11.html#grad_Phi_is_A">grad_Phi_is_A</a><span class="lay">Layer 11</span>, <a href="layer11.html#hopfion_is_vortex_profile_is_smoke_ring">hopfion_is_vortex_profile_is_smoke_ring</a><span class="lay">Layer 11</span>, <a href="layer16.html#unweighted_J4_continuum_equilibrium_and_3D_stability">unweighted_J4_continuum_equilibrium_and_3D_stability</a><span class="lay">Layer 16</span></dd>    <dt>Check</dt><dd class="check">n3 = m3 (True); |dn|^2 varphi-independent (True); F_ij varphi-independent (True); |grad chi|^2 = 1/D0 (True)</dd>
+<dt>Proof</dt><dd><code>proof/layer11.py:65</code> · <code>chk_equivariant()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_equivariant():
+    d_n3 = zero(nv_eq[2] - m3_)[0]
+    d_g2 = zero(g2_eq - g2_closed)[0]
+    d_F = zero((Frz_eq - Frz_cl) ** 2 + (Frp_eq - Frp_cl) ** 2 + (Fzp_eq - Fzp_cl) ** 2)[0]
+    d_chi = zero(grad_chi2 - 1 / D0)[0]
+    ok = bool(d_n3 and d_g2 and d_F and d_chi)
+    return (True if ok else None,
+            f&#39;n3 = m3 ({d_n3}); |dn|^2 varphi-independent ({d_g2}); F_ij varphi-independent ({d_F}); |grad chi|^2 = 1/D0 ({d_chi})&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="grad_Phi_is_A">
+  <div class="nhead">
+    <a class="nname" href="#grad_Phi_is_A">grad_Phi_is_A</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">a1cd38785b5d</span>
+  </div>
+  <div class="tex">Within the fixed-phase ansatz $\Phi=\chi_{\mathrm{geom}}+\varphi$: $|\nabla\Phi|^2=1/D_0+1/r^2=A$ ($\nabla\chi_{\mathrm{geom}}$ in the $(r,z)$ plane, $\nabla\varphi=\mathbf e_\varphi/r$).</div>
+  <details class="plain"><summary>plain statement</summary><p>within the fixed-phase ansatz Phi = chi_geom + varphi: |grad Phi|^2 = 1/D0 + 1/r^2 = A (grad chi_geom in the (r,z) plane, grad varphi = e_varphi / r)</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$\chi=\operatorname{atan2}(z,\,r-R_0)$ is the angle around the core circle: $\partial_r\chi=-\dfrac{z}{D_0}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\partial_z\chi=\dfrac{r-R_0}{D_0}$, with $D_0=(r-R_0)^2+z^2$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$|\nabla\chi|^2=\dfrac{z^2+(r-R_0)^2}{D_0^2}=\dfrac{1}{D_0}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\varphi$ is the azimuth: $\nabla\varphi=\mathbf e_\varphi/r$, orthogonal to the $(r,z)$ plane, so $|\nabla\Phi|^2=|\nabla\chi|^2+\dfrac1{r^2}=\dfrac1{D_0}+\dfrac1{r^2}=A$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer11.html#equivariant_axisymmetric_reduction">equivariant_axisymmetric_reduction</a><span class="lay">Layer 11</span></dd><dt>Used by</dt><dd><a href="layer11.html#J2iso_is_FN_E2">J2iso_is_FN_E2</a><span class="lay">Layer 11</span>, <a href="layer11.html#J4_is_FN_E4">J4_is_FN_E4</a><span class="lay">Layer 11</span>, <a href="layer13.html#azimuthal_average_with_gamma">azimuthal_average_with_gamma</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer11.py:87</code>      <details class="code"><summary>show the check code</summary><pre>                 [N_red], check=lambda: zero(grad_chi2 + 1 / r ** 2 - (1 / D0 + 1 / r ** 2)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-definition st-defined" id="boundary_conditions">
+  <div class="nhead">
+    <a class="nname" href="#boundary_conditions">boundary_conditions</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">1f808a62489a</span>
+  </div>
+  <div class="tex">$f=\pi$ on the core circle $(r,z)=(R_0,0)$ (FN: the core at the south pole), $f=0$ on the axis $r=0$ and at infinity (FN: vacuum outside the vortex, including the axis through the ring); in tube coordinates $f(\rho=0)=\pi$.</div>
+  <details class="plain"><summary>plain statement</summary><p>f = pi on the core circle (r, z) = (R0, 0) (FN: the core at the south pole), f = 0 on the axis r = 0 and at infinity (FN: vacuum outside the vortex, including the axis through the ring); in tube coordinates f(rho = 0) = pi</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer11.html#equivariant_axisymmetric_reduction">equivariant_axisymmetric_reduction</a><span class="lay">Layer 11</span>, <a href="root.html#FN_vortex_structure">FN_vortex_structure</a><span class="lay">Root</span></dd>    <dt>Check</dt><dd class="check">stored solver field: f = 0 on the axis row, the far r row and the far z row; max f = pi at (r, z) = (2.94, 0.00), the core circle at R0 = 3</dd>
+<dt>Proof</dt><dd><code>proof/layer11.py:94</code> · <code>chk_bc()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_bc():
+    fld = np.load(FIELD); h = 0.12
+    i, j = np.unravel_index(np.argmax(fld), fld.shape)
+    ok = (fld[0, :].max() == 0 and fld[-1, :].max() == 0 and fld[:, -1].max() == 0 and fld.max() == np.pi and j == 0
+          and abs(h * (i + 0.5) - 3.0) &lt;= h / 2 + 1e-12)
+    return (True if ok else False,
+            f&#39;stored solver field: f = 0 on the axis row, the far r row and the far z row; max f = pi at (r, z) = ({h * (i + 0.5):.2f}, {h * j:.2f}), &#39;
+            f&#39;the core circle at R0 = 3&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="J2iso_is_FN_E2">
+  <div class="nhead">
+    <a class="nname" href="#J2iso_is_FN_E2">J2iso_is_FN_E2</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">ad3669db6770</span>
+  </div>
+  <div class="tex">$J_{2\mathrm{iso}}=\int\mathrm{kern}\,d\mathrm{vol}$ with $\mathrm{kern}=|\nabla f|^2+\sin^2 f\,A=(\partial\mathbf n)^2$: $J_{2\mathrm{iso}}$ is FN&#39;s $E_2$ (and $J_{2\mathrm{iso}}^{\mathrm{fb}}$ is its feedback form).</div>
+  <details class="plain"><summary>plain statement</summary><p>J2iso = int kern dvol with kern = |grad f|^2 + sin^2 f A = (d n)^2: J2iso is FN&#39;s E2 (and J_fb is layer 1&#39;s feedback form of it)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer11.html#grad_Phi_is_A">grad_Phi_is_A</a><span class="lay">Layer 11</span>, <a href="layer02.html#energy_density_sin2">energy_density_sin2</a><span class="lay">Layer 2</span>, <a href="layer01.html#density_feedback">density_feedback</a><span class="lay">Layer 1</span></dd><dt>Used by</dt><dd><a href="layer11.html#J2a_weight">J2a_weight</a><span class="lay">Layer 11</span>, <a href="layer11.html#functional_scaling">functional_scaling</a><span class="lay">Layer 11</span>, <a href="layer13.html#swap_preserves_densities">swap_preserves_densities</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer11.py:116</code>      <details class="code"><summary>show the check code</summary><pre>               check=lambda: zero(kern - (fr ** 2 + fz ** 2 + s2 * (grad_chi2 + 1 / r ** 2))))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="J4_is_FN_E4">
+  <div class="nhead">
+    <a class="nname" href="#J4_is_FN_E4">J4_is_FN_E4</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">e2a511c2e808</span>
+  </div>
+  <div class="tex">The quartic term is standard unweighted Faddeev–Niemi: $J_4=\int\sum_{i&lt;j}F_{ij}^2\,d\mathrm{vol}$ with $F_{ij}=\mathbf n\cdot(\partial_i\mathbf n\times\partial_j\mathbf n)$. In the $(f,\Phi)$ ansatz, $F_{13}=-\frac{\sin f}{D_0}(f_r(r-R_0)+f_z z)$, $F_{12}=\frac{\sin f}{r}f_r$, $F_{23}=\frac{\sin f}{r}f_z$, giving $F^2=\sin^2 f\,|\nabla f\times\nabla\Phi|^2$ (and in equivariant $\mathbf m(r,z)$, $F^2=[\mathbf m\cdot(\mathbf m_r\times\mathbf m_z)]^2+(m_a/r)^2|\nabla m_3|^2$). Inserting an extra factor $w=1-n_3^2$ kills core stiffness at $n_3=-1$ and causes a pole singularity once $\beta&gt;0$.</div>
+  <details class="plain"><summary>plain statement</summary><p>the quartic term is standard unweighted Faddeev-Niemi: J4 = int sum_{i&lt;j} F_ij^2 dvol with F_ij = n.(d_i n x d_j n); in the (f, Phi) ansatz, F13 = -(sin f / D0)(f_r(r-R0)+f_z z), F12 = (sin f / r) f_r, F23 = (sin f / r) f_z, so F^2 = sin^2 f |grad f x grad Phi|^2 (and in equivariant m(r,z), F^2 = [m.(m_r x m_z)]^2 + (m_a/r)^2 |grad m3|^2). Inserting an extra weight w = sin^2 f = 1 - n3^2 inside F_ij kills core stiffness at n3 = -1 and makes the functional pole-singular once beta &gt; 0</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>In $(\mathbf e_r,\mathbf e_\varphi,\mathbf e_z)$: $\nabla f=(f_r,0,f_z)$, $\nabla\Phi=(\chi_r,1/r,\chi_z)$, so $|\nabla f\times\nabla\Phi|^2=(f_r\chi_z-f_z\chi_r)^2+\dfrac{f_r^2+f_z^2}{r^2}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$f_r\chi_z-f_z\chi_r=\dfrac{f_r(r-R_0)+f_z z}{D_0}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Hence the unweighted FN quartic density is $F^2=\sin^2\!f\,|\nabla f\times\nabla\Phi|^2=\Big(\dfrac{\sin\!f}{D_0}(f_r(r-R_0)+f_zz)\Big)^2+\Big(\dfrac{\sin\!f}{r}f_r\Big)^2+\Big(\dfrac{\sin\!f}{r}f_z\Big)^2$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer11.html#grad_Phi_is_A">grad_Phi_is_A</a><span class="lay">Layer 11</span>, <a href="root.html#FN_E4_in_UV">FN_E4_in_UV</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer13.html#azimuthal_average_with_gamma">azimuthal_average_with_gamma</a><span class="lay">Layer 13</span>, <a href="layer23.html#c2_radial_modulus_legendre_eft_hedron_and_gl_type2">c2_radial_modulus_legendre_eft_hedron_and_gl_type2</a><span class="lay">Layer 23</span>, <a href="layer11.html#functional_scaling">functional_scaling</a><span class="lay">Layer 11</span>, <a href="layer22.html#hopf_fibre_curvature_wound_vacuum_and_conformal_photon_optics">hopf_fibre_curvature_wound_vacuum_and_conformal_photon_optics</a><span class="lay">Layer 22</span>, <a href="layer13.html#swap_preserves_densities">swap_preserves_densities</a><span class="lay">Layer 13</span>, <a href="layer12.html#trivial_vacuum_global_minimum">trivial_vacuum_global_minimum</a><span class="lay">Layer 12</span>, <a href="layer16.html#unweighted_J4_continuum_equilibrium_and_3D_stability">unweighted_J4_continuum_equilibrium_and_3D_stability</a><span class="lay">Layer 16</span>, <a href="layer16.html#unweighted_thin_torus_bps_ratio">unweighted_thin_torus_bps_ratio</a><span class="lay">Layer 16</span>, <a href="layer13.html#weights_see_gamma">weights_see_gamma</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">unweighted F^2 - sin^2 f |grad f x grad Phi|^2 = 0</dd>
+<dt>Proof</dt><dd><code>proof/layer11.py:132</code>      <details class="code"><summary>show the check code</summary><pre>            check=lambda: ((True, &#39;unweighted F^2 - sin^2 f |grad f x grad Phi|^2 = 0&#39;)
+                           if zero(std_J4 - s2 * cross2)[0] else (None, &#39;not shown&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-authordefinition st-defined" id="J2a_weight">
+  <div class="nhead">
+    <a class="nname" href="#J2a_weight">J2a_weight</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">AUTHOR-DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">1ae5e223a907</span>
+  </div>
+  <div class="tex">Define the anisotropic two-tube kinetic term $J_{2a}=\int\sin^4 f\,\mathrm{kern}\,d\mathrm{vol}$, weighting $\mathrm{kern}$ by $\sin^4 f=J^2$ (the square of the Hopf-map factor $J=\sin^2 f$ in the $S^2$ polar angle $f$).</div>
+  <details class="plain"><summary>plain statement</summary><p>define the anisotropic two-tube kinetic term J2a = int sin^4 f kern dvol, weighting the gradient density kern by sin^4 f = J^2 (the square of the Hopf-map factor J = sin^2 f in the S^2 polar angle f)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer11.html#J2iso_is_FN_E2">J2iso_is_FN_E2</a><span class="lay">Layer 11</span>, <a href="layer04.html#sin4_is_tube_product_squared">sin4_is_tube_product_squared</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer11.html#J2a_weight_is_tube_product_squared">J2a_weight_is_tube_product_squared</a><span class="lay">Layer 11</span>, <a href="layer23.html#c2_radial_modulus_legendre_eft_hedron_and_gl_type2">c2_radial_modulus_legendre_eft_hedron_and_gl_type2</a><span class="lay">Layer 23</span>, <a href="layer11.html#functional_scaling">functional_scaling</a><span class="lay">Layer 11</span>, <a href="layer22.html#kink_suppression_average_profile_dependence">kink_suppression_average_profile_dependence</a><span class="lay">Layer 22</span>, <a href="layer16.html#unweighted_thin_torus_bps_ratio">unweighted_thin_torus_bps_ratio</a><span class="lay">Layer 16</span></dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="J2a_weight_is_tube_product_squared">
+  <div class="nhead">
+    <a class="nname" href="#J2a_weight_is_tube_product_squared">J2a_weight_is_tube_product_squared</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">491eb48726fb</span>
+  </div>
+  <div class="tex">$\sin^4 f\,\mathrm{kern}=16\,(f_{\mathrm{in}}f_{\mathrm{out}})^2\,\mathrm{kern}$: the $J_{2a}$ weight is the square of the two-tube product.</div>
+  <details class="plain"><summary>plain statement</summary><p>sin^4 f kern = 16 (f_in f_out)^2 kern: the J2a weight is the square of the two-tube product</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$\sin f=2\sin\tfrac f2\cos\tfrac f2$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\sin^4\!f=16\sin^4\!\tfrac f2\cos^4\!\tfrac f2=16\,\big(\sin^2\!\tfrac f2\cos^2\!\tfrac f2\big)^2=16\,(f_{\mathrm{in}}f_{\mathrm{out}})^2$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer11.html#J2a_weight">J2a_weight</a><span class="lay">Layer 11</span>, <a href="layer04.html#sin4_is_tube_product_squared">sin4_is_tube_product_squared</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer13.html#azimuthal_average_with_gamma">azimuthal_average_with_gamma</a><span class="lay">Layer 13</span>, <a href="layer13.html#swap_preserves_densities">swap_preserves_densities</a><span class="lay">Layer 13</span>, <a href="layer13.html#weights_see_gamma">weights_see_gamma</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer11.py:142</code>      <details class="code"><summary>show the check code</summary><pre>               check=lambda: zero(sp.sin(f) ** 4 - 16 * (fin * fout) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="functional_scaling">
+  <div class="nhead">
+    <a class="nname" href="#functional_scaling">functional_scaling</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">70ce2e00da6c</span>
+  </div>
+  <div class="tex">Under $x\to sx$ (with no fixed $R_0$ in equivariant $\mathbf m(r,z)$, or $R_0\to sR_0$ in the fixed-phase ansatz): $\mathrm{kern}\to s^{-2}\,\mathrm{kern}$ and the unweighted $J_4$ density $F^2\to s^{-4}F^2$ at the rescaled point, $d\mathrm{vol}\to s^3$; so $J_{2a},J_{2\mathrm{iso}}\to sJ_{2a},\,sJ_{2\mathrm{iso}}$ and $J_4\to J_4/s$. At FIXED $R_0$ the fixed-phase ansatz is not dilation covariant ($R_0$ enters $D_0$).</div>
+  <details class="plain"><summary>plain statement</summary><p>under x -&gt; s x (with no fixed R0 in equivariant m(r,z), or R0 -&gt; s R0 in the fixed-phase ansatz): kern -&gt; s^-2 kern and the unweighted J4 density F^2 -&gt; s^-4 F^2 at the rescaled point, dvol -&gt; s^3; so J2a, J2iso -&gt; s J2a, s J2iso and J4 -&gt; J4/s. At FIXED R0 the fixed-phase ansatz is not dilation covariant (R0 enters D0)</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>The dilated field is $f_s(r,z)=f(r/s,z/s)$ with ring radius $sR_0$. At the rescaled point $(r,z)=(sr&#39;,sz&#39;)$: $D_0[sR_0]=(sr&#39;-sR_0)^2+s^2z&#39;^2=s^2D_0[R_0](r&#39;,z&#39;)$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>and $\dfrac1{r^2}=\dfrac{1}{s^2r&#39;^2}$; by the chain rule $\partial_r f_s=\dfrac1s\,\partial_{r&#39;}f$, $\partial_z f_s=\dfrac1s\,\partial_{z&#39;}f$. So every term of $\mathrm{kern}$ carries $s^{-2}$, and every term of the unweighted $J_4$ density (two $\sin\!f/D_0$ or $\sin\!f/r$ factors, each with one derivative) carries $s^{-4}$.</li><li>Volume: $d\mathrm{vol}=2\pi r\,dr\,dz=2\pi(sr&#39;)(s\,dr&#39;)(s\,dz&#39;)=s^3\,d\mathrm{vol}&#39;$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Hence $J_{2a},J_{2\mathrm{iso}}\to s^{3-2}=s$ times themselves and $J_4\to s^{3-4}=s^{-1}$ times itself. At fixed $R_0$ the identity $D_0[sR_0]=s^2D_0[R_0]$ is lost, so the reduction is not dilation covariant.</li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer11.html#J2iso_is_FN_E2">J2iso_is_FN_E2</a><span class="lay">Layer 11</span>, <a href="layer11.html#J4_is_FN_E4">J4_is_FN_E4</a><span class="lay">Layer 11</span>, <a href="layer11.html#J2a_weight">J2a_weight</a><span class="lay">Layer 11</span>, <a href="root.html#FN_scaling_from_derivative_count">FN_scaling_from_derivative_count</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer12.html#E_geom_invariance_condition">E_geom_invariance_condition</a><span class="lay">Layer 12</span>, <a href="layer17.html#VK_product_scaling_bound">VK_product_scaling_bound</a><span class="lay">Layer 17</span>, <a href="layer12.html#derrick_energy">derrick_energy</a><span class="lay">Layer 12</span>, <a href="layer16.html#sqrt_J2a_J4_is_scale_invariant">sqrt_J2a_J4_is_scale_invariant</a><span class="lay">Layer 16</span></dd>    <dt>Check</dt><dd class="check">kern[f_s, s R0](r,z) - s^-2 kern[f, R0](r/s, z/s) = 0; unweighted J4 density likewise with s^-4: 0; with dvol ~ s^3 the functionals scale as s, s, 1/s</dd>
+<dt>Proof</dt><dd><code>proof/layer11.py:159</code> · <code>chk_scal()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_scal():
+    k1, q1 = dens(g_, s * R0)                                        # dilated field, ring radius s R0
+    k0, q0 = dens(f, R0)
+    k0s = k0.subs({r: r / s, z: z / s}, simultaneous=True)
+    q0s = q0.subs({r: r / s, z: z / s}, simultaneous=True)
+    a_ = sp.simplify((k1 - k0s / s ** 2).doit())
+    b_ = sp.simplify((q1 - q0s / s ** 4).doit())
+    return (True if a_ == 0 and b_ == 0 else None,
+            f&#39;kern[f_s, s R0](r,z) - s^-2 kern[f, R0](r/s, z/s) = {a_}; unweighted J4 density likewise with s^-4: {b_}; with dvol ~ s^3 the &#39;
+            f&#39;functionals scale as s, s, 1/s&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-authordefinition st-defined" id="hopfion_is_vortex_profile_is_smoke_ring">
+  <div class="nhead">
+    <a class="nname" href="#hopfion_is_vortex_profile_is_smoke_ring">hopfion_is_vortex_profile_is_smoke_ring</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">AUTHOR-DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">9465274a9c72</span>
+  </div>
+  <div class="tex">The hopfion is the vortex: the Hopf structure of layer 4 (one $Q_{H}=1$ field, its fibres and its inner and complementary outer tube; $Q_{DFH}=2$). The solver&#39;s $f(r,z)$ of this layer is its density-feedback energy profile, the visible toroidal smoke ring. The energy profile is not required to match a Hopf-map field; downstream observables build on the energy profile, which is what is measured.</div>
+  <details class="plain"><summary>plain statement</summary><p>the hopfion is the vortex: the Hopf structure of layer 4 (one Q_H = 1 field, its fibres and its inner and complementary outer tube; Q_DFH = 2). The solver&#39;s f(r, z) of this layer is its density-feedback energy profile, the visible toroidal smoke ring. The energy profile is not required to match a Hopf-map field; downstream observables build on the energy profile, which is what is measured</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer11.html#equivariant_axisymmetric_reduction">equivariant_axisymmetric_reduction</a><span class="lay">Layer 11</span>, <a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span>, <a href="layer04.html#second_tube_is_complementary">second_tube_is_complementary</a><span class="lay">Layer 4</span></dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<p class="pager"><a href="layer10.html">← Layer 10: Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I</a><a class="right" href="layer12.html">Layer 12: Derrick balance, E_geom, stability →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

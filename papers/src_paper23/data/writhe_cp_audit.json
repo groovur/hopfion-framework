@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "N": 96,
+    "L": 5.0,
+    "beta": 0.452,
+    "claim": "P22:sec:baryo chiral writhe + delta_CP -> CP",
+    "note": "audit of P22 CP claim. Part-1 table is SYMMETRY IDENTITIES (Hopf deg^2 rule), NOT findings: no internal C, Q_H is a pseudoscalar, E_fb/|V| mirror-equal by construction => writhe alone gives no rate asymmetry BY SYMMETRY. Real content: CP must come from a phase; if the quark CKM delta_CP, asymmetry ~ J (rephasing invariance). Satellite q5^3/phi is a candidate non-flavour phase, untested."
+  },
+  "part1_symmetry": {
+    "rows": {
+      "identity": {
+        "QH": 2.769600283853523,
+        "E_fb": 1501077.384281344
+      },
+      "conj u->ubar (internal, NOT C)": {
+        "QH": 2.769600283853523,
+        "E_fb": 1501077.384281344
+      },
+      "C  = reflect z->-z (antibaryon)": {
+        "QH": -2.7696002838535234,
+        "E_fb": 1501077.3842813442
+      },
+      "P  = reflect x->-x (mirror)": {
+        "QH": -2.769600283853523,
+        "E_fb": 1501077.384281344
+      },
+      "CP = reflect z then x (rotation)": {
+        "QH": 2.7696002838535234,
+        "E_fb": 1501077.384281344
+      }
+    },
+    "writhe_trefoil": -3.1758242703685835,
+    "writhe_mirror": 3.1758242703685835,
+    "tautology_not_finding": true,
+    "writhe_no_rate_asymmetry_by_symmetry": true
+  },
+  "part2_jarlskog": {
+    "s12": 0.225,
+    "s23": 0.0432,
+    "s13": 0.0037,
+    "delta_deg": 65.0,
+    "sin_delta": 0.9063077870366499,
+    "J": 3.172860828861802e-05,
+    "J_PDG": 3.08e-05,
+    "ratio_to_PDG": 1.0301496197603253
+  },
+  "part3_jones_mirror": {
+    "q5": "e^{2pi i/5}",
+    "V_abs": 1.5433619184268172,
+    "V_mirror_abs": 1.543361918426817,
+    "V_phase_deg": -121.61382244080325,
+    "V_mirror_phase_deg": 121.61382244080326,
+    "mirror_is_conjugate": true
+  }
+}

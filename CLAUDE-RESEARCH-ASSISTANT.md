@@ -6,11 +6,13 @@ gradient-flow stability investigation (Papers XVIII/XIX, `src_paper18`,
 in open-ended physics research work on this repository, including the
 mistakes worth not repeating.
 
-**Geometric base:** the framework's stable foundational facts (structured 2I
-condensate, mass-as-geometry, the semi-Dirac dispersion, director/DM and
+**Geometric & verified base:** the framework's stable foundational facts (structured $2I$
+condensate, mass-as-geometry, the two semi-Dirac sectors, director/DM and
 magnitude/DE sectors, frames, the Bell no-signaling mechanism, and the standing
-cosmological status) are collected in @claude-hopfion.md — read it before
-re-deriving any of them.
+cosmological status) are collected in `@claude-hopfion.md`, and the machine-verified
+derivation graph lives in `proof/` (`python3.11 proof/query_graph.py`) with paper
+cross-walk and retired-claims guardrails in `paper_map.json` — check these before
+re-deriving anything.
 
 ## 1. Verify before you assert
 
@@ -44,14 +46,12 @@ a value derived from it) appears before declaring the fix done.**
 
 ## 3. A coincidence restated algebraically is not new evidence
 
-Twice in this session, a numeric "match" that looked like independent
-support for a hypothesis turned out, on closer inspection, to be the
-*same* fact expressed differently — not a second confirmation. (`observed
-/ direct-prediction ≈ φ²` was algebraically forced once `reciprocal-
-prediction ≈ observed` was already established; it wasn't a second
-coincidence.) Before presenting a numeric match as corroborating
-evidence, check whether it's *derivable* from the first match by pure
-algebra. If so, it's the same data point wearing a different hat.
+Before presenting a numeric match as corroborating evidence, check
+whether it's *derivable* from the first match by pure algebra. A
+corroboration is present If >= 2 different sources provide the same
+numeric coincidence, e.g. from another framework or theory having the
+same values, it should be considered a lead and explored.
+
 
 ## 4. Trust direct observation over your own inference chain
 
@@ -71,17 +71,14 @@ whether the *tool* is capable of finding one, not just whether it did.
 
 ## 5. Read what's already in the repo before building something new
 
-The fraying-site geometry, the Z₃-symmetry-breaking artifact and its
-fix (tighter angle clamp), the two-phase constrained-flow schedule —
-all of this was already built and documented in `src_paper16`, in some
-cases with the exact numeric thresholds needed. Building a new tool
-without first checking whether the repo already solved (or already
-diagnosed) the problem wastes the user's compute and re-litigates
-settled ground. When the user names a file, that's usually because it
-already contains the answer — read it fully before writing new code
-around it. If writing a number or residual in another paper, don't
-rely on memory from a previous scap, use the actual number from the
-paper it is found in.
+Building a new tool without first checking whether the repo already
+solved (or already diagnosed) the problem wastes the user's compute
+and re-litigates settled ground. When the user names a file, that's
+usually because it already contains the answer — read it fully before
+writing new code around it. If writing a number or residual in another
+paper, don't rely on memory from a previous scratch or session — use
+the actual verified number from `proof/` / `paper_map.json` or the
+source paper itself.
 
 ## 6. Track epistemic status explicitly, at all times
 
@@ -146,15 +143,15 @@ background agent run silently, and report when finished.
 
 ## 11. References
 - No backslashed underscores.
-- No bare paper references. Format as 'Paper~RN~\cite{PaperN}' where RN is the capitalized roman numeral of the paper and N is the arabic numeral.
-- References in the same paper are never numbered, always referred to by the label.
-- No bare reference labes to another paper.
-  1. Find the actual reference Theorem/Corollory/Remark/etc. arabic number by:
-     a. first checking prior papers for another commented \ref with the same label with an actual number of the Theorem/Remark/Construction/etc. This the primary correct number.
-     b. if a. doesn't yield a numbered result, checking to see if another commented \ref in the current paper for the same label with an actual of number for the Theorem/Remark/Construction/etc.
-     c. if a. or b. don't yield result, next check the compiled tex of the paper being referenced to infer the number. This is usually needs to be fixed manually, so as a last resort.
-     d. check with the user for discrepancies if found between a. b. and c.
-  2. After the arabic numbered Thorem/Proposition/Conecture/etc. put a comment with the \ref to the other paper to the end of the line. eg %\ref{P3:thm_example}
+- No bare paper references. Format as `Paper~RN~\cite{PaperN}` where `RN` is the capitalized Roman numeral of the paper and `N` is the Arabic numeral.
+- References in the same paper are never numbered; always refer to them by their `\ref`/`\eqref` label.
+- No bare reference labels to another paper.
+  1. Find the actual Theorem/Proposition/Corollary/Remark Arabic number by:
+     a. first checking prior papers for another commented `\ref` with the same label carrying the actual number (primary check);
+     b. if (a) does not yield a numbered result, checking for another commented `\ref` in the current paper with the same label;
+     c. if neither yields a result, checking the compiled PDF/TeX of the target paper directly (manual check as a last resort);
+     d. checking with the user if discrepancies appear between (a), (b), and (c).
+  2. After the Arabic-numbered Theorem/Proposition/Conjecture/etc., place a commented `\ref` to the other paper at the end of the line (e.g. `%\ref{P3:thm_example}`).
 
 ## 12. Bibliography
 - If an existing citation is already cited in another paper, use the
@@ -162,22 +159,19 @@ bibliography entry verbatim from that paper. Don't adjust the title or link.
 - If a citation doi link cannot be found in the current paper, check the other
 papers to see if there is already a citation to that title.
 
-## 13. The notes lead the papers — read `notes/` before grounding in a paper
+## 13. Source-of-truth hierarchy — check `proof/` and `notes/` before grounding in a paper
 
-Active research lives in `notes/` first; the papers may lag. During a research
-session the notes (this session's and prior ones) **likely supersede the
-papers** on any open thread — the papers hold the last *committed* state, which
-can be one or more resolved refinements behind. Concretely: the E_6-native
-(up) / E_8-bridge (down) quark-mass split, the Q_H-relative convention, the
-isospin mass-scale, the Q·Φ generation-1 flip, the doublet sum rule, the
-residual diagnostic (static = leading order; residuals = the dynamical layer),
-and the 4π/φ⁶/solid-angle retractions were all established in the notes while
-the papers still carried the earlier picture (Paper V's whole-scale E_8, Paper
-XVI's colour-shift, P17's E_8-only remark). **So: before grounding a claim or
-"re-deriving from the papers," check `notes/` for the resolved position** — a
-paper number in a formula is the committed value, not necessarily the current
-one. Re-deriving from a stale paper manufactures false "open problems" (this
-happened: a resolved E_8/E_6 route read as an unresolved two-route ambiguity).
-When the notes and a paper disagree, the notes are the working truth when the
-file is newer than the paper; the gap is a signal to consolidate the notes
-*into* the papers, not to trust the paper.
+Check sources in this order: (1) the machine-verified derivation graph (`proof/` /
+`graph_site/site/graph.json`) and retired-claims registry (`paper_map.json`) for
+verified theorems, explicit `AUTHOR-DEFINITION` premises, and retired claims;
+(2) `notes/` (including `notes/master_dictionary.md`) for active research leads not
+yet folded into papers; and (3) `papers/main_paper*.tex` for committed narrative
+manuscripts. During an active research session, `notes/` may be ahead of a paper on
+an open thread — never re-derive from a stale paper claim or manufacture a false
+"open problem" that `proof/` or `notes/` has already resolved. When `notes/` and a
+paper disagree and the note is newer, treat that gap as a signal to consolidate the
+verified result into the paper and derivation graph.
+
+## 14. The user can request to override any one of these directives
+
+If the user asks to override a directive, do so when processing the prompt.

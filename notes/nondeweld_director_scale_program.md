@@ -1,5 +1,26 @@
 # Non-DE-welded director scale program (SPECULATIVE — not in any paper)
 
+## STATUS (2026-10-21): CLOSED — no live residue of its own.
+- **Part A (a 2nd, non-DE-welded director scale): BLOCKED, structural.** The orientation sector's
+  entire UV cutoff is m_xi~H0 ∝ sqrt(Lambda_obs), anchored to DE at the field-equation level (SECOND
+  TASK below). No higher director scale without remaking the DE anchor.
+- **Part B (transient order + Bell coherence -> recombination seeds): SUPERSEDED and CLOSED by
+  [[elastic_cmb_program]].** Two corrections this note (2026-08-31) predates: (1) its Part-B dismissal
+  rested on obstacle #1's "~2000x above threshold" — a STALE error that used Lam_cond TODAY. Corrected:
+  Lam_cond TRACKS T (= 0.506 T_CMB), so T/Lam_cond~2 at ALL epochs (near-critical), and transient/
+  pretransitional order IS live at recombination (claude-hopfion sec.9; elastic_cmb). So Part B's
+  PREREQUISITE is actually satisfied — the note shelved it for the wrong reason. (2) But Part B dies
+  anyway, on later, decisive grounds: ENERGY (strain <= rho_cond ~ rho_b, >=4.5x short of CDM's ~5 rho_b;
+  phase0_strain_energy.py, src_paper7/dm_polarization) and BEHAVIOR (baryon-sourced -> in-phase with
+  baryons = loading, not the non-oscillating driving the 3rd peak needs). The Bell phase-lock (the
+  "crux" below) decides ONLY coherence (hump->peaks); it cannot supply the missing ~4.5x energy or turn
+  loading into driving, so it sits BEHIND two blocks and decides nothing. The Bell mechanism stays live
+  ELSEWHERE (claude-hopfion sec.7; fabric_cmb "Bell geometry-gating" lead) but NOT as this note's seed.
+- **Where recombination CDM actually went:** placed in a DIFFERENT sector — the D-type dark Hopfion
+  (sterile SO(10)-spinor, Papers XXI/XXII; [[dark-hopfion-cdm-lead]]) — which needs no director-scale
+  rescue. This program is a closed ALTERNATIVE, kept for the record; its value is the structural no-go
+  it proves (the director half of claude-hopfion sec.9's "gap is structural").
+
 Goal: find whether the director/orientation sector admits a SECOND mass scale,
 NOT the ultralight m_xi~H0 welded to dark energy — one high enough that its
 ordering (or near-threshold transient order) operates near RECOMBINATION rather

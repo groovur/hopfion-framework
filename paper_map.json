@@ -1,0 +1,1150 @@
+{
+  "meta": {
+    "schema": "hopfion-paper-map/v1",
+    "updated": "2026-12-15",
+    "note": "Cross-walk kept outside proof/ so the derivation graph (graph_site/site/graph.json) remains 100% paper-free. Tier 1 truth = graph.json + notes/master_dictionary.md + this file. Tier 2 = papers/main_paper*.tex."
+  },
+  "papers": {
+    "F": {
+      "file": "papers/main_paper_foundational.tex",
+      "title": "The Pentagon Number (Foundational)",
+      "doi": "10.5281/zenodo.20173651",
+      "graph_status": "formalized",
+      "layers": [
+        "layer05",
+        "layer06",
+        "layer08",
+        "layer15"
+      ]
+    },
+    "RG": {
+      "file": "papers/main_reader_guide.tex",
+      "title": "Reader's Guide",
+      "doi": "10.5281/zenodo.20173714",
+      "graph_status": "overview",
+      "layers": []
+    },
+    "P1": {
+      "file": "papers/main_paper1.tex",
+      "title": "Paper I: The Density-Feedback Faddeev-Niemi Hopfion",
+      "doi": "10.5281/zenodo.19342027",
+      "graph_status": "formalized",
+      "layers": [
+        "root",
+        "layer01",
+        "layer02",
+        "layer03",
+        "layer04",
+        "layer05",
+        "layer06",
+        "layer07",
+        "layer08",
+        "layer09",
+        "layer10",
+        "layer11",
+        "layer12",
+        "layer13",
+        "layer14",
+        "layer15",
+        "layer16"
+      ]
+    },
+    "P2": {
+      "file": "papers/main_paper2.tex",
+      "title": "Paper II: BPS Structure and Fixed-Point Theorem",
+      "doi": "10.5281/zenodo.19363491",
+      "graph_status": "formalized",
+      "layers": [
+        "layer12",
+        "layer16",
+        "layer17"
+      ]
+    },
+    "P3": {
+      "file": "papers/main_paper3.tex",
+      "title": "Paper III: Two Constants from One Knot",
+      "doi": "10.5281/zenodo.19478629",
+      "graph_status": "formalized",
+      "layers": [
+        "layer08",
+        "layer14",
+        "layer17",
+        "layer18"
+      ]
+    },
+    "P4": {
+      "file": "papers/main_paper4.tex",
+      "title": "Paper IV: The Hopf Spoke, WZW Fermion Mass Renormalization, and alpha^-1",
+      "doi": "10.5281/zenodo.19504729",
+      "graph_status": "formalized",
+      "layers": [
+        "layer15",
+        "layer18"
+      ]
+    },
+    "P5": {
+      "file": "papers/main_paper5.tex",
+      "title": "Paper V: Colour Confinement, the QCD Scale, Strong CP, and the 2I Orbifold Spectrum",
+      "doi": "10.5281/zenodo.19638857",
+      "graph_status": "formalized",
+      "note": "Active core formalized (CP^2 colour, d_eff=43/14, K_th, Lambda_QCD bracket & tower, strong CP, 2I orbifold spectrum, profile-dependent kink avg); retired Sections 7-8 (quark/CKM E_8 phenomenology and universal colour shift) removed from Paper V (superseded by Papers XV, XVI, and XX).",
+      "layers": [
+        "layer20",
+        "layer22"
+      ]
+    },
+    "P6": {
+      "file": "papers/main_paper6.tex",
+      "title": "Paper VI: The Golden Tower: Fermion Scale Hierarchy",
+      "doi": "10.5281/zenodo.19646945",
+      "graph_status": "formalized",
+      "layers": [
+        "layer12",
+        "layer16",
+        "layer18"
+      ]
+    },
+    "P7": {
+      "file": "papers/main_paper7.tex",
+      "title": "Paper VII: Emergent Gravity, Director-Strain Dark Matter, and Cosmological Constraints",
+      "doi": "10.5281/zenodo.19646953",
+      "graph_status": "formalized",
+      "layers": [
+        "layer20",
+        "layer22"
+      ]
+    },
+    "P8": {
+      "file": "papers/main_paper8.tex",
+      "title": "Paper VIII: Geometry-Dependent Bell Violations",
+      "doi": "10.5281/zenodo.18737070",
+      "graph_status": "formalized",
+      "layers": [
+        "layer21"
+      ]
+    },
+    "P9": {
+      "file": "papers/main_paper9.tex",
+      "title": "Paper IX: The Born Rule, the Tsirelson Bound, and Hurwitz Algebras",
+      "doi": "10.5281/zenodo.20075227",
+      "graph_status": "formalized",
+      "layers": [
+        "layer21"
+      ]
+    },
+    "P10": {
+      "file": "papers/main_paper10.tex",
+      "title": "Paper X: Quantisation of the Hopfion Condensate",
+      "doi": "10.5281/zenodo.20075279",
+      "graph_status": "formalized",
+      "layers": [
+        "layer21"
+      ]
+    },
+    "P11": {
+      "file": "papers/main_paper11.tex",
+      "title": "Paper XI: The Golden-Spiral as a Universal Mass Hierarchy Map",
+      "doi": "10.5281/zenodo.20173763",
+      "graph_status": "partially_formalized",
+      "layers": [
+        "layer21"
+      ]
+    },
+    "P12": {
+      "file": "papers/main_paper12.tex",
+      "title": "Paper XII: The CMB Energy Identity, Pentagon Identities, and the Icosahedral Newton Series (Revised)",
+      "doi": "10.5281/zenodo.20210460",
+      "graph_status": "formalized",
+      "layers": [
+        "layer16",
+        "layer21"
+      ]
+    },
+    "P13": {
+      "file": "papers/main_paper13.tex",
+      "title": "Paper XIII: Atomic Quantum Mechanics from the Hopfion Condensate",
+      "doi": "10.5281/zenodo.20471482",
+      "graph_status": "formalized",
+      "layers": [
+        "layer20",
+        "layer21",
+        "layer22",
+        "layer23"
+      ]
+    },
+    "P14": {
+      "file": "papers/main_paper14.tex",
+      "title": "Paper XIV: Exact Toroidal Geometry, Polarized Vacuum, and Level-k Higgs Scaling",
+      "doi": "10.5281/zenodo.20479790",
+      "graph_status": "formalized",
+      "layers": [
+        "layer19"
+      ]
+    },
+    "P15": {
+      "file": "papers/main_paper15.tex",
+      "title": "Paper XV: The Q_H=3 Sector of the Density-Feedback Hopfion",
+      "doi": "10.5281/zenodo.20691001",
+      "graph_status": "formalized",
+      "layers": [
+        "layer19",
+        "layer23"
+      ]
+    },
+    "P16": {
+      "file": "papers/main_paper16.tex",
+      "title": "Paper XVI: Quark Generation Masses & the Q_H=3 Gradient-Flow Landscape",
+      "doi": "10.5281/zenodo.21012650",
+      "graph_status": "formalized",
+      "layers": [
+        "layer19"
+      ]
+    },
+    "P17": {
+      "file": "papers/main_paper17.tex",
+      "title": "Paper XVII: The Q_H=1 Sector: Topology, Group Structure, Colour Exclusion",
+      "doi": "10.5281/zenodo.21013412",
+      "graph_status": "formalized",
+      "layers": [
+        "layer19"
+      ]
+    },
+    "P18": {
+      "file": "papers/main_paper18.tex",
+      "title": "Paper XVIII: Preimage Topology and Confinement in Q_H=3",
+      "doi": "10.5281/zenodo.21047750",
+      "graph_status": "formalized",
+      "layers": [
+        "layer20"
+      ]
+    },
+    "P19": {
+      "file": "papers/main_paper19.tex",
+      "title": "Paper XIX: Dynamical Origin of Quark Masses",
+      "doi": "10.5281/zenodo.21225452",
+      "graph_status": "formalized",
+      "layers": [
+        "layer20"
+      ]
+    },
+    "P20": {
+      "file": "papers/main_paper20.tex",
+      "title": "Paper XX: Dynamical Layer of the Quark Sector (E_6-Native Generations)",
+      "doi": "10.5281/zenodo.23047960",
+      "graph_status": "formalized",
+      "layers": [
+        "layer20"
+      ]
+    },
+    "P21": {
+      "file": "papers/main_paper21.tex",
+      "title": "Paper XXI: The D-Type Dark Sector (2D_3, 2D_5 and No-E_7 Exclusion)",
+      "doi": "10.5281/zenodo.23319530",
+      "graph_status": "formalized",
+      "layers": [
+        "layer20"
+      ]
+    },
+    "P22": {
+      "file": "papers/main_paper22.tex",
+      "title": "Paper XXII: First-Order Polyakov Transition and Dark-Matter Co-Genesis",
+      "doi": "10.5281/zenodo.23319779",
+      "graph_status": "formalized",
+      "layers": [
+        "layer20"
+      ]
+    },
+    "P23": {
+      "file": "papers/main_paper23.tex",
+      "title": "Paper XXIII: Brieskorn Trefoil Map, Homotopy Singularity, and Feedback Scaling",
+      "doi": "10.5281/zenodo.23427691",
+      "graph_status": "formalized",
+      "layers": [
+        "layer20"
+      ]
+    }
+  },
+  "nodes": {
+    "density_feedback": {
+      "papers": [
+        "P1:sec:feedback"
+      ],
+      "notes": "Saturated isotropic density-feedback replacement |grad n|^2 / (1 + beta |grad n|^2)."
+    },
+    "Q_DFH_label": {
+      "papers": [
+        "P1:sec:two_tubes",
+        "P18:physid:master"
+      ],
+      "notes": "Two-tube label Q_DFH = 2 for the Q_H = 1 axisymmetric charged lepton (inner core + outer vacuum tube in S^3); NOT additive."
+    },
+    "level_k3": {
+      "papers": [
+        "F:prop:mckay",
+        "P1:thm:k3"
+      ],
+      "notes": "2(k+2) = Q_group(2I) = 10 => SU(2)_3 (Rule 1 of Master Dictionary)."
+    },
+    "pentagon_k_plus_2_equals_5_unification": {
+      "papers": [
+        "F:thm:main",
+        "F:prop:route1",
+        "F:prop:route2",
+        "F:prop:route3",
+        "F:prop:mckay"
+      ],
+      "notes": "Unified Pentagon Theorem (k+2=5): holonomy 2(k+2)=10, strictly increasing d_{1/2}(k)=phi uniquely at k=3, 3 non-vacuum primaries (j=2 excluded), and four-term alpha^-1 k=3 selection."
+    },
+    "lepton_generations_as_su2_3_primaries": {
+      "papers": [
+        "F:physid:generations"
+      ],
+      "notes": "Quarantined Physical Identification (AUTHOR-DEFINITION) mapping (e, mu, tau) to j = 1/2, 1, 3/2 of SU(2)_3."
+    },
+    "qdim_phi_only_at_k3": {
+      "papers": [
+        "F:prop:route2",
+        "F:rem:both_phi"
+      ],
+      "notes": "d_{1/2} = d_1 = phi uniquely at k = 3."
+    },
+    "su2k_has_k_nonvacuum_primaries": {
+      "papers": [
+        "F:prop:route3"
+      ],
+      "notes": "Unitarity truncation 2j <= k gives exactly k non-vacuum primaries."
+    },
+    "top_primary_is_simple_current": {
+      "papers": [
+        "F:rem:both_phi"
+      ],
+      "notes": "d_{k/2} = 1 and (k/2) x (k/2) = 0 for every level k >= 1; at k = 3, J = 3/2 exchanges j = 1/2 and j = 1."
+    },
+    "lambda_geometric_scale_postulate": {
+      "papers": [
+        "P1:cor:lambda",
+        "P1:thm:scale"
+      ],
+      "notes": "Postulates lambda = l_4^2 = phi^6 = 17.94427."
+    },
+    "SM_gauge_group_Z6": {
+      "papers": [
+        "P1:thm:mckay",
+        "P20:prop:hypercharge"
+      ],
+      "notes": "Exact SM Z_6 quotient rule t/3 + I + Y/2 in Z verified on all 7 SM fermion/Higgs multiplets."
+    },
+    "alpha_four_term_selects_k3": {
+      "papers": [
+        "P4:thm:four_term_alpha"
+      ],
+      "predicted": "137.035998486",
+      "observed": "137.035999177 (CODATA 2022)",
+      "residual": "-5.0e-7% (-0.00000069)"
+    },
+    "unweighted_J4_continuum_equilibrium_and_3D_stability": {
+      "papers": [
+        "P1:sec:numerics",
+        "P2:sec:continuum",
+        "P14:sec:continuum"
+      ],
+      "notes": "N=256 continuum unweighted-J4 equilibrium at beta* = 0.6944 +- 0.0005 (eps=0); proven 3D local minimum across m=0..5 (E = 2933)."
+    },
+    "feedback_derrick_balance": {
+      "papers": [
+        "P2:thm:derrick",
+        "P2:sec:pohozaev",
+        "P6:prop:derrick_audit"
+      ],
+      "notes": "Exact 3D spatial dilation scaling (both quadratic gradient integrals scale as zeta^{+1}, quartic J4 scales as zeta^{-1}) and Derrick/Pohozaev virial balance."
+    },
+    "radial_pohozaev_equivalence": {
+      "papers": [
+        "P2:thm:pohozaev"
+      ],
+      "notes": "Equivalence of radial Pohozaev identity and virial stationarity."
+    },
+    "unweighted_thin_torus_skyrme_virial_and_pohozaev": {
+      "papers": [
+        "P2:sec:virial",
+        "P3:sec:virial"
+      ],
+      "notes": "Thin-torus unweighted-J4 Skyrme virial and Pohozaev structure."
+    },
+    "T_CMB_sets_condensate_scale": {
+      "papers": [
+        "P12:thm:A",
+        "P12:physid:scale",
+        "P6:prop:ground_state"
+      ],
+      "notes": "Exact arithmetic identity rho_CMB = 10 Lambda_cond^4 with Lambda_cond = T_CMB (pi^2/150)^(1/4) = 118.95 ueV and T/Lambda_cond = 1.9744."
+    },
+    "golden_tower_spectral_closure_and_baker_transcendence": {
+      "papers": [
+        "P6:thm:rg_fp",
+        "P6:thm:tower_quantisation",
+        "P6:cor:tower_scales",
+        "P6:prop:noninteger",
+        "P6:thm:luv_tower"
+      ],
+      "notes": "Two-way spectral-closure uniqueness (sum m_n/m_0 = zeta <=> zeta=phi for p=2), Baker's theorem transcendence of n_e, n_mu, n_tau, n_EW, and exact 3-step UV gap Lambda_UV = M_Pl/phi^6 (n_UV=73.587 -> n(M_Pl)=76.587)."
+    },
+    "generation_T_matrix_ordering_and_lucas_identity": {
+      "papers": [
+        "P6:lem:tmatrix",
+        "P6:thm:wzw_connection",
+        "P6:thm:tphase_unique"
+      ],
+      "notes": "Level-indexed T-matrix phases T_g = (6-k_g)/[8(k_g+2)] uniquely fixing T_1=5/24 > T_2=1/8 > T_3=3/40."
+    },
+    "icosahedral_A5_potential_uniqueness_and_LSC_lock": {
+      "papers": [
+        "P1:sec:A5_potential",
+        "P16:sec:gf_additive_2I"
+      ],
+      "notes": "Unique lowest 2I-invariant spherical harmonic I_6(n) at l=6; simultaneous V=phi and LSC root at beta*=0.6855, eps*=1.42e-4 (E=2939.8)."
+    },
+    "vstar_unification_and_multi_mu_k3_selection": {
+      "papers": [
+        "P3:prop:routeD",
+        "P4:sec:intro"
+      ],
+      "notes": "Includes Route D Born-partition screening (k in {2,3,4}, -0.45%/-0.69% at k=3) and quantitative falsification of Route C boundary-RG unit slope."
+    },
+    "alpha_cascade_delta1_and_anyonic_monodromy": {
+      "papers": [
+        "P3:sec:alpha",
+        "P4:sec:unconditional_alpha"
+      ],
+      "notes": "Delta_1 = (2136 phi - 3392)/5 = 12.824120 is a root open question (not RG running)."
+    },
+    "cmb_hub_spoke_mass_ratios": {
+      "papers": [
+        "P4:thm:t_matrix_spoke",
+        "P4:cor:vew_corrected",
+        "P6:thm:vew_tower"
+      ],
+      "predicted": "m_e = 0.5121 MeV (+0.22% residual; pole-mass sign-flip retracted), v_EW = 247.9 GeV (+0.68%)",
+      "observed": "m_e = 0.5110 MeV, v_EW = 246.22 GeV"
+    },
+    "hadj_parseval_and_model2_higgs": {
+      "papers": [
+        "P14:thm:higgs_model2"
+      ],
+      "predicted": "lambda_H = 0.12907, m_H = 125.10 GeV",
+      "observed": "m_H = 125.20 +- 0.11 GeV (PDG 2024)",
+      "residual": "-0.08%"
+    },
+    "thin_torus_c_flexibility_and_covariant_nogo": {
+      "papers": [
+        "P14:prop:c_flexibility",
+        "P14:prop:covariant_nogo"
+      ],
+      "notes": "Retires fixed weighted-J4 C_2* = 3.4318, C_3* = 2.5062, and the phi^8 + 1 toroidal factor."
+    },
+    "colour_invisibility_2I_and_Out2T_correction": {
+      "papers": [
+        "P15:sec:2T",
+        "P16:thm:colour_exclusion",
+        "P17:sec:colour",
+        "P22:sec:group"
+      ],
+      "notes": "Corrects Out(2T) = Z_2 (not Z_3); colour Z_3 is Hom(2T, U(1)) = Z_3 and Aut(E_6-hat) supset Z_3."
+    },
+    "brieskorn_235_algebraic_uniqueness_and_midpoint": {
+      "papers": [
+        "P15:thm:brieskorn_unique",
+        "P17:rem:solar_angle"
+      ],
+      "notes": "Unique coprime (p,q)=(2,3) for (p+q)^2 - 8q = 1 and chi(S^2(p,q,p+q)) > 0."
+    },
+    "su2_1_majorana_and_model2_k1": {
+      "papers": [
+        "P17:cor:majorana",
+        "P19:prop:solar_angle_jones"
+      ],
+      "predicted": "theta_12^(0) = arctan(1/phi) = 31.72 deg",
+      "observed": "theta_12 = 33.41 deg (NuFIT/PDG)"
+    },
+    "gko_m56_coset_and_D4_potts_selection": {
+      "papers": [
+        "P17:thm:gko_m56",
+        "P19:rem:solar_physical"
+      ],
+      "notes": "Replaces invalid SU(2)_3/SU(2)_1 with genuine GKO (SU(2)_3 x SU(2)_1)/SU(2)_4 = M(5,6) (c=4/5, D_4 3-state Potts)."
+    },
+    "binary_dihedral_subgroups_of_2I_and_no_E7": {
+      "papers": [
+        "P21:thm:no_E7",
+        "P21:prop:2Dn_subgroups"
+      ],
+      "notes": "48 does not divide 120 (no 2O / E_7 in 2I); 2D_n subset 2I iff n in {2,3,5}; Out(2D_5) = Z_2 x Z_2."
+    },
+    "SO2r_1_T_closure_obstruction_and_Z4_spinor": {
+      "papers": [
+        "P21:prop:SO2r_closure",
+        "P21:sec:spinor"
+      ],
+      "notes": "T_s = -2 T_0 blocks odd-quarter closure for ALL r >= 1; odd r has Z_4 spinor fusion; SU(2)_k has j* = j."
+    },
+    "semidirac_adjoint_Cl3_polyakov_transition": {
+      "papers": [
+        "P22:thm:polyakov_adjoint"
+      ],
+      "notes": "Exact adjoint Cl_3 expansion: a_1=0, a_2=-9 ln 3, a_3=9 ln 3 - 3, a_4=9 - (81/4) ln 3; first-order jump L=0 -> 0.3657 at alpha_c=0.54947 < alpha_sp=2/(3 ln 3)=0.60683."
+    },
+    "icosahedral_2I_rank4_isotropy": {
+      "papers": [
+        "P7:prop:2I_isotropy_semidirac",
+        "P13:rem:void_birefringence"
+      ],
+      "notes": "Exact 2I orientational averaging over 12 fivefold vertices yields exact rank-2 and rank-4 isotropy (<sin^4 theta>_2I = 8/15 identically); lowest anisotropic harmonic is ell = 6 (13/75 vertex vs 17/135 face vs 1/7 isotropic)."
+    },
+    "semidirac_3d_vacuum_polarization_and_sm_running": {
+      "papers": [
+        "P7:prop:2I_isotropy_semidirac",
+        "P7:rem:semidirac_scope",
+        "P5:rem:deff_exact_value",
+        "P13:rem:void_birefringence"
+      ],
+      "notes": "Exact 1-loop 3D semi-Dirac QED under Pauli-Villars M*sigma_z: hard-plane beta = 1/2 isotropic Weyl preserving wave speed v; exact (2+1)D easy-axis mapping Pi_00(iOm;0,qz)=qz^2/(64A sqrt(Om^2/v^2+qz^2)); chi_{B,par}(m)=0 with O(|B_z|^3) paramagnetism; SM b_1-b_2=109/15 invariant under universal fermion-loop rescaling."
+    },
+    "su2_to_2I_spin_branching_and_plaquette_gap": {
+      "papers": [
+        "P7:prop:2I_isotropy_semidirac",
+        "P7:rem:semidirac_scope"
+      ],
+      "notes": "SU(2)->2I spin branching: j<=5/2 all stay irreducible, j=3 -> 3'+4' first reducible, j=6 lowest nontrivial 2I singlet (explaining ell=6); elementary 2I plaquette gap 1-cos(pi/5) = 1/(2 phi^2) = p_0/2; 4D MK freezing beta_f^MK = 9.990 (MC ~ 5.9, alpha_2^-1 ~ 18.5)."
+    },
+    "pauli_dipole_hopf_flux_semidirac_wall": {
+      "papers": [
+        "P7:prop:pauli_dipole_wall",
+        "P13:rem:void_birefringence"
+      ],
+      "notes": "Algebraic theorem (Ternov-Bagrov spectrum): unique among the 8 k-independent J_z-preserving 4x4 Hermitian couplings, tau_z (x) sigma_z = gamma^0 Sigma_z yields E_pm^2 = v^2 k_z^2 + (sqrt(M_0^2+v^2 k_perp^2) -/+ b)^2, a 2D critical semi-Dirac surface |b(x)|=M_0 (WKB k >> |grad b|/b), radial bound states with 1+1D light-cone coefficient v_z = v, and B^{Hopf}.grad(n_a)=0 (strictly fibre-tangent, distinct from e_r and n)."
+    },
+    "pauli_dipole_and_hopf_spinor_fermion_coupling": {
+      "papers": [
+        "P7:physid:pauli_coupling",
+        "P13:rem:void_birefringence"
+      ],
+      "notes": "Explicit Physical Identification (AUTHOR-DEFINITION) positing the dimension-5 Pauli dipole coupling -(mu_H/2) F_{mu nu}^{Hopf} bar{psi} sigma^{mu nu} psi and chiral Hopf-spinor Yukawa coupling (q_L - q_R = 1) for bulk fermions."
+    },
+    "brieskorn_trefoil_infinity_singularity_and_selfavoid": {
+      "papers": [
+        "P23:prop:reaction",
+        "P23:prop:selfavoid",
+        "P23:lem:scaling",
+        "P16:prop:additive_2I_trefoil"
+      ],
+      "notes": "Exact singularity at (a,b)=(0,-1), s_c=1/4; antipodal |G(t)-G(t+pi)|=2 r_0; Paper 16 Sec 12.4 N=128 3D relaxation confirms Q_H=3 unknot ring bound at E=6765 (V=1.615) while Q_H=3 trefoil stays intact through step 350 at E=12219 (1.81x higher, still relaxing)."
+    },
+    "trefoil_free_norm11_vs_satellite_unit_and_SM_Z6_charge": {
+      "papers": [
+        "P18:thm:trefoil_satellite_jones",
+        "P18:thm:crossing_geometry",
+        "P18:prop:fourjet_oop",
+        "P19:thm:channel_1",
+        "P19:thm:channel_2",
+        "P20:prop:hypercharge"
+      ],
+      "notes": "Free trefoil Norm(V_free(q_5))=11 (non-unit) vs satellite/Hopf norm 1; T_{2,3} crossing inward tilt 23.6 deg & lobe elevation 18.70 deg; SM Z_6 hypercharge rule."
+    },
+    "master_mckay_cft_and_charge_dictionary": {
+      "papers": [
+        "P18:physid:master",
+        "P19:physid:master",
+        "P20:physid:master",
+        "P21:physid:master",
+        "P22:physid:master",
+        "P23:physid:conv"
+      ],
+      "notes": "Canonical Physical Identification (AUTHOR-DEFINITION) locking Rule 3 + Rule 1 (2I), Q_H vs Q_DFH, and additive unweighted-J4 energy across the series."
+    },
+    "bell_3d_visibility_band_and_tilt": {
+      "papers": [
+        "P8:def:visibility",
+        "P8:prop:visibility_props",
+        "P8:prop:band",
+        "P8:prop:tilt"
+      ],
+      "notes": "Exact azimuthal/band averages of sin^4(theta) (3/8 -> 8/15), closed-form band visibility V_band(Delta)=45/(45+10s^2+9s^4) giving V_3D=45/64 (CHSH_3D=1.9887<2), fixed-tilt V_tilt(alpha)=3/(3+2u^2+3u^4), and strict no-signaling P_V(B=+1)=1/2."
+    },
+    "bell_fourier_parseval_and_malus_tsirelson": {
+      "papers": [
+        "P9:thm:fourier_exact",
+        "P9:prop:geom_averages",
+        "P9:prop:phase_invariance",
+        "P9:thm:stokes"
+      ],
+      "notes": "Exact Fourier series x_cond(theta)=sum (4-2sqrt2)(2sqrt2-3)^k cos((2k+1)theta) and Parseval norm C(0)=1/sqrt(2); 2D/3D sin^4 averages 3/8 and 8/15; Malus-law global reconfiguration yielding strict no-signaling P(B=+1)=1/2 and exact Tsirelson bound S=2sqrt(2)."
+    },
+    "spectral_zeta_fibonacci_qoscillator_and_three_tier_thermal": {
+      "papers": [
+        "P10:thm:spectral_zeta",
+        "P10:lem:fibonacci",
+        "P10:prop:three_tier"
+      ],
+      "notes": "Exact Laurent expansion of golden-tower zeta(s)=E_0^{-s}/(1-phi^{-2s}) (simple pole at s=0, quadratic (ln E_0)^2/(4 ln phi) finite-part term); Macfarlane-Biedenharn q=phi^2 identity [n]_{phi^2}=F_{2n}; 3-tier thermal hierarchy (T^3 -> semi-Dirac T^2 d_eff=2 -> discrete golden-tower Mellin log asymptote +1/2)."
+    },
+    "golden_tower_binet_lucas_and_rydberg_offset": {
+      "papers": [
+        "P11:cor:rydberg",
+        "P11:prop:visible"
+      ],
+      "notes": "Exact Binet identity phi^{20}=L_{20}-phi^{-20}=15127-6.61e-5 (Lambda_cond phi^{20}=1.799 eV) and parameter-free Rydberg tower level E_Ry=alpha^2 m_e/2=13.6057 eV (Delta n_Ry=10.9449 below m_e, |n(E_Ry)|=12.102)."
+    },
+    "hopf_spinor_jr_chiral_zero_mode_and_dynkin_uniqueness": {
+      "papers": [
+        "P13:sec:photon",
+        "P7:prop:pauli_dipole_wall"
+      ],
+      "notes": "Pure mathematical theorem: F^F=0 on S^2 pullbacks; exact closed-form Jackiw-Rossi chiral zero mode on S^3 Hopf spinor z_1 (invariant under m/(1+beta*kappa)); full fixed-norm SU(2) matrix det(U diag(m1,m2))=m1*m2 (I=0 no-go); Callan-Harvey Dynkin indices 2T(j) skip 3."
+    },
+    "route_d_anomaly_and_2I_flavour_identification": {
+      "papers": [
+        "P3:prop:vstar_unification_k3",
+        "P7:prop:pauli_dipole_wall"
+      ],
+      "notes": "Explicit Physical Identification (AUTHOR-DEFINITION) quarantining the three premises behind the 2I k=3 flavour filter: Route-D energy-to-fusion ratio postulate (d_1(k)<=V_PDE(0)=2.0546 [2.0542 at N=48]), bulk pi_4(S^2)=Z_2 to SU(2)_k center-anomaly k-odd matching, and N_f=dim(R_2I)=k."
+    },
+    "hopf_spinor_2I_k3_flavour_filter": {
+      "papers": [
+        "P3:prop:vstar_unification_k3",
+        "P13:sec:photon"
+      ],
+      "notes": "Conditional on route_d_anomaly_and_2I_flavour_identification: across all 9 irreps of 2I, intersecting k odd, k>=2, and d_1(k)<=V_PDE(0) uniquely leaves 3 and 3' of I=A_5 (N_f=3 -> SU(2)_3)."
+    },
+    "bell_ratio_visibility_hypothesis": {
+      "papers": [
+        "P8:hyp:visibility",
+        "P8:rem:axis_screening_tension"
+      ],
+      "notes": "Phenomenological Tier-3 AUTHOR-DEFINITION positing V(G) = <S_eff>_2D/<S_eff>_G = (3/8)/<sin^4 theta>_G (cancels 1/(1+beta*rho); in tension with 2I-averaged vacua and wall-localized anisotropy; see alternative Tier-3 ansatz screened_bell_visibility_ansatz)."
+    },
+    "icosahedral_2I_sin6_sin8_molien_identities": {
+      "papers": [
+        "P8:prop:molien_sin6_sin8",
+        "P1:thm:a5_potential"
+      ],
+      "notes": "Pure mathematical theorem (PROVEN): exact Molien l=6 identities <sin^6>_2I = 32/75+(16/525)(1-I_6) and <sin^8>_2I = 128/375+(512/7875)(1-I_6) (zero l=8 residue); fermion CW sign selects 5-fold minimum (UV prefactor and spatial-vs-target identification unfixed)."
+    },
+    "screened_bell_visibility_ansatz": {
+      "papers": [
+        "P8:hyp:screened_2I"
+      ],
+      "notes": "Alternative Tier-3 phenomenological ansatz (AUTHOR-DEFINITION): V_phys = exp(-<S_eff>) with S_eff = sin^4/[phi^6(1+beta*rho)] is strictly isotropic on 2I at all rho, gives CHSH -> 2sqrt(2) in dense labs (indistinguishable from standard QM in labs), and V_void^2I = 0.9707 (CHSH = 2.746) in void; l=6 sky signal appears only under nonlinear 2I averaging (<e^-S_eff> <= 0.015% at rho=0, or separate S_fb ansatz <= 0.133% at void-like X~1)."
+    },
+    "hopfion_skyrmion_isomorphism_and_weyl_phase_softening": {
+      "papers": [
+        "P1:sec:functional",
+        "P3:sec:bosonization",
+        "P13:sec:fermions"
+      ],
+      "notes": "Exact 3D Hopfion-Skyrmion rotation isomorphism U_Hopf(x,y,z)=U_hedge(y,-x,z) (B=-Q_H), UV-finite 1-loop c_4=-1/(12 pi^2) (c_6=c_8=0 for Q<=m), conformal Hopfion 4-deriv integrals (+96,-72,-8 -> +16) pi^2 (mu_ind*beta_ind/lam_ind=3/16 = 3.51x target), and non-perturbative Weyl-phase (Q>m) cancellation of -Q^4/(12 pi^2) into logarithmic softening."
+    },
+    "hopf_flux_lll_goldstone_wilczek_wzw_theorem": {
+      "papers": [
+        "P3:prop:hopf_flux_gw",
+        "P13:sec:fermions"
+      ],
+      "notes": "Pure-vector (q_L=q_R=q, no core melting) 3+1D Hopf-flux coupling: Aharonov-Casher gives q-1 L^2(R^2) massless LLL modes (0 at q=1; 1 at q=2 with <m_eff/m_0>=atan(sqrt(8b))/sqrt(8b)); at beta>0 the massive scalar well binds E_0(q=0)=1.1878 -> E_0(q=1)=0.9362<m_0=2 (u_frac=0.918); exact massive-bulk Goldstone-Wilczek fork: single-S^3 F[U]^tr((U^-1 dU)^3)=0 (-6+6+6-6=0, Omega^5(S^3)=0) vs two-factor S^2_Hopf x SU(2)_chiral giving S_top = N_f q Q_H Gamma_WZ[h] = 3 Gamma_WZ[h]."
+    },
+    "hopf_pushforward_frozen_bell_nogo_and_bidirectional_malus": {
+      "papers": [
+        "P9:def:xcond",
+        "P9:thm:hopf_pushforward",
+        "P9:lem:antisymmetry",
+        "P9:prop:projective",
+        "P9:thm:H_int",
+        "P9:thm:malus",
+        "P9:thm:m_phot"
+      ],
+      "notes": "Squaring-map x_cond(theta)=2cos(theta)/(1+cos^2 theta), exact antisymmetry x_f(pi-theta)=-x_f(theta), frozen-director CHSH_raw <= 2 with exact 2D benchmarks sqrt(2), 32/17=1.882353, 2, bidirectional k-essence Noether coupling e J^mu A_mu yielding Malus's law T=cos^2(phi_n-alpha) and RP^1 double-cover m_phot=2 mode."
+    },
+    "canonical_kessence_momentum_symplectic_and_wald_entropy": {
+      "papers": [
+        "P10:def:config",
+        "P10:lem:momentum",
+        "P10:prop:symplectic",
+        "P10:thm:wald"
+      ],
+      "notes": "Exact k-essence canonical momentum pi=2 rdot/[phi^6(1+beta* X)^2] (0 < W(x) <= 2/phi^6), weakly non-degenerate Omega with second-class Derrick constraint pair (a-a_*, p_a) (det C = 1, {a,p_a}_D = 0), and tree-level Wald entropy S_Wald = A_H/(4 G_N) with dP(X)/dR_{abcd} = 0."
+    },
+    "golden_q_oscillator_algebra_coherent_states_and_knot_thermo": {
+      "papers": [
+        "P10:def:q_numbers",
+        "P10:thm:q_algebra",
+        "P10:cor:amplitudes_coherent",
+        "P10:cor:knot_thermo"
+      ],
+      "notes": "Macfarlane-Biedenharn q=phi^2 algebra a a^dag - phi^2 a^dag a = phi^{-2N}, Fibonacci ladder matrix elements <0|a^n|n>=sqrt(prod F_{2j}), properly normalised q-coherent states exp_q(|z|^2)^{-1/2} (refuting exp_q(-x)=1/exp_q(x)), and strictly positive high-T knot thermal energy and entropy."
+    },
+    "pentagon_trig_and_icosahedral_newton_series_1d_bstar": {
+      "papers": [
+        "P12:thm:B",
+        "P12:thm:C"
+      ],
+      "notes": "Exact pentagon trig identities (phi=2cos(pi/5), sin(pi/5)=sqrt(3-phi)/2, sin(2pi/5)=(phi/2)sqrt(3-phi)) and quadratic Newton-icosahedral series from q_0=pi/5 for 1D thin-torus benchmark (15/8)atan(sqrt(8b*))/sqrt(8b*)=phi giving d_1=+4.1941e-3, d_2=-1.5461e-5, d_3=-2.1042e-10, d_4=-3.8974e-20, q*=0.632497181106, b*=0.067151306267."
+    },
+    "semidirac_deff_43_14_and_wzw_qcd_matching": {
+      "papers": [
+        "P5:prop:deff_exact",
+        "P5:thm:Kth",
+        "P5:prop:lqcd_bracket",
+        "P5:thm:lqcd_proved"
+      ],
+      "notes": "Pure math: d_eff = 43/14 and K_th = sin(pi/5) = sqrt(3-phi)/2; conditional on qcd_tower_cutoff_and_uv_scale_identifications: alpha_s^{matched}(Lambda_UV) = 0.02039, 1-loop/2-loop bracket 51.4 MeV < 208 MeV < 539.9 MeV, and m_e phi^{25/2} = 209.3 MeV (0.13% match to 1-loop chain)."
+    },
+    "kink_suppression_average_profile_dependence": {
+      "papers": [
+        "P5:prop:kink_avg"
+      ],
+      "notes": "Pure calculus identity: action-weighted <sin^4 f>_kink in {3/8, 128/315, 0.41062} (uniform, sine-Gordon, sech^2), yielding phenomenological S_1 in [0.1084, 0.1187] and ceiling-rounded MICROSCOPE thresholds A >= 253-277 (277, 255, 253)."
+    },
+    "cp2_fibre_pq_and_colour_holonomy_identification": {
+      "papers": [
+        "P5:prop:holonomy",
+        "P5:prop:strongCP"
+      ],
+      "notes": "Quarantined Physical Identification (AUTHOR-DEFINITION): identifies CP^2 colour Hopf fibre U(1) with U(1)_PQ (Q_PQ = 1 for N_f = 6 quarks => anomaly N_f/2 = 3 locking theta_QCD = 0) and colour-tube holonomy Phi_topo = pi (<W> = -1)."
+    },
+    "qcd_tower_cutoff_and_uv_scale_identifications": {
+      "papers": [
+        "P5:thm:lqcd_proved",
+        "P7:cor:luv_tower",
+        "P7:prop:seesaw",
+        "P7:prop:neutrino"
+      ],
+      "notes": "Quarantined Physical Identifications (AUTHOR-DEFINITION): EFT cutoff Lambda_UV = M_Pl/phi^6 (M_inf = M_Pl/phi^{12}), colour tower scale v_EW/phi^{12} and 25/2 = 5 Q_group/4 exponent for Lambda_QCD, and Tier-3 radiative chi_6 (h=3/8) neutrino estimate 36.1 meV."
+    },
+    "binary_icosahedral_2I_character_table_and_su2_3_orbifold_spectrum": {
+      "papers": [
+        "P5:thm:2I_characters",
+        "P5:prop:su2_branching",
+        "P5:cor:sectors",
+        "P5:thm:twisted_weights",
+        "P5:thm:full_spectrum"
+      ],
+      "notes": "Complete 9x9 character table of 2I (|2I|=120, 36 ortho pairs=0, McKay quiver = affine E_8-hat), SU(2)_3 untwisted branching (chi_1, chi_2, chi_5, chi_7), and DVVV spectral-flow twisted weights h in {3/50, 6/25, 3/8, 1/6, 1/6}."
+    },
+    "kessence_sound_speed_scalar_tensor_einstein_and_bianchi": {
+      "papers": [
+        "P7:sec:acoustic_schwarz",
+        "P7:prop:eft_naturalness",
+        "P7:thm:einstein",
+        "P7:thm:conservation"
+      ],
+      "notes": "Unconditional: c_s^2(L_1)=1 vs c_s^2(L_2)=(1+beta* X)/(1-3 beta* X) and exact Bianchi exchange nabla^mu T_{mu nu}^{(rho)} = -xi_NMC R d_nu rho; conditional on Lambda_UV=M_Pl/phi^6: weak 1-loop NMC 1/(32 pi^2 phi^11)=1.59e-5."
+    },
+    "vainshtein_chameleon_screening_halo_geff_and_scale_modulus": {
+      "papers": [
+        "P7:thm:cassini",
+        "P7:cor:vainshtein_topology",
+        "P7:prop:scale_modulus",
+        "P7:prop:Geff"
+      ],
+      "notes": "Dimensionally corrected Vainshtein r_V^3 = r_S l_Pl^2 / [6 beta phi^8 (Lambda_obs/M_Pl^4)] (r_V^sun=4.90e6 AU, r_V^MW=93.0 kpc, G_eff(30kpc)/G_N <= 1+5.7e-4 at beta*=0.6944; Cassini secured by chameleon screening), and exact scale-modulus invariance leaving T_CMB external."
+    },
+    "cosmology_audits_thawing_slope_and_harmonic_kerr_potential": {
+      "papers": [
+        "P7:thm:Ps_seesaw",
+        "P7:prop:cc_norm",
+        "P7:thm:thawing",
+        "P7:thm:rotating"
+      ],
+      "notes": "Conditional on M_inf=M_Pl/phi^12: P_s=1.11e-6 (530x obs) and CC shifts from 10^{-122.2} to 10^{-79.6} at beta*=0.6944; unconditional: matter-dominated thawing w_a=-3(1+w_0) and exact harmonic Kerr potential Phi_Kerr=Re[M/sqrt(r^2-a^2-2iar cos theta)] (nabla^2=0)."
+    },
+    "atomic_chameleon_screening_bo_separation_and_pauli_spin": {
+      "papers": [
+        "P13:thm:modified_H",
+        "P13:thm:chameleon_screening",
+        "P13:prop:multi_electron_screening",
+        "P13:prop:multi_electron_energy",
+        "P13:cor:HF_exact",
+        "P13:thm:atomic_foundation",
+        "P13:prop:energy_correction",
+        "P13:prop:mass_anisotropy",
+        "P13:prop:trap_screening",
+        "P13:def:one_particle",
+        "P13:lem:momentum_operator",
+        "P13:thm:born_oppenheimer",
+        "P13:thm:schrodinger",
+        "P13:thm:NA_vanishing",
+        "P13:cor:improved_BO",
+        "P13:thm:spin_half",
+        "P13:cor:fermi_stats",
+        "P13:cor:pauli_exclusion",
+        "P13:prop:gyromagnetic"
+      ],
+      "notes": "Chameleon screening inside atoms (eps(a_0)=1.99e-28, |dE_2p|=1.62e-25 eV, Z^{-4} inner-shell scaling) recovering exact Y_l^m and Hartree-Fock; attractor benchmark dm/m_e=1/(phi^8-1)=2.175% (screened to 5.85e-22 in 1T trap); Born-Oppenheimer gap phi*m_e=827 keV (eps_BO=1.65e-5, free-knot d_{0k}=0); 2I spin-1/2, Fermi statistics, Pauli exclusion, and g=2 from explicitly adopting the Pauli kinetic operator H_kin=(sigma.p)^2/(2m_e)."
+    },
+    "hopf_fibre_curvature_wound_vacuum_and_conformal_photon_optics": {
+      "papers": [
+        "P13:prop:fibre_field",
+        "P13:prop:wound_vacuum",
+        "P13:prop:fibre_medium",
+        "P13:prop:light_scalar"
+      ],
+      "notes": "Exact Hopf-fibre curvature F_{mn}=-(1/2)n.(d_m n x d_n n), linear photon requires wound vacuum (0 modes uniform, 1 helical, 2 in 3D texture via curl dA), static isotropic metric optical medium eps_F=mu_F=n=a/N (alpha=2(1+gamma)GM/(bc^2)), and conformal BD scalar cancellation in n=1+2U_0 (G_lens/G_dyn=(1+gamma)/2)."
+    },
+    "poincare_2I_beltrami_null_maxwell_and_seifert_fibers": {
+      "papers": [
+        "P13:prop:beltrami_confined_light",
+        "P13:rem:beltrami_scope"
+      ],
+      "notes": "Exact left-invariant Beltrami frame curl X_a = -(2/R) X_a and global source-free null Maxwell standing wave at omega = 2c/R on Sigma(2,3,5) = 2I\\S^3_R (rest mass M = 2 hbar/(Rc) from confined null light along closed Seifert fibres of lengths pi R and pi R/m for m=2,3,5)."
+    },
+    "poincare_2I_twisted_chiral_spectra_eta_cs_and_e8_casimir": {
+      "papers": [
+        "P15:prop:poincare_chiral_spectra"
+      ],
+      "notes": "Exact 9-irrep twisted Beltrami/Dirac/scalar spectra on 2I\\S^3_R: Q-rationality, S^3 sum rules, maximal IR chirality below omega R = 32, exact UV chiral Casimir balance (E_L=E_R, E_+=E_-) with finite-cutoff law Delta E_EM(Lam) = (17731/2700)/(Lam R^2), affine E_8 polarity cut {1,2,3,4'}|{5,6,4,3',2'}, exact APS Chern-Simons invariants 1/120 and 49/120, and (2,3,5) Seifert-fibre Casimir split."
+    },
+    "trefoil_2T_twisted_chiral_spectra_triality_and_cs": {
+      "papers": [
+        "P15:rem:trefoil_2T_contrast"
+      ],
+      "notes": "Exact 7-irrep twisted spectra on 2T\\S^3_R (trefoil / E_6 quark quotient): Z_3 colour-triality pairing (1',1'') and (2',2''), opposite-helicity spinorial photons at omega R = 3 (2: L3(4), E_EM<0 vs 2',2'': R3(2), E_EM>0), exact UV chiral balance, and APS Chern-Simons invariants 1/24 and 17/24."
+    },
+    "c2_radial_modulus_legendre_eft_hedron_and_gl_type2": {
+      "papers": [
+        "P1:prop:c2_legendre_proca",
+        "P16:prop:c2_mh_qh3_qgp"
+      ],
+      "notes": "Exact all-orders Legendre dual of mu g^2/(1+beta g^2) via C^2 radial modulus (M_H^2=1/(4 beta), Type-II kappa_GL=M_H/M_V=2.162>1, EFT-hedron interior lift (c1+c2)/c2=0.1070), dynamical MH N=128->256 soliton (beta_MH=0.7224, E=2931.0, u_min=0.440), and 3D Q_H=3 ring rescue (E=6533.9) + QGP ambient/lobe-binding benchmarks."
+    },
+    "goldstone_wilczek_su2R_independent_gauge_5form": {
+      "papers": [
+        "P3:prop:hopf_flux_gw",
+        "P3:prop:two_condensate_hrel"
+      ],
+      "notes": "Exact Goldstone-Wilczek 5-form F(B) ^ tr(L_U^3) = F(B) ^ tr(h_R^-1 dh_R)^3 with independent transverse gauge field B_mu and unbroken SU(2)_R isometry of 2I\\S^3 (yielding S_top = 3 Gamma_WZ[h_R])."
+    },
+    "gauged_c2_abelian_higgs_collapse_vs_proca_survival_and_rg": {
+      "papers": [
+        "P1:prop:c2_legendre_proca"
+      ],
+      "notes": "Full dynamical gauged C^2 test: single-U(1) Abelian-Higgs suffers complete Derrick collapse at all alpha_B in [1,256] and 4D scalar QED has no 1-loop RG fixed point (Delta=-3584/9<0), while a non-vanishing Proca mass M_V>=2.2 sustains a smooth 2-derivative soliton with negative UV-finite multi-sector 1-loop Casimir shift (-0.024%..-0.030% of E_cl)."
+    },
+    "two_condensate_su2R_goldstones_and_smooth_hopf_connection": {
+      "papers": [
+        "P3:prop:two_condensate_hrel"
+      ],
+      "notes": "Two-condensate (psi_A, psi_B) diagonal U(1)_B gauging gives 5 massless Goldstones (S^3_A x S^3_B)/U(1)_B = S^2_Hopf x SU(2)_chiral, exact U(1)_B-invariant H_rel = h_A h_B^-1 with zero B_mu kinetic mixing, and smooth L^2-finite A_Hopf core-stability constraint."
+    },
+    "isospinning_hopfion_null_orthogonality_poynting_and_derrick": {
+      "papers": [
+        "P1:prop:isospinning_qhopfion"
+      ],
+      "notes": "Isospinning C^2 Q-Hopfion: exact pointwise E . H = 0 null orthogonality, Skyrme angular momentum = electromagnetic Poynting integral L_z^EM = omega I_E, exact spinning Derrick virial, and N=128 benchmarks (g_J4=1.0065, g_E=2.522)."
+    },
+    "vstar_entanglement_6th_face_maxent_and_spectral_action_frontier": {
+      "papers": [
+        "P3:prop:vstar_entanglement_frontier"
+      ],
+      "notes": "Sixth exact k=3 uniqueness face S_EE(3) = mu* ln phi (2:1 entanglement Hamiltonian), Path B MaxEnt KL theorem locking V = d_1 = phi given the (1, phi) fusion prior, and Path A Connes-Chamseddine a_4 Type-II bracket [2.000, 2.309] + N=256 MH length ratio l_fb/l_4 = 0.2002."
+    }
+  },
+  "retired": [
+    {
+      "id": "product_energy_E_eq_K_J4",
+      "former_claims": [
+        "E = K * J_4",
+        "E_geom = K * J_4",
+        "scale-flat trefoil breathing mode premise"
+      ],
+      "papers": [
+        "P12",
+        "P15",
+        "P16",
+        "P18",
+        "P20",
+        "P22",
+        "P23"
+      ],
+      "reason": "Retired in favour of the strictly additive, unweighted-J4 density-feedback functional E = J_2a + mu* J_2iso^fb(beta*) + phi^6 J_4 (+ eps*(1-I_6)).",
+      "replacement_node": "unweighted_J4_continuum_equilibrium_and_3D_stability"
+    },
+    {
+      "id": "weighted_J4_roots_C2_C3_bstar",
+      "former_claims": [
+        "C_2* = 3.4318",
+        "C_3* = 2.5062",
+        "b* = 0.0672 as 3D physical vacuum",
+        "beta* = 0.452",
+        "r_0 = R_0 / C_2* exact derivation"
+      ],
+      "papers": [
+        "P1",
+        "P3",
+        "P14",
+        "P15",
+        "P16",
+        "P18",
+        "P19",
+        "P22",
+        "P23"
+      ],
+      "reason": "Weighted J4 suffered core-saturation breakdown; in physical unweighted-J4, C* is flexible (V(beta=0)=15/8 for all C>0) and continuum beta* = 0.6944 (eps=0) or 0.6855 (eps=eps*). Note: b* = 0.067151 is retired as the 3D physical vacuum root, but remains mathematically exact as the 1D Battye-Sutcliffe thin-torus benchmark (Paper XII Thm C, Paper XXIII).",
+      "replacement_node": "thin_torus_c_flexibility_and_covariant_nogo"
+    },
+    {
+      "id": "P12_thm_E_profile_normalisation",
+      "former_claims": [
+        "P12:thm:E",
+        "P12:cor:proof",
+        "P12:cor:xstar",
+        "P12:thm:D (I_tor(1)=pi-3)",
+        "phi^9 sqrt(J_a J_4) = 10",
+        "E_fb = J_2a J_4 / phi^5",
+        "x* = 8.21e-10"
+      ],
+      "papers": [
+        "P12",
+        "P15",
+        "P17",
+        "P19"
+      ],
+      "reason": "Product-energy two-route proof (Thm E / Cor proof & xstar) yielded self-intersecting C*/R_0 ~ 10^9 and is retired; Thm D naive theta-averaging superseded by Paper XIV (and (2/15) 2F1(2,2;7/2;-1) = 0.05806 != pi-3). Thm A (rho_CMB = 10 Lambda_cond^4), Thm B (pentagon trig), and Thm C (1D benchmark Newton series) survive.",
+      "replacement_node": "T_CMB_sets_condensate_scale"
+    },
+    {
+      "id": "P14_chi_averaging_and_yukawa_3D",
+      "former_claims": [
+        "P14:cor:yukawa_3D",
+        "P14:cor:yukawa_second",
+        "phi^8 + 1 toroidal factor",
+        "O(R_0^-2) chi-averaged profile"
+      ],
+      "papers": [
+        "P14",
+        "P23"
+      ],
+      "reason": "Azimuthal averaging fails at O(R_0^-2) in a polarized vacuum; any SO(3)-covariant weight cancels in E_tor/E_pol = (rho/r)^2.",
+      "replacement_node": "thin_torus_c_flexibility_and_covariant_nogo"
+    },
+    {
+      "id": "P3_witten_3D_bosonization_and_routeC_unit_slope",
+      "former_claims": [
+        "Witten bosonization proves V* = phi in 3D",
+        "Route C boundary-RG unit slope gamma_g = 1"
+      ],
+      "papers": [
+        "P3",
+        "P18",
+        "P19"
+      ],
+      "reason": "Witten 1+1D bosonization does not directly prove the 3D PDE virial; exact k=3 A_2 massless TBA gives gamma_g,max = 0.137-0.150 << 1.",
+      "replacement_node": "vstar_unification_and_multi_mu_k3_selection"
+    },
+    {
+      "id": "P4_pole_mass_sign_flip",
+      "former_claims": [
+        "P4:thm:msbar_pole",
+        "P4:rem:alpha_me_tracking",
+        "m_e = 0.5110 MeV (0.013%) via -alpha_em/pi",
+        "m_e = 0.51093 MeV (0.013%)",
+        "delta m_e/m_e = -delta alpha/(pi alpha) = -43.6 delta alpha/alpha tracking relation"
+      ],
+      "papers": [
+        "P4",
+        "P5",
+        "P11",
+        "P13"
+      ],
+      "reason": "QED MSbar-to-pole conversion has opposite sign (+4 alpha/(3 pi)), retiring both the -alpha/pi 0.013% shift and the -43.6x alpha-m_e tracking relation; the +0.22% residual in m_e/Lambda_cond (0.5121 vs 0.5110 MeV) remains open.",
+      "replacement_node": "cmb_hub_spoke_mass_ratios"
+    },
+    {
+      "id": "P5_profile_independent_kink_avg_3_over_8",
+      "former_claims": [
+        "P5:prop:kink_avg (<sin^4 f>_kink = 3/8 exact, profile-independent)",
+        "exact WEP instanton action S_1 = 0.1084, C_W^inst = 347.6"
+      ],
+      "papers": [
+        "P5"
+      ],
+      "reason": "Under u = f(tau), |df/dtau|^2 dtau = |f'(u)| du retains the speed weight |f'(u)|, so <sin^4 f>_kink is profile-dependent: 3/8 = 0.3750 (uniform speed), 128/315 = 0.40635 (sine-Gordon kink), 0.41062 (sech^2-derivative kink), giving S_1 ~ 0.108-0.119 and C_W^inst ~ 317-348.",
+      "replacement_node": "parent_lagrangian"
+    },
+    {
+      "id": "P7_dark_energy_cs_eq_1_over_phi",
+      "former_claims": [
+        "c_s = c/phi",
+        "c_s = 1/phi dark-energy sound speed",
+        "E_q/E_c = phi magnitude-Cherenkov waveguide ratio"
+      ],
+      "papers": [
+        "P7",
+        "P8",
+        "P18",
+        "F"
+      ],
+      "reason": "Retracted in Paper VII (P7:rem:cs_de): a linear-in-X scalar-tensor kinetic term maps to a canonical scalar with exact c_s^2 = 1; on the nonlinear k-essence kinetic term, c_s^2 = (1 - beta* rho_dot^2)/(1 + 3 beta* rho_dot^2) is dynamical and not locked to 1/phi^2. Paper XVIII's Cherenkov/waveguide remark is downgraded to speculative conditional on an unfixed nonlinear c_s < 1.",
+      "replacement_node": "parent_lagrangian"
+    },
+    {
+      "id": "P7_cc_Vstar_formula",
+      "former_claims": [
+        "c = phi^3 + V^{*-2 Q_H}"
+      ],
+      "papers": [
+        "P7",
+        "P19"
+      ],
+      "reason": "Retired in revised Paper VII.",
+      "replacement_node": "T_CMB_sets_condensate_scale"
+    },
+    {
+      "id": "Out_2T_equals_Z3",
+      "former_claims": [
+        "Out(2T) = Z_3",
+        "Out(SL(2,3)) = Z_3"
+      ],
+      "papers": [
+        "P15",
+        "P16",
+        "P17",
+        "P22"
+      ],
+      "reason": "Out(2T) = S_4/A_4 = Z_2 (order 2). Colour Z_3 is Hom(2T, U(1)) = (2T/Q_8)^ = Z_3 and Aut(E_6-hat) supset Z_3.",
+      "replacement_node": "colour_invisibility_2I_and_Out2T_correction"
+    },
+    {
+      "id": "SU2_3_over_SU2_1_coset",
+      "former_claims": [
+        "SU(2)_3 / SU(2)_1 coset"
+      ],
+      "papers": [
+        "P17",
+        "P19"
+      ],
+      "reason": "Invalid coset: any affine embedding su(2)_{k'} subset su(2)_k satisfies k' = I*k >= k (horizontal isomorphism k'=3, loop rescalings k'=3m >= 3), never k'=1 < 3. Replaced by exact GKO coset (SU(2)_3 x SU(2)_1)/SU(2)_4 = M(5,6).",
+      "replacement_node": "gko_m56_coset_and_D4_potts_selection"
+    },
+    {
+      "id": "P17_pmns_U0_and_b1",
+      "former_claims": [
+        "P17:thm:pmns_permutation",
+        "P17:prop:pmns_b1",
+        "exact permutation U^(0)"
+      ],
+      "papers": [
+        "P17",
+        "P19"
+      ],
+      "reason": "Retired in revised Paper XVII; leading-order S-matrix solar angle arctan(1/phi) survives as an ansatz.",
+      "replacement_node": "su2_1_majorana_and_model2_k1"
+    },
+    {
+      "id": "P18_pion_QH1_and_charge_violating_reactions",
+      "former_claims": [
+        "Q_H=1 unknot = spin-0 pion with Majorana statistics",
+        "e^- + pi^+ -> p",
+        "e^- + e^- -> p + nu_bar",
+        "dim_q(SU(2)_1) = phi"
+      ],
+      "papers": [
+        "P18",
+        "P19"
+      ],
+      "reason": "Conflated spin-1/2 Majorana Q_H=1 unknot with spin-0 Q_H=0 q-qbar pion and violated Q_em, B, L conservation; dim_q(SU(2)_1) = 1.",
+      "replacement_node": "master_mckay_cft_and_charge_dictionary"
+    },
+    {
+      "id": "P18_kmin_extrapolation_and_lobe_sqrt",
+      "former_claims": [
+        "K_min^inf = 2230-2245 with alpha = 0.75",
+        "Delta_theta_lobe = arcsin(sqrt(...)) = 15.6 deg"
+      ],
+      "papers": [
+        "P18"
+      ],
+      "reason": "Exact 3-point fit gives alpha = -0.50 < 0 (no positive-alpha power law); exact lobe elevation is arcsin(0.3206) = 18.70 deg.",
+      "replacement_node": "trefoil_free_norm11_vs_satellite_unit_and_SM_Z6_charge"
+    },
+    {
+      "id": "P19_unit_reaction_rule_and_O6_exact_20",
+      "former_claims": [
+        "P19:thm:unit_reaction_rule",
+        "P19:rem:rationality_vs_unit",
+        "sqrt(3/2) exp(8 pi/9) = 20 exactly"
+      ],
+      "papers": [
+        "P19"
+      ],
+      "reason": "Unit-equivalence is vacuous on the unit satellite alphabet and fails (norm 11) on the 1-component free trefoil; phi * phi^-1 = 1 refutes rationality preservation; sqrt(3/2) exp(8 pi/9) is transcendental by Gelfond-Schneider.",
+      "replacement_node": "trefoil_free_norm11_vs_satellite_unit_and_SM_Z6_charge"
+    },
+    {
+      "id": "P20_SU3_1_eq_E6_1_and_A72",
+      "former_claims": [
+        "SU(3)_1 = (E_6)_1",
+        "P20:prop:up_ratio (A = 72 exact derivation)",
+        "Y = t/3 (mod 1) alone"
+      ],
+      "papers": [
+        "P20"
+      ],
+      "reason": "SU(3)_1 (c=2, h=1/3) is a conformal subfactor of (E_6)_1 (c=6, h=2/3); A=6 h(E_6)=72 mixes k=3 with k=1 (demoted to conjecture); exact SM rule is t/3 + I + Y/2 in Z.",
+      "replacement_node": "trefoil_free_norm11_vs_satellite_unit_and_SM_Z6_charge"
+    },
+    {
+      "id": "P21_CIZ_and_extra_2Dn_subgroups",
+      "former_claims": [
+        "2D_6, 2D_10, 2D_15, 2D_30 subset 2I",
+        "Out(Dic_5) != Z_2 x Z_2",
+        "j* = k - j in SU(2)_k",
+        "CIZ k=h-2 as lepton convention"
+      ],
+      "papers": [
+        "P17",
+        "P21"
+      ],
+      "reason": "2D_n subset 2I iff n in {2,3,5}; Out(2D_5) = Z_2 x Z_2; S^2 = I => j* = j in SU(2)_k (and outer Z_2 simple-current swap is j -> k/2 - j, not k - j); CIZ levels retired from framework.",
+      "replacement_node": "binary_dihedral_subgroups_of_2I_and_no_E7"
+    },
+    {
+      "id": "P22_fundamental_trace_and_B3_label",
+      "former_claims": [
+        "2 cos(n chi) + 1 fundamental trace for Z_3 Polyakov",
+        "Bernoulli B_3 polynomial label",
+        "T/Lambda_cond ~ 2 locates T_c"
+      ],
+      "papers": [
+        "P22"
+      ],
+      "reason": "Fundamental trace explicitly broke Z_3 (c_1=-2.344); replaced by exact Z_3-invariant adjoint trace with Cl_3 (exact ln 3 coefficients). T/Lambda_cond = 1.974 holds at every radiation epoch.",
+      "replacement_node": "semidirac_adjoint_Cl3_polyakov_transition"
+    },
+    {
+      "id": "P23_mountain_pass_existence_proof",
+      "former_claims": [
+        "P23:prop:existence (s* = 0.40 mountain-pass existence proof)",
+        "Q_H=3 trefoil as pion-emission transition-state saddle"
+      ],
+      "papers": [
+        "P15",
+        "P16",
+        "P23"
+      ],
+      "reason": "Exact spatial-infinity singularity at (a,b)=(0,-1), s_c=1/4 breaks smooth path continuity; N=128 3D relaxation on additive + 2I functional (Paper XVI Sec 12.4) finds Q_H=3 unknot ring bound at E=6765 (V=1.615) while Q_H=3 trefoil stays intact through step 350 at E=12219 (1.81x higher, still relaxing).",
+      "replacement_node": "brieskorn_trefoil_infinity_singularity_and_selfavoid"
+    },
+    {
+      "id": "P5_universal_colour_level_shift_and_quark_ckm_sections",
+      "former_claims": [
+        "P5:prop:colour_shift (universal delta n^(C) = 1/2 from SU(N)_k = Nk Majorana fermions)",
+        "Paper V Sections 7-8 (E_8-tower quark masses and CKM mixing)"
+      ],
+      "papers": [
+        "P5",
+        "P16",
+        "P19"
+      ],
+      "reason": "Retired and removed from Paper V (superseded by Papers XV, XVI, XX). Bosonization step is false: c(SU(3)_3)=4 != 9/2; true Witten conformal embedding Nk Dirac = U(1) x SU(N)_k x SU(k)_N splits h_psi = 1/2 = 1/18 + 2/9 + 2/9 (colour weight 2/9, not 1/2); h -> delta n^(C) is unproved; simple-current spectral flow in SU(3)_3 gives h_{(3,0)}=6/6=1, not 3/2. Paper XVI's P16:prop:colourshift_fail survives intact as a conditional no-go.",
+      "replacement_node": "witten_conformal_embedding_SU2_3"
+    }
+  ]
+}

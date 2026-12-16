@@ -1,0 +1,183 @@
+{
+  "task11": {
+    "barrier_dI3": 0.7278344730240922,
+    "mid_exact": -0.2721655269759081,
+    "subgroups": {
+      "2T": {
+        "count": 5,
+        "ab_ord": 3,
+        "summary": [
+          {
+            "copies": 2,
+            "inter_ord": 6,
+            "inter_type": "Z_6",
+            "ab_img_ord": 3,
+            "vac_orbit_sz": 4,
+            "alpha_inv": false
+          },
+          {
+            "copies": 2,
+            "inter_ord": 6,
+            "inter_type": "Z_6",
+            "ab_img_ord": 3,
+            "vac_orbit_sz": 4,
+            "alpha_inv": true
+          },
+          {
+            "copies": 1,
+            "inter_ord": 24,
+            "inter_type": "2T",
+            "ab_img_ord": 3,
+            "vac_orbit_sz": 1,
+            "alpha_inv": true
+          }
+        ]
+      },
+      "2D_5": {
+        "count": 6,
+        "ab_ord": 4,
+        "summary": [
+          {
+            "copies": 6,
+            "inter_ord": 4,
+            "inter_type": "Z_4",
+            "ab_img_ord": 4,
+            "vac_orbit_sz": 5,
+            "alpha_inv": false
+          }
+        ]
+      },
+      "2D_3": {
+        "count": 10,
+        "ab_ord": 4,
+        "summary": [
+          {
+            "copies": 4,
+            "inter_ord": 4,
+            "inter_type": "Z_4",
+            "ab_img_ord": 4,
+            "vac_orbit_sz": 3,
+            "alpha_inv": false
+          },
+          {
+            "copies": 2,
+            "inter_ord": 4,
+            "inter_type": "Z_4",
+            "ab_img_ord": 4,
+            "vac_orbit_sz": 3,
+            "alpha_inv": true
+          },
+          {
+            "copies": 2,
+            "inter_ord": 6,
+            "inter_type": "Z_6",
+            "ab_img_ord": 2,
+            "vac_orbit_sz": 2,
+            "alpha_inv": false
+          },
+          {
+            "copies": 2,
+            "inter_ord": 6,
+            "inter_type": "Z_6",
+            "ab_img_ord": 2,
+            "vac_orbit_sz": 2,
+            "alpha_inv": true
+          }
+        ]
+      }
+    }
+  },
+  "task12": [
+    {
+      "name": "Path A (phi)",
+      "alpha_B": 2.618033988749895,
+      "vB_over_vA": 1.618033988749895,
+      "m_x_me_MeV": 0.826813669315508,
+      "m_x_mp_GeV": 1.5181559866923413,
+      "m_x_vA_GeV": 281.7059172035404
+    },
+    {
+      "name": "Path B (64)",
+      "alpha_B": 64.0,
+      "vB_over_vA": 8.0,
+      "m_x_me_MeV": 4.0879916,
+      "m_x_mp_GeV": 7.506176,
+      "m_x_vA_GeV": 1392.8306533100138
+    },
+    {
+      "name": "Path B (phi^10)",
+      "alpha_B": 122.99186938124426,
+      "vB_over_vA": 11.090169943749476,
+      "m_x_me_MeV": 5.667065196577541,
+      "m_x_mp_GeV": 10.405595933461708,
+      "m_x_vA_GeV": 1930.8410810089576
+    },
+    {
+      "name": "Path B (phi^12)",
+      "alpha_B": 321.996894379985,
+      "vB_over_vA": 17.944271909999163,
+      "m_x_me_MeV": 9.169504104524066,
+      "m_x_mp_GeV": 16.836607893538734,
+      "m_x_vA_GeV": 3124.1664959470827
+    },
+    {
+      "name": "Path B (phi^18)",
+      "alpha_B": 5777.999826929732,
+      "vB_over_vA": 76.01315561749645,
+      "m_x_me_MeV": 38.84264270672728,
+      "m_x_mp_GeV": 71.32101554753963,
+      "m_x_vA_GeV": 13234.181649859165
+    }
+  ],
+  "task13": {
+    "wBD_paper7": 154.56283706183055,
+    "wBD_phi12": 127.6291640922526
+  },
+  "gates": [
+    {
+      "name": "five_I3_vacua_biject_five_2T",
+      "passed": true,
+      "detail": "5 global minima {g sigma(g)^-1} of I_3 have stabilizers = exact 5 conjugate copies of 2T"
+    },
+    {
+      "name": "matches_Paper16_five_copies",
+      "passed": true,
+      "detail": "unique phi-free 2T == Fix(sigma) == Stab(H_rel=1); all pairwise intersections have order 6"
+    },
+    {
+      "name": "five_vacua_regular_4simplex",
+      "passed": true,
+      "detail": "all pairwise inner products = [-0.25] (exact regular 4-simplex in R^4!)"
+    },
+    {
+      "name": "I3_intervacuum_barrier_positive",
+      "passed": true,
+      "detail": "Delta I_3 = 1 - sqrt(6)/9 = 0.727834 (exact closed form err=5.6e-16)"
+    },
+    {
+      "name": "2D3_6plus4_Z4_restriction_split",
+      "passed": true,
+      "detail": "6 Z_4-copies (full Z_4 dark charge in 2T, 3-vac jump; 2 alpha-fixed + 4 swapped) + 4 Z_6-copies (Z_4 generator OUTSIDE 2T, 2-vac jump; 2 alpha-fixed + 2 swapped)"
+    },
+    {
+      "name": "2D5_democratic_transitive_5vac",
+      "passed": true,
+      "detail": "all 6 copies of 2D_5 have Z_4 cap 2T (full Z_4 image) and act TRANSITIVELY on all 5 vacua of I_3!"
+    },
+    {
+      "name": "Paper21_22_central_charge_r_invariant",
+      "passed": true,
+      "detail": "r(2D_3) = c(SO(10)_1)/c((E_6)_1) = 5/6, r(2D_5) = 7/6 (independent of copy multiplicity)"
+    },
+    {
+      "name": "derrick_3d_soliton_mass_scaling",
+      "passed": true,
+      "detail": "exact 3+1D Derrick mass ratio M(Q_B=1)/M(Q_A=1) = e_A*v_B/(e_B*v_A) (= sqrt(alpha_B) at e_B=e_A, mu_B=mu_A)"
+    },
+    {
+      "name": "Paper7_omegaBD_positive_and_large",
+      "passed": true,
+      "detail": "omega_BD(Paper VII) = 154.56, Path B phi^12 = 127.63"
+    }
+  ]
+}

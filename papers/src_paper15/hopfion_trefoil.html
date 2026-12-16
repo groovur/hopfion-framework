@@ -174,7 +174,7 @@ canvas{display:block}
     group (order&nbsp;24), stereographically projected S³→ℝ³. then rotated so
     the group's ℤ<sub>3</sub> axis [1,1,1]/√3 aligns with the trefoil's
     physical ℤ<sub>3</sub> axis (z).
-    The McKay chain 2<em>T</em>&thinsp;↔&thinsp;E<sub>6</sub>&thinsp;↔&thinsp;SU(3)<sub>1</sub>
+    The McKay chain 2<em>T</em> ↔ E<sub>6</sub> ↔ (E<sub>6</sub>)<sub>1</sub> ⊃ SU(3)<sub>1</sub><sup>3</sup>
     (§1, eq:mckay) identifies 2<em>T</em> as the group-theoretic backbone of the
     Q<sub>H</sub>=3 quark sector, not this rotation itself.
     Vertices coloured by dominant imaginary axis (red=<em>i</em>, green=<em>j</em>,
@@ -184,18 +184,18 @@ canvas{display:block}
 
   <div class="divider"></div>
   <div id="stats" style="font-size:10px;color:#aaaacc;line-height:1.8">
-    <span id="st-cstar" style="color:#F5E642">C*₃ = 2.5062 &nbsp;·&nbsp; λ₃ = φ⁶ = 17.944</span><br>
-    <span id="st-tube">Tube radius 1/C* = 0.399 &nbsp;·&nbsp; Separation 4.4× radii</span><br>
-    <span id="st-note" style="color:#44ddbb;font-size:9.5px">Analytically proved — Theorem&nbsp;thm:sector_assignment</span>
+    <span id="st-cstar" style="color:#F5E642">C<sub>bench</sub> = 2.5062 &nbsp;·&nbsp; λ = φ⁶ = 17.944</span><br>
+    <span id="st-tube">Tube radius 1/C = 0.399 &nbsp;·&nbsp; Separation 4.4× radii</span><br>
+    <span id="st-note" style="color:#44ddbb;font-size:9.5px">Illustrative thin-torus benchmark (continuum C* flexible in unweighted J₄)</span>
   </div>
 </div>
 
 <div id="controls">
   <div class="cbox">
     <div style="color:#F5E642;font-size:11px;margin-bottom:9px">
-      λ₃ = φ⁶ &nbsp;·&nbsp; C* = <span id="csv">2.506</span>
+      λ = φ⁶ &nbsp;·&nbsp; C = <span id="csv">2.506</span>
       <div id="csnote" style="color:#44ddbb;font-size:9.5px;margin-top:2px">
-        Proved · Thm. thm:sector_assignment
+        Illustrative thin-torus benchmark
       </div>
     </div>
     <label><span class="lb">Particle count</span><span class="vl" id="dv">40k</span></label>
@@ -1087,7 +1087,7 @@ function updateStats() {
   const noteEl = document.getElementById('csnote');
   if (atProved) {
     noteEl.style.color = '#44ddbb';
-    noteEl.textContent = 'Proved · Thm. thm:sector_assignment';
+    noteEl.textContent = 'Illustrative thin-torus benchmark (C* flexible in unweighted J₄)';
   } else if (atCrit) {
     noteEl.style.color = '#ffaa44';
     noteEl.textContent = 'C*\u2092\u1D63\u1D62\u1D57 — tube radius = injectivity radius r₀';
@@ -1101,7 +1101,7 @@ function updateStats() {
 
   // side-panel stats
   document.getElementById('st-cstar').textContent =
-    'C* = ' + C.toFixed(4) + '\u00a0\u00b7\u00a0tube radius 1/C* = ' + tubeR.toFixed(3);
+    'C = ' + C.toFixed(4) + '\u00a0\u00b7\u00a0tube radius 1/C = ' + tubeR.toFixed(3);
   document.getElementById('st-tube').textContent =
     'Strand sep/tube = ' + sep.toFixed(2) + '\u00d7' +
     (atCrit ? '\u00a0\u2014\u00a0at injectivity threshold' :
@@ -1109,7 +1109,7 @@ function updateStats() {
   const noteS = document.getElementById('st-note');
   if (atProved) {
     noteS.style.color = '#44ddbb';
-    noteS.textContent = 'Analytically proved \u2014 Theorem\u00a0thm:sector_assignment';
+    noteS.textContent = 'Illustrative thin-torus benchmark (retired weighted-J₄ root; C* flexible)';
   } else if (atCrit) {
     noteS.style.color = '#ffaa44';
     noteS.textContent = 'C*\u1D9C\u02B3\u1D35\u1D57 = 1/r\u2080 \u2248 1.1442 (Prop.\u00a0prop:cstar_crit, Paper\u00a0XVI)';
@@ -1118,7 +1118,7 @@ function updateStats() {
     noteS.textContent = 'Crossing regions overlap \u2014 diffuse regime (Rem.\u00a0rem:cstar_energy_signature)';
   } else {
     noteS.style.color = '#aaaacc';
-    noteS.textContent = 'Exploring C* parameter space (proved value: 2.5062)';
+    noteS.textContent = 'Exploring C parameter space (illustrative thin-torus benchmark: 2.5062)';
   }
 }
 

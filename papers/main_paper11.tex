@@ -13,6 +13,8 @@
 \usepackage{float}
 \usepackage{longtable}
 \geometry{top=2.5cm,bottom=2.8cm,left=2.5cm,right=2.5cm}
+\hypersetup{colorlinks=true,linkcolor={blue!60!black},
+  citecolor={blue!60!black},urlcolor={blue!60!black}}
 
 %─── Theorem environments ─────────────────────────────────────────────────────
 \newtheorem{theorem}{Theorem}[section]
@@ -38,6 +40,9 @@
 \newcommand{\LQCD}{\Lambda_{\mathrm{QCD}}}
 \newcommand{\ERy}{E_{\mathrm{Ry}}}
 \newcommand{\aem}{\alpha_{\mathrm{em}}}
+\newcommand{\QH}{Q_H}
+\newcommand{\QDFH}{Q_{\mathrm{DFH}}}
+\newcommand{\Qgrp}{Q_{\mathrm{group}}}
 % Tower level macro
 \newcommand{\nlvl}[1]{n\!\left(#1\right)}
 % IE abbreviation
@@ -80,9 +85,10 @@ $m_e = 0.51100\,\mathrm{MeV}$ (Paper~IV~\cite{Paper4}).
 \begin{abstract}
 The density-feedback Faddeev--Niemi Hopfion framework
 of Papers~I--X~\cite{Paper1,Paper2,Paper3,Paper4,Paper5,Paper6,Paper7,Paper8,Paper9,Paper10}
-derives $\alpha_\mathrm{em}^{-1}=137.035998$ and $m_e=0.511\,\mathrm{MeV}$
-from a single experimental input $\TCMB$ with no free parameters
-(Paper~XII~\cite{Paper12} proves the one-parameter chain).
+derives $\alpha_\mathrm{em}^{-1}=137.035998$ (four-term formula, $5\times10^{-7}\%$)
+and the electron-mass formula $m_e=0.5121\,\mathrm{MeV}$ ($+0.22\%$ open residual
+from the measured $0.51100\,\mathrm{MeV}$) from the condensate scale
+$\Lcond$ fixed by $\TCMB$.
 We show that these two derived quantities, together with the
 $\vp$-tower $m_n = \Lcond\,\vp^{-2n}$, place \emph{all} known energy
 scales --- particle masses, gauge-boson masses, QCD, electroweak,
@@ -96,7 +102,7 @@ the Rydberg energy $\ERy = \aem^2\,m_e/2 = 13.6057\,\mathrm{eV}$
 is a \emph{fixed, calculable tower level}
 $n(\ERy) = -12.102$, with no free parameters.
 Since $\aem$ and $m_e$ are both derived from $\TCMB$ alone
-(up to the $0.22\%$ thick-torus residual of Paper~IV),
+(up to the $+0.22\%$ open electron-mass residual of Paper~IV),
 the entire atomic energy scale is a prediction of the condensate.
 
 Three structural observations follow from placing the
@@ -164,11 +170,10 @@ energy.
 \label{P11:sec:intro}
 %══════════════════════════════════════════════════════════════════════════════
 
-The companion Papers~I--XII established a single-input framework deriving
+The companion Papers~I--X established a condensate framework deriving
 Standard-Model parameters, QCD, gravity, and cosmology from the
 condensate scale $\Lcond$ (set by $\TCMB$); the electron mass $m_e$
-is derived from $\TCMB$ alone via the one-parameter chain of
-Paper~XII~\cite{Paper12}.
+is obtained to $+0.22\%$ (open residual) in Paper~IV~\cite{Paper4}.
 The key structural object is the $\vp$-tower
 \begin{equation}
   m_n \;=\; \Lcond\,\vp^{-2n}, \qquad n \in \mathbb{R}, \qquad
@@ -176,7 +181,7 @@ The key structural object is the $\vp$-tower
   \label{P11:eq:tower}
 \end{equation}
 which spaces successive energy scales by the golden ratio squared
-$\vp^2 \approx 2.618$ per level.  The Hopf charge $Q=10$ identifies
+$\vp^2 \approx 2.618$ per level.  The icosahedral group-order invariant $\Qgrp=10$ identifies
 the electron at level $|n_e| \approx 23$; the WZW T-matrix phases
 place quarks and leptons; the one-loop Seeley--DeWitt coefficient
 places $\MPl$ at level $|n_{Pl}| \approx 76.6$; the
@@ -236,15 +241,17 @@ The tower level is a \emph{continuous} quantity: particle masses
 need not land on integers, and in general they do not (the
 WZW spoke corrections shift them off pure integer levels).
 
-\begin{remark}[Quantum origin of the tower spacing]
+\begin{remark}[Quantum and spectral origin of the tower spacing]
 \label{P11:rem:quantum_tower_origin}
 The spacing $\vp^2$ between successive tower levels is not merely a
-display choice: Paper~X~\cite{Paper10} (Theorem~6.3 therein) proves that
-the quantised condensate Hamiltonian has spectrum $E_n = \vp^{2n}E_0$
-and that the $q$-deformation parameter of the resulting Macfarlane--Biedenharn
-oscillator algebra is exactly $q = \vp^2$.
-The tower of Table~\ref{P11:tab:levels} is therefore the semiclassical limit
-of a quantum spectrum, with $\vp^2$ being the quantum of the condensate ladder.
+display choice: Paper~VI~\cite{Paper6} derives the golden-ratio hierarchy
+from spectral closure of the icosahedral condensate, and
+Paper~X~\cite{Paper10} constructs the canonical collective-coordinate
+phase space $T^*(\mathbb{R}^3\times S^1)$ together with the associated
+Macfarlane--Biedenharn Fibonacci $q$-oscillator algebra at deformation
+parameter $q = \vp^2$ (whose $q$-integers are $[n]_{\vp^2} = F_{2n}$).
+The tower of Table~\ref{P11:tab:levels} therefore reflects the underlying
+$\vp^2$ condensate ladder.
 \end{remark}
 
 \begin{definition}[$\vp$-spiral]
@@ -296,7 +303,7 @@ Scale & Value & $n$ & Source \\
 $\Lcond$ (hub)         & $1.190\times10^{-4}\,\mathrm{eV}$ & $0.00$   & $\TCMB$ input \\
 $\TCMB$                & $2.349\times10^{-4}\,\mathrm{eV}$ & $-0.71$  & Paper~I~\cite{Paper1} \\
 $m_\nu$ (pred.)        & $36\,\mathrm{meV}$                & $-5.94$  & Paper~VII~\cite{Paper7} \\
-$m_e$ (input)          & $0.511\,\mathrm{MeV}$             & $-23.05$ & Paper~IV~\cite{Paper4} \\
+$m_e$ (Paper~IV; $+0.22\%$ open) & $0.511\,\mathrm{MeV}$             & $-23.05$ & Paper~IV~\cite{Paper4} \\
 $\LQCD$                & $208\,\mathrm{MeV}$               & $-29.29$ & Paper~V~\cite{Paper5} \\
 $m_\tau$               & $1777\,\mathrm{MeV}$              & $-31.52$ & Paper~I \\
 $m_t$                  & $172.76\,\mathrm{GeV}$            & $-36.28$ & Paper~V \\
@@ -339,10 +346,11 @@ and the Rydberg energy itself is
   \label{P11:eq:Ry_value}
 \end{equation}
 where every factor is a framework output:
-$\aem^{-1} = 360/\vp^2 - 3/(2\pi) + 1/(9\vp^6) - 1/(36\pi\vp^6)= 137.036$
-(Paper~IV, Theorem~5.3 and Corollary~8.11, four-term, $5\times10^{-7}\%$)) and
+$\aem^{-1} = 360/\vp^2 - 3/(2\pi) + 1/(9\vp^6) - 1/(36\pi\vp^6) = 137.036$
+(Paper~IV, Theorem~5.3 and Corollary~8.11, four-term, $5\times10^{-7}\%$),
+and
 $m_e = \Lcond\,\vp^{20}\,e^{(1600\pi-3)/400}\cdot(1+O(R_0^{-2}))$
-(Paper~IV, Verlinde cancellation~\cite{Paper4}).
+(Paper~IV~\cite{Paper4}).
 \end{corollary}
 
 \begin{proof}
@@ -369,8 +377,11 @@ giving $\nlvl{\ERy} = -23.047 + 10.945 = -12.102$.
 Numerically: $\ERy = (1/137.036)^2\times 0.51100\,\mathrm{MeV}/2
 = 13.606\,\mathrm{eV}$, consistent with the measured hydrogen
 ionisation energy $13.598\,\mathrm{eV}$ to $0.06\%$.
-Since $\aem$ is accurate to $5\times10^{-7}\%$ (Paper~IV~\cite{Paper4}) and $m_e$
-is an experimental input, the Rydberg is predicted to $0.06\%$.
+Since $\aem$ is accurate to $5\times10^{-7}\%$ and $m_e$ is obtained to
+$+0.22\%$ in Paper~IV~\cite{Paper4} (evaluated here at its measured value
+$0.51100\,\mathrm{MeV}$), the Rydberg is predicted to $0.06\%$ against the
+measured hydrogen ionisation energy (the remaining difference being the
+proton reduced-mass factor).
 \qed
 \end{proof}
 
@@ -386,11 +397,12 @@ The Bohr radius $a_0 = 1/(\aem m_e)$ and all atomic length scales
 follow, pinned to the same condensate.
 Chemistry, in this sense, is \emph{downstream} of the condensate.
 
-Since Paper~X~\cite{Paper10} establishes the full canonical quantisation
-of the condensate (Hilbert space $\mathcal{H}=L^2(\mathcal{C}_Q^\mathrm{red},d\mu)$,
-Born rule, and spectral gap), this statement holds at the quantum level:
-$\aem$ and $m_e$ are outputs of a well-defined quantum field theory,
-and the Rydberg is a calculable tower level of that quantum theory.
+Within the collective-coordinate canonical quantisation of
+Paper~X~\cite{Paper10} (on the reduced phase space $T^*(\mathbb{R}^3\times S^1)$
+with Fibonacci $q$-oscillator algebra at $q=\vp^2$) and the Born-rule
+reconfiguration framework of Paper~IX~\cite{Paper9}, $\aem$ and $m_e$
+enter atomic physics as fixed condensate outputs, placing the Rydberg
+at a calculable tower level.
 \end{remark}
 
 \begin{remark}[The level gap $\Delta n = 10.945$]
@@ -419,7 +431,7 @@ not fitted.
 \label{P11:prop:visible}
 The red edge of the visible electromagnetic spectrum
 ($\approx 1.77\,\mathrm{eV}$) coincides with the
-pure tower level at $|n|=20$:
+pure tower level at $n=-10$ ($\vp$-exponent $2|n|=20$, matching Table~\ref{P11:tab:levels}):
 \begin{equation}
   \Lcond\,\vp^{20}
   \;=\; 1.1895\times10^{-4}\,\mathrm{eV}\times\vp^{20}
@@ -430,44 +442,50 @@ accurate to $1.7\%$.
 \end{proposition}
 
 \begin{proof}
-$\vp^{20} = 15127.000$ (exact Lucas number $L_{20}$);
-$\Lcond\times 15127.000 = 1.799\,\mathrm{eV}$.
+By the Binet identity, $\vp^{20} = L_{20} - \vp^{-20} \approx 15126.99993$
+(within $6.6\times10^{-5}$ of the exact Lucas number $L_{20} = 15127$;
+cf.\ Appendix~\ref{P11:app:numerics});
+$\Lcond\times 15126.99993 = 1.799\,\mathrm{eV}$.
 The measured red-light threshold is $\approx 1.77\,\mathrm{eV}$.
 Deviation: $|(1.799-1.770)/1.770| = 1.6\%$.
 \qed
 \end{proof}
 
-\begin{remark}[Two uses of level 20]
+\begin{remark}[Two uses of the $\vp^{20}$ factor ($n=-10$)]
 \label{P11:rem:level20_dual_use}
-The same level index $n=20$ appears in two different formulas:
+The same $\vp^{20}$ factor (tower level $n=-10$, $\vp$-exponent $2|n|=20$)
+appears in two different formulas:
 \begin{align}
   \text{Red-light threshold:} &\quad \Lcond\,\vp^{20} = 1.799\,\mathrm{eV}, \\
   \text{Electron mass:} &\quad m_e = \Lcond\,\vp^{20}\,e^{4\pi-3/400}\cdot(1+O(R_0^{-2})),
 \end{align}
 where $e^{4\pi-3/400} \approx 2.87\times10^5$.
-The pure tower level at $n=20$ is the red-light threshold.
-The physical electron mass sits at the same tower index but is lifted
+The pure tower level at $n=-10$ ($\Lcond\,\vp^{20}$) is the red-light threshold.
+The physical electron mass shares this $\vp^{20}$ base factor but is lifted
 by the WZW Chern--Simons exponential $e^{4\pi}$ from this threshold
-by a factor of $\approx 286\,000$.
-In other words: the optical window ``knows about'' the electron mass
-tower level, but not its WZW lift.
+by a factor of $\approx 286\,000$ (to $n = -23.05$).
+In other words: the optical window ``knows about'' the electron mass's
+pure $\vp^{20}$ tower anchor, but not its WZW lift.
 \end{remark}
 
-\begin{remark}[The visible window is one tower step wide]
+\begin{remark}[The visible window is one $\vp$-step wide]
 \label{P11:rem:visible_window}
-The violet edge sits one step up from the red: $\Lcond\,\vp^{21}=2.911\,\mathrm{eV}$
-($426\,\mathrm{nm}$). The visible band therefore spans essentially a single
-golden-ratio tower step, $\vp^{20}\!\to\!\vp^{21}$ ($\approx689\!\to\!426\,\mathrm{nm}$),
-anchored at its red edge on the electron's tower index $n=20$
+The violet edge sits one factor of $\vp$ (half a $\vp^2$-tower level,
+$\Delta n = -0.5$) above the red: $\Lcond\,\vp^{21}=2.911\,\mathrm{eV}$
+($426\,\mathrm{nm}$, $n=-10.5$). The visible band therefore spans a single
+golden-ratio step $\vp^{20}\!\to\!\vp^{21}$ ($n=-10.0\!\to\!-10.5$,
+$\approx689\!\to\!426\,\mathrm{nm}$),
+anchored at its red edge on the electron's $\vp^{20}$ base factor
 (Remark~\ref{P11:rem:level20_dual_use}). The precise ultraviolet cutoff of the
 transparency window is \emph{not} a pure tower level: the measured violet/near-UV
-edge ($\approx3.1\,\mathrm{eV}$, $|n|\approx21.1$) and water's electronic-absorption
-onset ($\approx6.5\,\mathrm{eV}$, $|n|\approx22.7$) are fixed by molecular electronic
+edge ($\approx3.1\,\mathrm{eV}$, $n\approx-10.57$) and water's electronic-absorption
+onset ($\approx6.5\,\mathrm{eV}$, $n\approx-11.33$) are fixed by molecular electronic
 structure, not by the condensate tower. The tower pins the window's red anchor and
-its $\approx$one-step width; the chemistry of the absorbing medium sets where,
-within the next step, the window closes. (This is the atomic-sector tower, level
-$\sim20$; it is unrelated to the gravitational cutoff $\LUV=\MPl/\vp^6$ of
-Paper~VII~\cite{Paper7}, which lives $\sim56$ steps higher.)
+its $\approx$one-$\vp$-step width; the chemistry of the absorbing medium sets where,
+within the next half-level, the window closes. (This is the optical/atomic-sector
+region around $n\approx-10$; it is unrelated to the gravitational cutoff
+$\LUV=\MPl/\vp^6$ of Paper~VII~\cite{Paper7}, which lives $\sim63.6$ tower
+levels higher at $n=-73.59$.)
 \end{remark}
 
 \subsection{The full EM spectrum on the spiral}
@@ -723,7 +741,7 @@ The condensate delivers two quantities relevant to atomic physics
 (Papers~III and~IV):
 \begin{align}
   \aem^{-1} &= 137.035\,998 \qquad (\text{Paper~IV, four-term, }5\times10^{-7}\%), \\
-  m_e       &= 0.51100\,\mathrm{MeV} \qquad (\text{Paper~IV input}).
+  m_e       &= 0.51100\,\mathrm{MeV} \qquad (\text{Paper~IV, }+0.22\%\text{ open};\text{ measured value used here}).
 \end{align}
 These fix the Bohr radius $a_0 = 1/(\aem m_e)$, the Rydberg $\ERy = \aem^2 m_e/2$,
 and therefore the complete Coulomb Hamiltonian for any $Z$-electron atom:
@@ -1063,17 +1081,17 @@ makes
 a candidate closed form for it, reproducing the
 excess~\eqref{P11:eq:IE_O_excess} to $3.7\%$ (a residual of $0.003\%$
 of the total ionisation energy).  The coefficient has a motivating
-reading: $k/(8\pi) = k/(4\pi\,\Delta Q)$ with $\Delta Q = 2$, the
+reading: $k/(8\pi) = k/(4\pi\,\Delta\QDFH)$ with $\Delta\QDFH = 2$, the
 Chern--Simons barrier of a two-unit topological transition being
-$4\pi\,\Delta Q$ (Paper~XVI~\cite{Paper16}, where $\Delta Q = 3-1 = 2$
-gives the $8\pi$ spoke of the constituent quark mass), and removing one
-electron from the lepton-sector $\QH=2$ ground state
-(Paper~I~\cite{Paper1}) is a $\Delta Q = 2$ event --- mirroring the
-Chern--Simons factor $1/(4\pi)$ of the electron-mass formula of
-Paper~IV~\cite{Paper4}.
+$4\pi\times 2 = 8\pi$ (cf.\ Paper~XVI~\cite{Paper16}, where the baryon--lepton
+Hopf-charge difference $\Delta\QH = 3-1 = 2$ gives the $8\pi$ spoke of the
+constituent quark mass), and removing one electron from the lepton-sector
+$\QDFH=2$ ($\QH=1$) ground state (Paper~I~\cite{Paper1}) is a $\Delta\QDFH = 2$
+event --- mirroring the Chern--Simons factor $1/(4\pi)$ of the electron-mass
+formula of Paper~IV~\cite{Paper4}.
 
 The reading is nonetheless excluded as a physical mechanism by its own
-universality.  Every single-electron ionisation is a $\Delta Q = 2$
+universality.  Every single-electron ionisation is a $\Delta\QDFH = 2$
 event, so the correction would apply to hydrogen identically; but
 $\IE(\mathrm{H})$ is accounted for by the reduced-mass factor alone,
 $\ERy\,(1+m_e/m_p)^{-1} = 13.5983\,\mathrm{eV}$ against the measured
@@ -1136,14 +1154,14 @@ approximately explained and precisely unexplained:
 \begin{remark}[Framework origin of the coefficient $k/(8\pi)$]
 \label{P11:rem:k8pi_origin}
 The candidate coefficient $k/(8\pi)$ reads as
-$k/(4\pi\,\Delta Q)$ with $\Delta Q = 2$:
+$k/(4\pi\,\Delta\QDFH)$ with $\Delta\QDFH = 2$:
 \begin{itemize}[noitemsep]
-\item The denominator $4\pi\,\Delta Q = 8\pi$ is the Chern--Simons
+\item The denominator $4\pi\,\Delta\QDFH = 8\pi$ is the Chern--Simons
   barrier of a two-unit topological transition
-  (Paper~XVI~\cite{Paper16}, where $\Delta Q = 3-1 = 2$ gives the
+  (cf.\ Paper~XVI~\cite{Paper16}, where $\Delta\QH = 3-1 = 2$ gives the
   $8\pi$ spoke of the constituent quark mass), and single-electron
-  ionisation of the $\QH=2$ lepton ground state is a $\Delta Q = 2$
-  event.
+  ionisation of the $\QDFH=2$ ($\QH=1$) lepton ground state is a
+  $\Delta\QDFH = 2$ event.
 \item The numerator $k=3$ is the WZW level of the $\mathrm{SU}(2)_3$
   condensate (Paper~I).
 \end{itemize}
@@ -1151,31 +1169,23 @@ This is the same Chern--Simons vocabulary that governs the electron
 mass formula of Paper~IV~\cite{Paper4}; as a mechanism for the oxygen
 excess it is nonetheless excluded (Remark~\ref{P11:rem:oalpha_excess}).
 
-The electron mass formula (Paper~IV, Theorem~8.4) %\ref{P4:thm:t_matrix_spoke}
-is $m_e = \Lcond\cdot\vp^{20}\cdot e^{4\pi - T_{1/2}/Q}$
-where $T_{1/2}/Q = 3/400$ is the WZW modular T-matrix correction
+The electron mass formula (Paper~IV, Theorem~8.4)
+is $m_e = \Lcond\cdot\vp^{20}\cdot e^{4\pi - T_{1/2}/\Qgrp} = 0.5121\,\mathrm{MeV}$
+where $T_{1/2}/\Qgrp = 3/400$ ($\Qgrp = 10$) is the WZW modular T-matrix correction
 (independent of $\aem$, closing the $0.71\%$ spoke residual).
-The remaining $0.22\%$ residual in that formula is the
-one-loop QED $\overline{\mathrm{MS}}$-to-pole-mass conversion
-$\aem/\pi = 0.2323\%$
-(Paper~IV, Theorem~8.11); %\ref{P4:thm:msbar_pole}
-incorporating it gives the fully corrected formula
-$m_e = \Lcond\cdot\vp^{20}\cdot e^{4\pi-3/400-\aem/\pi}$
-with a residual of $0.013\%$.
+The remaining $+0.22\%$ residual against $0.51100\,\mathrm{MeV}$ remains open
+in Paper~IV~\cite{Paper4} (the one-loop QED $\overline{\mathrm{MS}}$-to-pole
+conversion carries the opposite sign, $+4\aem/(3\pi)$, so $-\aem/\pi$ does not
+cancel it).
 
-The oxygen IE correction $3\aem/(8\pi)$ and the electron mass
-scheme conversion $\aem/\pi$ are related by
+The candidate oxygen coefficient $3\aem/(8\pi)$ and the $O(\aem)$ scale
+$\aem/\pi$ are related numerically by
 \begin{equation}
-  \frac{3\aem}{8\pi} = \frac{3}{8} \cdot \frac{\aem}{\pi}:
+  \frac{3\aem}{8\pi} = \frac{3}{8} \cdot \frac{\aem}{\pi},
   \label{P11:eq:kalpharelation}
 \end{equation}
-both are first-order in $\aem$ and both descend from the
-WZW Chern--Simons phase $4\pi$ of Paper~IV via the
-single-winding normalisation $2\pi$.
-The candidate oxygen coefficient $3\aem/(8\pi)$ is smaller than the
-electron-mass scheme term $\aem/\pi$ by the factor $3/8$; both are
-$O(\aem)$ and share the Chern--Simons phase $4\pi$, though only the
-electron-mass term is an established correction.
+though neither serves as a derived correction: the oxygen excess is ordinary
+$2p^4$ electron correlation, and the $+0.22\%$ electron-mass residual remains open.
 \end{remark}
 
 \begin{remark}[Hund's rule and the H--O coincidence]
@@ -1281,8 +1291,8 @@ Magnesium (group 2, alkaline earth, IE $= 7.646\,\mathrm{eV}$)
 and nickel (group 10, 3d metal, IE $= 7.640\,\mathrm{eV}$)
 are separated by $0.006\,\mathrm{eV}$ ($0.08\%$).
 This near-degeneracy has a direct mineralogical consequence:
-Mg$^{2+}$ (ionic radius $0.72\,\mathrm{\AA}$) and
-Ni$^{2+}$ (ionic radius $0.69\,\mathrm{\AA}$) are nearly isoelectronic
+Mg$^{2+}$ (ionic radius $0.72\,\text{\AA}$) and
+Ni$^{2+}$ (ionic radius $0.69\,\text{\AA}$) are nearly isoelectronic
 and freely substitute in olivine,
 $(Mg,Fe,Ni)_2\mathrm{SiO}_4$, which constitutes a major fraction of
 Earth's upper mantle.  The Mg/Ni substitution in mineral lattices
@@ -1947,9 +1957,9 @@ single-configuration term energies cannot.
 %══════════════════════════════════════════════════════════════════════════════
 
 We have shown that the $\vp$-tower $m_n = \Lcond\,\vp^{-2n}$,
-when equipped with the single framework input $\TCMB$
-and the framework outputs $\aem$ (Paper~III~\cite{Paper3}), $m_e$
-(Paper~IV~\cite{Paper4}, Paper~XII~\cite{Paper12}), places every known energy scale
+when equipped with the condensate scale $\Lcond$ (fixed by $\TCMB$)
+and the framework outputs $\aem$ (Papers~III--IV~\cite{Paper3,Paper4})
+and $m_e$ (Paper~IV~\cite{Paper4}, $+0.22\%$ open residual), places every known energy scale
 --- from the condensate to the Planck mass ---
 on a single logarithmic spiral.
 
@@ -2004,8 +2014,10 @@ the same level is a fact of its $1s^22s^22p^4$ structure:
 \end{itemize}
 The parameter-free chain reaches the atomic scale but not the
 coincidence's precision:
-$(\TCMB,m_e)\xrightarrow{\text{Papers I--X}}(\aem,m_e)
-\xrightarrow{\text{Cor.~\ref{P11:cor:rydberg}}}n(\ERy)=-12.102$,
+\[
+  (\TCMB,m_e)\xrightarrow{\text{Papers I--X}}(\aem,m_e)
+  \xrightarrow{\text{Cor.~\ref{P11:cor:rydberg}}}n(\ERy)=-12.102,
+\]
 with $\IE(\mathrm{O})\approx\ERy$ an atomic-structure fact.
 
 \paragraph{Successive ionisation energies and the multi-layer spiral.}
@@ -2068,17 +2080,17 @@ Key numerical values used throughout:
 \begin{align}
   \vp &= (1+\sqrt{5})/2 = 1.6180339887\ldots \\
   \Lcond &= 1.18950\times10^{-4}\,\mathrm{eV} \\
-  \aem^{-1} &= 137.03564 \quad (\text{framework; Paper~IV~}) \\
-  m_e &= 0.51100\,\mathrm{MeV} \quad (\text{input}) \\
+  \aem^{-1} &= 137.035998 \quad (\text{Paper~IV, four-term, }5\times10^{-7}\%) \\
+  m_e &= 0.51100\,\mathrm{MeV} \quad (\text{Paper~IV, }+0.22\%\text{ open};\text{ measured value}) \\
   \ERy &= \aem^2 m_e/2 = 13.6057\,\mathrm{eV} \\
   n(\ERy) &= -12.102 \\
   \Lcond\,\vp^{20} &= 1.7994\,\mathrm{eV} \\
-  \vp^{20} &= L_{20} + \epsilon_{20} \approx 15127.000
+  \vp^{20} &= L_{20} + \epsilon_{20} \approx 15126.99993
     \quad (L_{20} = 15127 \text{ exact Lucas number}).
 \end{align}
 Lucas numbers $L_n = L_{n-1}+L_{n-2}$ with $L_0=2$, $L_1=1$:
 $\ldots, L_{18}=9349$, $L_{20}=15127$, $L_{22}=39603$.
-The deviation $\epsilon_{20} = \vp^{20} - L_{20} \approx -10^{-5}$
+The deviation $\epsilon_{20} = \vp^{20} - L_{20} = -\vp^{-20} \approx -6.61\times10^{-5}$
 is exponentially small by the Binet formula.
 
 \section{Interactive Three.js Visualisation}
@@ -2134,49 +2146,51 @@ Preprint (2026).
 
 \bibitem{Paper5}
 F.~Manfredi,
-\textit{Colour Confinement, the QCD Scale, and Hadronic Structure
-  from the Density-Feedback Hopfion},
+\textit{Colour Confinement, the QCD Scale, Strong CP, and the $2I$ Orbifold Spectrum
+  from the Hopfion Condensate},
 Preprint (2026).
 \href{https://doi.org/10.5281/zenodo.19638857}{doi:10.5281/zenodo.19638857}
 
 \bibitem{Paper6}
 F.~Manfredi,
-\textit{The Golden-Ratio Tower: Fermion Scale Hierarchy from the Hopfion RG Fixed Point},
+\textit{The Golden Tower: Spectral Closure, Transcendental Placement, and Scale Structure of the Hopfion Hierarchy},
 Preprint (2026).
 \href{https://doi.org/10.5281/zenodo.19646945}{doi:10.5281/zenodo.19646945}
 
 \bibitem{Paper7}
 F.~Manfredi,
-\textit{Emergent Gravity, Inflation, Dark Energy, and the Weak
-  Equivalence Principle from the Density-Feedback Hopfion Condensate},
+\textit{Emergent Gravity, Director-Strain Dark Matter, and Cosmological Constraints
+  from the Density-Feedback Hopfion Condensate},
 Preprint (2026).
 \href{https://doi.org/10.5281/zenodo.19646953}{doi:10.5281/zenodo.19646953}
 
 \bibitem{Paper8}
 F.~Manfredi,
-\textit{Geometry-Dependent Bell Violations from the Density-Feedback Hopfion},
+\textit{Geometry-Dependent Bell Visibility and 3D Experimental Tests
+  of the Density-Feedback Hopfion Condensate},
 Zenodo (2026).
-\href{https://doi.org/10.5281/zenodo.18737070}{doi:10.5281/zenodo.18737070} 
+\href{https://doi.org/10.5281/zenodo.18737070}{doi:10.5281/zenodo.18737070}
 
 \bibitem{Paper9}
 F.~Manfredi,
-\textit{Division Algebras, the Born Rule, and the Tsirelson Bound
-  from the Density-Feedback Hopfion},
+\textit{Bidirectional Geometry--Light Coupling, Exact Fourier Structure,
+  and Tsirelson's Bound from Global Condensate Reconfiguration},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.20075227}{doi:10.5281/zenodo.20075227}
 
 \bibitem{Paper10}
 F.~Manfredi,
-\textit{Quantisation of the Hopfion Condensate: Hilbert Space, Liouville Measure, and the Born Rule},
+\textit{Canonical Phase Space, Golden-Ratio $q$-Oscillator Algebra,
+  Semi-Dirac Thermal Traces, and Wald Entropy
+  of the Density-Feedback Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.20075279}{doi:10.5281/zenodo.20075279}
 
-\bibitem{Paper12}
+\bibitem{Paper16}
 F.~Manfredi,
-\textit{The Profile Normalisation Conjecture ---
-  Proof via CMB Energy Identity and Two-Route Equivalence},
-Zenodo (2026).
-\href{https://doi.org/10.5281/zenodo.20210460}{doi:10.5281/zenodo.20210460}
+\textit{Quark Generation Masses in the Density-Feedback Hopfion:
+  A Survey of Ruled-Out Mechanisms and the $Q_H=3$ Gradient-Flow Landscape},
+Preprint (2026).
 
 \bibitem{Goldschmidt1937}
 V.~M.~Goldschmidt,

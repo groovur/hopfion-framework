@@ -1,0 +1,116 @@
+{
+  "test1_I3_to_I6": {
+    "ok_hopf": true,
+    "avg_I3_1_exact": "0",
+    "avg_I3_2_single_twin_symbolic": "(2*sqrt(5)*sin(theta/2)**4*cos(2*phi) + 7*sin(theta/2)**4 + cos(theta/2)**4 + cos(2*theta)/4 - 1/4)*cos(theta/2)**2/4",
+    "avg_I3_3_exact": "0",
+    "single_twin_avg2_err": 1.6653345369377348e-16,
+    "I6_values_v5_v3_v2": [
+      1.0,
+      -0.5555555555555568,
+      -0.3125000000000003
+    ],
+    "2I_avg_F2_val": 0.16666666666666666,
+    "2I_avg_F2_spread": 1.6653345369377348e-16,
+    "2I_avg_F4_c0": 0.0714285714285714,
+    "2I_avg_F4_c6": -0.001636904761904784,
+    "2I_avg_F4_fit_err": 1.249000902703301e-16,
+    "2I_avg_F4_at_v5_v3_v2": [
+      0.06979166666666667,
+      0.07233796296296298,
+      0.07194010416666667
+    ],
+    "cumulant_sign_minimizes_1_minus_I6": false,
+    "c6_exact_candidate": "-2**(59/141)*3**(97/141)*5**(23/47)*7**(127/141)/22050",
+    "c0_exact_candidate": "1/14",
+    "passed": true
+  },
+  "test3_qed_running": {
+    "scales": [
+      {
+        "scale": "PDG_pole",
+        "masses_MeV": {
+          "e": 0.51099895,
+          "mu": 105.6583755,
+          "tau": 1776.86
+        },
+        "m_mu_over_m_e": 206.76828298766566,
+        "m_tau_over_m_mu": 16.81702933242618,
+        "Koide_K": 0.6666605114773855,
+        "K_minus_2_over_3": -6.155189281153994e-06,
+        "r_direct_vEW_obs": -0.45762177283290867,
+        "r_vEW_free_dTe0": -0.42761825037976187,
+        "diff_r_e0_vs_minus_4_over_9": 0.016826194064682554,
+        "diff_r_dir_vs_minus_4_over_9": -0.013177328388464249
+      },
+      {
+        "scale": "QED_1loop_1GeV",
+        "masses_MeV": {
+          "e": 0.49598517500683,
+          "mu": 104.56123688789218,
+          "tau": 1776.2786711074245
+        },
+        "m_mu_over_m_e": 210.8152464162912,
+        "m_tau_over_m_mu": 16.987927113103147,
+        "Koide_K": 0.6678437155436032,
+        "K_minus_2_over_3": 0.0011770488769365928,
+        "r_direct_vEW_obs": -0.40934470490542385,
+        "r_vEW_free_dTe0": -0.592463375492984,
+        "diff_r_e0_vs_minus_4_over_9": -0.14801893104853958,
+        "diff_r_dir_vs_minus_4_over_9": 0.03509973953902057
+      },
+      {
+        "scale": "MSbar_MZ_XZZ_benchmark",
+        "masses_MeV": {
+          "e": 0.486570161,
+          "mu": 102.7181359,
+          "tau": 1746.17
+        },
+        "m_mu_over_m_e": 211.10652508755052,
+        "m_tau_over_m_mu": 16.999627034703618,
+        "Koide_K": 0.6679247105558527,
+        "K_minus_2_over_3": 0.0012580438891860446,
+        "r_direct_vEW_obs": -0.30451738529832395,
+        "r_vEW_free_dTe0": -0.6060378445283642,
+        "diff_r_e0_vs_minus_4_over_9": -0.16159340008391976,
+        "diff_r_dir_vs_minus_4_over_9": 0.13992705914612047
+      },
+      {
+        "scale": "QED_1loop_MZ",
+        "masses_MeV": {
+          "e": 0.48684901998592,
+          "mu": 102.75158712235388,
+          "tau": 1746.5527460258363
+        },
+        "m_mu_over_m_e": 211.05431643946932,
+        "m_tau_over_m_mu": 16.9978176974151,
+        "Koide_K": 0.6679118955384835,
+        "K_minus_2_over_3": 0.0012452288718168836,
+        "r_direct_vEW_obs": -0.306178530729215,
+        "r_vEW_free_dTe0": -0.6036376774090549,
+        "diff_r_e0_vs_minus_4_over_9": -0.15919323296461052,
+        "diff_r_dir_vs_minus_4_over_9": 0.1382659137152294
+      },
+      {
+        "scale": "QED_1loop_vEW",
+        "masses_MeV": {
+          "e": 0.48468305271689716,
+          "mu": 102.32664603744342,
+          "tau": 1739.61047430113
+        },
+        "m_mu_over_m_e": 211.1207426458385,
+        "m_tau_over_m_mu": 17.000561844512823,
+        "Koide_K": 0.6679308064006552,
+        "K_minus_2_over_3": 0.001264139733988534,
+        "r_direct_vEW_obs": -0.2838462565766904,
+        "r_vEW_free_dTe0": -0.6067751127404304,
+        "diff_r_e0_vs_minus_4_over_9": -0.16233066829598597,
+        "diff_r_dir_vs_minus_4_over_9": 0.16059818786775404
+      }
+    ],
+    "abs_diff_pole_vs_minus_4_over_9": 0.016826194064682554,
+    "abs_diff_MZ_vs_minus_4_over_9": 0.16159340008391976,
+    "running_to_MZ_moves_closer_to_minus_4_over_9": false
+  },
+  "elapsed_sec": 1.06
+}

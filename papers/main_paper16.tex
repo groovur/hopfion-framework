@@ -74,12 +74,18 @@ embedding holds only at $k=1$; (4) the quotient $\twoT/Q_8$ by the
 normal Sylow-$2$ subgroup $Q_8\cong\mathrm{DiC}_2$ is a genuine
 $\mathbb{Z}_3$ independent of the colour automorphism, but its three
 cosets split asymmetrically (one distinguished, two related by
-conjugation) and cannot support an ordered ladder; (5) Paper~V's
-proved colour level shift $\delta n^{(C)}=\tfrac12$~\cite{Paper5} is a
-genuine, generation-universal result, but the residual gap between its
-prediction and measured quark masses is not a smooth function of
+conjugation) and cannot support an ordered ladder; (5) the retired
+universal colour level shift ansatz $\delta n^{(C)}=\tfrac12$ from an
+earlier edition of Paper~V~\cite{Paper5} fails on two independent levels:
+its bosonization derivation is mathematically invalid
+($c(\SU(3)_3)=4\neq\tfrac92$, the true Witten conformal embedding
+assigns colour weight $\tfrac29$ rather than $\tfrac12$, no derivation
+maps conformal weight to tower level, and $\SU(3)_3$ simple-current
+spectral flow gives $h=1$ rather than $\tfrac32$), and even granting
+$\delta n^{(C)}=\tfrac12$ conditionally as a test ansatz, the residual
+gap to measured quark masses is neither smooth nor monotonic in
 generation index, ruling out any simple per-generation correction
-layered on top of it; (6) Paper~V's alternative integer-exact
+layered on top of it; (6) Paper~V's retired alternative integer-exact
 quark-to-lepton ratio formula, built on Paper~VI's proved
 incommensurability of the WZW and tower ``clocks''
 ($\pi/\ln\vp\notin\mathbb{Q}$, from the algebraic independence of
@@ -107,8 +113,8 @@ $E_\cup$ are nevertheless determined: $\sigma\cdot3R_0 =
 of generation-dependence. The baryon energy reduces to $E_{\mathrm{baryon}}
 = 1.04405\,E_{\mathrm{profile}}^*$ exactly. We revisit
 the scale ambiguity of Remark~\ref{P16:rem:scale_ambiguity} with a proper
-one-loop, multi-threshold QCD running of the colour-shift predictions
-from $\LUV$ to the PDG comparison scale: the strange-quark prediction
+one-loop, multi-threshold QCD running of the retired colour-shift test ansatz
+from $\LUV$ to the PDG comparison scale: the strange-quark value
 matches measurement to $0.09\%$, while the other five remain off by
 factors of $1.7$ to $49$, with a systematic, generation-growing,
 always-undershooting pattern consistent with (but not yet derived
@@ -116,10 +122,11 @@ from) a missing confinement-related energy contribution. We close by
 asking whether the pole mass's well-known renormalon ambiguity
 corresponds to a geometric stability feature of the $\QH=3$
 condensate, and find that this question cannot yet be posed precisely:
-Paper~XV's own topology-preserving saddle-finder problem is reframed by
-Paper~XXIII~\cite{Paper23} --- the $\QH=3$ configuration is located as the
-pion-emission transition state, leaving only its physical-units formation
-energy open --- and its documented failure mode --- a three-lobed instability from
+Paper~XV's own topology-preserving saddle-finder problem remains open
+(Paper~XXIII~\cite{Paper23}'s earlier $s^*\approx 0.40$ mountain-pass
+claim on the retired product functional was formally retracted due to an
+exact singularity at spatial infinity at $s_c=1/4$) --- and its documented
+failure mode --- a three-lobed instability from
 self-interaction between the trefoil's three crossing regions, absent
 for the unconfined $\QH=2$ torus --- is a structural, non-speculative
 analogue of the renormalon obstruction, making that saddle-finder
@@ -150,6 +157,21 @@ resolution-convergent value $K_{\min}\approx2294$.
 Preliminary data from a higher-resolution $N=256$, $h=0.0375$ run
 (reported fully in Paper~XVIII) gives $K_{\min}\approx2268$, consistent
 with continued $O(h^2)$ convergence toward the continuum value.
+Finally, because $E_{\mathrm{geom}}=K\cdot J_4$ is retired in favour of
+the physical unweighted-$J_4$ additive density-feedback functional with
+the unique lowest $\twoI$-invariant $A_5$ vacuum potential
+$V_{\twoI}(\mathbf{n})=\varepsilon^*(1-I_6(\mathbf{n}))$,
+Section~\ref{P16:sec:gf_additive_2I} tests the $\QH=3$ unknot ring,
+$\QH=3$ trefoil, and $\QH=1$ trefoil-deformed lepton directly in that
+physical functional at $N=64$ and $N=128$: at $N=128$ ($h_0=0.125$,
+step~350), the $\QH=3$ unknot ring converges smoothly with zero lattice
+slip to a strongly bound plateau at $E=6764.5\approx2.30\,E(\QH=1)$
+($V=1.615\approx\vp$, $\sim23\%$ below $3E_1$, matching
+Vakulenko--Kapitansky $3^{3/4}=2.28$), whereas the $\QH=3$ trefoil
+remains intact through step~350 (showing that the $N=64$ step-150 pinch
+was a coarse-grid artifact) yet sits far higher at $E=12{,}219$
+($1.81\times$ above the $\QH=3$ unknot ring and $1.39\times$ above
+$3E_1$, still relaxing), leaving long-time trefoil metastability open.
 \end{abstract}
 
 \tableofcontents
@@ -201,8 +223,11 @@ Section~\ref{P16:sec:colour_exclusion} proves the complementary positive
 result that the colour $\mathbb{Z}_3$ has no action on the $\QH=2$
 sector (Theorem~\ref{P16:thm:colour_exclusion}); Section~\ref{P16:sec:level} the
 $\SU(3)_k$ level-variation hypothesis; Section~\ref{P16:sec:q8} the $Q_8$-coset
-hypothesis; Section~\ref{P16:sec:colourshift} the generation-dependence of
-Paper~V's colour level shift; Section~\ref{P16:sec:e8coxeter} the $E_8$
+hypothesis; Section~\ref{P16:sec:colourshift} audits Paper~V's retired
+$\delta n^{(C)}=\tfrac12$ colour-level shift ansatz (documenting both
+the mathematical invalidity of its bosonization derivation and a
+conditional no-go against smooth per-generation corrections);
+Section~\ref{P16:sec:e8coxeter} the retired $E_8$
 Coxeter-exponent assignment built on Paper~VI's incommensurability
 principle. Section~\ref{P16:sec:stringtension} examines a seventh,
 qualitatively different candidate motivated by colour confinement
@@ -210,7 +235,7 @@ itself --- the string-tension energy of the trefoil's Y-junction ---
 and, rather than falsifying it, identifies precisely what is required
 to make it computable. Section~\ref{P16:sec:rgrunning} returns to the
 scale ambiguity of Section~\ref{P16:sec:colourshift} with a proper
-multi-threshold RG running of the colour-shift predictions, isolating
+multi-threshold RG running of the retired colour-shift test ansatz, isolating
 a striking sub-percent match for the strange quark and a systematic
 residual pattern in the other five. Section~\ref{P16:sec:saddle_prerequisite}
 asks whether the pole mass's renormalon ambiguity corresponds to a
@@ -401,27 +426,29 @@ independent generation label.
 
 \begin{proposition}[Falsification of the bosonic-triple hypothesis]
 \label{P16:prop:bosonic_fail}
-Conjecture~\ref{P16:conj:bosonic} fails: the symmetry permuting
+Conjecture~\ref{P16:conj:bosonic} fails: the $\mathbb{Z}_3$ symmetry permuting
 $\{\Gamma_1,\Gamma_\omega,\Gamma_{\omega^2}\}$ is the \emph{same}
-single outer automorphism that permutes the colour triple, not an
-independent one.
+single character-tensoring / affine $\widehat{E}_6$ graph symmetry that
+permutes the colour triple, not an independent one.
 \end{proposition}
 
 \begin{proof}
-An outer automorphism of a finite group $G$ acts on the entire set of
-irreducible characters $\mathrm{Irr}(G)$ simultaneously, by
-precomposition. $\twoT$ has a unique order-$3$ outer automorphism (up
-to inverse), coming from the triality of the $\widehat{E}_6$ McKay
-diagram. This single automorphism necessarily permutes
-\emph{both} three-element orbits in $\mathrm{Irr}(\twoT)$ at once: it
-fixes $\Gamma_3$ (the unique self-paired irrep) and acts as a
-$3$-cycle on each of $\{\Gamma_1,\Gamma_\omega,\Gamma_{\omega^2}\}$
-and $\{\Gamma_2,\Gamma_{2\omega},\Gamma_{2\omega^2}\}$. A quark
-labelled by both a colour irrep $\Gamma_{2\omega^c}$ and a bosonic
-irrep $\Gamma_{\omega^{c'}}$ under the same automorphism has $c$ and
-$c'$ correlated, not independent: at most one free $\mathbb{Z}_3$
-label is available this way, and it is the colour label already in
-use.
+The $\mathbb{Z}_3$ colour symmetry of $\twoT$ acts on $\mathrm{Irr}(\twoT)$ by
+tensoring with the $1$-dimensional abelianisation characters
+$\operatorname{Hom}(\twoT,U(1)) = \widehat{\twoT/Q_8} \cong \mathbb{Z}_3$
+(realised on the McKay graph as the $\mathbb{Z}_3$ leg-permutation automorphism
+of the affine diagram $\widehat{E}_6$; note that for the finite group itself,
+$\operatorname{Out}(\twoT) \cong S_4/A_4 \cong \mathbb{Z}_2$ has order~$2$, not~$3$,
+and no group automorphism can move the trivial character $\Gamma_1$).
+Tensoring by $\Gamma_\omega$ necessarily permutes \emph{both} three-element
+orbits in $\mathrm{Irr}(\twoT)$ simultaneously: it fixes $\Gamma_3$
+($\Gamma_3\otimes\Gamma_\omega \cong \Gamma_3$) and acts as a $3$-cycle on each
+of $\{\Gamma_1,\Gamma_\omega,\Gamma_{\omega^2}\}$ and
+$\{\Gamma_2,\Gamma_{2\omega},\Gamma_{2\omega^2}\}$.  A quark labelled by both
+$\Gamma_{2\omega^c}$ and $\Gamma_{\omega^{c'}}$ under the same $\mathbb{Z}_3$
+action has $c$ and $c'$ correlated, not independent: at most one free
+$\mathbb{Z}_3$ label is available this way, and it is the colour label already
+in use.
 \qed
 \end{proof}
 
@@ -518,18 +545,14 @@ The $\mathbb{Z}_3$ structure on the cosets of $Q_8$ in $\twoT$ is
 independent of the colour automorphism of Section~\ref{P16:sec:colourauto}.
 \end{proposition}
 \begin{proof}
-Characters are conjugation-invariant: $\chi(g^{-1}xg)=\chi(x)$ for any
-representation. Inner automorphisms (conjugation by an element of
-$\twoT$) therefore act trivially on $\mathrm{Irr}(\twoT)$ as a set,
-while the $Q_8$-coset structure is generated by left multiplication by
-an order-$3$ element of $\twoT$ --- an inner operation by definition.
-The colour automorphism of Proposition~\ref{P16:prop:bosonic_fail} is
-outer. An inner and an outer automorphism generate independent
-structures except in the degenerate case where the outer automorphism
-happens to coincide with some inner one, which does not occur here
-since $\twoT/Z(\twoT)\cong A_4$ has trivial centre-quotient
-intersection with its own outer automorphism group of order $3$
-beyond the identity.
+Left multiplication by an order-$3$ element of $\twoT$ permutes the three
+cosets of $Q_8$ in $\twoT/Q_8\cong\mathbb{Z}_3$ (an action on the group itself),
+whereas the colour $\mathbb{Z}_3$ of Proposition~\ref{P16:prop:bosonic_fail}
+acts on the dual set $\mathrm{Irr}(\twoT)$ by tensoring with the Pontryagin
+dual characters $\operatorname{Hom}(\twoT/Q_8,U(1))\cong\mathbb{Z}_3$
+(equivalently the $\mathbb{Z}_3$ affine graph automorphism of $\widehat{E}_6$).
+These live on dual spaces (group cosets vs.\ irreducible representations) and
+generate independent $\mathbb{Z}_3$ labels.
 \qed
 \end{proof}
 
@@ -566,20 +589,50 @@ available in the framework.
 \end{proof}
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{Generation-Dependence of the Colour Level Shift}
+\section{Audit and Conditional No-Go for the Colour Level Shift}
 \label{P16:sec:colourshift}
 %══════════════════════════════════════════════════════════════════════════════
 
-Paper~V~\cite{Paper5} proves a universal colour level shift via
-Witten's non-abelian bosonization~\cite{Witten1984}: a quark in the
-fundamental of $\SU(3)$ is represented, in the bosonized picture, by a
-complex free fermion field $\psi(z)$ of conformal weight
-$h_\psi=\tfrac12$ universally (independent of $k$, $N$, or any other
-parameter, by the standard OPE $\psi(z)\psi^\dagger(0)\sim z^{-1}$).
+An earlier edition of Paper~V~\cite{Paper5} (its original Sections~7--8,
+subsequently retired and removed from Paper~V) proposed a universal
+colour level shift $\delta n^{(C)}=\tfrac12$ via an appeal to Witten's
+non-abelian bosonization~\cite{Witten1984}, identifying a fundamental
+quark with a free complex fermion $\psi(z)$ of conformal weight
+$h_\psi=\tfrac12$.  Before testing whether a generation-dependent
+correction could salvage that ansatz, we record why the derivation of
+$\delta n^{(C)}=\tfrac12$ itself is both retired and mathematically
+invalid:
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item \textbf{Retirement in Paper~V.}  Paper~V~\cite{Paper5} itself
+  retired and removed its $E_8$-tower quark-mass and CKM ans\"atze,
+  including $\delta n^{(C)}=\tfrac12$, as superseded by the
+  $\twoT\leftrightarrow(E_6)_1\supset\SU(3)_1^{\times 3}$ quark
+  framework of Papers~XV, XVI, and~XX.
+\item \textbf{Invalid bosonization step.}  The claimed identity
+  ``$\SU(N)_k\;\mathrm{WZW} = Nk$ free Majorana fermions'' is false:
+  for $\SU(3)_3$, the Sugawara central charge is
+  $c(\SU(3)_3)=k\dim(\SU(3))/(k+N)=3\cdot 8/6 = 4 \neq \tfrac{9}{2}$
+  ($9$ Majorana fermions).  The true Witten conformal embedding is
+  $Nk$ free complex Dirac fermions $= \mathrm{U}(1)\times\SU(N)_k\times\SU(k)_N$
+  (at $N=k=3$: $9$ Dirac fermions with $c = 1+4+4 = 9$), under which
+  the free-fermion weight decomposes as
+  $h_\psi = \tfrac12 = \tfrac{1}{18} + \tfrac{2}{9} + \tfrac{2}{9}$,
+  assigning the $\SU(3)_3$ colour fundamental conformal weight
+  $h_{(1,0)} = \tfrac{2}{9}$, not $\tfrac12$.
+\item \textbf{Unbridged $h_\psi\mapsto\delta n^{(C)}$ map and invalid
+  spectral-flow check.}  Equating $\delta n^{(C)}=h_\psi$ lacks any
+  derivation connecting a 2D conformal weight to a golden-tower level
+  shift: the lepton mass formula uses $e^{-2\pi Q T_g}$ with modular
+  phase $T_g = h - c/24$, not $\vp^{-2h}$.  Likewise, the original
+  alternative spectral-flow argument fails: simple-current spectral
+  flow in $\SU(3)_3$ sends the vacuum $(0,0)$ to the highest-weight
+  representation $(3,0)$, whose conformal weight is
+  $h_{(3,0)} = C_2(3,0)/(k+N) = 6/6 = 1$, not $\tfrac{3}{2}$.
+\end{enumerate}
 
 \begin{remark}[Architecture justified by Theorem~\ref{P16:thm:colour_exclusion}]
 \label{P16:rem:architecture_justified}
-The formula derived in this section takes the form
+The test ansatz examined in this section takes the form
 $m_q^{(g)} = m_\ell^{(g)} \cdot [\text{colour correction}]$, starting
 from the lepton mass $m_\ell^{(g)}$ and applying a multiplicative
 $\QH=3$-sector factor.  Theorem~\ref{P16:thm:colour_exclusion}
@@ -595,12 +648,14 @@ within it; Theorem~\ref{P16:thm:colour_exclusion} shows they were
 necessarily looking in the wrong place.
 \end{remark}
 
-This is identified with the tower level shift,
+Granting the retired ansatz conditionally as a phenomenological test
+input,
 \begin{equation}
-  \delta n^{(C)} \;=\; h_\psi \;=\; \frac12,
+  \delta n^{(C)} \;=\; \frac12
+  \qquad\text{(retired test ansatz)},
   \label{P16:eq:dn_shift}
 \end{equation}
-giving the quark mass formula, at the condensate scale $\LUV$,
+yields the condensate-scale test formula
 \begin{equation}
   m_q^{(g)} \;=\; \vEW\,e^{-2\pi QT_g}\cdot\vp^{-2\delta n^{(C)}}
   \;=\; m_\ell^{(g)}\cdot\vp^{-1}
@@ -611,16 +666,14 @@ giving the quark mass formula, at the condensate scale $\LUV$,
   \quad(\text{down-type}),
   \label{P16:eq:quark_mass_recap}
 \end{equation}
-where $m_\ell^{(g)}=\vEW e^{-2\pi QT_g}$ is the proved lepton mass
+where $m_\ell^{(g)}=\vEW e^{-2\pi QT_g}$ is the lepton mass
 formula of Paper~I, with $Q=10$ and $T_g$ as in
 equation~\eqref{P16:eq:lepton_Tg}. Equation~\eqref{P16:eq:quark_mass_recap} is
 generation-universal: the same multiplicative factor $\vp^{-1}$
-(up-type) or $\vp^{-3}$ (down-type) applies for $g=1,2,3$, and this
-universality is exactly what makes Theorem~7.4 of Paper~V's quark
-Koide relation $K_{\mathrm{up}}=K_{\mathrm{down}}=\tfrac23$ exact: the
-Koide ratio is invariant under any common rescaling of three masses
-(Paper~V, Lemma~8.1), so a generation-universal factor leaves
-it unchanged.
+(up-type) or $\vp^{-3}$ (down-type) applies for $g=1,2,3$ (which in
+Paper~V's retired Section~7 trivially preserved the Koide ratio
+$K_{\mathrm{up}}=K_{\mathrm{down}}=\tfrac23$ by common-rescaling
+invariance).
 
 \begin{conjecture}[Generation-dependent correction, as tested]
 \label{P16:conj:colourshift}
@@ -671,34 +724,41 @@ coincidental.
 \qed
 \end{proof}
 
-\begin{remark}[What this does and does not rule out]
+\begin{remark}[Status and scope of the conditional no-go]
 \label{P16:rem:colourshift_scope}
-Proposition~\ref{P16:prop:colourshift_fail} does not impugn the derivation
-of $\delta n^{(C)}=\tfrac12$ itself (equation~\eqref{P16:eq:dn_shift}),
-which rests on a clean, parameter-independent fact about free-fermion
-conformal weight. It rules out the narrower hypothesis that this
-universal shift is the \emph{only} correction needed: some further,
-generation-dependent piece of physics, not yet identified, must be
-layered on top of it, and that piece is evidently not a simple
-function of the generation index alone.
+As documented in items~(a)--(c) at the opening of this section, the
+original Paper~V derivation of $\delta n^{(C)}=\tfrac12$ is both
+retired and mathematically invalid ($c(\SU(3)_3)=4\neq\tfrac92$, colour
+weight $\tfrac29\neq\tfrac12$ under the true
+$\mathrm{U}(1)\times\SU(3)_3\times\SU(3)_3$ conformal embedding, no
+derived map from conformal weight to $\vp$-tower level, and
+simple-current spectral-flow weight $h_{(3,0)}=1\neq\tfrac32$).
+Proposition~\ref{P16:prop:colourshift_fail} therefore stands as an
+independent \emph{conditional no-go result}: even granting a
+generation-universal $\delta n^{(C)}=\tfrac12$ shift (or any constant
+offset) as a test ansatz, the required per-generation $n_g$ is
+non-smooth and non-monotonic for down-type quarks, so no simple
+per-generation correction layered on top of a universal shift can fit
+the measured quark spectrum.
 \end{remark}
 
-\begin{remark}[Scale ambiguity in Paper~V]
+\begin{remark}[Scale ambiguity in the retired Paper~V ansatz]
 \label{P16:rem:scale_ambiguity}
-A separate issue, distinct from Proposition~\ref{P16:prop:colourshift_fail},
-is worth recording. Equation~\eqref{P16:eq:quark_mass_recap} is explicitly
-scoped to the condensate scale $\LUV\approx6.8\times10^{17}$~GeV
-(Paper~V, proof of Theorem~7.4), whereas Paper~V's own CKM-angle
-formulas (Section~5 of that paper) use PDG/$\overline{\mathrm{MS}}$
-quark masses directly, with no running step specified between the two
-scales. One-loop running of equation~\eqref{P16:eq:quark_mass_recap}'s
-prediction from $\LUV$ to $2$~GeV, using Paper~V's own anomalous
-dimension $\gamma_0=8$, does not close the gap to measured values and
-in fact widens it, but one-loop perturbative running is not expected
-to be reliable in the infrared regime relevant to light-quark masses.
-Resolving this scale ambiguity is a prerequisite for any quantitative
-test of equation~\eqref{P16:eq:quark_mass_recap}, independent of
-Proposition~\ref{P16:prop:colourshift_fail}.
+A separate issue, distinct from both the invalid derivation and
+Proposition~\ref{P16:prop:colourshift_fail}, is worth recording for
+the historical record. Equation~\eqref{P16:eq:quark_mass_recap} was
+explicitly scoped to the condensate scale $\LUV\approx6.8\times10^{17}$~GeV
+in Paper~V's retired quark section, whereas the retired CKM-angle
+formulas in the same earlier edition of Paper~V used
+PDG/$\overline{\mathrm{MS}}$ quark masses directly, with no running
+step specified between the two scales. One-loop running of
+equation~\eqref{P16:eq:quark_mass_recap} from $\LUV$ to $2$~GeV, using
+the anomalous dimension $\gamma_0=8$, does not close the gap to
+measured values (Section~\ref{P16:sec:rgrunning}), and one-loop
+perturbative running is not expected to be reliable in the infrared
+regime relevant to light-quark masses. Resolving this scale ambiguity
+is a prerequisite for any quantitative test of a condensate-scale
+ansatz, independent of Proposition~\ref{P16:prop:colourshift_fail}.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -707,7 +767,8 @@ Proposition~\ref{P16:prop:colourshift_fail}.
 %══════════════════════════════════════════════════════════════════════════════
 
 A different and more developed mechanism than
-equation~\eqref{P16:eq:quark_mass_recap} appears elsewhere in Paper~V,
+equation~\eqref{P16:eq:quark_mass_recap} appeared in the same earlier
+(now retired and removed) quark-mass section of Paper~V,
 motivated by the incommensurability result of Paper~VI~\cite{Paper6}
 (Proposition~5.5 and Remark~5.6 therein): individual lepton tower
 levels are irrational, by the transcendence of $\pi/\ln\vp$
@@ -881,13 +942,15 @@ argument, and are not independently derived.
 The value $m=13$ is fixed by requiring the combined icosahedral
 $\times\,\SU(3)_3$ T-matrix phase to satisfy $T_{\mathrm{total}}(s)=
 \tfrac18=T_\mu$ (Paper~V, Proposition~7.4), a numerical coincidence
-between two independently computable quantities that Theorem~7.9 of
-Paper~V (Theorem~7.9, the McKay--$E_8$ Coxeter spectrum theorem) explains via the
-standard Verlinde formula for ADE-extended chiral algebras
-(Cappelli--Itzykson--Zuber~\cite{CIZ1987}): $h_m=m/(k\,h(E_8))$ is
-forced to equal $13/90$ by the coincidence itself, and $m=13$ is then
-recognised as the fourth Coxeter exponent of $E_8$. This is a genuine,
-non-trivial check, independent of any a priori knowledge of which
+between two independently computable quantities that Paper~V (Proposition~7.9)
+encodes via the framework's $k=3$ Coxeter phase ansatz
+$h_m^{\mathrm{Cox}}=m/(k\,h(E_8))=m/90$ and
+$T^{(m)}_{\mathrm{Cox}}=(4m-7)/360$ (distinct from the standard
+Cappelli--Itzykson--Zuber~\cite{CIZ1987} $E_8$ modular invariant, which occurs
+at $k+2=h(E_8)=30$, i.e.\ $k=28$, with weights $(m^2-1)/120$):
+$h_m^{\mathrm{Cox}}$ is forced to equal $13/90$ by the coincidence itself, and
+$m=13$ is then recognised as the fourth Coxeter exponent of $E_8$. This is a
+genuine, non-trivial check, independent of any a priori knowledge of which
 quark is ``heavier'' than which.
 
 The remaining five assignments follow from Proposition~\ref{P16:prop:e8_unique}:
@@ -956,80 +1019,55 @@ rest, leaving only the isospin split as the fitted residual.
 %══════════════════════════════════════════════════════════════════════════════
 
 Proposition~\ref{P16:prop:bosonic_fail} establishes that the colour
-$\mathbb{Z}_3$ outer automorphism $\sigma$ of $\twoT$ is not an
-independent structure on top of the bosonic triple: it is the
-\emph{unique} order-$3$ outer automorphism of $\twoT$, acting on all
-three-element orbits simultaneously. A natural complementary question
-is whether $\sigma$ can act \emph{at all} on the $\QH=2$ sector, which
-is organised not under $\twoT$ but under the full icosahedral group
-$\twoI$ via the McKay correspondence $\twoI\leftrightarrow\widehat{E}_8$
-(Paper~III). The following theorem answers this in the negative, giving
-the first precise group-theoretic statement that colour charge is a
-$\QH=3$-specific phenomenon rather than a feature of the framework at
-large.
+$\mathbb{Z}_3$ symmetry of $\twoT$---realised by tensoring with the
+$1$-dimensional characters $\operatorname{Hom}(\twoT,U(1))\cong\mathbb{Z}_3$
+and equivalently as the $\mathbb{Z}_3$ affine diagram automorphism of
+$\widehat{E}_6$ (noting $\operatorname{Out}(\twoT)\cong\mathbb{Z}_2$, not
+$\mathbb{Z}_3$)---acts on both three-element orbits of $\mathrm{Irr}(\twoT)$
+simultaneously.  A natural complementary question is whether this $\mathbb{Z}_3$
+colour symmetry can act \emph{at all} on the elementary charged-lepton torus
+($Q_{\mathrm{DFH}}=2$, true FN Hopf charge $\QH=1$; denoted ``$\QH=2$'' in
+relative-sector shorthand below), which is organised under $\twoI$ via
+$\twoI\leftrightarrow\widehat{E}_8$ (Paper~III).  The following theorem
+(consolidated in Paper~XV~\cite{Paper15}, Theorem~9.3) answers this in the
+negative.
 
-\begin{theorem}[Colour exclusion in the $\QH=2$ sector]
+\begin{theorem}[Colour exclusion at the $\twoI$ level]
 \label{P16:thm:colour_exclusion}
-The colour $\mathbb{Z}_3$ automorphism $\sigma$ does not extend to any
-automorphism of $\twoI$. Consequently, the colour charge is not a
-well-defined quantum number for any field configuration in the
-$\QH=2$ sector of the density-feedback Hopfion, and every $\QH=2$
-configuration is a colour singlet.
+The $\mathbb{Z}_3$ colour symmetry of $\twoT$ does not extend to $\twoI$:
+\begin{enumerate}[noitemsep,label=(\roman*)]
+  \item $\operatorname{Hom}(\twoI,U(1))=\{1\}$ is trivial (since $\twoI\cong\mathrm{SL}(2,5)$
+    is perfect), whereas $\operatorname{Hom}(\twoT,U(1))=\widehat{\twoT/Q_8}\cong\mathbb{Z}_3$;
+    no non-trivial $1$-dimensional colour character extends from $\twoT$ to $\twoI$.
+  \item $\operatorname{Aut}(\widehat{E}_8)=\{1\}$ is trivial, whereas
+    $\operatorname{Aut}(\widehat{E}_6)\cong S_3\supset\mathbb{Z}_3$.
+  \item Every irreducible representation $\rho\in\mathrm{Irr}(\twoI)$ restricts
+    to $\twoT$ with equal multiplicities on conjugate colour pairs
+    ($m(\Gamma_\omega)=m(\Gamma_{\omega^2})$ and
+    $m(\Gamma_{2\omega})=m(\Gamma_{2\omega^2})$).
+\end{enumerate}
+Consequently, every $\twoI$-organised charged-lepton configuration is a colour singlet.
 \end{theorem}
 
 \begin{proof}
-The proof uses three independently verifiable facts.
-
-\textbf{Fact~1: $\sigma$ is a strictly outer automorphism of $\twoT$}
-(Proposition~\ref{P16:prop:bosonic_fail} and the proof thereof). That is,
-$\sigma\notin\mathrm{Inn}(\twoT)$: no element of $\twoT$ itself
-induces the cyclic permutation
-$\Gamma_2\to\Gamma_{2\omega}\to\Gamma_{2\omega^2}\to\Gamma_2$ by
-conjugation, since the three colour irreps have distinct characters on
-every non-central conjugacy class of $\twoT$.
-
-\textbf{Fact~2: $\mathrm{Out}(\twoI)\cong\mathbb{Z}_2$.}
-The binary icosahedral group satisfies $\twoI\cong\mathrm{SL}(2,5)$,
-the double cover of $A_5\cong\mathrm{PSL}(2,5)$. Every automorphism
-of $\twoI$ preserves the centre $\{\pm1\}$ and therefore projects to
-an automorphism of $A_5$; the kernel of this projection is trivial,
-giving $\mathrm{Out}(\twoI)\cong\mathrm{Out}(A_5)$. Since $A_5$ is
-the unique non-abelian simple group of order $60$, its outer
-automorphism group is $\mathbb{Z}_2$ (the $\mathbb{Z}_2$ is realised
-by conjugation by any odd permutation in $S_5$), so
-$\mathrm{Out}(\twoI)\cong\mathbb{Z}_2$.
-
-\textbf{Fact~3: $N_{\twoI}(\twoT)=\twoT$} (Proposition~\ref{P16:prop:five_copies},
-part verified by direct quaternion computation in Paper~XV §9.2).
-
-Now suppose for contradiction that $\sigma$ extends to an automorphism
-$\tau\in\mathrm{Aut}(\twoI)$ with $\tau|_{\twoT}=\sigma$. By
-Fact~2, every element of $\mathrm{Out}(\twoI)$ has order at most~$2$.
-If $\tau$ is outer, it projects to an element of
-$\mathrm{Out}(\twoI)\cong\mathbb{Z}_2$, hence has order dividing~$2$
-in the quotient. But $\sigma$ has order~$3$, so $\tau^2|_\twoT =
-\sigma^2\neq\mathrm{id}$, contradicting $\tau^2$ being inner on
-$\twoI$ and therefore necessarily the identity on~$\twoT$ (since any
-inner automorphism of $\twoI$ restricts to the identity on $\twoT$ if
-it fixes $\twoT$ setwise, as inner autos by elements outside $\twoT$
-cannot stabilise $\twoT$ by Fact~3). If instead $\tau$ is inner, then
-$\tau=\mathrm{conj}_g$ for some $g\in\twoI$. For
-$\mathrm{conj}_g|_\twoT=\sigma$ we need $g\in N_{\twoI}(\twoT)=\twoT$
-(Fact~3), so $\mathrm{conj}_g|_\twoT\in\mathrm{Inn}(\twoT)$,
-contradicting Fact~1 ($\sigma\notin\mathrm{Inn}(\twoT)$). Both cases
-yield contradictions. \qed
-
-\textbf{Consequence.} Since $\sigma$ has no realisation as an
-automorphism of $\twoI$, it acts trivially on every $\twoI$-irreducible
-representation: for any $\twoI$-module $\rho$, the twist $\sigma^*\rho$
-is isomorphic to $\rho$ (there is no non-trivial twist to apply). This
-means the three colour labels $\{{\Gamma_2},\Gamma_{2\omega},
-\Gamma_{2\omega^2}\}$ are indistinguishable from the $\twoI$-sector's
-perspective: no $\twoI$-organised field configuration can prefer one
-colour over another. Applied to the $\QH=2$ Hopfion, whose WZW sector
-is organised under $\twoI$ via $\twoI\leftrightarrow\widehat{E}_8$
-(Paper~III), this means every $\QH=2$ configuration carries zero net
-colour: it is a colour singlet.
+(i)~Because $A_5=\mathrm{PSL}(2,5)$ is non-abelian simple and $\twoI\cong\mathrm{SL}(2,5)$
+is its universal central extension, $[\twoI,\twoI]=\twoI$, so
+$\twoI^{\mathrm{ab}}=\{1\}$ and $\operatorname{Hom}(\twoI,U(1))=\{1\}$.
+By contrast, $[\twoT,\twoT]=Q_8$ has index $24/8=3$, giving
+$\operatorname{Hom}(\twoT,U(1))\cong\mathbb{Z}_3$.  Note that an earlier draft
+mistakenly called the colour $\mathbb{Z}_3$ an ``outer automorphism of $\twoT$'';
+in fact $\operatorname{Out}(\twoT)\cong S_4/A_4\cong\mathbb{Z}_2$ has order~$2$,
+and the true obstruction is abelianisation / affine diagram symmetry.
+(ii)~The affine diagram $\widehat{E}_8$ has unequal arm lengths $(2,3,5)$ from
+its trivalent node, so $\operatorname{Aut}(\widehat{E}_8)=\{1\}$, while
+$\widehat{E}_6$ has three equal arms of length~$3$, giving
+$\operatorname{Aut}(\widehat{E}_6)\cong S_3\supset\mathbb{Z}_3$.
+(iii)~Every element $g\in\twoT$ of order~$3$ or~$6$ is conjugate to $g^{-1}$
+in $\twoI\cong\mathrm{SL}(2,5)$, so every $\twoI$ character is real-valued on
+$\twoT$ and takes equal values on the $\omega$ and $\omega^2$ classes, forcing
+$m(\Gamma_\omega)=m(\Gamma_{\omega^2})$ and
+$m(\Gamma_{2\omega})=m(\Gamma_{2\omega^2})$ for every $\rho\in\mathrm{Irr}(\twoI)$.
+\qed
 \end{proof}
 
 \begin{remark}[Dynkin-diagram formulation]
@@ -1116,6 +1154,23 @@ a falsified hypothesis but a precisely scoped open problem: we
 identify what is required for the candidate to become computable, and
 locate exactly where the current framework stops short of supplying
 it.
+
+\begin{remark}[Convention and flexible-$C^*$ benchmark status]
+\label{P16:rem:sec9_status}
+Two updates from the series-wide revision apply throughout Sections~9--13:
+\emph{(i)}~the legacy shorthand ``$\QH=2$'' for the elementary charged-lepton
+torus refers to its two-tube label $Q_{\mathrm{DFH}}=2$ (true Faddeev--Niemi
+Hopf charge $\QH=1$; Papers~I, XIV, and~XV); and
+\emph{(ii)}~the earlier Paper~XII~\cite{Paper12} product-energy normalisation
+and weighted-$\Jfour$ thin-tube cubic roots ($C_2^*=3.4318$, $C_3^*=2.5062$)
+have been formally retired (Paper~XIV, Remark~2.3 and Proposition~4.6;
+Paper~XV, Section~10), with $C^*$ recognised as a \emph{flexible} tube-width
+benchmark parameter.  All numerical measurements reported below at
+$C^* = 2.5062$ (and $r_0 = 0.874$) therefore stand as reproducible numerical
+benchmarks at that profile choice (archived in the companion code
+supplement~\cite{Zenodo_P16}), while the smooth per-strand construction and
+trefoil midpoint geometry are consolidated in Paper~XV (Propositions~6.5--6.6).
+\end{remark}
 
 \subsection{Motivation: confinement as the qualitative difference}
 \label{P16:sec:confinement_motivation}
@@ -1286,8 +1341,8 @@ minimisation of $E_{\mathrm{geom}}=\Kfb\times J_4$ in the ball
 $|\mathbf{x}|<r_{\mathrm{out}}=2$ centred on the Fermat--Steiner origin,
 with Dirichlet boundary conditions from Construction~\ref{P16:constr:perstrand} at
 $|\mathbf{x}|=r_{\mathrm{bc}}=1.6$, and with the measurement region
-$|\mathbf{x}|<r_{\mathrm{junc}}=0.8$.  At the physical saddle value
-$C^*=2.5062$ (Proposition~10.6 of Paper~XV~\cite{Paper15} of Paper~XV), the
+$|\mathbf{x}|<r_{\mathrm{junc}}=0.8$.  At the parametric thin-tube benchmark
+$C^*=2.5062$ (historical weighted-$\Jfour$ reference, Paper~XV~\cite{Paper15}), the
 converged result is
 \begin{equation}
   \frac{E_\cup}{E_{\mathrm{baryon}}}
@@ -1376,7 +1431,9 @@ evaluated on the cylindrical ansatz
   f(r) = 2\arctan\!\bigl((r\,C_3^*)^{-1}\bigr),
   \label{P16:eq:straight_tube_ansatz}
 \end{equation}
-with $C_3^*=2.5062$ (the physical saddle value, Paper~XIV).
+with parametric thin-tube benchmark $C_3^*=2.5062$ (historical
+weighted-$\Jfour$ value; in the physical unweighted-$\Jfour$ functional,
+$C^*$ is flexible, Paper~XIV).
 Explicitly:
 \begin{align}
   J_{2\mathrm{iso}}^{(2D)} &= \left(\frac{\mathrm{d}f}{\mathrm{d}r}\right)^2
@@ -1537,9 +1594,13 @@ from the \emph{per-strand} decomposition that is the central
 construction of this paper (Construction~\ref{P16:constr:perstrand}).
 Each of the three trefoil strands carries its own $S^3$ lift
 $\Phi=\chi+t$, which individually realises $\QH=1$ topology
-(Paper~XVII, Proposition~\ref{prop:qh1_unknot}; the per-strand lift
+(Paper~XVII, Proposition~2.1; the per-strand lift
 is verified by the Whitehead computation of
-Section~\ref{P16:sec:perstrand_winding}).  The full baryon carries
+Section~\ref{P16:sec:perstrand_winding}).  \emph{Status note:} the Paper~XII
+normalisation prefactor $\vp^{2N}$ and Paper~XVII's former spoke difference
+$\Delta Q=2-1=1$ (which conflated $Q_{\mathrm{DFH}}=2$ with true FN $\QH=1$)
+were subsequently retracted in Papers~XV and~XVII; the topological decomposition
+of the $\QH=3$ trefoil into three $\QH=1$ per-strand lifts remains exact.  The full baryon carries
 $\QH=3$.  The Chern--Simons spoke for the baryon is therefore
 \begin{equation}
   \Delta Q^{(q)}
@@ -1766,8 +1827,9 @@ read as a first proper pass, not a precision calculation.
 
 \subsection{Method}
 
-The colour-shift formula (equation~\eqref{P16:eq:quark_mass_recap}) gives
-each quark's mass at $\LUV\approx6.8\times10^{17}$~GeV. We run
+Granting the retired colour-shift test ansatz
+(equation~\eqref{P16:eq:quark_mass_recap}) as a UV boundary condition
+gives each quark's test mass at $\LUV\approx6.8\times10^{17}$~GeV. We run
 $\alpha_s$ down from $\LUV$ through the top, bottom, and charm
 thresholds using the one-loop relation
 $\alpha_s(\mu)=\alpha_s(\mu_0)/\bigl[1+\tfrac{\alpha_s(\mu_0)}{2\pi}
@@ -1796,15 +1858,15 @@ $b$ & $522.2$   & $1930$     & $4180$      & $0.462$ \\
 $t$ & $1367$    & $3554$     & $172570$    & $0.0206$ \\
 \bottomrule
 \end{tabular}
-\caption{Colour-shift predictions run from $\LUV$ to the PDG
+\caption{Retired colour-shift test ansatz run from $\LUV$ to the PDG
   comparison scale, one loop, with flavour-threshold matching.}
 \label{P16:tab:rg_running}
 \end{table}
 
-\begin{proposition}[The strange-quark prediction matches PDG at the
+\begin{proposition}[The strange-quark test value matches PDG at the
   sub-percent level]
 \label{P16:prop:strange_match}
-Running the down-type colour-shift prediction $m_s(\LUV)=22.56$~MeV
+Running the down-type colour-shift test value $m_s(\LUV)=22.56$~MeV
 to $\mu=2$~GeV gives $m_s(2\,\mathrm{GeV})=93.32$~MeV, a $0.09\%$
 deviation from the PDG value $93.40$~MeV.
 \end{proposition}
@@ -3334,6 +3396,183 @@ cascade picture in Paper~XVIII~\cite{Paper18},
 Remark~7.5.%\ref{P18:rem:cascade_ordering}
 \end{remark}
 
+\subsection{Relaxation in the physical unweighted-$J_4$ additive + $\twoI$ vacuum functional}
+\label{P16:sec:gf_additive_2I}
+
+All gradient-flow runs in Sections~\ref{P16:sec:gf_phase1}--\ref{P16:sec:gf_floor}
+minimised the historical scale-invariant product diagnostic
+$E_{\mathrm{geom}}=K\cdot J_4$.  Because the series adopts the strictly
+additive, unweighted-$J_4$ density-feedback energy functional with the
+unique lowest $\twoI$-invariant $A_5$ vacuum potential (Papers~I
+and~XIV; \texttt{notes/two\_tube\_swap\_solver.md} note~(tt)),
+\begin{equation}
+  E[\mathbf{n}] \;=\; J_{2a} + \mu^*\,J_{2\mathrm{iso}}^{\mathrm{fb}}(\beta^*)
+  + \vp^6\,J_4 + \varepsilon^*\!\int\bigl(1 - I_6(\mathbf{n})\bigr)\,d^3x,
+  \label{P16:eq:additive_2I_func}
+\end{equation}
+with $\mu^*=3-\vp$, $\beta^*=0.6855$, $\varepsilon^*=1.42\times10^{-4}$,
+and $I_6(\mathbf{n})=P_6(n_3)+\tfrac{21}{8}n_3\operatorname{Re}((n_1+in_2)^5)
+\in[-\tfrac59,+1]$, it is essential to test whether the trefoil becomes
+a static minimum once the Derrick scale balance is restored by the
+additive functional~\eqref{P16:eq:additive_2I_func}.
+
+Using the 8-corner unweighted-$J_4$ stretched-grid relaxer of
+Paper~XIII (\texttt{papers/src\_paper13/two\_tube\_link3d.py},
+$p_4=0$) extended with the exact analytic gradient of
+$V_{\twoI}(\mathbf{n})$ (verified against central finite differences to
+relative error $2.39\times10^{-10}$ in
+\texttt{papers/src\_paper16/qh3\_additive\_2I\_test.py}), we relaxed
+three rational-map initial conditions at $N=64$, $h_0=0.25$,
+$\mathrm{scale}=5.5$ with a uniform per-step rotation cap of
+$0.05\,\mathrm{rad}$, tracking both the exact Gauss linking Hopf charge
+$\QH=\mathrm{Lk}(\mathbf{n}^{-1}(-\mathbf{e}_3),\mathbf{n}^{-1}(\mathbf{e}_1))$
+and the exact Alexander knot determinant $|\Delta_K(-1)|$ of the
+extracted core curve $\mathbf{n}^{-1}(-\mathbf{e}_3)$ ($1=$~unknot,
+$3=$~trefoil $3_1$):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccccc}
+\toprule
+Initial field (grid) & Exact $\QH$ & Knot $|\Delta_K(-1)|$ & $E$ & $D$ & Outcome \\
+\midrule
+$\QH=1$ lepton (ref., $N=256$) & $-1.000$ & $1$ (unknot) & $2940$ & $0.00$ & Stable 3D min ($m=0\text{--}5$) \\
+$\QH=3$ ring ($N=64$, step~350) & $-3.000$ & $1$ (unknot) & $6599$ & $+0.09$ & Bound plateau; slips at step~400 \\
+$\QH=3$ trefoil ($N=64$, step~100) & $-3.000$ & $3$ (trefoil) & $12277^*$ & $+0.78$ & Coarse-grid pinch by step~150 \\
+$\QH=1$ trefoil ($N=64$, step~100) & $-1.000$ & $3$ (trefoil) & $17590^*$ & $+0.30$ & Coarse-grid pinch by step~150 \\
+$\QH=3$ ring ($N=128$, step~350) & $-3.000$ & $1$ (unknot) & $6765$ & $+0.12$ & Smooth bound plateau ($V=1.615$) \\
+$\QH=3$ trefoil ($N=128$, step~350) & $-3.000$ & $3$ (trefoil) & $12219$ & $+0.06$ & Intact through step~350; still relaxing \\
+\bottomrule
+\end{tabular}
+\end{center}
+($^*$At $N=64$, untapered $E-E_{\mathrm{pot}}$ is shown prior to pinching.
+At $N=128$, $h_0=0.125$, $\mathrm{scale}=5.5$, $\max\Delta\theta=0.03\,\mathrm{rad}$,
+the $\QH=3$ ring has $E=6764.5$, $E_{\mathrm{pot}}=5.10$, $V=1.6148$,
+$r_{xy}=7.16$, $\mathrm{jump}_{\max}=0.304$, zero rejections; the $\QH=3$
+trefoil uses a flat-core super-Gaussian far-field taper $e^{-(r/35)^4}$ to
+remove the unrelaxed $1/r$ dipole tail in $V_{\twoI}$ without altering the
+core, giving $E=12{,}218.6$, $E_{\mathrm{pot}}=26.66$, $V=1.6060$,
+$L_{\mathrm{core}}=199.8$, $r_{xy}=7.50$, $\mathrm{jump}_{\max}=0.414$,
+exact $\QH=-3.000$, $|\Delta_K(-1)|=3$, and zero pole links through
+step~350.)
+
+\begin{proposition}[$\QH=3$ ring vs.\ trefoil energy hierarchy in the additive $\twoI$ functional]
+\label{P16:prop:additive_2I_trefoil}
+In the physical unweighted-$J_4$ additive + $\twoI$ vacuum
+functional~\eqref{P16:eq:additive_2I_func} at $N=64$ and $N=128$:
+\begin{enumerate}[noitemsep,label=(\roman*)]
+\item At $N=128$ ($h_0=0.125$, zero rejected steps, $\mathrm{jump}_{\max}=0.304$),
+  the $\QH=3$ unknot ring relaxes smoothly (exact $\QH=-3.000$,
+  $|\Delta_K(-1)|=1$) to a well-resolved, strongly bound plateau at
+  $E=6764.5\approx2.301\,E(\QH=1)$ ($V=1.6148\approx\vp$) --- roughly
+  $23\%$ below three separated $\QH=1$ leptons ($3E_1\approx8819$) and
+  matching Vakulenko--Kapitansky $3^{3/4}=2.280$ scaling.
+\item At $N=128$, the $\QH=3$ trefoil does \emph{not} pinch at step~150
+  (establishing that the $N=64$ step-150 pinch was a coarse-grid /
+  step-size artifact), remaining topologically intact ($\QH=-3.000$,
+  $|\Delta_K(-1)|=3$) through step~350.  Nevertheless, its energy
+  $E=12{,}219$ remains $1.81\times$ above the $\QH=3$ unknot ring and
+  $1.39\times$ above the $3E_1=8819$ dissociation threshold (and the
+  $\QH=1$ trefoil-deformed lepton sits $6.0\times$ above $E_1$ due to
+  the $-5$ cancelling twists relative to Seifert framing $pq=6$).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Grid-convergence verdict and open trefoil metastability]
+\label{P16:rem:additive_2I_caveat}
+Doubling resolution from $N=64$ ($h(r=7)=0.81$) to $N=128$
+($h(r=7)=0.38$, $\max\Delta\theta=0.03$) eliminates both the step-400
+lattice slip of the $\QH=3$ ring ($\mathrm{jump}_{\max}=0.304$) and the
+step-150 coarse-grid pinch of the $\QH=3$ trefoil ($\mathrm{jump}_{\max}=0.414$).
+The energy hierarchy is grid-stable: $E_{\QH=3\text{ trefoil}}/E_{\QH=3\text{ ring}}
+\approx 1.81$ at $N=128$ (vs.\ $1.86$ at $N=64$), confirming that just as
+in standard Battye--Sutcliffe Faddeev--Niemi theory, the axial unknot ring
+--- not the trefoil --- is the lower-energy $\QH=3$ configuration of the
+additive + $\twoI$ functional.  Because the $N=128$ trefoil is still
+relaxing at step~350 ($\Delta E=-139$ over steps~300--350, $D=+0.065$,
+core length $L_{\mathrm{core}}=199.8$ not yet shrunk), continuation through
+step~800 with exact 1D Derrick spatial rescaling ($s=0.90$, $D=+0.013$,
+$\mathrm{jump}_{\max}=0.415$, intact $|\Delta_K(-1)|=3$, $\QH=-3.000$)
+brings it to $E=11{,}305 = 1.673\,E_{\mathrm{ring}} = 1.282\,(3E_1)$,
+still gently relaxing; determining whether a high-lying metastable excited
+minimum exists or the trefoil eventually unknots remains open.
+\end{remark}
+
+\begin{proposition}[Dynamical $\mathbb{C}^2$ radial-modulus rescue of the $\QH=3$ ring and QGP ambient-density / lobe-binding 3D benchmarks]
+\label{P16:prop:c2_mh_qh3_qgp}
+Replacing the static algebraic feedback kernel $\mu^* g^2/(1+\beta^* g^2)$
+with the dynamical $\mathbb{C}^2$ radial-modulus completion of
+Paper~I~\cite{Paper1} (eliminating the $\beta g^2 > 1/3$ gradient-sheet
+instability) and testing both ambient thermal condensate density $\rho_{\mathrm{env}}$
+and dense multi-trefoil packing in 3D yields:
+\begin{enumerate}[noitemsep,label=(\roman*)]
+\item \emph{Smooth bound $\QH=3$ ring at $N=64$, excited isolated trefoil (\texttt{qh3\_c2\_radial\_3d\_test.py}, $\beta=0.720$, $500$~steps):}
+  Under the dynamical Mexican-hat completion, the $\QH=3$ unknot ring no
+  longer fractures at step~400, converging smoothly to a strictly bound 3D
+  $N=64$ soliton (residual virial $D=+0.031$; continuum $N=128$ convergence
+  check pending) with $E=6533.9 = 2.232\,E_1$ ($25.6\%$ below $3E_1$, close
+  to the $3^{3/4}=2.280$ Vakulenko--Kapitansky scaling exponent, noting that
+  $E \ge c_{\mathrm{VK}}\QH^{3/4}$ is a lower bound rather than an equality),
+  $V=1.506$, $u_{\min}=0.494>0$, $\mathrm{jump}_{\max}=0.807$, and exact
+  $\QH=-3.000$, $|\Delta_K(-1)|=1$.  In isolation, however, the $\QH=3$
+  trefoil still sits strictly above both the unknot ring and $3E_1$,
+  establishing that the energetic hierarchy of
+  Proposition~\ref{P16:prop:additive_2I_trefoil} is not an artifact of
+  static $P(X)$'s $\beta g^2 > 1/3$ instability.
+\item \emph{Ambient QGP density feedback (\texttt{qh3\_qgp\_intact\_verdict.py}, \texttt{SGrid(80,0.18)}, 15/15 intact $|\Delta_K(-1)|=3$, $\QH=-3.000$):}
+  In the exact Legendre-dual subtracted ambient-density functional
+  ($u_\infty = 1/(1+\beta\rho_{\mathrm{env}})$), raising $\beta\rho_{\mathrm{env}}$
+  from $0$ to $15$ (the QCD-epoch window of Paper~XVIII~\cite{Paper18}) cuts
+  the trefoil's creation energy by $-46.3\%$ ($12{,}510\to 6{,}720$;
+  $6{,}686$ at full melting $u_\infty=0$) and swells its equilibrium radius
+  by $+82\%$ ($r_{\mathrm{eq}}: 7.13\to 12.95+$, $\sim 6\times$ volume),
+  while isolated energy ratios shift only modestly
+  ($E_{\mathrm{tref}}/E_{\mathrm{ring}}: 1.810\to 1.748$;
+  $E_{\mathrm{tref}}/(3E_1): 1.308\to 1.371$).
+\item \emph{Attractive multi-trefoil lobe-to-lobe binding (uniform $N=64$ periodic vs.\ $R_z(\pi)$ $xy$-twisted lattice):}
+  Under the exact symmetry $\mathbf{n}(\mathbf{x}+L\mathbf{e}_{x,y}) = (-n_1,-n_2,+n_3)(\mathbf{x})$,
+  opposite-phase neighboring lobes attract by $-4.6\%$ at $L=26.0$
+  (skirt overlap, $\Delta E=-540$) and $-5.3\%$ at $L=23.5$ (direct lobe
+  contact, $\Delta E=-684$).  Combined with $\beta\rho_{\mathrm{env}}=5.0$ at
+  equal Hopf-charge density $n_H = 3/L^3$, this narrows
+  $E_{\mathrm{tref}}/E_{\mathrm{ring}}$ by $-24\%$ ($1.810\to 1.383$), while
+  $E_{\mathrm{tref}}/(3E_1)\approx 1.31\text{--}1.32$ remains above unity.
+  Qualitatively, sitting above $3E_1$ does not disqualify a baryon
+  candidate (physical baryons also lie energetically above three leptons
+  and are stabilised by baryon-number / topological-chiral selection rules,
+  whereas the quantitative $m_p/(3m_e)\approx 612$ hierarchy comes from the
+  $\vp$-tower scale assignment of Paper~XVII~\cite{Paper17}, not from the
+  static single-$S^2$ soliton energy ratio $1.3$); stabilising a vacuum
+  trefoil barrier requires internal dynamical, fermionic, or
+  $\mathbb{CP}^2$ colour-flux terms beyond the static single-$S^2$ model.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Dual-condensate $E_8$ bijection and 3D bosonic $H_{\mathrm{rel}}$ trefoil negative]
+\label{P16:rem:dual_condensate_trefoil_negative}
+In the $E_8$ two-600-cell dual-condensate UV completion of
+Paper~III~\cite{Paper3}, the $5$ conjugate copies of $2T\subset 2I_A$ of
+Proposition~\ref{P16:prop:five_copies} stand in exact $1$-to-$1$ bijection with
+the $5$ conjugate twin $600$-cells $g\,2I_B\,g^{-1}$ via
+$2I_A\cap(g\,2I_B\,g^{-1})=g\,2T\,g^{-1}$, and simultaneously stabilise the $5$
+global minima (regular $4$-simplex, geodesic midpoint barrier
+$\Delta I_3 = 1 - \sqrt{6}/9$) of the unique cubic $2I$-twisted locking
+potential $I_3(H_{\mathrm{rel}})$.
+Direct 3D gradient-flow tests on \texttt{SGrid(64,0.22)} ($500$~steps, $4/4$
+intact with $|\Delta_K(-1)|=3$, $\QH=-3.000$) adding a dynamical chiral field
+$H_{\mathrm{rel}}\in\mathrm{SU}(2)$ with shared density feedback
+$u_A^2|\nabla H_{\mathrm{rel}}|^2$, Skyrme $B=1$ core, and cubic locking
+$I_3(H_{\mathrm{rel}})$ yield a decisive negative for vacuum bosonic
+stabilisation: because $u_A^2|\nabla H_{\mathrm{rel}}|^2$ is isotropic, it
+binds more strongly to the compact $\QH=3$ unknot ring ($E=7160.2$,
+$E_H=486.5$) than to the $\QH=3$ trefoil ($E=12356.5$, $E_H=600.9$, ratio
+$1.726$, leaving $E_A$ within $0.04\%$ of control).
+This reinforces Proposition~\ref{P16:prop:c2_mh_qh3_qgp}'s conclusion that
+vacuum trefoil stabilisation requires crossing-sensitive physics (valence
+colour-fermion Pauli exclusion or $\mathbb{CP}^2$ junctions) rather than purely
+bosonic scalar-feedback terms.
+\end{remark}
+
 %══════════════════════════════════════════════════════════════════════════════
 \section{Arc-segment energy partition of the trefoil}
 \label{P16:sec:arc_segment}
@@ -3690,9 +3929,10 @@ masquerading as two independent structures
 at one level, foreclosing the obvious lepton-sector analogy
 (Section~\ref{P16:sec:level}); a genuinely independent algebraic structure
 whose internal shape nonetheless does not match an ordered ladder
-(Section~\ref{P16:sec:q8}); and a generation-universal piece of physics
-that is real but provably insufficient on its own
-(Section~\ref{P16:sec:colourshift}).
+(Section~\ref{P16:sec:q8}); and a retired universal colour-shift ansatz
+whose bosonization derivation is mathematically invalid and which, even
+granted conditionally, cannot be repaired by any smooth per-generation
+correction (Section~\ref{P16:sec:colourshift}).
 
 Three patterns emerge across all the failures, worth stating
 explicitly as guidance for future attempts.
@@ -3709,15 +3949,16 @@ explicitly as guidance for future attempts.
   will likewise come from a dynamical matching condition specific to
   the $\QH=3$ sector's own condensate coupling, not from the
   representation theory of $\twoT$ or its embedding in $\twoI$.
-\item \textbf{Generation-universal mechanisms are necessary but not
-  sufficient.} Both the T-matrix phases of Paper~XV (open
-  problem~(iv)(b)) and the colour level shift of Paper~V
-  (Section~\ref{P16:sec:colourshift}) are generation-universal,
-  proved results that nonetheless leave the bulk of the hierarchy
-  unexplained. A successful mechanism must supply
-  \emph{generation-dependent} input, and Proposition~\ref{P16:prop:colourshift_fail}
-  shows this input is not a smooth function of $g$ in the most natural
-  variable ($\vp$-exponent shift) tried here.
+\item \textbf{Generation-universal mechanisms cannot account for the
+  quark hierarchy.} Both the T-matrix phases of Paper~XV (open
+  problem~(iv)(b)) and any constant multiplicative shift --- including
+  Paper~V's retired and mathematically invalid $\delta n^{(C)}=\tfrac12$
+  ansatz audited in Section~\ref{P16:sec:colourshift} --- leave the bulk
+  of the hierarchy unexplained. A successful mechanism must supply
+  \emph{generation-dependent} input, and the conditional no-go of
+  Proposition~\ref{P16:prop:colourshift_fail} shows that even granting a
+  universal shift, the required input is not a smooth function of $g$ in
+  the most natural variable ($\vp$-exponent shift) tried here.
 \item \textbf{Colour is an output of the $\twoI\to\twoT$ breaking, not
   an input.} Theorem~\ref{P16:thm:colour_exclusion} proves that the colour
   $\mathbb{Z}_3$ automorphism $\sigma$ has no realisation at the
@@ -3792,15 +4033,22 @@ identifiable structural reason rather than a failure to fit data:
   but its three cosets split as one distinguished coset plus a
   conjugate pair, not as three mutually exchangeable slots
   (Proposition~\ref{P16:prop:q8_fail}).
-\item Paper~V's proved, generation-universal colour level shift
-  $\delta n^{(C)}=\tfrac12$ leaves a residual gap to measured quark
-  masses that is not a smooth function of generation index, ruling
-  out a simple per-generation correction layered on top of it
-  (Proposition~\ref{P16:prop:colourshift_fail}); a separate scale ambiguity
-  between the condensate-scale formula and Paper~V's own
-  low-energy CKM-angle usage remains unresolved
+\item The retired universal colour level shift ansatz
+  $\delta n^{(C)}=\tfrac12$ from Paper~V's superseded quark section is
+  mathematically invalid (its Witten-bosonization step misidentifies
+  $c(\SU(3)_3)=4$ as $\tfrac92$ and assigns $h=\tfrac12$ instead of the
+  true colour weight $\tfrac29$ in $\mathrm{U}(1)\times\SU(3)_3\times\SU(3)_3$,
+  no map from conformal weight to $\vp$-tower level is derived, and
+  $\SU(3)_3$ simple-current spectral flow yields $h_{(3,0)}=1\neq\tfrac32$).
+  Moreover, even granting $\delta n^{(C)}=\tfrac12$ conditionally as a
+  test ansatz, the residual gap to measured quark masses is neither
+  smooth nor monotonic in generation index, ruling out a simple
+  per-generation correction layered on top of it
+  (Proposition~\ref{P16:prop:colourshift_fail}); a separate scale
+  ambiguity between the condensate-scale formula and the retired
+  low-energy CKM-angle usage is also noted
   (Remark~\ref{P16:rem:scale_ambiguity}).
-\item Paper~V's alternative integer-exact ratio formula
+\item Paper~V's retired alternative integer-exact ratio formula
   $m_q/m_{\ell(g)}=\exp(n_q\pi/9)$, built on Paper~VI's proved
   incommensurability of $\pi$ and $\ln\vp$, rests on exactly one
   independently derived input --- the strange-quark $E_8$ Coxeter
@@ -3848,8 +4096,8 @@ formula $E_{\mathrm{baryon}}=1.04405\,E_{\mathrm{profile}}^*$
 (Remark~\ref{P16:rem:ejunc_consequence}).
 
 A ninth investigation revisits the scale ambiguity of
-Remark~\ref{P16:rem:scale_ambiguity} directly, by running the colour-shift
-predictions of mechanism~(5) from $\LUV$ to the PDG comparison scale
+Remark~\ref{P16:rem:scale_ambiguity} directly, by running the retired
+colour-shift test ansatz of mechanism~(5) from $\LUV$ to the PDG comparison scale
 with a proper one-loop, multi-threshold calculation
 (Section~\ref{P16:sec:rgrunning}). The strange-quark prediction matches
 measurement to $0.09\%$ (Proposition~\ref{P16:prop:strange_match}) ---
@@ -3929,11 +4177,21 @@ structural requirement identified so far now exists and has been
 tested against the actual functional it would need to minimise, with
 the remaining barrier identified concretely as a grid-resolution
 requirement (Remark~\ref{P16:rem:solver_practical_recommendation}) rather
-than an open conceptual question. A further
-complication is noted independently: if the
+than an open conceptual question. A further complication is noted independently: if the
 $\QH=3$ sector is populated only transiently, the relevant object may
 be a family of energy-perturbation-dependent configurations rather
 than one static saddle (Remark~\ref{P16:rem:transient_complication}).
+Direct 3D relaxation in the physical unweighted-$J_4$ additive + $\twoI$
+vacuum functional (Section~\ref{P16:sec:gf_additive_2I},
+Proposition~\ref{P16:prop:additive_2I_trefoil};
+\texttt{papers/src\_paper16/qh3\_additive\_2I\_test.py}) confirms this
+picture: at $N=64$ the $\QH=3$ unknot ring settles to a bound plateau
+at $E\approx6599\approx2.25\,E(\QH=1)$, whereas both the $\QH=3$
+trefoil ($1.86\times$ higher) and the $\QH=1$ trefoil-deformed lepton
+($6.0\times$ higher) sit far above the unknot minima and drive rapidly
+toward pinching/unknotting (with $N\ge128\text{--}192$ required to
+converge the $\QH=3$ ring to $D=0$ without coarse-grid slip;
+Remark~\ref{P16:rem:additive_2I_caveat}).
 
 The recurring lesson (Section~\ref{P16:sec:open}) is that the lepton
 sector's analogous hierarchy is fixed dynamically, not
@@ -3965,6 +4223,13 @@ F.~Manfredi,
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19342027}{doi:10.5281/zenodo.19342027}
 
+\bibitem{Paper3}
+F.~Manfredi,
+\textit{Two Constants from One Knot: The Fine Structure Constant and
+  the Linking Scale as Exact Predictions of the Icosahedral WZW Condensate},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.19478629}{doi:10.5281/zenodo.19478629}
+
 \bibitem{Paper4}
 F.~Manfredi,
 \textit{The Hopf Spoke, WZW Fermion Mass Renormalization,
@@ -3974,8 +4239,8 @@ Zenodo (2026).
 
 \bibitem{Paper5}
 F.~Manfredi,
-\textit{Colour Confinement, the QCD Scale, and Hadronic Structure
-  from the Density-Feedback Hopfion},
+\textit{Colour Confinement, the QCD Scale, Strong CP, and the $2I$ Orbifold Spectrum
+  from the Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19638857}{doi:10.5281/zenodo.19638857}
 
@@ -3987,8 +4252,8 @@ Zenodo (2026).
 
 \bibitem{Paper12}
 F.~Manfredi,
-\textit{The Profile Normalisation Conjecture ---
-  Proof via CMB Energy Identity and Two-Route Equivalence},
+\textit{The CMB Energy Identity, Pentagon Identities, and the Icosahedral
+  Newton Series (Revised)},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.20210460}{doi:10.5281/zenodo.20210460}
 

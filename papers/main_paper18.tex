@@ -11,7 +11,9 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{physid}[theorem]{Physical Identification}
 \theoremstyle{remark}
 \newtheorem{observation}[theorem]{Observation}
 \newtheorem{remark}[theorem]{Remark}
@@ -30,6 +32,8 @@
 \newcommand{\twoI}{2I}
 \newcommand{\twoT}{2T}
 \newcommand{\QH}{Q_H}
+\newcommand{\QDFH}{Q_{\mathrm{DFH}}}
+\newcommand{\Qgr}{Q_{\mathrm{group}}}
 \newcommand{\vEW}{v_{\mathrm{EW}}}
 \newcommand{\Ztwo}{\mathbb{Z}_2}
 \newcommand{\Zthree}{\mathbb{Z}_3}
@@ -37,6 +41,7 @@
 \newcommand{\Tmat}{T}
 \newcommand{\Jones}{V}
 \newcommand{\lk}{\mathrm{lk}}
+\newcommand{\slk}{\mathrm{slk}}
 \newcommand{\phistar}{\phi^*}
 
 \title{\textbf{Preimage Topology and Confinement:\\
@@ -81,18 +86,19 @@ rational unfused configuration at $n=4$, and whether the family's
 period ($10$) coincides with the quantum-group order
 $Q_{\mathrm{gr}}=2(k+2)=10$, are noted as open conjectures
 (Section~\ref{P18:sec:jones}), not established results.
-(2)~\textbf{Forced pion emission.}  The reaction
-$\QH=2+\QH=2\to\QH=3+\QH=1$ is topologically forced by charge
-conservation ($2+2=3+1$) and the component structure of the
-satellite construction (Proposition~\ref{P18:prop:satellite}):
-of the four initial circles, three fuse into the trefoil and
-one cannot be absorbed, producing the $\QH=1$ spectator.
-Pion emission in baryon formation is therefore a topological
-necessity, not a dynamical accident.
+(2)~\textbf{Forced $\QH=1$ twist-soliton emission.}  The minimal
+topological reaction $\QH=2+\QH=2\to\QH=3+\QH=1$ is forced by additive
+Hopf-charge conservation ($2+2=3+1$) when a $\QH=3$ trefoil is formed
+from two composite $\QH=2$ Hopf links.  Under the series Master
+Dictionary (Physical Identification~\ref{P18:physid:master}), the
+emitted $\QH=1$ unknot carries the $\Ztwo/\SU(2)_1$ Majorana
+twist-soliton / neutrino sector (distinct from the $\QH=0$, spin-$0$
+$q\bar q$ pion).
 (3)~\textbf{Process-dependent $\phistar$ prediction.}  The three
-crossing vertices of $T_{2,3}$ are 120° apart in azimuth and their
-tangent vectors lie exactly in the $z=0$ plane.  When a baryon
-($\QH=3$) fragments to produce $\rho^+\rho^-$ ($\QH=2$ pairs), the
+upper crossing vertices of $T_{2,3}$ are $120^\circ$ apart in azimuth and their
+tangent vectors lie exactly in the $z=0$ plane (with a common inward
+radial tilt $\delta=\arctan(3r_0/(2R_0))\approx 23.6^\circ$).  When a baryon
+($\QH=3$) fragments to produce $\rho^+\rho^-$ pairs, the
 relative decay-plane angle $\phistar$ is set by this crossing geometry,
 predicting a distribution $W(\phistar)\propto 1+a_3\cos(3\phistar)$
 peaked at $\phistar=2\pi/3$, with $a_1=a_2=0$ enforced by $\Zthree$
@@ -114,23 +120,62 @@ are recorded as conjectures.
 \label{P18:sec:intro}
 %══════════════════════════════════════════════════════════════════════════════
 
-The density-feedback Faddeev--Niemi (FN) Hopfion framework
-assigns each topological sector $\QH=N$ its own identity through a
-McKay-correspondence group, a WZW conformal field theory, and a
-knot or link geometry.  Through Paper~XVII~\cite{Paper17}, the three
-matter sectors are settled at the qualitative level:
+The density-feedback Faddeev--Niemi (FN) Hopfion framework~\cite{Faddeev1997,Paper1,Paper5}
+assigns each topological sector its own identity through a
+McKay-correspondence group~\cite{McKay1980}, a WZW conformal field theory
+with Verlinde quantum dimensions~\cite{Verlinde1988}, and a
+knot or link geometry.  Under the series Master Dictionary, the three
+matter sectors are summarised in Table~1:
 \begin{center}
 \renewcommand{\arraystretch}{1.35}
 \begin{tabular}{lllllll}
 \toprule
-$\QH$ & Particle & Group & McKay & WZW & $Q_{\mathrm{gr}}$ & $\dimq{}$ \\
+$\QH$ (or $\QDFH$) & Sector & Group & McKay & WZW & $\Qgr$ & $\dimq{j}$ \\
 \midrule
-$1$ & Neutrino & $\Ztwo$ & $\widehat{A}_1$ & $\SU(2)_1$ & $6$ & $\vp$ \\
-$2$ & Charged lepton & $\twoI$ & $\widehat{E}_8$ & $\SU(2)_3$ & $10$ & $\vp$ \\
-$3$ & Baryon & $\twoT$ & $\widehat{E}_6$ & $(E_6)_1$ & $3$ & $1$ \\
+$\QH=1$ & Neutrino / twist unknot & $\Ztwo$ & $\widehat{A}_1$ & $\SU(2)_1$ & $6$ & $1$ \\
+$\QDFH=2$ ($\QH=1$ elem.) & Charged lepton & $\twoI$ & $\widehat{E}_8$ & $\SU(2)_3$ & $10$ & $\vp$ ($d_{1/2}=d_1$) \\
+$\QH=3$ & Baryon & $\twoT$ & $\widehat{E}_6$ & $(E_6)_1$ & $3$ & $1$ \\
 \bottomrule
 \end{tabular}
 \end{center}
+(Note: for $\SU(2)_1$, both integrable primaries $j\in\{0,\tfrac12\}$
+have quantum dimension $\dimq{j}=1$; for $\SU(2)_3$,
+$\dimq{0}=\dimq{3/2}=1$ and $\dimq{1/2}=\dimq{1}=\vp$.)
+
+\begin{physid}[Master Dictionary and epistemic separation for Paper~XVIII]
+\label{P18:physid:master}
+Throughout this paper we explicitly separate unconditional mathematical
+results (\texttt{Theorem}, \texttt{Proposition}, \texttt{Lemma}) from
+framework-level \emph{Physical Identifications} and heuristic
+conjectures (\texttt{Conjecture}, \texttt{Remark}):
+\begin{enumerate}[noitemsep,label=(\roman*)]
+\item \emph{Topological charge dictionary ($\QH$ vs.\ $\QDFH$).}
+  We distinguish the true additive Hopf degree $\QH\in\pi_3(S^2)=\mathbb{Z}$
+  from the two-tube count $\QDFH$.  An elementary charged lepton
+  (Papers~I--XIV) consists of one localised core torus in $\mathbb{R}^3$
+  paired with the vacuum tube in $S^3$ ($\QH=1$, $\QDFH=2$).  In the
+  torus-link preimage tower of Sections~\ref{P18:sec:preimage}--\ref{P18:sec:pion},
+  $T(2,2)$ denotes a \emph{composite} two-component Hopf link with true
+  Hopf degree $\QH=2$, $T(2,3)$ denotes the $\QH=3$ baryon trefoil, and
+  the $\QH=1$ unknot $T(2,1)$ carries the $\Ztwo/\SU(2)_1$ Majorana
+  twist-soliton / neutrino sector (Paper~XVII~\cite{Paper17}).
+  A physical spin-$0$ $q\bar q$ pion has net Hopf degree $\QH=0$ and
+  is \emph{not} identified with the Majorana $\QH=1$ unknot.
+\item \emph{Master McKay-to-CFT dictionary.}
+  All non-$\twoI$ subgroups map to level-$1$ McKay WZW models
+  ($\Ztwo\to\SU(2)_1$, $\twoT\to(E_6)_1\supset\SU(3)_1^{\times 3}$),
+  while $\twoI$ maps to $\SU(2)_3$ via $2(k+2)=\Qgr(\twoI)=10$ because
+  $(E_8)_1$ is modularly trivial.
+\item \emph{Energy functional.}
+  The physical 3D energy functional is the strictly additive,
+  unweighted-$\Jfour$ density-feedback functional of Papers~XIV and~XVI.
+  Numerical runs cited from Papers~XV--XVI using the retired product
+  functional $E=K\cdot\Jfour$ or retired weighted-$\Jfour$ profile roots
+  $C_2^*=3.4318$, $C_3^*=2.5062$ are retained solely as historical
+  benchmarks.
+\end{enumerate}
+\end{physid}
+
 What remains missing is the \emph{dynamical} content of confinement
 in the $\QH=3$ sector: why does the simple-current condition
 $\dimq{3/2}=1$ manifest as string-breaking, what topological reaction
@@ -140,31 +185,30 @@ $\QH=3$ parent, and what experimental signatures follow?
 This paper answers those questions in three stages.
 
 \paragraph{Stage 1 (Sections~\ref{P18:sec:jones}--\ref{P18:sec:preimage}).}
-We establish the Jones polynomial as the correct knot-invariant
-framework for the sector hierarchy.  The satellite Jones invariant
-of the $T(2,n)$ tower at the WZW root $q_5=e^{2\pi i/5}$ exhibits
-a precise structure: every fused (genuine torus knot) member carries
-an irrational modulus, while every unfused (cables not yet merged)
+We examine the Jones polynomial~\cite{Jones1985} as a knot-invariant
+diagnostic for the sector hierarchy.  The 2-component satellite Jones
+invariant of the $T(2,n)$ twist family at the WZW root $q_5=e^{2\pi i/5}$
+exhibits a precise structure: every fused (odd half-twist)
+member carries an irrational modulus, while every unfused (even half-twist)
 member carries a rational value.  Both $|\Jones_{T(2,2)}(q_5)|$
 ($\QH=2$, Hopf link) and $|\Jones_{\rm sat}(T(2,3))(q_5)|$
-($\QH=3$, trefoil satellite) equal $1/\vp$, related by the single
-phase $q_5^{-1}$; the rational/irrational distinction tracks fusion
-of the cable strands, not the $\QH=2\to\QH=3$ transition itself.
+(2-component trefoil satellite) equal $1/\vp$, related by the single
+phase $q_5^{-1}$ (whereas the 1-component free trefoil has modulus
+$\sqrt{4-\vp}$ and cyclotomic norm~$11$; Remark~\ref{P18:rem:trefoil_satellite_correction}).
 The Verlinde quantum dimension condition $\dimq{3/2}=1$
-(Paper~XVII~\cite{Paper17}, Proposition~7.2 %\ref{P17:prop:dimq_confinement}
-) remains the independent, established confinement criterion; how it
-relates to the fused/unfused split of the satellite family is
-discussed but not resolved.
+(Paper~XVII~\cite{Paper17}, Proposition~7.2) remains the independent
+confinement criterion; how it relates to the fused/unfused split of
+the satellite family is discussed as an open question.
 
 \paragraph{Stage 2 (Sections~\ref{P18:sec:preimage}--\ref{P18:sec:pion}).}
-We analyse the Hopf preimage structure of each sector.  For $\QH=2$,
-the preimage of a regular value on $S^2$ under the Hopf map is the
-two-component Hopf link $T(2,2)$.  For $\QH=3$, the correct
-preimage configuration is the trefoil $T(2,3)$ (a single knotted
-circle), reached from $T(2,2)$ by the satellite/cable construction.
+We analyse the Hopf preimage structure of each sector.  For a composite
+$\QH=2$ Hopf-link configuration, the preimage of a regular value on $S^2$
+is the two-component Hopf link $T(2,2)$.  For $\QH=3$, the preimage
+configuration is the trefoil $T(2,3)$ (a single knotted circle),
+reached from $T(2,2)$ by the satellite/cable construction.
 This determines the topological reaction rules and, in particular,
-forces pion emission ($\QH=1$) as a necessary companion of baryon
-($\QH=3$) formation from two $\QH=2$ objects.
+forces emission of a $\QH=1$ unknot (twist soliton) in the minimal
+$\QH=2+\QH=2\to\QH=3+\QH=1$ reaction.
 
 \paragraph{Stage 3 (Sections~\ref{P18:sec:phi_star}--\ref{P18:sec:arcseg}).}
 We derive the process-dependent $\phistar$ prediction from the exact
@@ -173,7 +217,7 @@ arc-segment energy partition of Paper~XVI~\cite{Paper16}, and
 identify the experimental test that distinguishes baryon-initiated
 from photon-initiated $\rho^+\rho^-$ production.
 
-Sections~\ref{P18:sec:quark_count}--\ref{P18:sec:isospin} collect speculative
+Section~\ref{P18:sec:speculative} collects speculative
 correspondences, clearly flagged as conjectures, that connect the
 12-site fraying pattern to quark flavour counting and the $\Ztwo$
 writhe asymmetry to isospin.
@@ -186,50 +230,51 @@ writhe asymmetry to isospin.
 \subsection{The WZW root of unity}
 \label{P18:sec:root_of_unity}
 
-The $\SU(2)_k$ WZW model at level $k$ has modular data governed by
-the $q$-deformation parameter $q = e^{i\pi/(k+2)}$.  At $k=3$,
+The $\SU(2)_k$ WZW model (and associated $\SU(2)_k$ Chern--Simons
+theory~\cite{Witten1989}) at level $k$ has modular data governed by
+the half-angle parameter $q_{\rm WZW} = e^{i\pi/(k+2)}$ and Jones
+variable $q_5 \equiv q_{\rm WZW}^2 = e^{2\pi i/(k+2)}$.  At $k=3$,
 \begin{equation}
-  q = e^{i\pi/5}, \qquad q^2 = e^{2\pi i/5}.
+  q_{\rm WZW} = e^{i\pi/5}, \qquad q_5 = q_{\rm WZW}^2 = e^{2\pi i/5}.
   \label{P18:eq:q_wzw}
 \end{equation}
-This is a primitive 10th root of unity (equivalently a primitive
-5th root of $q^2$).  The quantum integers $[n]_q =
-(q^n-q^{-n})/(q-q^{-1})$ at this value satisfy $[5]_q = 0$
+Here $q_{\rm WZW}$ is a primitive 10th root of unity and $q_5$ is a
+primitive 5th root of unity.  The quantum integers $[n]_{q_{\rm WZW}} =
+(q_{\rm WZW}^n-q_{\rm WZW}^{-n})/(q_{\rm WZW}-q_{\rm WZW}^{-1})$ satisfy
+$[5]_{q_{\rm WZW}} = 0$
 (the truncation that gives the finite WZW representation ring),
 and the quantum dimension of the spin-$j$ representation is
 \begin{equation}
-  \dimq{j} = [2j+1]_q = \frac{\sin((2j+1)\pi/5)}{\sin(\pi/5)},
+  \dimq{j} = [2j+1]_{q_{\rm WZW}} = \frac{\sin((2j+1)\pi/5)}{\sin(\pi/5)},
   \label{P18:eq:dimq}
 \end{equation}
 recovering Table~1 of Paper~XVII~\cite{Paper17} at $k=3$:
-$\dimq{1/2} = \vp$, $\dimq{1} = \vp$, $\dimq{3/2} = 1$,
+$\dimq{0} = 1$, $\dimq{1/2} = \vp$, $\dimq{1} = \vp$, $\dimq{3/2} = 1$,
 $\dimq{2} = 0$ (the null representation, boundary of the representation
 ring).
 
 \subsection{Jones polynomials of the torus link/knot tower}
 
-The Jones polynomial $\Jones_L(q)$ of a link $L$, evaluated at
-$q = e^{2\pi i/5}$ (the squared WZW root), encodes exactly the
-quantum-dimension data of the WZW representation theory.
+The Jones polynomial $\Jones_L(t)$~\cite{Jones1985,Kauffman1987} of a link $L$,
+evaluated at $t = q_5 = e^{2\pi i/5}$ (the squared WZW root), encodes
+the $\SU(2)_3$ Chern--Simons link invariant~\cite{Witten1989}.
 
 \begin{theorem}[Satellite Jones invariant of the trefoil]
 \label{P18:thm:trefoil_satellite_jones}
-Let $q_5=e^{2\pi i/5}$.  The trefoil $T(2,3)$ is not a free-standing
-knot in this framework: by Proposition~\ref{P18:prop:satellite} it is the
-$(2,3)$-cable of one component of the $\QH=2$ Hopf link, with the
-other (companion) component still present and linked.  Computing the
-Jones invariant of this configuration correctly --- via the
-Kauffman-bracket/Temperley--Lieb cabling formula applied to the
-diagram with the companion included, rather than to the trefoil taken
-as an abstract free-standing knot --- gives
+Let $q_5=e^{2\pi i/5}$.  Consider the \emph{2-component satellite link}
+formed by taking the $(2,3)$-cable of one component of the Hopf link
+$T(2,2)$ while retaining the unknotted companion component linked once
+with each cable strand (Section~\ref{P18:sec:satellite}).  Computing
+the Jones invariant of this 2-component link via the Kauffman
+bracket~\cite{Kauffman1987} yields
 \begin{equation}
   \Jones_{\mathrm{sat}}(q_5) \;=\; \frac{q_5^3}{\vp},
   \qquad
   |\Jones_{\mathrm{sat}}(q_5)| \;=\; \frac{1}{\vp}.
   \label{P18:eq:trefoil_satellite_value}
 \end{equation}
-This is irrational: the golden ratio is present in the trefoil's
-satellite invariant at $q_5$, not absent from it.
+In the cyclotomic ring $\mathbb{Z}[\zeta_5]$ ($\zeta_5=q_5$),
+$\Jones_{\mathrm{sat}}(q_5)=\zeta_5^4+\zeta_5^2$ is a unit of norm~$1$.
 \end{theorem}
 
 \begin{proof}
@@ -239,39 +284,40 @@ calculator, \texttt{kauffman\_bracket\_engine.py} in the same
 directory) is validated by exact reproduction of the standard
 tabulated Jones polynomials of the free trefoil
 ($V(t)=-t^4+t^3+t$) and the free Hopf link
-($V(t)=-t^{1/2}-t^{5/2}$) before being applied to the satellite
-diagram (cable strands twisted $\sigma_1^3$, companion linked once
-with each cable strand, matching the physical construction of
-Proposition~\ref{P18:prop:satellite}).  The resulting link has two
-components (the fused cable pair and the separate companion),
+($V(t)=-t^{1/2}-t^{5/2}$) before being applied to the 2-component
+satellite diagram (cable strands twisted $\sigma_1^3$, companion linked
+once with each cable strand).  The resulting link has \emph{two}
+components (the fused trefoil cable and the separate companion),
 verified by an independent permutation/component-count check in the
 same script.
 \qed
 \end{proof}
 
-\begin{remark}[The free-standing evaluation, for comparison]
+\begin{remark}[Distinction between the 1-component free trefoil (norm~$11$) and the 2-component satellite (norm~$1$)]
 \label{P18:rem:trefoil_satellite_correction}
-Evaluated as an abstract, free-standing knot (i.e.\ ignoring the
-satellite embedding of Proposition~\ref{P18:prop:satellite}), the
-trefoil's Jones polynomial at $q_5$ is $-q_5^{-1}+q_5^3+q_5$, of
-modulus $\sqrt{4-\vp}$ --- a different irrational value from the
-satellite invariant of Theorem~\ref{P18:thm:trefoil_satellite_jones}.
-Neither is an integer, and the golden ratio is present in both.
-Whether and how the trefoil's departure from the integer value $1$
-(the Jones invariant of the $\QH=2$ Hopf link's own unknotted
-companion, prior to cabling) relates to the transience of the
-$\QH=3$ sector admitting a partial criterion in the \emph{reality} of the
-monodromy.  The $\QH=2$ Hopf-link scalar
-$\operatorname{Tr}[\rho\,U_{\mathrm{mono}}]=1/\vp^2$ is real --- the two
-fusion channels' imaginary parts cancel to a single operator expectation
-(Paper~III~\cite{Paper3}), the defining property of a stable vacuum Born
-weight --- whereas the satellite invariant $\Jones_{\mathrm{sat}}(q_5)=
-q_5^3/\vp$ is complex.  The two share the modulus $1/\vp$, so the
-transience-signalling departure is the \emph{phase}, not the modulus: a
-real monodromy is necessary for a stable vacuum, and the trefoil's complex
-phase is a modular signature of its transience.  This is a necessary
-condition, not a full dynamical proof of decay, which requires the
-formation kinematics of Paper~XIX~\cite{Paper19}.
+Evaluated as a \emph{1-component} free-standing trefoil knot $T(2,3)$
+(without the separate companion component of
+Theorem~\ref{P18:thm:trefoil_satellite_jones}), the trefoil's Jones
+polynomial is $\Jones_{\rm free}(t)=t^{-1}+t^{-3}-t^{-4}$ (or its
+mirror $-t^4+t^3+t$), which at $q_5=e^{2\pi i/5}$ has modulus
+$|\Jones_{\rm free}(q_5)|=\sqrt{4-\vp}\approx 1.543$ and cyclotomic
+field norm $\operatorname{Norm}_{\mathbb{Q}(\zeta_5)/\mathbb{Q}}(\Jones_{\rm free}(q_5))=11$.
+In particular, $\Jones_{\rm free}(q_5)$ is \emph{not a unit} in
+$\mathbb{Z}[\zeta_5]$, whereas $\Jones_{\rm sat}(q_5)=\zeta_5^3/\vp$
+(for the 2-component link with companion retained) has modulus $1/\vp$
+and norm~$1$.  This component-count distinction must be kept explicit:
+Proposition~\ref{P18:prop:preimage_tower}(iii) treats the $\QH=3$
+baryon preimage as a 1-component trefoil knot, whereas
+Theorem~\ref{P18:thm:trefoil_satellite_jones} evaluates a 2-component
+satellite link (the algebraic consequence for multi-component reactions
+is analysed in Paper~XIX~\cite{Paper19}, Remark~7.4).
+
+Comparing phases, the $\SU(2)_3$ modular ratio $1/d_{1/2}^2=1/\vp^2$
+(Paper~III~\cite{Paper3}) is real, whereas
+$\Jones_{\mathrm{sat}}(q_5)=q_5^3/\vp$ carries a non-trivial complex
+phase $q_5^3$.  Whether this complex phase serves as a necessary
+modular diagnostic of transience (rather than a dynamical proof of
+decay) remains an open question.
 \end{remark}
 
 \begin{proposition}[The trefoil within the satellite twist family]
@@ -410,19 +456,26 @@ fused/unfused rule of point~(A).
 
 For a smooth map $\mathbf{n}:\mathbb{R}^3\to S^2$ in the homotopy
 class $\QH=N$ (Hopf degree $N$), the preimage $\mathbf{n}^{-1}(p)$
-of a regular value $p\in S^2$ is a disjoint union of smooth oriented
-circles $\{\gamma_a\}$ in $\mathbb{R}^3$.  The Hopf invariant is
-recoverable from the total pairwise linking number:
+of a regular value $p\in S^2$ is a framed disjoint union of smooth
+oriented circles $\{\gamma_a\}$ in $\mathbb{R}^3$.  The Hopf invariant
+is the total linking number of $\mathbf{n}^{-1}(p)$ with a slightly
+pushed-off regular fibre $\mathbf{n}^{-1}(p')$, which decomposes into
+component self-linking (framing) numbers $\slk(\gamma_a)$ plus twice
+the pairwise Gauss linking numbers:
 \begin{equation}
-  \QH \;=\; \sum_{a<b} \lk(\gamma_a,\gamma_b),
+  \QH \;=\; \sum_{a} \slk(\gamma_a) \;+\; 2\sum_{a<b} \lk(\gamma_a,\gamma_b).
   \label{P18:eq:hopf_link}
 \end{equation}
-where $\lk$ denotes the Gauss linking number.
+For a single framed component ($a=1$), $\QH=\slk(\gamma_1)$; for two
+zero-framed components linked once ($\slk(\gamma_1)=\slk(\gamma_2)=0$,
+$\lk(\gamma_1,\gamma_2)=1$), equation~\eqref{P18:eq:hopf_link} gives
+$\QH=2$.
 
 \begin{definition}[Torus knot/link tower]
 \label{P18:def:torus_tower}
 The \emph{torus knot/link $T(2,n)$} is defined as the closure of
-the two-strand braid $\sigma_1^n\in B_2$, embedded on the standard
+the two-strand braid $\sigma_1^n\in B_2$~\cite{BirmanBrendle2005},
+embedded on the standard
 torus $\mathbb{T}^2\hookrightarrow S^3$ as the curve that winds $2$
 times around the longitude and $n$ times around the meridian.
 For $n$ odd, $T(2,n)$ is a \emph{knot} (one component).
@@ -432,56 +485,49 @@ number $n/2$).
 
 \begin{proposition}[Preimage topology of the $T(2,n)$ tower]
 \label{P18:prop:preimage_tower}
-In the density-feedback FN framework, the minimal-action condensate
-configuration in sector $\QH=N$ has the following preimage topology:
+In the torus-link preimage classification of $\QH=N$:
 \begin{enumerate}[noitemsep,label=(\roman*)]
-\item $\QH=1$: preimage is a single unknotted circle $T(2,1)$.
-\item $\QH=2$: preimage is the two-component Hopf link $T(2,2)$,
-  with $\lk(\gamma_1,\gamma_2)=1$ and the single
-  pair gives $\QH=2\cdot\lk=2$.
+\item $\QH=1$: preimage is a single unknotted circle $T(2,1)$ with
+  framing self-linking $\slk=1$.
+\item $\QH=2$ (composite Hopf-link sector): preimage is the
+  two-component Hopf link $T(2,2)$ with zero component self-linking
+  and $\lk(\gamma_1,\gamma_2)=1$, giving $\QH=2\,\lk(\gamma_1,\gamma_2)=2$
+  by~\eqref{P18:eq:hopf_link}.
 \item $\QH=3$: preimage is the trefoil knot $T(2,3)$, a single
-  knotted circle.  The three self-crossings of $T(2,3)$ in its
-  standard diagram correspond structurally to the three quark
-  crossing vertices of Paper~XV--XVI.
+  knotted circle with framing self-linking $\slk=3$ (three twists
+  below the canonical $(2,3)$-torus Seifert framing $pq=6$).  The three
+  self-crossings of $T(2,3)$ in its standard diagram correspond
+  structurally to the three crossing vertices of Papers~XV--XVI.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-For $\QH=1$: a degree-1 map $S^3\to S^2$ (Hopf map) has as its
-fibres unknotted circles by the Hopf fibration.  The preimage of
-any regular value is a single fibre, hence an unknot.
+For $\QH=1$: a degree-1 Hopf map $S^3\to S^2$ has as regular fibres
+unknotted circles with pairwise linking $1$ between distinct fibres,
+so each regular preimage is an unknot with framing $\slk=1$.
 
-For $\QH=2$: the standard Hopf map $\eta:S^3\to S^2$ has Hopf
-degree~1.  A degree-2 map can be constructed as $\eta\circ f$
-where $f:S^3\to S^3$ is a degree-2 map.  The preimage of a regular
-value under a degree-2 Hopf map consists of two circles whose
-mutual linking number equals the Hopf degree:
-$\QH=2\cdot\lk(\gamma_1,\gamma_2)$, so $\lk=1$ and the preimage
-is the Hopf link $T(2,2)$, giving $\QH=2$.
-(See Remark~\ref{P18:rem:link_convention} for the linking-number
-convention.)
+For $\QH=2$: pulling back the Hopf map by a degree-2 map yields two
+linked unknotted components $\{\gamma_1,\gamma_2\}$ with
+$\slk(\gamma_1)=\slk(\gamma_2)=0$ and $\lk(\gamma_1,\gamma_2)=1$;
+equation~\eqref{P18:eq:hopf_link} immediately gives $\QH=2$.
 
-For $\QH=3$: the minimal-energy knot with three crossings is the
-trefoil $T(2,3)$.  In the Seifert fibration of $S^3$, the trefoil
-sits as the $(2,3)$-torus knot with self-linking number (framing)
-$3$ in the Seifert fibered structure.  Its three crossing sites are
-the structurally distinguished points identified with the three
-quark vertices in Papers~XV--XVI.
+For $\QH=3$: on the standard torus $\mathbb{T}^2\hookrightarrow S^3$,
+two parallel $(p,q)$-torus curves have Seifert linking number $pq=6$
+for $(p,q)=(2,3)$.  Realising Hopf degree $\QH=3$ on a single-component
+trefoil core therefore corresponds to framing self-linking $\slk=3$
+(offset by $-3$ twists from the Seifert framing $6$).  Its three
+crossing sites are the structurally distinguished loci analysed in
+Papers~XV--XVI.
 \qed
 \end{proof}
 
-\begin{remark}[Linking number convention and the $\QH$ formula]
+\begin{remark}[Framing convention and the $\QH$ formula]
 \label{P18:rem:link_convention}
-Equation~\eqref{P18:eq:hopf_link} holds in the convention where the
-Hopf link $T(2,2)$ has $\lk(\gamma_1,\gamma_2)=1$ and contributes
-$\QH=2$ as the sum over the \emph{two-component preimage} with
-total degree computed from the Seifert surface.  For a two-component
-preimage $\{\gamma_1,\gamma_2\}$ with each circle winding once
-around the longitude of the condensate torus, the Hopf degree is
-$\QH=2\cdot({\rm winding}) = 2$, matching the two-linked-circle
-picture.  The key point for what follows is not the precise formula
-but the topological fact: $\QH=2$ preimage is a two-component Hopf
-link, $\QH=3$ preimage is a single knotted circle (trefoil).
+Equation~\eqref{P18:eq:hopf_link} is the standard Pontryagin--Thom
+framed-link formula for the Hopf invariant: both self-linking
+(framing) and pairwise linking (with its factor of~$2$) contribute,
+applying uniformly to single-component ($\QH=1,3$) and two-component
+($\QH=2$) preimages.
 \end{remark}
 
 \subsection{The satellite construction: from Hopf link to trefoil}
@@ -498,47 +544,48 @@ by embedding $D^2\times S^1$ tubularly around $K$ and taking the
 image of $P$ under this embedding.
 \end{definition}
 
-\begin{proposition}[Trefoil as satellite of the Hopf link]
+\begin{proposition}[Trefoil as a $(2,3)$-cable satellite]
 \label{P18:prop:satellite}
 The trefoil $T(2,3)$ is the satellite of the unknot $U$ with
 pattern the $(2,3)$-cable, equivalently the closure of the braid
 $\sigma_1^3\in B_2$ after cabling.  More precisely:
 \begin{enumerate}[noitemsep,label=(\roman*)]
-\item The Hopf link $T(2,2)$ contains a natural solid-torus neighbourhood
-  $N(\gamma_1)$ of its first component $\gamma_1$.
-\item Threading the second component $\gamma_2$ (the $\QH=1$ unknot)
-  through $N(\gamma_1)$ with the correct framing converts the
-  two-component link $T(2,2)\cup\gamma_2$ into the single-component
-  trefoil $T(2,3)$.
-\item The framing required is the $(2,3)$-cable framing: the threaded
-  circle must wind $2$ times around the longitude of $N(\gamma_1)$
-  and $3$ times around the meridian, which is precisely the torus knot
-  winding condition $T(2,3)$.
+\item The Hopf link $T(2,2)=\gamma_1\cup\gamma_2$ contains a natural
+  solid-torus neighbourhood $N(\gamma_1)$ of its first component $\gamma_1$.
+\item Cabling $\gamma_1$ inside $N(\gamma_1)$ with the $(2,3)$-pattern
+  replaces $\gamma_1$ by the single-component trefoil $T(2,3)$.  When
+  the second component $\gamma_2$ is \emph{retained} as a linked
+  companion, the resulting object is the 2-component satellite link
+  whose Jones invariant is $\Jones_{\rm sat}(q_5)=q_5^3/\vp$
+  (Theorem~\ref{P18:thm:trefoil_satellite_jones}); when $\gamma_2$ is
+  merged into the cable during threading, the endpoint is the
+  1-component free trefoil $T(2,3)$ (whose Jones invariant has norm~$11$;
+  Remark~\ref{P18:rem:trefoil_satellite_correction}).
+\item The $(2,3)$-cable winds $2$ times around the longitude of
+  $N(\gamma_1)$ and $3$ times around the meridian, matching the torus
+  knot winding $T(2,3)$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-This is the standard cable/satellite construction for torus knots.
-The $(2,3)$-cable of the unknot $U$ inside $N(U)\cong D^2\times S^1$
-is the torus knot $T(2,3)$.  The connection to $T(2,2)$ follows from
-the fact that $T(2,2)=L(2)$, the standard Hopf link, and its first
-component bounds a Seifert disc whose boundary can be used to guide
-the cabling.  See~\cite{Rolfsen1976}, Chapter~4.
+This is the standard cable/satellite construction for torus knots: the
+$(2,3)$-cable of the unknot $U$ inside $N(U)\cong D^2\times S^1$ is
+the torus knot $T(2,3)$, and the Seifert disc bounded by the companion
+$\gamma_2$ of $T(2,2)$ provides the reference meridian framing.
+See~\cite{Rolfsen1976}, Chapter~4.
 \qed
 \end{proof}
 
 \begin{remark}[Physical meaning of the satellite construction]
 \label{P18:rem:satellite_physical}
-In the condensate, the satellite construction says: the $\QH=3$
-trefoil configuration is the unique topological completion of the
-$\QH=2$ Hopf-link configuration obtained by threading one additional
-circle (the $\QH=1$ unknot) through the torus with the $(2,3)$-cable
-framing.  This framing is not a free choice: it is the
-minimal-action framing in the $\QH=3$ sector, dictated by the
-same BPS saddle condition (Paper~I~\cite{Paper1}, Theorem~3.4) that
-fixes $\lambda_{\rm eff}^*=\vp^6/2^{1/3}$.  The three crossing
-sites of the resulting trefoil are the energetically preferred loci
-where the cabling geometry meets the condensate curvature maximum.
+In the condensate, the satellite construction models the $\QH=3$
+trefoil formation as threading a $\QH=1$ perturbation into the tubular
+neighbourhood $N(\gamma_1)$ of the $\QH=2$ Hopf link with the
+$(2,3)$-cable winding.  The three crossing sites of the resulting
+trefoil are the loci of maximal curvature analysed in Papers~XV--XVI.
+(Note: Paper~I's historical weighted-$\Jfour$ saddle parameter
+$\lambda_{\rm eff}^*=\vp^6/2^{1/3}$ is superseded in the physical
+unweighted-$\Jfour$ additive functional of Papers~XIV and~XVI.)
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -579,117 +626,112 @@ and the unfused configuration at $n=4$ has
 $\Jones_{\rm sat}^{(4)}(q_5)=1$ (rational).
 \end{definition}
 
-\begin{theorem}[Jones polynomial selection rule]
+\begin{theorem}[Topological charge conservation and Jones-class bookkeeping]
 \label{P18:thm:jones_rule}
-At the WZW root $q_5=e^{2\pi i/5}$, topological reactions
-in the density-feedback condensate obey the following constraints:
+For smooth topological transitions in the density-feedback condensate:
 \begin{enumerate}[noitemsep,label=(\roman*)]
-\item \textbf{Charge conservation}: $\sum_i Q_{H,i}$ is conserved.
-\item \textbf{Rationality factorisation}: If the initial state is in the
-  irrational class and the final state contains a rational-class
-  component (in the sense of Definition~\ref{P18:def:rational_class}),
-  at least one other final-state component must be irrational.
+\item \textbf{Charge conservation (exact)}: $\sum_i Q_{H,i}$ is
+  strictly conserved by homotopy invariance of $\pi_3(S^2)=\mathbb{Z}$.
+\item \textbf{Irrationality tracking (bookkeeping heuristic)}: In the
+  2-component satellite alphabet of Definition~\ref{P18:def:rational_class},
+  every fused configuration ($T(2,2)$ and the $n=3$ satellite) has
+  irrational modulus $1/\vp$ at $q_5$, while the unknot $U$ and unfused
+  even-$n$ configurations are rational; a reaction carrying an
+  irrational initial state to a final state containing the rational
+  unknot $U$ pairs it with an irrational partner in the satellite
+  evaluation.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i) follows from homotopy invariance of the Hopf degree.
-
-(ii): The irrational content ($\vp$-factors) of the satellite Jones
-product is carried by the fused (irrational-class) components.
-A rational-class component contributes a rational factor; for
-the total product to remain consistent, the remaining irrational
-content must balance.  The disjoint-union factor
-$-(q_5^{1/2}+q_5^{-1/2})=-\vp$ is irrational, so multi-component
-states carry irrational factors that must be tracked across reactions.
-Paper~XIX~\cite{Paper19} (Theorem~7.3) %\ref{P19:thm:unit_reaction_rule}
-upgrades this to a unit-equivalence statement in $\mathbb{Z}[\zeta_5]$,
-providing the precise bookkeeping.
+(i) follows directly from homotopy invariance of the Hopf degree.
+For (ii), the disjoint-union multiplier $-(q_5^{1/2}+q_5^{-1/2})=-\vp$
+and the satellite values $|\Jones_{T(2,2)}(q_5)|=|\Jones_{\rm sat}(q_5)|=1/\vp$
+are all units in $\mathbb{Z}[\zeta_5]^\times$ (Paper~XIX~\cite{Paper19},
+Propositions~7.7--7.8).  As shown in Paper~XIX (Remarks~7.4--7.5),
+however, $\mathbb{Z}[\zeta_5]$-unit equivalence does \emph{not}
+preserve $\mathbb{Q}$-rationality ($\vp\cdot\vp^{-1}=1\in\mathbb{Q}$),
+is vacuous on the satellite alphabet, and fails (norm~$11$) on the
+1-component free trefoil; hence (ii) is recorded strictly as a
+bookkeeping property of the satellite evaluation rather than a
+universal dynamical selection law.
 \qed
 \end{proof}
 
 \begin{remark}[Proof status of Theorem~\ref{P18:thm:jones_rule}]
-Theorem~\ref{P18:thm:jones_rule}(ii) is stated as a selection
-rule whose precise statement requires specifying the Jones polynomial
-of multi-component configurations in the condensate, which involves
-a choice of disjoint-union formula that is fixed here by the Kauffman
-bracket normalisation of Paper~XVII~\cite{Paper17},
-Remark~11.4%\ref{P17:rem:kauffman}
-.  A complete proof requires extending
-the knot-invariant framework of Papers~XV--XVI to multi-component
-reactions, which is the programme for Papers~XIX--XX.  We state it
-as a theorem here because the structure is exact; the gap is in the
-formal bookkeeping for multi-component states.
+Part~(i) is an exact topological theorem.  Part~(ii) is a bookkeeping
+property of the 2-component satellite evaluation; formulating a
+non-vacuous multi-component WZW fusion/skein selection rule that treats
+1-component and 2-component links consistently remains open
+(Paper~XIX~\cite{Paper19}, Remark~7.4 and Open Problem~O4).
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{Forced Pion Emission}
+\section{Forced $\QH=1$ Twist-Soliton Emission}
 \label{P18:sec:pion}
 %══════════════════════════════════════════════════════════════════════════════
 
-\begin{theorem}[Pion emission is topologically forced]
+\begin{theorem}[$\QH=1$ companion emission is forced by Hopf-charge conservation]
 \label{P18:thm:pion_forced}
 The reaction
 \begin{equation}
   \QH=2 \;+\; \QH=2 \;\longrightarrow\; \QH=3 \;+\; \QH=1
   \label{P18:eq:reaction_pion}
 \end{equation}
-is the unique minimal topological reaction that:
+is the unique minimal topological reaction among positive-charge
+sectors ($\QH\geq 1$) producing a $\QH=3$ trefoil from two composite
+$\QH=2$ Hopf links that:
 \begin{enumerate}[noitemsep,label=(\roman*)]
-\item conserves Hopf charge ($2+2=3+1$);
-\item converts two irrational-class objects into one rational-class
-  object (the $\QH=3$ trefoil) with one irrational-class companion;
+\item conserves additive Hopf charge ($2+2=3+1$);
+\item pairs the irrational-class $\QH=3$ trefoil
+  ($|\Jones_{\rm sat}(q_5)|=1/\vp$, or $|\Jones_{\rm free}(q_5)|=\sqrt{4-\vp}$)
+  with one rational-class $\QH=1$ unknot companion ($\Jones_U(q_5)=1$);
 \item minimises the number of components in the final state.
 \end{enumerate}
-The $\QH=1$ product is identified with the pion ($\pi^\pm$ or
-$\pi^0$) of the physical baryon sector.  Pion emission in baryon
-formation is therefore a topological necessity.
+Under Physical Identification~\ref{P18:physid:master}, the forced
+$\QH=1$ unknot companion belongs to the $\Ztwo/\SU(2)_1$ Majorana
+twist-soliton / neutrino sector (Paper~XVII~\cite{Paper17}), distinct
+from the $\QH=0$, spin-$0$ $q\bar q$ pion.
 \end{theorem}
 
 \begin{proof}
-Charge conservation requires the final state to have total Hopf
-charge 4.  The minimal decomposition into sectors with $\QH\geq1$
-that includes a $\QH=3$ object is $4=3+1$.  Alternatives are
-$4=3+1$, $4=2+2$ (no $\QH=3$), $4=2+1+1$, $4=1+1+1+1$ (all $\QH=1$).
-Only $3+1$ satisfies both the charge conservation and the requirement
-of producing a confined ($\QH=3$) baryon.  The $\QH=1$ remainder is
-therefore uniquely forced.
-
-At the preimage level: two $\QH=2$ Hopf links (four circles total)
-must reconfigure into the trefoil preimage.  The trefoil is a
-single-component knot.  Of the four initial circles, three must
-fuse into the trefoil via the satellite construction
-(Proposition~\ref{P18:prop:satellite}); the fourth remaining circle
-becomes the $\QH=1$ unknot spectator.  This fourth circle cannot
-be absent: a four-circle configuration cannot collapse to a single
-knot without producing a residual, as the linking number is conserved
-modulo the reaction topology.
+Additive Hopf-charge conservation requires the final state to have total
+Hopf charge $4$.  Among decompositions of $4$ into positive integers
+($\QH\geq1$) containing a $\QH=3$ sector—namely $4=3+1$ (versus
+$2+2$, $2+1+1$, $1+1+1+1$, none of which contains $\QH=3$)—only $3+1$
+produces a $\QH=3$ trefoil.  The $\QH=1$ companion is therefore
+uniquely forced by charge conservation and minimality.  In the irrationality bookkeeping of Definition~\ref{P18:def:rational_class},
+the $\QH=3$ trefoil carries an irrational Jones invariant while the
+$\QH=1$ unknot carries the rational invariant $\Jones_U(q_5)=1$.
 \qed
 \end{proof}
 
-\begin{corollary}[Pion as topological spectator]
+\begin{corollary}[$\QH=1$ unknot as topological spectator]
 \label{P18:cor:pion_spectator}
-In the reaction~\eqref{P18:eq:reaction_pion}, the $\QH=1$ pion is the
-preimage circle that does not participate in forming the trefoil.
-Its internal dynamics are governed by $\SU(2)_1$ WZW theory with
-$V^*=1$ and Majorana statistics (Paper~XVII~\cite{Paper17},
-Corollary~9.13%\ref{P17:cor:majorana}
-).  The pion is the lightest
-topological object and the necessary companion of every
-topological baryon-formation event.
+In the reaction~\eqref{P18:eq:reaction_pion}, the $\QH=1$ unknot
+carries the residual unit of Hopf charge not absorbed into the $\QH=3$
+trefoil.  Under Physical Identification~\ref{P18:physid:master}, its
+internal dynamics are governed by the $\Ztwo/\SU(2)_1$ WZW model
+($\dimq{0}=\dimq{1/2}=1$, Majorana sector of Paper~XVII~\cite{Paper17},
+Corollary~9.13).  Note that an earlier draft conflated this $\QH=1$
+Majorana twist soliton with the spin-$0$ $q\bar q$ pion; in the Master
+Dictionary, the pion carries net $\QH=0$ (bosonic quark--antiquark
+bound state), whereas the $\QH=1$ unknot is the minimal twist soliton /
+neutrino sector.
 \end{corollary}
 
-\begin{remark}[$\QH=2+\QH=1$ reaction]
+\begin{remark}[$\QH=2+\QH=1\to\QH=3$ threading channel]
 \label{P18:rem:qh2_qh1}
-The complementary reaction
-$\QH=2+\QH=1\to\QH=3$ is the satellite construction directly:
-the $\QH=1$ unknot threads through the $\QH=2$ Hopf link with
-the $(2,3)$-cable framing to produce the trefoil.  This reaction
-has no spectator, since all three preimage circles are consumed
-in forming the trefoil.  Energetically this is the simpler
-baryon-formation channel; it corresponds physically to the
-absorption of a pion by a lepton-sector object to produce a baryon,
-i.e.\ the topological analogue of $e^-+\pi^+\to p$.
+The complementary charge-conserving channel
+$\QH=2+\QH=1\to\QH=3$ corresponds directly to the satellite threading
+construction: an incoming $\QH=1$ twist soliton threads into a
+composite $\QH=2$ Hopf link to reach total Hopf degree $\QH=3$ with no
+unabsorbed $\QH=1$ spectator.  (Note: an earlier draft cited
+$e^-+\pi^+\to p$ as a physical analogy, which violates electric charge,
+baryon number, and lepton number conservation and is retired; the
+reaction~\eqref{P18:eq:reaction_pion} and $\QH=2+\QH=1\to\QH=3$ are
+topological Hopf-charge channels in the condensate, not direct
+electroweak/baryon-number-violating Standard Model scatterings.)
 \end{remark}
 
 \begin{remark}[The trefoil as a wound state; confinement as threading irreversibility]
@@ -798,23 +840,23 @@ as well as in principle any decomposition $n_1+n_2+\cdots=3$ with
 $n_i\geq1$.  In particular a $\QH=4$ or higher object could in
 principle collide with a $\QH=2$ target and deposit charge.
 
-The two channels listed are the physically minimal cases for three
-independent reasons.  First, they involve only sectors that the
-framework has established as stable or well-defined: $\QH=1$
-(neutrino/pion, stable, Paper~XVII~\cite{Paper17}) and $\QH=2$
-(charged lepton, stable, Paper~I~\cite{Paper1}).  A $\QH\geq4$
+The two channels listed are the physically minimal cases for two
+independent reasons.  First, they involve only sectors with
+low topological degree: $\QH=1$ (Majorana twist soliton / neutrino,
+Paper~XVII~\cite{Paper17}) and $\QH=2$ (composite Hopf-link sector,
+distinct from an elementary $\QH=1,\QDFH=2$ charged lepton; Physical
+Identification~\ref{P18:physid:master}).  A $\QH\geq4$
 incoming object would itself be transient --- the framework
 establishes no stability or metastability for $\QH\geq4$ --- and
 whether a transient-on-transient interaction can produce a
-stable $\QH=3$ before both decay is a dynamical question outside
+metastable $\QH=3$ before both decay is a dynamical question outside
 the current scope.  Second, the listed channels are the
 lowest-energy threshold reactions: higher incoming $\QH$ requires
 higher total production energy, so they are the first channels to
-open as collision energy increases.  Third, the
-$\QH=2+\QH=2\to\QH=3+\QH=1$ channel is already the one identified
-with real hadronic processes (the topological analogue of
-$e^-+e^-\to p+\bar\nu$), so the minimal cases are also the
-physically realised ones.
+open as collision energy increases.  (An earlier draft also cited
+$e^-+e^-\to p+\bar\nu$ as an analogy for $\QH=2+\QH=2\to\QH=3+\QH=1$;
+that analogy violates electric charge, baryon number, and lepton number
+conservation and is retired.)
 
 A related point is that charge conservation plus energy minimisation
 also determines the final state: a $\QH=2+\QH=2$ collision could
@@ -1113,17 +1155,18 @@ would resolve.
     throughout), viewed in directional-arrow mode.
     Arrow direction encodes $\mathbf{n}(\mathbf{x})$;
     colour encodes $\mathbf{n}$ direction on $S^2$.
-    All panels: $N=64$, $h=0.175$, $R_0=3$, $r_0=0.874$, $C^*=2.5062$,
-    produced by \texttt{hopf\_link\_construction_v2.py} with
+    All panels: $N=64$, $h=0.175$, $R_0=3$, $r_0=0.874$, historical
+    benchmark $C^*=2.5062$,
+    produced by \texttt{hopf\_link\_construction\_v2.py} with
     \texttt{--verify\_only} (no gradient flow).
     The parameter $q_{\rm pol}\in[2,3]$ controls the curve geometry
     only; the field topology is $\QH=2$ at all five panels.
     The sequence shows the $\QH=2$ Hopfion as two linked tubes at
-    $q=2.0$ (Panel~\subref{fig:qpol_q20}), the single-site threading
-    event initiating at $q=2.3$ (Panel~\subref{fig:qpol_q23},
+    $q=2.0$ (Panel~\subref{P18:fig:qpol_q20}), the single-site threading
+    event initiating at $q=2.3$ (Panel~\subref{P18:fig:qpol_q23},
     approximately 9~o'clock), progressing at $q=2.5$
-    (Panel~\subref{fig:qpol_q25}), and consolidating into the
-    near-trefoil geometry at $q=2.9$ (Panel~\subref{fig:qpol_q29}).
+    (Panel~\subref{P18:fig:qpol_q25}), and consolidating into the
+    near-trefoil geometry at $q=2.9$ (Panel~\subref{P18:fig:qpol_q29}).
     The transition proceeds via a single continuous threading event,
     not via multiple discrete crossings competing to be chosen; the
     three crossings of the completed $T(2,3)$ emerge simultaneously
@@ -1131,10 +1174,9 @@ would resolve.
     (Remark~\ref{P18:rem:crossing_path} Step~3).  The topological
     commitment ($\alpha_{\rm wind}=0\to1$) is a separate parameter
     that is zero throughout this figure.  Note that $q=2.0$
-    carries a slight construction strain (the true density-feedback
-    stabilised $\QH=2$ vacuum is the gradient-flow saddle at
-    $C_2^*=3.4318$; the construction shown here is the initial
-    two-strand ansatz, not the converged saddle field).}
+    carries a slight construction strain (the historical weighted-$\Jfour$
+    benchmark used $C_2^*=3.4318$; in the physical unweighted-$\Jfour$
+    additive functional of Papers~XIV and~XVI, $C^*$ is flexible).}
     \label{P18:fig:qpol_sweep}
 \end{figure}
 
@@ -1159,7 +1201,7 @@ geometry, controlled by $q_{\rm pol}$.
 \label{P18:obs:precursor}
 At $q_{\rm pol}=2.3$, the directional-arrow field already displays a
 sharp field-orientation discontinuity at one site on the ring (left,
-approximately 9~o'clock in (Figure~\ref{P18:fig:qpol_sweep}\subref{fig:qpol_q23})).
+approximately 9~o'clock in Figure~\ref{P18:fig:qpol_sweep}\subref{P18:fig:qpol_q23}).
 This is not a topological event: the Whitehead $\QH$ of the field remains
 $2$ at this value, and the linking number of $\gamma_2$ with $\gamma_1$ is
 unchanged.  It is a geometric event: the $T(2,q)$ curve no longer
@@ -1181,19 +1223,19 @@ The progression across the five panels makes the geometric structure
 of Remark~\ref{P18:rem:crossing_path} visible as a continuous
 deformation.
 
-\textbf{$q=2.0$ (Figure~\ref{P18:fig:qpol_sweep}\subref{fig:qpol_q20}).}  The $T(2,2)$
+\textbf{$q=2.0$ (Figure~\ref{P18:fig:qpol_sweep}\subref{P18:fig:qpol_q20}).}  The $T(2,2)$
 Hopf-link construction with $\QH=2$ field winding.  The two-tube
 structure is directly visible: two distinct linked tubes
 $\gamma_1$ (outer) and $\gamma_2$ (inner).  The slight visible
-strain is an artefact of the two-strand ansatz (the true
-density-feedback stabilised $\QH=2$ vacuum is the gradient-flow
-saddle at $C_2^*=3.4318$, not this initial field).  The two tubes
+strain is an artefact of the two-strand ansatz (the historical
+weighted-$\Jfour$ benchmark used $C_2^*=3.4318$; in the unweighted-$\Jfour$
+additive functional, $C^*$ is flexible).  The two tubes
 are energetically equivalent at this stage: there is no preferred
 point along either component where a perturbation would
 preferentially act, consistent with the rotational symmetry of
 $K_{\rm fb}+\vp^6 J_4$.
 
-\textbf{$q=2.3$ (Figure~\ref{P18:fig:qpol_sweep}\subref{fig:qpol_q23}).}  The inner component
+\textbf{$q=2.3$ (Figure~\ref{P18:fig:qpol_sweep}\subref{P18:fig:qpol_q23}).}  The inner component
 $\gamma_2$ has deformed under the incoming $\QH=1$ perturbation: one
 writhe unit has been injected, and the threading of $\gamma_2$ into
 $N(\gamma_1)$ has begun at a single site (visible at approximately
@@ -1204,7 +1246,7 @@ intermediate expressed in the field.  The outer component $\gamma_1$
 and $N(\gamma_1)$ remain approximately unperturbed away from the
 threading site.
 
-\textbf{$q=2.5$ (Figure~\ref{P18:fig:qpol_sweep}\subref{fig:qpol_q25}).}  The threading of
+\textbf{$q=2.5$ (Figure~\ref{P18:fig:qpol_sweep}\subref{P18:fig:qpol_q25}).}  The threading of
 $\gamma_2$ through $N(\gamma_1)$ is well underway.  The inner tube
 has deformed substantially into the outer tube's neighbourhood, and
 the three-lobe structure of the incipient trefoil is already visible
@@ -1214,8 +1256,8 @@ across the ring is somewhat disorganised, but the dominant geometric
 feature remains the single threading event initiated at $q\approx2.3$
 --- not a set of independent competing crossings.
 
-\textbf{$q=2.7$--$2.9$ (Figure~\ref{P18:fig:qpol_sweep}[\subref{fig:qpol_q27},
-\subref{fig:qpol_q29}]).}  The threading
+\textbf{$q=2.7$--$2.9$ (Figure~\ref{P18:fig:qpol_sweep}[\subref{P18:fig:qpol_q27},
+\subref{P18:fig:qpol_q29}]).}  The threading
 has consolidated: what began at $q=2.3$ as a strain concentrated at a
 single site has, by $q=2.9$, become the near-complete trefoil
 geometry.  The two-tube structure of $q=2.0$ has consolidated into
@@ -1321,52 +1363,65 @@ Paper~XVII~\cite{Paper17} rather than from the qualitative
 identification above, is Open Problem~O6 below.
 \end{remark}
 
-\begin{remark}[Radiative confinement kinematics: the magnitude--Cherenkov crossover]
+\begin{remark}[3D continuum QGP density-feedback softening and multi-trefoil lobe-to-lobe attraction]
+\label{P18:rem:qgp_density_lobe_binding}
+Direct 3D dynamical $\mathbb{C}^2$ radial-modulus simulations
+(Paper~XVI~\cite{Paper16}, Proposition~12.6)
+quantify how the primordial QGP environment of
+Remark~\ref{P18:rem:production_conditions}(b) modifies the $\QH=3$ trefoil
+energetics and distal-lobe exposure:
+\begin{enumerate}[noitemsep,label=(\roman*)]
+\item \emph{Ambient condensate density feedback:}
+  In the exact Legendre-dual subtracted ambient-density functional
+  ($u_\infty = 1/(1+\beta^*\rho_{\mathrm{env}})$, mediated by the same
+  condensate magnitude scalar $\rho$ that defines the cosmological vacuum in
+  Paper~VII~\cite{Paper7}, though at a thermal QCD density $44$ orders of
+  magnitude above present-day $\rho_{\mathrm{DE}}$), raising
+  $\beta^*\rho_{\mathrm{env}}$ from $0$ to $15$ lowers the trefoil's
+  creation energy by $-46.3\%$ ($12{,}510\to 6{,}720$) and swells its
+  equilibrium radius by $+82\%$ ($\sim 6\times$ larger volume), bringing
+  neighboring trefoils into lobe contact at $\sim 6\times$ lower number
+  density.
+\item \emph{Lobe-to-lobe attraction vs.\ static hierarchy:}
+  Replacing empty Dirichlet vacuum walls with an attractive opposite-phase
+  $R_z(\pi)$ $xy$-twisted periodic lattice of neighboring trefoils lowers the
+  energy per trefoil by $-4.6\%$ to $-5.3\%$ relative to same-phase neighbors
+  and, combined with $\beta^*\rho_{\mathrm{env}} = 5$, narrows
+  $E_{\mathrm{trefoil}}/E_{\mathrm{ring}}$ by $-24\%$ ($1.810\to 1.383$) at
+  equal Hopf-charge density.  Neither ambient density nor periodic lobe
+  packing inverts $E_{\mathrm{trefoil}}$ below $3E_1$ (the ratio stays
+  $1.31\text{--}1.37$).  Qualitatively, remaining above $3E_1$ does not
+  disqualify a baryon candidate (physical baryons also lie energetically
+  above three leptons and are stabilised by topological/chiral baryon-number
+  selection and internal dynamical or colour-flux barriers in cold vacuum,
+  while the quantitative $m_p/(3m_e)\approx 612$ hierarchy belongs to the
+  $\vp$-tower scale assignment of Paper~XVII~\cite{Paper17} rather than the
+  static single-$S^2$ soliton ratio $1.3$), while the QGP phase genuinely
+  enhances transient formation and lobe-coupled persistence.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Speculative radiative confinement kinematics (conditional on nonlinear $c_s<1$)]
 \label{P18:rem:cherenkov_confinement}
-The topological confinement of the trefoil developed above has a dynamical
-companion fixed by a single speed. The condensate's scalar (magnitude, or
-density) mode propagates at the sound speed $c_s=c/\vp$, the established
-value of that sector. A coloured excitation crossing the condensate at
-$v>c_s$ radiates into this mode by the Frank--Tamm (Cherenkov) mechanism:
-the threshold is $\beta=1/\vp\approx0.618$ ($\gamma\approx1.272$), the
-emission cone is $\cos\theta_c=1/(\vp\beta)$ --- tending to
-$\arccos(1/\vp)\approx51.8^\circ$ as $\beta\to1$ --- and the radiated
-fraction saturates at $1-1/\vp^{2}=1/\vp$ (using $\vp^{-2}=1-\vp^{-1}$).
+Paper~VII~\cite{Paper7} (Remark~11.2 therein) establishes that the linear-in-$X$
+scalar-tensor magnitude mode has exact sound speed $c_s = c$ (eliminating any
+subluminal Cherenkov threshold and retiring the earlier $c_s = c/\vp$ claim),
+while the nonlinear $k$-essence kinetic term carries a dynamical sound speed
+$c_s^2(\dot\rho^2) = (1 - \beta^*\dot\rho^2)/(1 + 3\beta^*\dot\rho^2) < 1$ on
+timelike backgrounds.  As a purely speculative dynamical scenario, if the
+hadronic interior sustains a nonlinear $k$-essence background with an effective
+subluminal sound speed $c_s < c$ (value unfixed here), a relativistic coloured
+excitation with $v > c_s$ would experience Frank--Tamm radiative damping into
+the magnitude mode above $\beta = c_s/c$ (cone $\cos\theta_c = c_s/(v)$),
+while bound modes inside a tube of radius $R$ would encounter a waveguide
+cutoff $E_c \sim \pi\hbar c_s/R$ below the confined scale $E_q \sim \pi\hbar c/R$
+(ratio $E_q/E_c = c/c_s$, no longer fixed at $\vp$).
 
-Because a light-speed parton carries magnitude-Mach number $M=1/c_s=\vp$,
-an \emph{unbound} quark is always above threshold, so an escape attempt
-(net translation at $v>c_s$) is radiatively damped --- a dynamical
-supplement to the linear topological confinement. A \emph{bound} quark
-does not continuously radiate: the Frank--Tamm cone requires unbounded
-coherent translation, which oscillation inside the tube does not supply.
-The tube instead waveguides the ripples the quark emits. For a tube of
-transverse size $R$ the guide cutoff is $E_c\sim\pi\hbar c_s/R$ and the
-confined-quark scale is $E_q\sim\pi\hbar c/R$, so their ratio is
-\emph{independent of $R$},
-\begin{equation}
-  E_q/E_c \;=\; 1/c_s \;=\; \vp,
-  \label{P18:eq:confined_mach}
-\end{equation}
-placing the confined quark a fixed factor $\vp$ above the sound cutoff.
-Modes below cutoff are evanescent and trapped as standing waves --- the
-internal excitation spectrum, radiating nothing to infinity --- while the
-hardest modes lie just above and leak, contributing finite widths. The
-confined quark thus neither bleeds energy continuously nor is perfectly
-stable, both consequences of the same $c_s=c/\vp$.
-
-Three elements remain open. (i)~The absolute widths and the radiative
-coupling are cutoff-set and are not derived here. (ii)~That real photons
-escape the hadron while the sound-channel ripples stay trapped is
-attributed to the photon's colour neutrality --- it does not couple to the
-colour/director tube --- rather than to any kinematic cutoff, since the
-faster electromagnetic mode carries the \emph{higher} cutoff
-$E_c^{\rm EM}=\vp\,E_c^{\rm sound}$ and would if anything be trapped more
-readily. (iii)~The relation of the $v>c_s$ radiative boundary to the
-deconfinement temperature $T_c$ of
-Remark~\ref{P18:rem:production_conditions} and Open Problem~O6 is
-unestablished. The kinematics are verified in
-\texttt{papers/src\_paper18/cherenkov\_confinement.py} and
-\texttt{bounded\_motion\_cherenkov.py}.
+Because neither the hadronic background $\dot\rho^2$ (hence $c_s$), nor the
+radiative coupling and decay widths, nor any connection to the deconfinement
+temperature $T_c$ is derived from the 3D unweighted-$\Jfour$ functional, this
+kinematic picture stands strictly as a speculative remark conditional on a
+subluminal nonlinear $k$-essence background.
 \end{remark}
 
 \subsection{The tube mode spectrum: ripples, Casimir zero-point, and the twist sine-Gordon}
@@ -1378,60 +1433,70 @@ being an \emph{inertial}, \emph{tense} object (mass-as-geometry) rather than a
 bare vortex. Those are the tube's ripple modes and their zero-point; the director
 sector carries a third, distinct excitation, the framing twist.
 
-\begin{proposition}[Linear Kelvin dispersion]
+\begin{proposition}[Linear Kelvin dispersion and speed separation]
 \label{P18:prop:linear_kelvin}
 The tube's transverse (bending) ripple---the framework analogue of a Kelvin
-wave---has the energy per unit length $\delta E=(T k^2+B k^4)A^2/4$ of a
+wave---has the static energy per unit length $\delta E=(T k^2+B k^4)A^2/4$ of a
 displaced core $x_c(z)=A\sin kz$, with $T$ the line tension (the confinement
 string) and $B$ the bending stiffness. A direct Faddeev-energy evaluation is
 $T$-dominated; a resolution study shows the apparent negative $B$ of a coarse
 grid is a finite-difference artifact, the converged $B$ being so small that the
 crossover length $\ell=\sqrt{B/T}\lesssim0.03\,R$ lies far below the tube
-radius. The ripple therefore has a \emph{linear} dispersion
+radius. The bending ripple therefore has a \emph{linear} dispersion
 \begin{equation}
-  \omega = c_s\,k
+  \omega \;=\; v_{\mathrm{bend}}\,k,
+  \qquad
+  v_{\mathrm{bend}} \;=\; \sqrt{\frac{T}{\mu}},
   \label{P18:eq:linear_kelvin}
 \end{equation}
-at every physical wavelength ($\gtrsim R$). The static energy fixes the
-\emph{shape}---linear, tension-dominated---but not the absolute speed
-$c_s=\sqrt{T/\mu}$: the bend carries director strain ($T\approx3\,E_{\rm line}$),
-so its inertia $\mu$ is not the bare line mass and involves the (input) director
-susceptibility. The robust content is the shape, which is categorically distinct
-from a classical thin-vortex Kelvin wave, $\omega\propto\Gamma k^2$ (quadratic,
-gapless), whose six-wave resonant cascade was recently observed in a classical
-draining vortex~\cite{Barckicke2026}. The distinction is in the restoring force:
-the framework tube bends against a \emph{local} line tension (a wave on a string,
-linear), whereas a classical vortex bends by \emph{non-local} self-induction
-(quadratic)---so the classical, quadratic, six-wave regime is the macroscopic
-collective-flow limit, absent for the confined tube. The
-framework thus predicts a Kelvin-wave cascade on an inertial/tense filament to
-be \emph{linear}, with no six-wave signature. Verified in
+at every physical wavelength ($\gtrsim R$). Crucially, $v_{\mathrm{bend}}$ is
+\emph{not} equal to the scalar magnitude sound speed $c_s$ of
+Remark~\ref{P18:rem:cherenkov_confinement} ($c_s=c$ in linear-in-$X$
+scalar-tensor, or dynamical $c_s(\dot\rho^2)<c$ in nonlinear $k$-essence):
+because a transverse bend carries director strain ($T\approx3\,E_{\rm line}$), its
+effective inertia $\mu$ involves the director susceptibility $\chi$. In the
+semi-Dirac medium, where $\chi$ diverges relative to the Frank stiffness
+($c_{\mathrm{dir}}=\sqrt{K/\chi}\to 0$), a director-dominated bending mode
+propagates at $v_{\mathrm{bend}}\ll c_s$. Moreover, the
+semi-Dirac anisotropy splits the two transverse bending polarisations
+(easy-radial vs.\ hard-perpendicular), which are treated here only in an
+isotropic-inertia static check; resolving their separate dispersion branches
+is left open. The robust content of the static evaluation is the linear
+restoring shape ($\delta E\propto T k^2$), categorically distinct from a
+classical thin-vortex Kelvin wave $\omega\propto\Gamma k^2$ (quadratic,
+non-local self-induction), whose six-wave resonant cascade was recently
+observed in a classical draining vortex~\cite{Barckicke2026}. Verified in
 \texttt{papers/src\_paper18/kelvin\_bending\_dispersion.py},
 \texttt{kelvin\_B\_convergence.py}.
 \end{proposition}
 
-\begin{proposition}[The ripple Casimir energy is the $c/24$ correction]
+\begin{physid}[Ripple Casimir energy identified with the $\SU(2)_3$ $c/24$ shift]
 \label{P18:prop:ripple_casimir}
-The trapped sub-cutoff ripples of Remark~\ref{P18:rem:cherenkov_confinement},
-on the closed $\QH=2$ loop, form a chiral conformal field theory on a circle;
-their zero-point (Casimir) energy $E_{\rm Cas}=-(\pi c/6)(\hbar c_s/L)$ is
-proportional to the central charge $c$. This is the physical content of the
-$-c/24$ already carried by the WZW T-matrix phase $T_{1/2}=h_{1/2}-c/24$, which
-fixes the charged-lepton scheme correction $-3/400=-T_{1/2}/Q_{\rm group}$
-(Paper~IV~\cite{Paper4}, Paper~XI~\cite{Paper11}). For the charged-lepton
-$\SU(2)_3$ ($c=9/5$, $h_{1/2}=3/20$, $Q_{\rm group}=10$) the exponent decomposes
-as
+A chiral conformal field theory of central charge $c$ and propagation speed
+$v$ on a closed loop of circumference $L$ carries zero-point (Casimir) energy
+$E_{\rm Cas}=-(2\pi/L)(c/24)\hbar v=-(\pi c/12)(\hbar v/L)$
+(for a single chiral sector; a non-chiral left$+$right theory carries
+$-(\pi c/6)(\hbar v/L)$). A free transverse bending ripple has $c=1$ per
+polarisation and speed $v_{\mathrm{bend}}$ (Proposition~\ref{P18:prop:linear_kelvin});
+identifying the interacting worldsheet ripple sector on the closed tube with
+the $\SU(2)_3$ WZW theory ($c=9/5$) at the magnitude/worldsheet speed $v=c_s$
+is therefore a \emph{Physical Identification}, not a free-field derivation.
+Under this identification, the Casimir shift matches the $-c/24$ term already
+carried by the WZW $T$-matrix phase $T_{1/2}=h_{1/2}-c/24$ in the
+charged-lepton exponent $-3/400=-T_{1/2}/Q_{\rm group}$
+(Paper~IV~\cite{Paper4}, Paper~XI~\cite{Paper11}), where for $\SU(2)_3$
+($c=9/5$, $h_{1/2}=3/20$, $Q_{\rm group}=10$):
 \begin{equation}
   -\tfrac{3}{400}
   =\underbrace{+\tfrac{c/24}{Q_{\rm group}}}_{+3/400\ (\text{Casimir})}
-   \underbrace{-\tfrac{h_{1/2}}{Q_{\rm group}}}_{-6/400\ (\text{weight})},
+   \underbrace{-\tfrac{h_{1/2}}{Q_{\rm group}}}_{-6/400\ (\text{weight})}.
   \label{P18:eq:casimir_decomp}
 \end{equation}
-the Casimir enhancement partially cancelled by the conformal weight. The
-tube-ripple zero-point is therefore not a new mass contribution but the
-geometric realisation of the $c/24$ term already present in the lepton mass.
-Verified in \texttt{papers/src\_paper18/casimir\_qh2\_lepton.py}.
-\end{proposition}
+Arithmetic consistency of the decomposition is verified in
+\texttt{papers/src\_paper18/casimir\_qh2\_lepton.py}; deriving the interacting
+central charge $c=9/5$ and resolving the speed $v_{\mathrm{bend}}$ vs.\ $c_s$
+in the semi-Dirac background remain open.
+\end{physid}
 
 \begin{proposition}[The framing twist is a knot-scale sine-Gordon soliton]
 \label{P18:prop:twist_sinegordon}
@@ -1503,33 +1568,44 @@ Proposition~13.3).%\ref{P16:prop:geom_data}
 
 \begin{theorem}[Crossing geometry of $T_{2,3}$]
 \label{P18:thm:crossing_geometry}
-For the parametrisation~\eqref{P18:eq:trefoil_param}:
+For the parametrisation~\eqref{P18:eq:trefoil_param}, the upper
+crossing vertices sit at $t_n=\pi/6+2\pi n/3$ ($z=+r_0$, $n=0,1,2$)
+and the symmetric lower crossing vertices sit at
+$t_n^-=\pi/2+2\pi n/3$ ($z=-r_0$, $n=0,1,2$).  At the three upper
+crossings:
 \begin{enumerate}[noitemsep,label=(\roman*)]
 \item The tangent vector $\dot\Gamma(t_n)$ lies exactly in the
-  $z=0$ plane at each crossing: $\dot\Gamma_z(t_n)=3r_0\cos(3t_n)
-  =3r_0\cos(\pi/2)=0$.
+  horizontal plane ($\dot\Gamma_z(t_n)=3r_0\cos(3t_n)=0$):
+  \begin{equation*}
+    \dot\Gamma(t_n) \;=\; -3r_0\,\hat r(2t_n) \;+\; 2R_0\,\hat\theta(2t_n),
+  \end{equation*}
+  where $\hat r(\phi)=(\cos\phi,\sin\phi,0)$ and
+  $\hat\theta(\phi)=(-\sin\phi,\cos\phi,0)$.
 \item The azimuthal angles of $\dot\Gamma(t_n)$ are
-  $\alpha_n = 2t_n+\pi/2 = \pi/3+2\pi n/3+\pi/2$ modulo $2\pi$,
-  separated by exactly $2\pi/3$ for $n=0,1,2$.
-\item Each pair of adjacent crossings is separated by exactly
-  $2\pi/3$ in the azimuthal direction.
+  $\alpha_n = 2t_n + \tfrac{\pi}{2} + \delta
+  = \tfrac{\pi}{3} + \tfrac{4\pi n}{3} + \tfrac{\pi}{2} + \delta
+  \pmod{2\pi}$,
+  where $\delta=\arctan\!\bigl(3r_0/(2R_0)\bigr)\approx 23.6^\circ$ is
+  the common inward radial tilt (at the lower crossings $t_n^-$, the
+  radial term reverses sign to $+3r_0\hat r(2t_n^-)$, giving outward
+  tilt $-\delta$).
+\item Because $\delta$ is identical for all $n\in\{0,1,2\}$, each pair
+  of adjacent upper crossing tangents is separated by exactly
+  $4\pi/3 \equiv -2\pi/3 \pmod{2\pi}$, i.e.\ $120^\circ$ in azimuth.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i): $\dot\Gamma_z(t)=3r_0\cos(3t)$.  At $t_n=\pi/6+2\pi n/3$:
-$3t_n=\pi/2+2\pi n$, so $\cos(3t_n)=0$ exactly.
-
-(ii): The azimuthal direction of the tangent is determined by
-$\dot\Gamma_x$ and $\dot\Gamma_y$ at $t=t_n$, where by (i) the
-$z$-component vanishes.  Computing:
-$\dot\Gamma_{xy}(t_n)\propto(-\sin(2t_n),\cos(2t_n))$
-(the azimuthal unit vector at angle $2t_n+\pi/2$).
-For $n=0,1,2$: the angles $2t_n=\pi/3+4\pi n/3$ are
-$\pi/3$, $\pi/3+4\pi/3$, $\pi/3+8\pi/3$ modulo $2\pi$,
-each separated by $4\pi/3$, which is $2\pi/3$ modulo $2\pi/3$.
-
-(iii) follows from (ii) by the $\Zthree$ symmetry of the parametrisation.
+Differentiating~\eqref{P18:eq:trefoil_param} gives
+$\dot\Gamma(t) = -3r_0\sin(3t)\,\hat r(2t)
++ 2(R_0+r_0\cos 3t)\,\hat\theta(2t) + 3r_0\cos(3t)\,\hat z$.
+At $t_n=\pi/6+2\pi n/3$, $3t_n=\pi/2+2\pi n$, so $\cos(3t_n)=0$ and
+$\sin(3t_n)=+1$, yielding (i).  Hence $\dot\Gamma_{xy}(t_n)$ points at
+angle $\alpha_n = 2t_n + \pi/2 + \delta$ with
+$\tan\delta = 3r_0/(2R_0)$ ($\delta\approx 23.6^\circ$ for $R_0=3$,
+$r_0=0.874$), and $2t_n = \pi/3 + 4\pi n/3$ gives (ii) and (iii).
+At the lower crossings $t_n^-=\pi/2+2\pi n/3$, $3t_n^-=3\pi/2+2\pi n$,
+so $\cos(3t_n^-)=0$ and $\sin(3t_n^-)=-1$, reversing the radial term.
 \qed
 \end{proof}
 
@@ -1565,7 +1641,7 @@ must be invariant under the $\Zthree$ symmetry ($\phistar\to
 $W(\phistar)=\frac{1}{2\pi}\sum_n c_n e^{in\phistar}$ is restricted
 by $\Zthree$-invariance to $c_n=0$ unless $3|n$, giving
 $W(\phistar)\propto 1+a_3\cos(3\phistar)+a_6\cos(6\phistar)+\cdots$.
-The leading non-zero coefficient $a_3\neq0$ reflects the 120°
+The leading non-zero coefficient $a_3\neq0$ reflects the $120^\circ$
 crossing geometry; higher harmonics $a_6,a_9,\ldots$ are
 suppressed by powers of $r_0/R_0\ll1$.
 \qed
@@ -1617,14 +1693,14 @@ this prediction.
 %══════════════════════════════════════════════════════════════════════════════
 
 Paper~XVI~\cite{Paper16} computes the $J_4$ energy partition of
-$T_{2,3}$ into six arc-segments (three A-segments of 90° each,
-three B-segments of 30° each) and records the three categories
+$T_{2,3}$ into six arc-segments (three A-segments of $90^\circ$ each,
+three B-segments of $30^\circ$ each) and records the three categories
 of field disturbance in the 12-site fraying pattern.  We connect
 these numerical findings to the topological framework above.
 
 \begin{proposition}[A-segment dominance]
 \label{P18:prop:arcseg_dominance}
-The A-segments (midpoint-to-crossing, 90°) carry $\approx79\%$
+The A-segments (midpoint-to-crossing, $90^\circ$) carry $\approx79\%$
 of the total $J_4$ charge at energy density $\rho_A/\rho_B\approx1.23$
 (Paper~XVI~\cite{Paper16}, Table~1, $N=96$ grid).
 The Hopf flux is concentrated in the propagation arms between midpoints
@@ -1685,10 +1761,10 @@ the $N=256$, $h=0.0375$ gradient-flow run of Paper~XVI~\cite{Paper16}
 \item \textbf{Redirection at B-segment departure (primary jets 1, 2, 3).}
   Energy that does not exit at the lobe is redirected at the crossing
   into the B-segment departure zone, propagating radially outward in
-  the $z=+r_0$ horizontal plane, 120° from its two partners.
+  the $z=+r_0$ horizontal plane, $120^\circ$ from its two partners.
   The three primary jets are coplanar in the $z=+r_0$ plane.
 \item \textbf{Secondary lobe emission (jets 4, 5, 6).}
-  Energy propagating along the B-segment arc (30°) reaches the distal
+  Energy propagating along the B-segment arc ($30^\circ$) reaches the distal
   lobe at $R_{xy}=R_0+r_0$, $z=0$, with tangent z-component
   $+0.321|\dot\Gamma|$ (upward from $z=0$, below the three-jet plane
   at $z=+r_0$).  Secondary emission here is deflected
@@ -1831,32 +1907,27 @@ above, some other feature of the formation dynamics, or is better
 understood some other way remains open.
 
 The gradient flow instead settles at the
-family boundary $K_{\min}\approx2289$ (Paper~XVI~\cite{Paper16},
-Proposition~\ref{P18:prop:anticorrelation}), which is a genuine physical
+family boundary $K_{\min}\approx2289$ (Paper~XVI~\cite{Paper16};
+cf.\ Proposition~\ref{P18:prop:anticorrelation}), which is a genuine physical
 quantity --- the lowest energy accessible within the flat family ---
 rather than an irrational BPS fixed point.
 
 A consequence of the flatness is that the minor radius $r_0=0.874$
 is set by the profile construction ansatz rather than by a BPS
-minimisation.  Paper~XVII~\cite{Paper17} (Remark~11.2 %\ref{P17:rem:solar_angle}
-)
+minimisation.  Paper~XVII~\cite{Paper17} (Remark~11.2)
 identifies the sharp condition $r_0=2R_0/(3\vp+2)=0.8754$ under
 which the midpoint emission angle of $T_{2,3}$ equals the leading-order
 solar mixing angle $\arctan(1/\vp)$ exactly ($0.16\%$ match).  A
-tighter candidate, $r_0=R_0/C_2^*=0.8742$ ($0.02\%$ match), is
+tighter historical benchmark, $r_0=R_0/C_2^*=0.8742$ ($0.02\%$ match), is
 motivated by the satellite construction
 (Proposition~\ref{P18:prop:satellite},
-Remark~\ref{P18:rem:satellite_physical}): if $1/C_2^*$ is the
-dimensionless tube radius of $N(\gamma_1)$, $r_0$ inherits its scale
-from the $\QH=2$ profile-sharpness constant $C_2^*=3.4318$ derived
-in Paper~I~\cite{Paper1}, Theorem~3.1 and Paper~XV~\cite{Paper15},
-Remark~6.1.  %\ref{P15:rem:r0_origin}
-Neither candidate is derived from the $\QH=3$ Euler--Lagrange
-equations; the flat landscape admits both.  The satellite candidate
-$r_0=R_0/C_2^*$ is derived by a different route in
-Paper~XIX~\cite{Paper19} (Theorem~2.1), %\ref{P19:thm:r0_derivation}
-which identifies $r_0$ with the $\QH=2$ profile wall width rather
-than with a $\QH=3$ energy minimum.
+Remark~\ref{P18:rem:satellite_physical}) using the historical
+weighted-$\Jfour$ root $C_2^*=3.4318$ (Paper~I~\cite{Paper1},
+Paper~XV~\cite{Paper15}; retired in the unweighted-$\Jfour$ additive
+functional of Papers~XIV and~XVI, where $C^*$ is flexible).
+Paper~XIX~\cite{Paper19} (Lemma~2.1 and Remark~2.2) notes that
+$f(\rho)=2\arctan(\rho^{-C})$ has exact slope $|f'(1)|=C$, giving the
+parametric 1-radian wall-width benchmark $r_0=R_0/C$.
 
 The two forms of the solar-angle candidate are related by the
 standard Fibonacci identity $\vp^4=3\vp+2$, giving
@@ -1916,10 +1987,11 @@ Two gradient-flow runs reported in Paper~XVI~\cite{Paper16}
 landscape.
 
 \textbf{$N=192$ run: spontaneous $\Zthree$ breaking.}
-At step $n=4000$ ($J_4\approx1600$) the field is approximately
-$\Zthree$-symmetric.  At step $n=6000$ ($J_4\approx702$) the symmetry
-is spontaneously broken: two outer lobe sites carry elevated $\rho_{J_4}$
-while the third outer lobe and its adjacent midpoint are depleted.
+At step $n=2000$ ($J_4=2834$, Figure~\ref{P18:fig:gf_n192_4000}) the
+field is approximately $\Zthree$-symmetric.  At step $n=6000$
+($J_4\approx702$) the symmetry is spontaneously broken: two outer lobe
+sites carry elevated $\rho_{J_4}$ while the third outer lobe and its
+adjacent midpoint are depleted.
 Energy has concentrated on either side of the depleted region.
 This $(2{+}1)$ lobe splitting arises from floating-point accumulation in
 Adam's moment estimates ($\sim10^{-7}$ per step) on the flat valley floor
@@ -1975,9 +2047,9 @@ Conjecture~\ref{P18:conj:six_quarks}.
     \caption{$\QH=3$ condensate field at steps $n=2000$ and
     $n=6000$ of the \textbf{$N=192$, $h=0.05$ run} (the lower-resolution
     run in which Adam-optimiser floating-point noise drives a
-    spontaneous, asymmetric $\Ztwo$-breaking event), visualised by
+    spontaneous, asymmetric $\Zthree$-breaking event), visualised by
     \texttt{hopfion\_viewer.html} using $1.5\times10^5$ particles
-    ($R_0=3$, $r_0=0.874$, $C^*=2.5062$).
+    ($R_0=3$, $r_0=0.874$, historical benchmark $C^*=2.5062$).
     \emph{Left}: energy-density mode; particle brightness
     encodes $\rho_{J_4}$, hue encodes $\mathbf{n}$ direction.
     \emph{Right}: directional-arrow mode; each arrow represents
@@ -2011,7 +2083,7 @@ Conjecture~\ref{P18:conj:six_quarks}.
 The higher-resolution run ($N=256$, $h=0.0375$, $\delta_{\max}=2^\circ$)
 suppresses the Adam-induced symmetry breaking and reveals the fraying
 onset order directly (Figure~\ref{P18:fig:gf_n256_cascade}).  At step~$50$
-the field is dense and approximately $\Ztwo$-symmetric, immediately
+the field is dense and approximately $\Zthree$-symmetric, immediately
 following Phase~1 exit.  By step~$1000$, $J_4$ has fallen $42\%$ and
 depletion is diffuse, with the three outer lobes shedding together
 rather than any single category of site standing out; crossing sites
@@ -2116,91 +2188,62 @@ phase.
     \label{P18:fig:gf_n256_cascade}
 \end{figure}
 
-\begin{remark}[Three remarks on interpretation.  First, the solver computes]
+\begin{remark}[Interpretation of the $N=192$ and $N=256$ gradient-flow runs]
 \label{P18:rem:three_remark_interpretation}
-$E_{\rm geom}=K\!\cdot\!J_4$ as a global sum; the redistribution is
-genuine global dynamics, not a per-segment artefact.  Second, the
-revised ordering does not invalidate Conjecture~\ref{P18:conj:six_quarks}:
+Three remarks on interpretation are in order.  First, these historical
+runs minimised the scale-invariant product diagnostic
+$E_{\rm geom}=K\cdot J_4$ globally (note that the physical 3D energy
+functional is the strictly additive unweighted-$\Jfour$ functional of
+Papers~XIV and~XVI; $E_{\rm geom}$ is retained here only as a
+historical diagnostic of the Paper~XVI runs).  Second, the revised
+ordering does not invalidate Conjecture~\ref{P18:conj:six_quarks}:
 the midpoints remain the geometrically weakest sites under Frenet
-analysis, and under thermal or quantum fluctuations they are still the
-expected breaking sites; the gradient-flow ordering reflects the steepest
-descent from the family boundary, not the equilibrium stability hierarchy.
-Third, the near-perfect $\Zthree$ symmetry of the $N=256$ run throughout
-Phase~2 confirms that the $(2{+}1)$ breaking in the $N=192$ run was a
-numerical artefact of the larger per-step rotations.
+analysis, while gradient-flow ordering reflects steepest descent from
+the family boundary rather than an equilibrium stability hierarchy.
+Third, the near-perfect $\Zthree$ symmetry of the $N=256$ run
+throughout Phase~2 confirms that the $(2{+}1)$ breaking seen in the
+$N=192$ run was seeded numerically by Adam's larger per-step rotations
+acting along a flat valley direction.
 \end{remark}
 
 
-\begin{remark}[Two-phase landscape, Z3-symmetry breaking, and the Jones
-  polynomial explanation]
+\begin{remark}[Two-phase landscape and resolution dependence of $\Zthree$-symmetry breaking]
 \label{P18:rem:gf_twophase_p18}
-The data from the $N=216$, $h=0.05$  with:
-Phase 2: $lr=5^{-5}$, $\Delta{max}=5.0°$ per point and
-Phase transition: K rises > 1.0 above its minimum,
-run confirm the two-phase structure
-and refine the sector boundary estimate to $K_{\min}\approx2289$
-(improved from $2294$, $N=192$, $h=0.05$ with:
-Phase 2: lr=0.0001, $\Delta{max}=9.0°$ per point
-Phase transition: K rises > 2.0 above its minimum), consistent with resolution
-convergence toward the continuum value).
+The data from the $N=216$, $h=0.05$ run (Phase~2: $\mathrm{lr}=5\times 10^{-5}$,
+$\Delta_{\max}=5.0^\circ$ per point; phase transition when $K$ rises
+$>1.0$ above its minimum) confirm the two-phase structure and give
+$K_{\min}\approx2289$ (versus $2294$ at $N=192$, $h=0.05$,
+$\mathrm{lr}=10^{-4}$, $\Delta_{\max}=9.0^\circ$, $K$ rise $>2.0$).
 
-\emph{Phase~1} genuinely operates within the $\QH=3$ sector: the field
+\emph{Phase~1} operates within the $\QH=3$ sector: the field
 sharpens without topology change, $\bar r$ drifts toward $R_0=3$,
-and the gradient norm approaches a natural plateau.  The $K$-minimum
+and the gradient norm approaches a plateau.  The $K$-minimum
 marks the closest numerical approach to the $\QH=3$ sector boundary
 before the field begins to drift toward the vacuum.
 
-\emph{Phase~2} exposes a structural feature of the $\QH=3$ landscape that
-is not numerical in origin.  Visual inspection of the energy-density field
-$\rho_{J_4}$ at steps $n=4000$ and $n=6000$ (Figure~\ref{P18:fig:gf_n192_snapshots})
-reveals that the field spontaneously breaks the exact $\mathbb{Z}_3$ symmetry
-of Paper~XVI~\cite{Paper16}, Construction~11.27 during Phase~2.  At step
-$n=4000$ the distribution is approximately $\mathbb{Z}_3$-symmetric.  By
-step $n=6000$, with $J_4$ halved to $702$, the symmetry is broken: two of
-the three outer lobe sites carry elevated $\rho_{J_4}$, while the third
-outer lobe and its adjacent midpoint have lost energy.  Energy has built
-up on either side of the depleted region, and the crossing sites show
-asymmetric depletion consistent with the $\rho_{J_4}$--$S_{\rm eff}$
-anti-correlation (Proposition~\ref{P18:prop:anticorrelation}) operating
-non-uniformly around the tube.  The overall energy distribution is not
-$\mathbb{Z}_3$-symmetric.
-
-The mechanism is the following.  Construction~11.27 of Paper~XVI~\cite{Paper16}
-is exactly $\mathbb{Z}_3$-symmetric, and Phase~1 preserves this because
-the gradient of $E_{\rm geom}$ at a $\mathbb{Z}_3$-symmetric configuration
-is itself $\mathbb{Z}_3$-symmetric.  Phase~2, however, operates on the
-flat-bottomed energy valley discussed in
-Remark~\ref{P18:rem:saddle_difficulty}: without an irrational
-algebraic anchor to pin the profile to a unique minimum, the
-landscape is locally flat and no restoring force returns the field
-to the symmetric locus after any perturbation.  Floating-point
-accumulation in Adam's adaptive moment estimates breaks $\mathbb{Z}_3$
-at the $\sim10^{-7}$ level over thousands of steps; once off the symmetric
-locus, the gradient flow drifts along the asymmetric flat directions with
-no restoring force.
-
-The observed asymmetry pattern---two lobes retaining energy, one lobe and
-its adjacent midpoint losing energy---is a $(2{+}1)$ splitting of the
-trefoil's three outer lobes.  This is precisely the pattern predicted by
-Conjecture~\ref{P18:conj:six_quarks} for the lightest single-midpoint
-string-breaking mode: breaking one of the three midpoint torsion-twist sites
-produces a $(2{+}1)$ separation of the tube's $\mathbb{Z}_3$ structure.  The
-gradient flow is spontaneously selecting one of the three symmetry-equivalent
-$(2{+}1)$ directions on the flat valley floor.  This is not a coincidence in
-the sense that the Jones polynomial rationality forces the field onto a
-flat landscape where all three $(2{+}1)$ directions are accessible; it is
-physically significant that the drift is toward a well-defined string-breaking
-mode rather than an arbitrary deformation.
--
-Grid refinement addresses the numerical resolution problem; the structural
-$\mathbb{Z}_3$-symmetry breaking during Phase~2 is a topological feature of
-the $\QH=3$ flat landscape and will persist at any resolution.
+\emph{Phase~2} exposes the local flatness of the $\QH=3$ valley floor.
+In the lower-resolution $N=192$ run (Figure~\ref{P18:fig:gf_n192_snapshots}),
+step $n=2000$ ($J_4=2834$) is approximately $\mathbb{Z}_3$-symmetric,
+whereas by step $n=6000$ ($J_4=702$) floating-point accumulation in
+Adam's adaptive moment estimates ($\sim 10^{-7}$ per step) seeds a
+drift along a $(2{+}1)$ flat direction: two outer lobe sites retain
+elevated $\rho_{J_4}$ while the third lobe and adjacent midpoint
+deplete.  Reconciling this with Remark~\ref{P18:rem:three_remark_interpretation}:
+the \emph{trigger} of the $(2{+}1)$ break at $N=192$ is numerical
+(Adam floating-point noise and larger $\Delta_{\max}$, which is
+suppressed in the symmetric $N=256$ run of
+Figure~\ref{P18:fig:gf_n256_cascade}), while the \emph{lack of a
+restoring force} allowing the drift to grow once seeded is a genuine
+feature of the flat valley floor (Remark~\ref{P18:rem:saddle_difficulty};
+note that the trefoil's own Jones invariant is irrational,
+Theorem~\ref{P18:thm:trefoil_satellite_jones}, so rationality of the
+completed trefoil is \emph{not} the cause of the flatness).
 \end{remark}
 
-\begin{remark}[$K_{\min}$ resolution convergence and three-point extrapolation]
+\begin{remark}[$K_{\min}$ resolution data (no positive-$\alpha$ continuum extrapolation)]
 \label{P18:rem:kmin_extrapolation}
-The $K_{\min}$ values from three gradient-flow runs at increasing resolution
-are:
+The $K_{\min}$ values from three historical gradient-flow runs at
+decreasing grid spacing $h$ are:
 \begin{center}
 \begin{tabular}{cccc}
 \toprule
@@ -2214,22 +2257,19 @@ $N$ & $h$ & $K_{\min}$ & Points across tube \\
 \end{center}
 The successive drops are $\Delta K_1=-24.9$ ($N=144\to192$) and
 $\Delta K_2=-21.0$ ($N=192\to256$), with $h$-ratios $h_1/h_2=1.5$ and
-$h_2/h_3=4/3$.  Fitting the power law
-$K_{\min}(h)\approx K_{\min}^\infty+A\,h^\alpha$ to the three points
-gives $\alpha\approx0.75\pm0.15$ and
-\begin{equation}
-  K_{\min}^\infty \;\approx\; 2230\text{--}2245,
-  \label{P18:eq:kmin_extrap}
-\end{equation}
-with the uncertainty reflecting the range of $\alpha$ consistent with the
-data.  The convergence is monotone from above, consistent with an
-$O(h^\alpha)$ discretisation error with $\alpha$ slightly below~1 (likely
-from the interplay of second-order finite differences and the
-Construction~C initial condition's residual grid-scale structure).
-The continuum $K_{\min}^\infty$ is the family-boundary energy of the
-$\QH=3$ sector in grid units; its conversion to physical units requires
-$L_{\rm cond}$ (open problem of Paper~XVI~\cite{Paper16},
-Section~16.1 %\ref{P16:sec:saddle_prerequisite}).
+$h_2/h_3=4/3$.  Notice that the difference ratio
+$\Delta K_1/\Delta K_2 = 24.9/21.0 = 1.186$ is strictly \emph{smaller}
+than the $\alpha\to 0^+$ logarithmic threshold
+$\ln(h_1/h_2)/\ln(h_2/h_3) = \ln(1.5)/\ln(4/3) = 1.409$.
+Consequently, \emph{no} convergent power law
+$K_{\min}(h)=K_{\min}^\infty + A\,h^\alpha$ with $\alpha>0$ can pass
+through these three points: an exact three-point fit yields
+$\alpha\approx -0.50 < 0$ (divergent as $h\to 0$).
+The non-asymptotic behaviour reflects differing step sizes, angle
+clamps ($\Delta_{\max}$), and Phase-2 stopping thresholds across the
+three historical runs; a controlled fixed-protocol continuum
+extrapolation in the physical unweighted-$\Jfour$ additive functional
+remains open.
 \end{remark}
 
 %──────────────────────────────────────────────────────────────────────────────
@@ -2263,18 +2303,18 @@ Integrating over $\cos\theta$ gives:
 a $\cos 2\chi$ modulation from the $\mathbb{Z}_2$ symmetry of
 the spin-1 photon/Z production mechanism.
 
-\begin{proposition}[Topological $\phistar$ distribution in Botner form]
+\begin{remark}[Heuristic Botner-form estimate for $\beta_3$]
 \label{P18:prop:botner_analog}
-By direct analogy with~\eqref{P18:eq:botner_chi}, the $\phistar$
-distribution for baryon-initiated $\rho^+\rho^-$ production is:
+By analogy with~\eqref{P18:eq:botner_chi}, the leading $\Zthree$
+harmonic of the baryon-initiated $\phistar$ distribution takes the form
 \begin{equation}
   \frac{1}{\sigma}\frac{d\sigma}{d\phistar}
-  = \frac{1+\beta_3\cos 3\phistar}{2\pi},
+  = \frac{1+\beta_3\cos 3\phistar}{2\pi}.
   \label{P18:eq:botner_phiS}
 \end{equation}
-where the coefficient $\beta_3$ is determined by the arc-segment
-geometry of $T_{2,3}$ rather than by electroweak parameters.
-Its natural estimate from the arc-segment energy ratio is:
+As a heuristic order-of-magnitude estimate (not a first-principles
+derivation from the condensate action; cf.\ Open Problem~O2), the
+arc-segment energy contrast gives
 \begin{equation}
   \beta_3^{\rm est} \;\sim\;
   \frac{J_4^A - J_4^B}{J_4^A + J_4^B}
@@ -2283,16 +2323,11 @@ Its natural estimate from the arc-segment energy ratio is:
   \label{P18:eq:beta3_est}
 \end{equation}
 where $J_4^A/J_4^B \approx 3.76$ from Paper~XVI~\cite{Paper16}.
-This is a geometric prediction with no free parameters:
-$\beta_3$ is fixed by the $T_{2,3}$ energy partition.
-
-The key distinction from~\eqref{P18:eq:botner_chi}:
-photon/Z-initiated production gives $\cos 2\chi$
-($\mathbb{Z}_2$ from spin-1 photon), while baryon-initiated
-production gives $\cos 3\phistar$ ($\Zthree$ from $T_{2,3}$
-trefoil).  These are orthogonal signals with different
-angular frequencies and physically distinct origins.
-\end{proposition}
+The key structural distinction from~\eqref{P18:eq:botner_chi} is the
+angular harmonic: photon/$Z$-initiated production gives $\cos 2\chi$
+($\mathbb{Z}_2$ from spin-$1$ helicity), while baryon-initiated
+production gives $\cos 3\phistar$ ($\Zthree$ from $T_{2,3}$).
+\end{remark}
 
 %──────────────────────────────────────────────────────────────────────────────
 \subsection{Four-jet out-of-plane structure and the Jeremie anomaly}
@@ -2347,7 +2382,7 @@ first and second to emit:
 \item If jets 1--3 come from B-departure exits and jets 4--6 come
   from the crossing approach-side entry disturbances (also
   $z=+r_0$, tangent horizontal), the 4th jet is in the same plane
-  but azimuthally offset by $60°$ from jets 1--3.
+  but azimuthally offset by $60^\circ$ from jets 1--3.
 \item If both groups are at $z=0$ (lobes and midpoints), the two
   groups differ in tangent elevation ($0.321|\dot\Gamma|$ at lobes
   versus $0.525|\dot\Gamma|$ at midpoints), so jets 4--6 emerge at
@@ -2361,21 +2396,23 @@ alternates between distinct site groups.
 
 The specific numerical prediction is set by the group identification.
 Under the ordering of Proposition~\ref{P18:prop:jet_bound} (jets 1--3
-at B-departure exits, jet 4 at the first distal lobe), the lobe
-secondary emission has tangent z-component $+0.321|\dot\Gamma|$ at
-$z=0$, giving:
+at B-departure exits, jet 4 at the first distal lobe at $t=0$, where
+$\dot\Gamma(0)=(0,\,2(R_0+r_0),\,3r_0)$), the lobe secondary emission
+has unit-tangent $z$-component
+$|\dot\Gamma_z^L|/|\dot\Gamma^L| = 3r_0/\sqrt{4(R_0+r_0)^2+9r_0^2}
+= 0.3206$, giving the exact elevation angle
 \begin{equation}
   \Delta\theta_{\rm lobe}
-  = \arcsin\!\left(\frac{r_0\cdot0.321}{R_{xy,\rm lobe}}\right)^{1/2}
-  \;\approx\; 16^\circ\text{--}19^\circ,
+  = \arcsin\!\left(\frac{3r_0}{\sqrt{4(R_0+r_0)^2+9r_0^2}}\right)
+  = \arcsin(0.3206) \;\approx\; 18.7^\circ,
   \label{P18:eq:lobe_angle}
 \end{equation}
-using $r_0=0.874$, $R_{xy,\rm lobe}=R_0+r_0=3.874$.
+using $R_0=3$, $r_0=0.874$.
 This is a discrete geometric prediction, not a
 continuous perturbative distribution.  Standard QCD predicts
-a unimodal distribution of 4th-jet angles centred near $0°$
+a unimodal distribution of 4th-jet angles centred near $0^\circ$
 (soft collinear emission approximately in-plane); the framework
-predicts a preferred deflection near $16$--$19°$ below the
+predicts a preferred deflection near $18.7^\circ$ relative to the
 three-jet plane under the specific ordering above, and a
 preferred deflection at some other discrete angle under any other
 alternating ordering.  A broad, unimodal QCD-like distribution is
@@ -2387,7 +2424,8 @@ inconsistent with all such orderings.
 Jeremie et al.~\cite{Jeremie2006} studied the Bengtsson-Zerwas
 (BZ) angle $\chi_{\rm BZ}$ between the plane of (jet-1,\,jet-2)
 and the plane of (jet-3,\,jet-4) in four-jet events from the OPAL
-detector at LEP.  They found that shape differences between
+detector at LEP (complementing DELPHI's four-jet rate and $\alpha_s$
+measurements~\cite{Amaldi2005}).  They found that shape differences between
 experiment and the ERT QCD matrix-element prediction concentrate
 in the region $m_3+m_4>10\,\mathrm{GeV}$, where $m_3+m_4$ is
 the summed invariant mass of the two least energetic jets.
@@ -2398,7 +2436,7 @@ jets 1--3, producing a discrete out-of-plane deflection at a
 specific angle rather than a broad perturbative distribution.
 Under the specific ordering of Proposition~\ref{P18:prop:jet_bound}
 (jets 1--3 at B-departure exits, jet 4 as the first distal lobe
-emission), the deflection is $\approx16$--$19°$ below the
+emission), the deflection is $\approx 18.7^\circ$ relative to the
 three-jet plane; under any alternating-group ordering
 (Proposition~\ref{P18:prop:fourjet_oop}), the deflection is at a
 different specific angle.  A non-trivial $\chi_{\rm BZ}$ between
@@ -2423,15 +2461,15 @@ geometric roles:
   departure side).  These are the primary hard jets: the energy
   arriving from the A-segment is redirected at the crossing lens and
   exits on the B-segment departure side, propagating in the
-  $z=+r_0$ horizontal plane, 120° apart.  These give jets 1, 2, 3.
+  $z=+r_0$ horizontal plane, $120^\circ$ apart.  These give jets 1, 2, 3.
 \item \textbf{3 sites: distal lobe secondary emissions} (one per
   outer lobe). Energy propagating past the B-departure exit continues
-  along the B-segment arc (30°) to the distal lobe, where it exits
+  along the B-segment arc ($30^\circ$) to the distal lobe, where it exits
   with tangent z-component $+0.321|\dot\Gamma|$, tilted
   $\approx16^\circ$--$19^\circ$ below the three-jet event plane.
   These give jets 4, 5, 6.
 \item \textbf{3 sites: crossing approach-side entry disturbances}
-  (one per crossing, approach side, 60° offset from the departure
+  (one per crossing, approach side, $60^\circ$ offset from the departure
   site at the same crossing).  The field is compressed as incoming
   A-segment energy approaches the crossing bottleneck; this entry
   disturbance is visible in the fraying pattern but represents a
@@ -2483,6 +2521,9 @@ maximum radial exposure driving early depletion in the cascade;
 under any ordering, the 4th jet is out of the three-jet plane
 (Proposition~\ref{P18:prop:fourjet_oop}).
 \end{proposition}
+
+%══════════════════════════════════════════════════════════════════════════════
+\section{Speculative Correspondences}
 \label{P18:sec:speculative}
 %══════════════════════════════════════════════════════════════════════════════
 
@@ -2537,22 +2578,23 @@ adjacent A-segment average.
 
 \begin{conjecture}[Writhe asymmetry and isospin]
 \label{P18:conj:isospin}
-The trefoil $T_{2,3}$ has a $\Ztwo$ writhe asymmetry: the three
-crossing vertices sit at $z=+r_0$ (above the equatorial plane),
-while the three midpoints and three outer-lobe distal points sit
-at $z=0$ (Paper~XVI, Proposition~13.3).  %\ref{P16:prop:geom_data}
-This is an exact $\Ztwo$ asymmetry: the knot is not symmetric under
-$z\to-z$.
+In the parametrisation~\eqref{P18:eq:trefoil_param}, the trefoil
+$T_{2,3}$ has six horizontal-tangent crossing extrema: three upper
+crossings at $z=+r_0$ ($t=\pi/6, 5\pi/6, 3\pi/2$, with inward radial
+tangent tilt $+\delta$) and three symmetric lower crossings at
+$z=-r_0$ ($t=\pi/2, 7\pi/6, 11\pi/6$, with outward radial tangent tilt
+$-\delta$), while the three midpoints and three outer-lobe distal
+points sit at $z=0$ (Paper~XVI, Proposition~13.3).  The curve is
+invariant under the $180^\circ$ rotation $(x,y,z)\mapsto(x,-y,-z)$
+($t\mapsto -t$), which exchanges the upper and lower crossing triplets
+while preserving chirality, whereas pure reflection $z\mapsto -z$
+reverses the knot's writhe (chiral $\Ztwo$ asymmetry).
 
-The isospin assignment $I_3=+1/2$ (charge $+2/3$) corresponds to
-the crossing-vertex network ($z=+r_0$), and $I_3=-1/2$ (charge
-$-1/3$) corresponds to the midpoint/distal-lobe network ($z=0$).
-The physical origin is: under any external field distinguishing
-the two $z$-levels, the $\Ztwo$ asymmetry selects which breaking
-mode is energetically favoured, thereby selecting which quark
-charge emerges.  In the absence of such a field, both isospin
-values are equally probable, consistent with isospin conservation
-in strong interactions.
+In this conjecture, the isospin assignment $I_3=+1/2$ (charge $+2/3$)
+corresponds to the horizontal-tangent crossing-vertex network
+($|z|=r_0$, selecting the upper $z=+r_0$ over-strand triplet for a
+fixed chirality), and $I_3=-1/2$ (charge $-1/3$) corresponds to the
+out-of-plane midpoint/distal-lobe network ($z=0$).
 \end{conjecture}
 
 \begin{proposition}[Isospin-triplet mass-scale ratio from tangent geometry]
@@ -2672,8 +2714,8 @@ sharpness and current experimental accessibility.
 The $\phistar$ distribution in $\rho^+\rho^-$ from baryon
 string-breaking (e.g.\ $p\bar{p}\to\rho^+\rho^-X$ at low
 $p_T$) should satisfy $(1/\sigma)d\sigma/d\phistar =
-(1+\beta_3\cos 3\phistar)/2\pi$ with $\beta_3\approx0.58$
-(Proposition~\ref{P18:prop:botner_analog}), peaked at
+(1+\beta_3\cos 3\phistar)/2\pi$ with heuristic estimate $\beta_3\sim 0.58$
+(Remark~\ref{P18:prop:botner_analog}), peaked at
 $\phistar=2\pi/3$.  The same process from $e^+e^-$ gives
 $(1+\beta\cos 2\chi)/2\pi$ (Botner~\cite{Botner1992}).
 The two signals have different angular frequencies (3 vs 2)
@@ -2689,16 +2731,17 @@ $e^+e^-\to q\bar{q}g$ is consistent with this; a dedicated
 comparison using events from baryon-initiated production with
 NLO corrections removed is the required test.
 
-\item \textbf{Pion emission in every baryon-formation event.}
-The reaction $\QH=2+\QH=2\to\QH=3+\QH=1$ predicts pion
-emission is topologically forced (Theorem~\ref{P18:thm:pion_forced}).
-The ratio $\sigma(\QH=3+\QH=1)/\sigma(\QH=3)=1$ in the pure
-topological channel.
+\item \textbf{Forced $\QH=1$ companion in $\QH=2+\QH=2\to\QH=3+\QH=1$.}
+Additive Hopf-charge conservation forces a $\QH=1$ unknot
+($\Ztwo/\SU(2)_1$ Majorana twist soliton / neutrino sector under
+Physical Identification~\ref{P18:physid:master}) as the minimal
+companion when a $\QH=3$ trefoil forms from two composite $\QH=2$
+Hopf links (Theorem~\ref{P18:thm:pion_forced}).
 
-\item \textbf{Baryon formation from $e^-+\pi^+\to p$ type reactions.}
+\item \textbf{Spectator-free threading channel $\QH=2+\QH=1\to\QH=3$.}
 The satellite construction $\QH=2+\QH=1\to\QH=3$
-(Remark~\ref{P18:rem:qh2_qh1}) predicts that pion-free baryon
-formation requires a $\QH=1$ initial-state object.
+(Remark~\ref{P18:rem:qh2_qh1}) predicts that spectator-free $\QH=3$
+formation requires a $\QH=1$ twist-soliton initial-state partner.
 
 \item \textbf{4th-jet out-of-plane deflection.}
 The 4th jet is topologically required to come from a different
@@ -2708,8 +2751,8 @@ preferred deflection angle rather than a broad perturbative
 distribution.  Under the specific ordering of
 Proposition~\ref{P18:prop:jet_bound} (jets 1--3 at B-departure
 exits, jet~4 at the first distal lobe), the deflection is
-$\Delta\theta_{\rm lobe}\approx16$--$19°$ below the three-jet
-event plane; under any alternating-group ordering, the
+$\Delta\theta_{\rm lobe}=\arcsin(0.3206)\approx 18.7^\circ$ relative to
+the three-jet event plane; under any alternating-group ordering, the
 deflection is at a different discrete angle.  The generic
 prediction --- a discrete out-of-plane 4th jet at a specific
 predicted angle rather than a broad in-plane distribution ---
@@ -2740,12 +2783,11 @@ lepton colliders above $\sim 500\,{\rm GeV}$.
 \item \textbf{Multi-component Jones polynomial framework.}
 The topological selection rules of Section~\ref{P18:sec:reaction_rules}
 require a systematic treatment of Jones polynomials for
-multi-component initial and final states, including the
-disjoint-union formula and the Skein-algebra action on reaction
-channels. Deferred to future work.
+multi-component initial and final states beyond $\mathbb{Z}[\zeta_5]$-units
+(Paper~XIX~\cite{Paper19}, Section~7).
 
 \item \textbf{Computation of $\beta_3$ from first principles.}
-Proposition~\ref{P18:prop:botner_analog} estimates $\beta_3\approx0.58$
+Remark~\ref{P18:prop:botner_analog} estimates $\beta_3\sim 0.58$
 from the A/B arc-segment energy ratio.  A derivation from the
 density-feedback action would require computing the decay-plane
 orientation distribution given the condensate energy profile.
@@ -2758,7 +2800,7 @@ cost $\delta J_4$ of each midpoint-site breaking.
 A dedicated analysis of the BZ angle distribution in
 four-jet events from baryon-initiated production, isolating the
 $m_3+m_4>10\,{\rm GeV}$ region and comparing to the
-$16$--$19°$ out-of-plane prediction of
+$18.7^\circ$ out-of-plane prediction of
 Proposition~\ref{P18:prop:fourjet_oop}, would constitute
 a direct test of the energy cascade of
 Proposition~\ref{P18:prop:cascade_p18}.
@@ -2775,7 +2817,7 @@ governing where $\QH=3$ objects can form, but only qualitatively.
 A quantitative treatment requires: (a) computing
 $\Delta E_{2+2}=E(\QH{=}3)+E(\QH{=}1)-2E(\QH{=}2)$ and
 $\Delta E_{2+1}=E(\QH{=}3)-E(\QH{=}2)-E(\QH{=}1)$ on a common
-physical scale from the mass formulas of Paper~XVII~\cite{Paper17};
+physical scale from the unweighted-$\Jfour$ additive functional;
 (b) an estimate of the cross-section $\langle\sigma v\rangle$ for
 each channel from the condensate action, to convert the rate
 threshold into a number-density requirement; and (c) a check that
@@ -2784,13 +2826,13 @@ deconfinement temperature $T_c\sim150$--$160\,{\rm MeV}$ as the
 condition under which both thresholds are simultaneously satisfied
 in the early universe.
 
-\item \textbf{Radiative confinement kinematics.}
-Remark~\ref{P18:rem:cherenkov_confinement} fixes the magnitude--Cherenkov
-crossover at $v=c_s=c/\vp$ and the $R$-independent confined-quark Mach
-number $\vp$, but the escape-damping coefficient, the hadronic widths
-implied by the sub-/above-cutoff mode split, and the connection of the
-$v>c_s$ radiative boundary to $T_c$ (O6) all require the magnitude-sector
-coupling, which is cutoff-set and not derived here.
+\item \textbf{Speculative radiative confinement kinematics.}
+Remark~\ref{P18:rem:cherenkov_confinement} is conditional on whether the
+hadronic interior sustains a subluminal nonlinear $k$-essence sound speed
+$c_s(\dot\rho^2) < c$ (Paper~VII's linear-in-$X$ sound speed is $c_s = c$
+identically, retiring the earlier $c_s = c/\vp$ and $E_q/E_c = \vp$ values).
+Determining $c_s(\dot\rho^2)$, the escape-damping coupling, hadronic widths,
+and any connection to $T_c$ (O6) remains open.
 
 \end{enumerate}
 
@@ -2800,83 +2842,68 @@ coupling, which is cutoff-set and not derived here.
 %══════════════════════════════════════════════════════════════════════════════
 
 This paper develops the dynamical content of $\QH=3$ confinement
-through five main results.
+through five main results, organised under the three-tier epistemic
+separation of Physical Identification~\ref{P18:physid:master}.
 
 \begin{enumerate}[noitemsep]
-\item \textbf{Jones polynomial arithmetic: fusion, not sector, splits
-  rational from irrational.}
-The satellite Jones invariant of the trefoil
+\item \textbf{Jones polynomial arithmetic: 2-component satellite versus 1-component free trefoil.}
+The 2-component satellite Jones invariant of the trefoil
 (Theorem~\ref{P18:thm:trefoil_satellite_jones}) satisfies
-$|\Jones_{\rm sat}(q_5)|=1/\vp$, the \emph{same} modulus as the Hopf
-link's own invariant $|\Jones_{T(2,2)}(q_5)|=1/\vp$; the two sectors
-are related by the single phase $q_5^{-1}$, not by an inversion of
-the golden ratio (Remark~\ref{P18:rem:richer_criterion}).  The
-satellite twist family (Proposition~\ref{P18:prop:satellite_twist_family})
-shows instead that rationality tracks whether the cable strands have
-\emph{fused} into a genuine torus knot: every fused (odd twist count)
-configuration computed is irrational, every unfused (even twist
-count) configuration computed is rational.  Whether the physical
-formation path passes through the rational unfused intermediate at
-$n=4$, and whether this accounts for the absence of a unique
-irrational BPS fixed point, is recorded as an open conjecture
-(Remark~\ref{P18:rem:saddle_difficulty}), not established.
-The simple-current condition $\dimq{3/2}=1$ remains the independent,
-established confinement criterion of Paper~XVII; it is numerically
-distinct from $|\Jones_{\rm sat}(q_5)|=1/\vp$ ($1\ne1/\vp$), and no
-identification between the two is asserted here.
+$|\Jones_{\rm sat}(q_5)|=1/\vp$ (cyclotomic norm~$1$), the same
+modulus as $|\Jones_{T(2,2)}(q_5)|=1/\vp$ and related by the single
+phase $q_5^{-1}$ (Remark~\ref{P18:rem:richer_criterion}), whereas the
+1-component free trefoil has $|\Jones_{\rm free}(q_5)|=\sqrt{4-\vp}$
+and non-unit norm~$11$ (Remark~\ref{P18:rem:trefoil_satellite_correction}).
+The satellite twist family (Proposition~\ref{P18:prop:satellite_twist_family})
+splits fused (odd $n$, irrational) from unfused (even $n$, rational)
+configurations.  Whether the physical formation path passes through
+the rational unfused intermediate at $n=4$ remains an open conjecture
+(Remark~\ref{P18:rem:saddle_difficulty}).  The simple-current condition
+$\dimq{3/2}=1$ remains an independent criterion of Paper~XVII.
 
-\item \textbf{Pion emission is topologically forced.}
+\item \textbf{Forced $\QH=1$ twist-soliton emission.}
 $\QH=2+\QH=2\to\QH=3+\QH=1$ is the unique minimal charge-conserving
-reaction forming a baryon from two $\QH=2$ objects
-(Theorem~\ref{P18:thm:pion_forced}).
+reaction among $\QH\geq 1$ sectors forming a $\QH=3$ trefoil from two
+composite $\QH=2$ Hopf links (Theorem~\ref{P18:thm:pion_forced}), with
+the $\QH=1$ companion belonging to the $\Ztwo/\SU(2)_1$ Majorana
+twist-soliton / neutrino sector (distinct from the $\QH=0$ $q\bar q$ pion).
 
 \item \textbf{Crossing vertices are topological lenses; energy ordering
   is 3-3-3-3.}
 The $\rho_{J_4}$ field is minimum at crossing vertices, maximum
-in A-segment bodies.  Energy does not exit \emph{from} crossings;
-it arrives via A-segments, is redirected at crossings, and exits
-at B-segment departure zones (Proposition~\ref{P18:prop:cascade_p18}).
-The full jet energy ordering (hardest to softest) is
-four groups of three, under the assumption that B-departure exits
-dominate the primary emission channel:
-(1)~primary B-departure exits (jets 1--3: hard, coplanar at $z=+r_0$);
-(2)~distal lobe secondaries (jets 4--6: moderate energy,
-$\approx16^\circ$--$19^\circ$ off the three-jet plane);
-(3)~crossing approach-side entry disturbances (jets 7--9: softer);
-(4)~midpoint torsion-twist residuals (jets 10--12: softest).
-The midpoints-last portion of this ordering is a robust cascade
-observation (Figure~\ref{P18:fig:gf_n256_cascade}); the specific
-ordering of the middle two groups depends on which emission
-mechanism dominates.  In any group-alternating ordering, the 4th
-jet is topologically distinct from jets 1--3 and out of the
-three-jet plane (Proposition~\ref{P18:prop:fourjet_oop}).
-The topological upper bound is 12 jets per baryon
-(Proposition~\ref{P18:prop:jet_bound}).
+in A-segment bodies.  Energy arrives via A-segments, is redirected at
+crossings (whose horizontal tangents carry a common inward radial tilt
+$\delta\approx 23.6^\circ$, preserving the exact $120^\circ$ relative
+azimuthal separation; Theorem~\ref{P18:thm:crossing_geometry}), and
+exits at B-segment departure zones (Proposition~\ref{P18:prop:cascade_p18}).
+Under the B-departure-first ordering, distal lobe secondaries emerge at
+$\Delta\theta_{\rm lobe}=\arcsin(0.3206)\approx 18.7^\circ$
+(Proposition~\ref{P18:prop:fourjet_oop}), with a topological upper
+bound of 12 jets (Proposition~\ref{P18:prop:jet_bound}).
 
 \item \textbf{Process-dependent $\phistar$ prediction in Botner form.}
 By analogy with the Botner three-jet measurement~\cite{Botner1992},
 the baryon-initiated distribution is
-$(1+\beta_3\cos 3\phistar)/2\pi$ with
-$\beta_3\approx0.58$ from the A/B arc-segment energy ratio
-(Proposition~\ref{P18:prop:botner_analog}).
-Photon-initiated gives $(1+\beta\cos 2\chi)/2\pi$.
-These differ in angular frequency (3 vs 2) and have no
-common parameters.  The Jeremie anomaly at $m_3+m_4>10\,{\rm GeV}$
-in four-jet BZ angle distributions~\cite{Jeremie2006} is consistent
-with a topologically-distinct 4th jet at a discrete out-of-plane
-angle (Remark~\ref{P18:rem:jeremie}).
+$(1+\beta_3\cos 3\phistar)/2\pi$ with heuristic estimate
+$\beta_3\sim 0.58$ from the A/B arc-segment energy ratio
+(Remark~\ref{P18:prop:botner_analog}), contrasting with the spin-$1$
+photon/Z harmonic $\cos 2\chi$.  The Jeremie anomaly at
+$m_3+m_4>10\,{\rm GeV}$ in four-jet BZ angle distributions~\cite{Jeremie2006}
+is consistent with a topologically-distinct 4th jet at a discrete
+out-of-plane angle (Remark~\ref{P18:rem:jeremie}).
 
 \item \textbf{Speculative correspondences.}
 The $3+3$ midpoint-breaking six-quark combinatorial
-(Conjecture~\ref{P18:conj:six_quarks}) and the $\Ztwo$ writhe
-isospin assignment (Conjecture~\ref{P18:conj:isospin}) are
-recorded as falsifiable conjectures.
+(Conjecture~\ref{P18:conj:six_quarks}) and the chiral $\Ztwo$ writhe
+isospin assignment (Conjecture~\ref{P18:conj:isospin}, accounting for
+both upper $z=+r_0$ and lower $z=-r_0$ crossings) are recorded as
+falsifiable conjectures.
 \end{enumerate}
 
-The complete sector hierarchy, including the $\QH=1$ Majorana
-prediction of Paper~XVII~\cite{Paper17}, is summarised by the quantum
-dimensions $\dimq{1/2}=\dimq{1}=\vp$, $\dimq{3/2}=1$
-(Paper~XVII, Proposition~7.2).
+The sector quantum dimensions are $\dimq{0}=\dimq{1/2}=1$ for
+$\SU(2)_1$ ($\Ztwo$), $\dimq{0}=\dimq{3/2}=1$ and
+$\dimq{1/2}=\dimq{1}=\vp$ for $\SU(2)_3$ ($\twoI$), and $\dimq{}=1$
+for the $\Zthree$ primaries of $(E_6)_1$ ($\twoT$).
 
 %══════════════════════════════════════════════════════════════════════════════
 \begin{thebibliography}{99}
@@ -2897,10 +2924,17 @@ Zenodo (2026).
 
 \bibitem{Paper5}
 F.~Manfredi,
-\textit{Colour Confinement, the QCD Scale, and Hadronic Structure
-  from the Density-Feedback Hopfion},
+\textit{Colour Confinement, the QCD Scale, Strong CP, and the $2I$ Orbifold Spectrum
+  from the Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19638857}{doi:10.5281/zenodo.19638857}
+
+\bibitem{Paper7}
+F.~Manfredi,
+\textit{Emergent Gravity, Director-Strain Dark Matter, and Cosmological Constraints
+  from the Density-Feedback Hopfion Condensate},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.19646953}{doi:10.5281/zenodo.19646953}
 
 \bibitem{Paper15}
 F.~Manfredi,

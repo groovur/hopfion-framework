@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 4: Double cover and the two tubes</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group here">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 4</p>
+  <h1>Layer 4: Double cover and the two tubes</h1>
+<p class="trackline"><span class="track-pill tk-group">Double cover, 2I group theory &amp; particle embeddings</span></p>  <p class="counts">15 nodes —
+<span class="pill st-proven">12 PROVEN</span><span class="pill st-defined">3 DEFINED</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="root.html">Root</a> <a href="layer02.html">Layer 2</a></div>
+    <div><b>Used by</b> <a href="layer05.html">Layer 5</a> <a href="layer06.html">Layer 6</a> <a href="layer09.html">Layer 9</a> <a href="layer10.html">Layer 10</a> <a href="layer11.html">Layer 11</a> <a href="layer12.html">Layer 12</a> <a href="layer13.html">Layer 13</a> <a href="layer14.html">Layer 14</a> <a href="layer17.html">Layer 17</a> <a href="layer20.html">Layer 20</a> <a href="layer22.html">Layer 22</a> <a href="layer23.html">Layer 23</a></div>
+  </div>
+  <ol class="toc"><li><a href="#S3_coordinates">S3_coordinates</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#hopf_map_is_FN_field">hopf_map_is_FN_field</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#hopf_fibers">hopf_fibers</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#double_cover">double_cover</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#S3_volume_element">S3_volume_element</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#inner_outer_tubes">inner_outer_tubes</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#tube_cores_link">tube_cores_link</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#tube_interface">tube_interface</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#Q_DFH_label">Q_DFH_label</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#second_tube_is_complementary">second_tube_is_complementary</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#sin2_is_tube_product">sin2_is_tube_product</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#sin4_is_tube_product_squared">sin4_is_tube_product_squared</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#numerator_in_tube_variables">numerator_in_tube_variables</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#hopf_connection">hopf_connection</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#numerator_is_horizontal">numerator_is_horizontal</a> <span class="mini st-proven">PROVEN</span></li></ol>
+</div>
+<section class="node kind-definition st-defined" id="S3_coordinates">
+  <div class="nhead">
+    <a class="nname" href="#S3_coordinates">S3_coordinates</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">9a30fcbd2745</span>
+  </div>
+  <div class="tex">$S^3=SU(2)=$ unit quaternions: $z=(z_1,z_2)=(\cos\eta\,e^{i\xi_1},\ \sin\eta\,e^{i\xi_2})$, $\eta\in[0,\pi/2]$.</div>
+  <details class="plain"><summary>plain statement</summary><p>S^3 = SU(2) = unit quaternions: z = (z1, z2) = (cos eta e^{i xi1}, sin eta e^{i xi2}), eta in [0, pi/2]</p></details>
+  <dl class="meta">
+<dt>Used by</dt><dd><a href="layer04.html#S3_volume_element">S3_volume_element</a><span class="lay">Layer 4</span>, <a href="layer04.html#double_cover">double_cover</a><span class="lay">Layer 4</span>, <a href="layer05.html#group_2I">group_2I</a><span class="lay">Layer 5</span>, <a href="layer04.html#hopf_connection">hopf_connection</a><span class="lay">Layer 4</span>, <a href="layer04.html#hopf_map_is_FN_field">hopf_map_is_FN_field</a><span class="lay">Layer 4</span>, <a href="layer05.html#hopf_map_quaternion_form">hopf_map_quaternion_form</a><span class="lay">Layer 5</span></dd><dt>Source</dt><dd>standard</dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:28</code>      <details class="code"><summary>show the check code</summary><pre>            check=lambda: zero(u1 ** 2 + v1 ** 2 + u2 ** 2 + v2 ** 2 - 1), source=&#39;standard&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="hopf_map_is_FN_field">
+  <div class="nhead">
+    <a class="nname" href="#hopf_map_is_FN_field">hopf_map_is_FN_field</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">4a8f76e0592f</span>
+  </div>
+  <div class="tex">$\mathbf n=z^\dagger\boldsymbol\sigma z=(\cos\varphi\sin\theta,\ \sin\varphi\sin\theta,\ \cos\theta)$ with $\theta=2\eta$, $\varphi=\xi_2-\xi_1$: the Hopf map gives exactly the FN parametrization, with the $S^2$ polar angle twice the $S^3$ angle.</div>
+  <details class="plain"><summary>plain statement</summary><p>n = z^dag sigma z = (cos varphi sin theta, sin varphi sin theta, cos theta) with theta = 2 eta, varphi = xi2 - xi1: the Hopf map gives exactly the FN parametrization, with the S^2 polar angle twice the S^3 angle</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$\mathbf n=z^\dagger\boldsymbol\sigma z=\big(2\,\mathrm{Re}(\bar z_1z_2),\ 2\,\mathrm{Im}(\bar z_1z_2),\ |z_1|^2-|z_2|^2\big)$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\bar z_1z_2=\cos\eta\sin\eta\,e^{i(\xi_2-\xi_1)}=\tfrac12\sin2\eta\,e^{i(\xi_2-\xi_1)}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$|z_1|^2-|z_2|^2=\cos^2\eta-\sin^2\eta=\cos2\eta$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>So $\mathbf n=(\sin2\eta\cos(\xi_2-\xi_1),\ \sin2\eta\sin(\xi_2-\xi_1),\ \cos2\eta)$: the FN form with $\theta=2\eta$, $\varphi=\xi_2-\xi_1$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#S3_coordinates">S3_coordinates</a><span class="lay">Layer 4</span>, <a href="root.html#FN_parametrization">FN_parametrization</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer14.html#Z10_quotient_bundle_chern_10">Z10_quotient_bundle_chern_10</a><span class="lay">Layer 14</span>, <a href="layer04.html#double_cover">double_cover</a><span class="lay">Layer 4</span>, <a href="layer04.html#hopf_fibers">hopf_fibers</a><span class="lay">Layer 4</span>, <a href="layer05.html#hopf_map_quaternion_form">hopf_map_quaternion_form</a><span class="lay">Layer 5</span>, <a href="layer20.html#hopf_spinor_jr_chiral_zero_mode_and_dynkin_uniqueness">hopf_spinor_jr_chiral_zero_mode_and_dynkin_uniqueness</a><span class="lay">Layer 20</span>, <a href="layer20.html#pauli_dipole_and_hopf_spinor_fermion_coupling">pauli_dipole_and_hopf_spinor_fermion_coupling</a><span class="lay">Layer 20</span>, <a href="layer13.html#swap_is_tube_exchange">swap_is_tube_exchange</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:35</code>      <details class="code"><summary>show the check code</summary><pre>              [N_S3, R.N_param], check=lambda: zero((hopf - fn_form).norm() ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="hopf_fibers">
+  <div class="nhead">
+    <a class="nname" href="#hopf_fibers">hopf_fibers</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">516f9a11ef7e</span>
+  </div>
+  <div class="tex">Moving $\xi_1$ and $\xi_2$ together (the $U(1)$ fiber) leaves $\mathbf n$ fixed; only the relative phase $\xi_2-\xi_1$ reaches $S^2$.</div>
+  <details class="plain"><summary>plain statement</summary><p>moving xi1 and xi2 together (the U(1) fiber) leaves n fixed; only the relative phase xi2 - xi1 reaches S^2</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#hopf_map_is_FN_field">hopf_map_is_FN_field</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer14.html#Z10_quotient_bundle_chern_10">Z10_quotient_bundle_chern_10</a><span class="lay">Layer 14</span>, <a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span>, <a href="layer05.html#left_action_preserves_fibers">left_action_preserves_fibers</a><span class="lay">Layer 5</span>, <a href="layer04.html#numerator_in_tube_variables">numerator_in_tube_variables</a><span class="lay">Layer 4</span>, <a href="layer20.html#pauli_dipole_hopf_flux_semidirac_wall">pauli_dipole_hopf_flux_semidirac_wall</a><span class="lay">Layer 20</span>, <a href="layer13.html#swap_path_is_left_action">swap_path_is_left_action</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:39</code>      <details class="code"><summary>show the check code</summary><pre>               [N_hopf], check=lambda: zero((fn_form.subs({x1: x1 + t, x2: x2 + t}) - fn_form).norm() ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="double_cover">
+  <div class="nhead">
+    <a class="nname" href="#double_cover">double_cover</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">3ee059a204d3</span>
+  </div>
+  <div class="tex">$SU(2)\to SO(3)$ is 2-to-1: the unit quaternion $\cos(\alpha/2)+\sin(\alpha/2)\,k$ rotates space by $\alpha$ (and $-q$ gives the same rotation); angles halve going up, as $\theta=2\eta$ does for the Hopf map.</div>
+  <details class="plain"><summary>plain statement</summary><p>SU(2) -&gt; SO(3) is 2-to-1: the unit quaternion cos(alpha/2) + sin(alpha/2) k rotates space by alpha (and -q gives the same rotation); angles halve going up, as theta = 2 eta does for the Hopf map</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#S3_coordinates">S3_coordinates</a><span class="lay">Layer 4</span>, <a href="layer04.html#hopf_map_is_FN_field">hopf_map_is_FN_field</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer05.html#2I_covers_icosahedral_group">2I_covers_icosahedral_group</a><span class="lay">Layer 5</span>, <a href="layer10.html#double_cover_SL25_is_2I">double_cover_SL25_is_2I</a><span class="lay">Layer 10</span>, <a href="layer05.html#left_action_preserves_fibers">left_action_preserves_fibers</a><span class="lay">Layer 5</span>, <a href="layer06.html#order10_elements_rotate_by_2pi_over_5">order10_elements_rotate_by_2pi_over_5</a><span class="lay">Layer 6</span>, <a href="layer04.html#sin2_is_tube_product">sin2_is_tube_product</a><span class="lay">Layer 4</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:48</code>      <details class="code"><summary>show the check code</summary><pre>               [N_S3, N_hopf], check=lambda: zero((sp.Matrix([rot.b, rot.c, rot.d]) - sp.Matrix([sp.cos(al), sp.sin(al), 0])).norm() ** 2
+                                                  + (sp.Matrix([(-q * Quaternion(0, 1, 0, 0) * (-q).inverse()).b - rot.b])).norm() ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="S3_volume_element">
+  <div class="nhead">
+    <a class="nname" href="#S3_volume_element">S3_volume_element</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">842e4c843e4f</span>
+  </div>
+  <div class="tex">$S^3$ metric $\mathrm{diag}(1,\cos^2\eta,\sin^2\eta)$; volume element $\sin\eta\cos\eta$.</div>
+  <details class="plain"><summary>plain statement</summary><p>S^3 metric diag(1, cos^2 eta, sin^2 eta); volume element sin eta cos eta</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>The embedding $(\eta,\xi_1,\xi_2)\mapsto(\cos\eta\cos\xi_1,\cos\eta\sin\xi_1,\sin\eta\cos\xi_2,\sin\eta\sin\xi_2)$ has metric $g=J^{\mathsf T}J=\mathrm{diag}(1,\cos^2\eta,\sin^2\eta)$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\det g=\cos^2\eta\sin^2\eta$, so the volume element is $\sqrt{\det g}=\sin\eta\cos\eta$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#S3_coordinates">S3_coordinates</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:58</code>      <details class="code"><summary>show the check code</summary><pre>             [N_S3], check=lambda: zero((gram - sp.diag(1, c_ ** 2, s_ ** 2)).norm() ** 2 + (gram.det() - (s_ * c_) ** 2) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="inner_outer_tubes">
+  <div class="nhead">
+    <a class="nname" href="#inner_outer_tubes">inner_outer_tubes</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">a1b29c955e30</span>
+  </div>
+  <div class="tex">The level torus $\eta=\eta_0$ bounds two solid tubes: inner ($\eta&lt;\eta_0$, around the fiber $z_2=0$), volume fraction $\sin^2\eta_0$, and outer ($\eta&gt;\eta_0$, around the fiber $z_1=0$), volume fraction $\cos^2\eta_0$; total volume $2\pi^2$.</div>
+  <details class="plain"><summary>plain statement</summary><p>the level torus eta = eta0 bounds two solid tubes: inner (eta &lt; eta0, around the fiber z2 = 0), volume fraction sin^2 eta0, and outer (eta &gt; eta0, around the fiber z1 = 0), volume fraction cos^2 eta0; total volume 2 pi^2</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Inner tube volume: $V_{\mathrm{in}}(\eta_0)=\displaystyle\int_0^{2\pi}\!\!\int_0^{2\pi}\!\!\int_0^{\eta_0}\sin\eta\cos\eta\,d\eta\,d\xi_1d\xi_2=4\pi^2\cdot\tfrac12\sin^2\eta_0=2\pi^2\sin^2\eta_0$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Total: $V_{\mathrm{in}}(\pi/2)=2\pi^2$; so the inner fraction is $\sin^2\eta_0$ and the outer fraction $1-\sin^2\eta_0=\cos^2\eta_0$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#S3_volume_element">S3_volume_element</a><span class="lay">Layer 4</span>, <a href="layer04.html#hopf_fibers">hopf_fibers</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer04.html#Q_DFH_label">Q_DFH_label</a><span class="lay">Layer 4</span>, <a href="layer11.html#equivariant_axisymmetric_reduction">equivariant_axisymmetric_reduction</a><span class="lay">Layer 11</span>, <a href="layer14.html#golden_torus_is_golden_section_of_S3">golden_torus_is_golden_section_of_S3</a><span class="lay">Layer 14</span>, <a href="layer14.html#golden_torus_two_tube_partition">golden_torus_two_tube_partition</a><span class="lay">Layer 14</span>, <a href="layer11.html#hopfion_is_vortex_profile_is_smoke_ring">hopfion_is_vortex_profile_is_smoke_ring</a><span class="lay">Layer 11</span>, <a href="layer14.html#projected_hopf_torus_R2_minus_a2">projected_hopf_torus_R2_minus_a2</a><span class="lay">Layer 14</span>, <a href="layer04.html#second_tube_is_complementary">second_tube_is_complementary</a><span class="lay">Layer 4</span>, <a href="layer04.html#sin2_is_tube_product">sin2_is_tube_product</a><span class="lay">Layer 4</span>, <a href="layer13.html#swap_is_tube_exchange">swap_is_tube_exchange</a><span class="lay">Layer 13</span>, <a href="layer04.html#tube_cores_link">tube_cores_link</a><span class="lay">Layer 4</span>, <a href="layer04.html#tube_interface">tube_interface</a><span class="lay">Layer 4</span>, <a href="layer17.html#witten_conformal_embedding_SU2_3">witten_conformal_embedding_SU2_3</a><span class="lay">Layer 17</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:65</code>      <details class="code"><summary>show the check code</summary><pre>               [N_vol, N_fiber], check=lambda: zero((Vtot - 2 * sp.pi ** 2) ** 2 + (Vin / Vtot - sp.sin(e0) ** 2) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="tube_cores_link">
+  <div class="nhead">
+    <a class="nname" href="#tube_cores_link">tube_cores_link</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">e02c5f5b5f6e</span>
+  </div>
+  <div class="tex">Stereographic projection sends the inner core to the unit circle and the outer core onto the $z$-axis; the circle winds once around the axis: the two tube cores are linked once.</div>
+  <details class="plain"><summary>plain statement</summary><p>stereographic projection sends the inner core to the unit circle and the outer core onto the z-axis; the circle winds once around the axis: the two tube cores are linked once</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer04.html#Q_DFH_label">Q_DFH_label</a><span class="lay">Layer 4</span>, <a href="layer11.html#equivariant_axisymmetric_reduction">equivariant_axisymmetric_reduction</a><span class="lay">Layer 11</span>, <a href="layer04.html#second_tube_is_complementary">second_tube_is_complementary</a><span class="lay">Layer 4</span>, <a href="layer04.html#sin2_is_tube_product">sin2_is_tube_product</a><span class="lay">Layer 4</span></dd>    <dt>Check</dt><dd class="check">inner core -&gt; [cos(xi1), sin(xi1), 0]; outer core -&gt; [0, 0, cos(xi2)/(sin(xi2) + 1)]; winding = 1</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:70</code> · <code>chk_link()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_link():
+    inner_img = sp.simplify(stereo(emb.subs(eta, 0)))
+    outer_img = sp.simplify(stereo(emb.subs(eta, sp.pi / 2)))
+    wind = sp.integrate(sp.simplify(sp.diff(sp.atan2(inner_img[1], inner_img[0]), x1)), (x1, 0, 2 * sp.pi)) / (2 * sp.pi)
+    ok = (zero((inner_img - sp.Matrix([sp.cos(x1), sp.sin(x1), 0])).norm())[0]
+          and zero(outer_img[0] ** 2 + outer_img[1] ** 2)[0] and zero(wind - 1)[0])
+    return (True if ok else None, f&#39;inner core -&gt; {list(inner_img)}; outer core -&gt; {list(outer_img)}; winding = {wind}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="tube_interface">
+  <div class="nhead">
+    <a class="nname" href="#tube_interface">tube_interface</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">38e39b2dbd1d</span>
+  </div>
+  <div class="tex">The interface torus has area $4\pi^2\sin\eta_0\cos\eta_0$, largest at $\eta_0=\pi/4$ (the Clifford torus, $\theta=\pi/2$).</div>
+  <details class="plain"><summary>plain statement</summary><p>the interface torus has area 4 pi^2 sin eta0 cos eta0, largest at eta0 = pi/4 (the Clifford torus, theta = pi/2)</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>The interface area is the rate of change of the enclosed volume: $\dfrac{dV_{\mathrm{in}}}{d\eta_0}=4\pi^2\sin\eta_0\cos\eta_0$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\dfrac{d}{d\eta_0}(\sin\eta_0\cos\eta_0)=\cos2\eta_0$, zero at $\eta_0=\pi/4$ (a maximum): the Clifford torus, $\theta=2\eta_0=\pi/2$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:85</code>      <details class="code"><summary>show the check code</summary><pre>                   [N_tubes], check=lambda: zero((sp.diff(Vin, e0) - 4 * sp.pi ** 2 * sp.sin(e0) * sp.cos(e0)) ** 2
+                                                 + sp.diff(sp.sin(e0) * sp.cos(e0), e0).subs(e0, sp.pi / 4) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-authordefinition st-defined" id="Q_DFH_label">
+  <div class="nhead">
+    <a class="nname" href="#Q_DFH_label">Q_DFH_label</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">AUTHOR-DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">4c7d742dffa7</span>
+  </div>
+  <div class="tex">$Q_{DFH}$ labels the density-feedback Hopfion; it is distinct from the Faddeev–Niemi Hopf invariant $Q_H$. Because the $Q_H=1$ Hopf field partitions $S^3$ into two linked complementary solid tubes (inner and outer), counting both tubes assigns the label $Q_{DFH}=2$ to $Q_H=1$ (and $Q_{DFH}=0$ to the structured vacuum). $Q_{DFH}$ is a two-tube sector label, not a different value of the Hopf invariant.</div>
+  <details class="plain"><summary>plain statement</summary><p>Q_DFH labels the density-feedback Hopfion; it is distinct from the Faddeev-Niemi Hopf invariant Q_H. Because the Q_H = 1 Hopf field partitions S^3 into two linked complementary solid tubes (inner and outer), counting both tubes assigns the label Q_DFH = 2 to Q_H = 1 (and Q_DFH = 0 to the structured vacuum). Q_DFH is a two-tube sector label, not a different value of the Hopf invariant</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_field_and_hopf_invariant">FN_field_and_hopf_invariant</a><span class="lay">Root</span>, <a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span>, <a href="layer04.html#tube_cores_link">tube_cores_link</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer14.html#Q_group_is_holonomy_order">Q_group_is_holonomy_order</a><span class="lay">Layer 14</span>, <a href="layer12.html#feedback_derrick_is_a_minimum_in_scale">feedback_derrick_is_a_minimum_in_scale</a><span class="lay">Layer 12</span>, <a href="layer04.html#second_tube_is_complementary">second_tube_is_complementary</a><span class="lay">Layer 4</span></dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-authordefinition st-defined" id="second_tube_is_complementary">
+  <div class="nhead">
+    <a class="nname" href="#second_tube_is_complementary">second_tube_is_complementary</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">AUTHOR-DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">f744f366fcf5</span>
+  </div>
+  <div class="tex">Topologically, any $Q_H=1$ Hopf map $S^3\to S^2$ necessarily partitions $S^3$ into two linked complementary solid tubes (a single unlinked ring has $Q_H=0$ and collapses to $E=0$ by Derrick scaling); the author-defined identification here is equating the ``second tube&#39;&#39; of the $Q_{DFH}=2$ label with that complementary outer Heegaard tube bounded by the same Hopf level torus (distinct from two separate spatial cores or the spatial energy-density profile).</div>
+  <details class="plain"><summary>plain statement</summary><p>topologically, any Q_H = 1 Hopf map S^3 -&gt; S^2 necessarily partitions S^3 into two linked complementary solid tubes (a single unlinked ring has Q_H = 0 and collapses to E = 0 by Derrick scaling); the author-defined identification here is equating the &#34;second tube&#34; of the Q_DFH = 2 label with that complementary outer Heegaard tube bounded by the same Hopf level torus (distinct from two separate spatial cores or the spatial energy-density profile)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span>, <a href="layer04.html#tube_cores_link">tube_cores_link</a><span class="lay">Layer 4</span>, <a href="layer04.html#Q_DFH_label">Q_DFH_label</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer09.html#chain_is_physical">chain_is_physical</a><span class="lay">Layer 9</span>, <a href="layer11.html#hopfion_is_vortex_profile_is_smoke_ring">hopfion_is_vortex_profile_is_smoke_ring</a><span class="lay">Layer 11</span></dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="sin2_is_tube_product">
+  <div class="nhead">
+    <a class="nname" href="#sin2_is_tube_product">sin2_is_tube_product</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">a3be13e64092</span>
+  </div>
+  <div class="tex">Pointwise, $\sin^2\theta=4\sin^2\eta\cos^2\eta=4\times$ (inner-tube fraction) $\times$ (outer-tube fraction) of the level torus through that point: the base $\sin^2$ factorises into one factor per tube; maximal on the interface (Clifford) torus.</div>
+  <details class="plain"><summary>plain statement</summary><p>pointwise, sin^2 theta = 4 sin^2 eta cos^2 eta = 4 x (inner-tube fraction) x (outer-tube fraction) of the level torus through that point: the base sin^2 factorises into one factor per tube; maximal on the interface (Clifford) torus</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$\theta=2\eta$: $\sin\theta=2\sin\eta\cos\eta$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\sin^2\theta=4\sin^2\eta\cos^2\eta=4\,f_{\mathrm{in}}f_{\mathrm{out}}$ with $f_{\mathrm{in}}=\sin^2\eta$, $f_{\mathrm{out}}=\cos^2\eta$ the tube fractions of the level torus through the point <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span>, <a href="layer04.html#tube_cores_link">tube_cores_link</a><span class="lay">Layer 4</span>, <a href="layer04.html#double_cover">double_cover</a><span class="lay">Layer 4</span>, <a href="layer02.html#energy_density_sin2">energy_density_sin2</a><span class="lay">Layer 2</span></dd><dt>Used by</dt><dd><a href="layer04.html#numerator_in_tube_variables">numerator_in_tube_variables</a><span class="lay">Layer 4</span>, <a href="layer04.html#sin4_is_tube_product_squared">sin4_is_tube_product_squared</a><span class="lay">Layer 4</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:108</code>      <details class="code"><summary>show the check code</summary><pre>              [N_tubes, N_link, N_cover, L2.N_sin2], check=lambda: zero(sp.sin(2 * eta) ** 2 - 4 * fin * fout))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="sin4_is_tube_product_squared">
+  <div class="nhead">
+    <a class="nname" href="#sin4_is_tube_product_squared">sin4_is_tube_product_squared</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">fdfac6df9447</span>
+  </div>
+  <div class="tex">$\sin^4\theta=16\,(\sin^2\eta\cos^2\eta)^2=16\,(\text{inner fraction}\times\text{outer fraction})^2$: the square of the two-tube product.</div>
+  <details class="plain"><summary>plain statement</summary><p>sin^4 theta = 16 (sin^2 eta cos^2 eta)^2 = 16 (inner fraction x outer fraction)^2: the square of the two-tube product</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#sin2_is_tube_product">sin2_is_tube_product</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer11.html#J2a_weight">J2a_weight</a><span class="lay">Layer 11</span>, <a href="layer11.html#J2a_weight_is_tube_product_squared">J2a_weight_is_tube_product_squared</a><span class="lay">Layer 11</span>, <a href="layer14.html#golden_torus_two_tube_partition">golden_torus_two_tube_partition</a><span class="lay">Layer 14</span>, <a href="layer22.html#kink_suppression_average_profile_dependence">kink_suppression_average_profile_dependence</a><span class="lay">Layer 22</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:112</code>      <details class="code"><summary>show the check code</summary><pre>              [N_sin2], check=lambda: zero(sp.sin(2 * eta) ** 4 - 16 * (fin * fout) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="numerator_in_tube_variables">
+  <div class="nhead">
+    <a class="nname" href="#numerator_in_tube_variables">numerator_in_tube_variables</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">f7a232bc3938</span>
+  </div>
+  <div class="tex">The parent Lagrangian numerator $(\partial\mathbf n)^2=4\bigl[\,|\nabla\eta|^2+\sin^2\eta\cos^2\eta\,|\nabla(\xi_2-\xi_1)|^2\,\bigr]$: the relative phase of the two tubes, weighted by the product of their squares; the common (fiber) phase does not enter.</div>
+  <details class="plain"><summary>plain statement</summary><p>the parent Lagrangian numerator (d n)^2 = 4 [ |grad eta|^2 + sin^2 eta cos^2 eta |grad (xi2 - xi1)|^2 ]: the relative phase of the two tubes, weighted by the product of their squares; the common (fiber) phase does not enter</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>With $\theta=2\eta$, $\varphi=\xi_2-\xi_1$, the FN density is $(\partial\mathbf n)^2=|\nabla\theta|^2+\sin^2\theta\,|\nabla\varphi|^2$ (the $\sin^2$ of the $S^2$ metric).</li><li>$|\nabla\theta|^2=|\nabla(2\eta)|^2=4\,|\nabla\eta|^2$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\sin^2\theta=\sin^2 2\eta=4\sin^2\eta\cos^2\eta$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>So $(\partial\mathbf n)^2=4\big[|\nabla\eta|^2+\sin^2\eta\cos^2\eta\,|\nabla(\xi_2-\xi_1)|^2\big]$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#sin2_is_tube_product">sin2_is_tube_product</a><span class="lay">Layer 4</span>, <a href="layer02.html#parent_lagrangian">parent_lagrangian</a><span class="lay">Layer 2</span>, <a href="layer04.html#hopf_fibers">hopf_fibers</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer04.html#numerator_is_horizontal">numerator_is_horizontal</a><span class="lay">Layer 4</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:129</code>      <details class="code"><summary>show the check code</summary><pre>             check=lambda: zero(sp.expand_trig(dn2 - 4 * (g2(E) + sp.sin(E) ** 2 * sp.cos(E) ** 2 * g2(A2 - A1)))))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="hopf_connection">
+  <div class="nhead">
+    <a class="nname" href="#hopf_connection">hopf_connection</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">ddb8fb7eaff3</span>
+  </div>
+  <div class="tex">$A=\mathrm{Im}(z^\dagger\nabla z)=\cos^2\eta\,\nabla\xi_1+\sin^2\eta\,\nabla\xi_2$, and $|dz|^2=|\nabla\eta|^2+\cos^2\eta\,|\nabla\xi_1|^2+\sin^2\eta\,|\nabla\xi_2|^2$.</div>
+  <details class="plain"><summary>plain statement</summary><p>A = Im(z^dag grad z) = cos^2 eta grad xi1 + sin^2 eta grad xi2, and |dz|^2 = |grad eta|^2 + cos^2 eta |grad xi1|^2 + sin^2 eta |grad xi2|^2</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$A=\mathrm{Im}(z^\dagger\nabla z)$: for $z_1=\cos\eta\,e^{i\xi_1}$, $\ \mathrm{Im}(\bar z_1\partial z_1)=u_1\partial v_1-v_1\partial u_1=\cos^2\eta\,\partial\xi_1$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>and for $z_2=\sin\eta\,e^{i\xi_2}$: $\ u_2\partial v_2-v_2\partial u_2=\sin^2\eta\,\partial\xi_2$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$|\partial z_1|^2=(\partial u_1)^2+(\partial v_1)^2=\sin^2\eta\,(\partial\eta)^2+\cos^2\eta\,(\partial\xi_1)^2$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$|\partial z_2|^2=\cos^2\eta\,(\partial\eta)^2+\sin^2\eta\,(\partial\xi_2)^2$; summing, $|dz|^2=|\nabla\eta|^2+\cos^2\eta\,|\nabla\xi_1|^2+\sin^2\eta\,|\nabla\xi_2|^2$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#S3_coordinates">S3_coordinates</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer14.html#Z10_quotient_bundle_chern_10">Z10_quotient_bundle_chern_10</a><span class="lay">Layer 14</span>, <a href="layer23.html#c2_radial_modulus_legendre_eft_hedron_and_gl_type2">c2_radial_modulus_legendre_eft_hedron_and_gl_type2</a><span class="lay">Layer 23</span>, <a href="layer22.html#hopf_fibre_curvature_wound_vacuum_and_conformal_photon_optics">hopf_fibre_curvature_wound_vacuum_and_conformal_photon_optics</a><span class="lay">Layer 22</span>, <a href="layer04.html#numerator_is_horizontal">numerator_is_horizontal</a><span class="lay">Layer 4</span>, <a href="layer20.html#pauli_dipole_hopf_flux_semidirac_wall">pauli_dipole_hopf_flux_semidirac_wall</a><span class="lay">Layer 20</span>, <a href="layer23.html#poincare_2I_beltrami_null_maxwell_and_seifert_fibers">poincare_2I_beltrami_null_maxwell_and_seifert_fibers</a><span class="lay">Layer 23</span>, <a href="layer13.html#swap_preserves_connection">swap_preserves_connection</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:138</code>      <details class="code"><summary>show the check code</summary><pre>              check=lambda: zero(sum((a - b) ** 2 for a, b in zip(Aconn, Aclosed)) + (dz2 - dz2_closed) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="numerator_is_horizontal">
+  <div class="nhead">
+    <a class="nname" href="#numerator_is_horizontal">numerator_is_horizontal</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">dbb4110ace5e</span>
+  </div>
+  <div class="tex">$(\partial\mathbf n)^2=4\,(|dz|^2-|A|^2)$: the numerator is the $S^3$ gradient energy with the fiber ($U(1)$) part removed.</div>
+  <details class="plain"><summary>plain statement</summary><p>(d n)^2 = 4 (|dz|^2 - |A|^2): the numerator is the S^3 gradient energy with the fiber (U(1)) part removed</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$|dz|^2-|A|^2=|\nabla\eta|^2+\cos^2\eta\,|\nabla\xi_1|^2+\sin^2\eta\,|\nabla\xi_2|^2-\big|\cos^2\eta\,\nabla\xi_1+\sin^2\eta\,\nabla\xi_2\big|^2$</li><li>Using $\cos^2\eta-\cos^4\eta=\sin^2\eta\cos^2\eta$ (and likewise for $\sin^2$): $=|\nabla\eta|^2+\sin^2\eta\cos^2\eta\,\big(|\nabla\xi_1|^2+|\nabla\xi_2|^2-2\nabla\xi_1\!\cdot\!\nabla\xi_2\big)$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$=|\nabla\eta|^2+\sin^2\eta\cos^2\eta\,|\nabla(\xi_2-\xi_1)|^2=\tfrac14(\partial\mathbf n)^2$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#numerator_in_tube_variables">numerator_in_tube_variables</a><span class="lay">Layer 4</span>, <a href="layer04.html#hopf_connection">hopf_connection</a><span class="lay">Layer 4</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer4.py:143</code>      <details class="code"><summary>show the check code</summary><pre>               check=lambda: zero(sp.expand(dz2_closed - sum(c ** 2 for c in Aclosed)
+                                            - (g2(E) + sp.sin(E) ** 2 * sp.cos(E) ** 2 * g2(A2 - A1)))))
+</pre></details></dd>  </dl>
+</section>
+<p class="pager"><a href="layer03.html">← Layer 3: Madelung / quantum-pressure comparison</a><a class="right" href="layer05.html">Layer 5: The group 2I →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

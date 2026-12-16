@@ -81,3 +81,49 @@ o3_isospin_residual.md) is the right handle -- it lives in the tower/tangent geo
 - Live lead for the residual (if pursued): compute the quark's alpha_s/WZW-T-matrix higher-order correction to
   exp(CS spoke), analogous to the lepton's e^{-3/400} -- this is the OPEN piece derive_C_formation.py names
   (the E_6 tower level Dn_q(g) / the T-matrix residual).
+
+## UPDATE 2026-10-17 -- PION TWIST-ENERGY DECOMPOSITION (quantifies the qualitative pion/TS statements) [N]
+`src_paper23/pion_energy_decomp.py` (+ `reaction_fine.json`, `efb_on_relaxed_path.py`, `efb_emission_fine.py`).
+Computed E_fb = K_fb*J4 (FEEDBACK energy, beta=0.452, N=96, L=5, gate_field/Efb_diagnostics functional) on
+four members of the Brieskorn satellite-twist family {u=(a^2+c*b^n)/a}: PION n=1 (Q_H=1, a^2+b), Hopf link
+n=2 (Q_H=2, reactant, reaction_doublet lam=0), THROAT (reaction_doublet lam*=0.40, the E_fb barrier located
+in reaction_fine.json), TREFOIL n=3 (Q_H=3, product, lam=1). NB this is E_fb (with the feedback term), not
+E_geom; the "wrong currency for mass" caveat below still applies to BOTH.
+
+RESULT (solver units, x1e6) [E within-this-functional]:
+  pion 0.305 (Q_H=0.97) | Hopf 0.753 (1.90) | throat 1.874 (2.76) | trefoil 1.501 (2.77).
+  THROAT DECOMPOSITION: E_fb(throat) 1.874 ~ trefoil 1.501 (80.1%) + pion 0.305 (16.3%) + overlap 0.067 (3.6%).
+  Near-additive to 3.6% -- notable, since E_fb is a PRODUCT K_fb*J4 (additive only for separable supports).
+  Barrier over the product (TS - trefoil) = +0.373 ~ pion E_fb 0.305 (emitting costs ~the pion's own energy).
+  Reaction dE: absorption T22+pi->T23 = +0.44; emission 2*T22->T23+pi = +0.30 (both endothermic, solver units).
+
+WHAT IT QUANTIFIES (qualitative statement -> number) [N]:
+  (1) "the pion carries twist energy on emission" (the thread's opening question; P23:thm:calugareanu: pion =
+      pure twist, round unknot Wr=0 => Tw=1): YES -- the pion's ENTIRE E_fb (0.305) is twist energy, = 16% of
+      the transition-state energy (~20% of the trefoil). Robust as a RATIO.
+  (2) P18 l.734 "...the transition state between the n=3 trefoil and the ..." : the THROAT is, to ~4%, the
+      forming trefoil + the emitted pion. Near-separability of the TS quantified.
+  (3) P18 l.748 "to get [the pion] out of a baryon, you must simultaneously provide the pion": the forward
+      emission barrier over the product (+0.37) ~ the pion's own twist energy (0.31). Quantified.
+  (4) P18:cor:pion_spectator "pion as topological spectator": REFINED -- the pion is the topologically REQUIRED
+      byproduct, but it is NOT energetically negligible (~16% of the TS). "Spectator" is a topology statement,
+      not an energy one.
+  (5) P18 l.1266 "E(Q_H=3) ... exceeds the charged-lepton and pion rest": E_fb ordering trefoil 1.50 > Hopf 0.75
+      > pion 0.31 matches it qualitatively (but E_fb != mass -- see caveat).
+
+CAVEATS [O]:
+  - WRONG CURRENCY FOR MASS (same as this note's earlier redirect): E_fb, like E_geom, is a field/shape energy
+    in SOLVER UNITS, NOT the tower mass m=Lcond*phi^{2Q}*exp(CS spoke). Do NOT read 0.305 as the pion mass in
+    MeV. The RATIOS (pion share, barrier~pion) are the robust output; absolute magnitude is calibration-gated.
+  - Construction spread: E_fb(pion) is size-dependent -- 0.31 (a^2+b, same family) / 0.21 (a^2+3b) / 0.09
+    (rational A_11) -> pion share 5-16%. Nonzero/significant throughout; a^2+b is the principled same-family member.
+  - Prescribed Brieskorn path (not transverse-relaxed); N=96 so Q_H reads 0.97/1.90/2.77 for 1/2/3 (resolution-gated).
+  - CROSS-CHECK [E]: the relaxed fixed-q slices (efb_on_relaxed_path / efb_emission_fine, coarse+fine to 0.05 in
+    q, after fixing a phase-2-clamp branch artifact) show E_fb MONOTONIC, NO barrier -- because relaxation removes
+    the throat/pion. The barrier lives ONLY in the pion-containing reaction path, consistent with P23:prop:existence
+    (the Q_H=3 object is a saddle/TS, not a relaxed minimum). So (1)-(3) are reaction-path facts, not relaxed-shape facts.
+
+STATUS: pion-emission energetics quantified as RATIOS on the reaction path (pion = 16% twist share of the TS;
+emission barrier ~ pion energy; throat ~ trefoil + pion + 4% overlap). Absolute magnitudes / conversion to MeV
+remain calibration-gated (the open piece) and do NOT convert to mass (wrong currency, per the redirect above).
+No paper edited. Data in src_paper23/data/{pion_energy_decomp,reaction_fine,efb_emission_fine}.json.

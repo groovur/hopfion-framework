@@ -1,0 +1,12 @@
+{
+ "N": 256,
+ "stretch": 29.0,
+ "R0": 3.0,
+ "M": 8,
+ "eps": 0.5,
+ "fb_aniso": true,
+ "xi": 0.45,
+ "beta_ref": 2.6,
+ "inputs": "mu = 3 - phi, lam = phi^6 (Paper I, not graph-derived)",
+ "torch": "2.13.0"
+}

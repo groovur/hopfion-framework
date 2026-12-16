@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 16: Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers here">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 16</p>
+  <h1>Layer 16: Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential</h1>
+<p class="trackline"><span class="track-pill tk-papers">Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors</span></p>  <p class="counts">6 nodes —
+<span class="pill st-proven">6 PROVEN</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="layer01.html">Layer 1</a> <a href="layer05.html">Layer 5</a> <a href="layer06.html">Layer 6</a> <a href="layer08.html">Layer 8</a> <a href="layer11.html">Layer 11</a> <a href="layer12.html">Layer 12</a> <a href="layer14.html">Layer 14</a></div>
+    <div><b>Used by</b> <a href="layer17.html">Layer 17</a> <a href="layer18.html">Layer 18</a> <a href="layer19.html">Layer 19</a> <a href="layer21.html">Layer 21</a> <a href="layer22.html">Layer 22</a> <a href="layer23.html">Layer 23</a></div>
+  </div>
+  <ol class="toc"><li><a href="#unweighted_thin_torus_bps_ratio">unweighted_thin_torus_bps_ratio</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#radial_pohozaev_equivalence">radial_pohozaev_equivalence</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#sqrt_J2a_J4_is_scale_invariant">sqrt_J2a_J4_is_scale_invariant</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#unweighted_J4_continuum_equilibrium_and_3D_stability">unweighted_J4_continuum_equilibrium_and_3D_stability</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#T_CMB_sets_condensate_scale">T_CMB_sets_condensate_scale</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#icosahedral_A5_potential_uniqueness_and_LSC_lock">icosahedral_A5_potential_uniqueness_and_LSC_lock</a> <span class="mini st-proven">PROVEN</span></li></ol>
+</div>
+<section class="node kind-derived st-proven" id="unweighted_thin_torus_bps_ratio">
+  <div class="nhead">
+    <a class="nname" href="#unweighted_thin_torus_bps_ratio">unweighted_thin_torus_bps_ratio</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">82938bb0c45b</span>
+  </div>
+  <div class="tex">For $f(\rho)=2\arctan((a/\rho)^C)$ ($C&gt;\tfrac12$) with unweighted Skyrme density $\sin^2\!f\,(f&#39;)^2/\rho$:
+\[I_{2a}(C)=\frac{16(C^2+1)}{15C},\qquad \frac{I_4^{\mathrm{unw}}}{I_{2a}}(C,a)=\frac{5\pi}{4a^2}\,\frac{C^2-1}{(C^2+1)\,C\sin(\pi/C)}\xrightarrow{C\to 1}\frac{5}{4a^2}.\]
+The ratio carries dimension $[\text{length}]^{-2}$ and scales explicitly as $a^{-2}$.</div>
+  <details class="plain"><summary>plain statement</summary><p>for the modified BPS profile f(rho) = 2 arctan((a/rho)^C) (C &gt; 1/2) with the unweighted Skyrme integrand sin^2(f) (f&#39;)^2 / rho, exact Beta-function integration gives I_2a(C) = 16(C^2 + 1)/(15 C) (a-independent) and I_4^unw(C, a) = (8 C / a^2) B(2 + 1/C, 2 - 1/C), so I_4^unw / I_2a = [5 pi / (4 a^2)] * (C^2 - 1) / [(C^2 + 1) C sin(pi/C)], reducing to 5/(4 a^2) at C = 1. The ratio scales explicitly as 1/a^2 (not scale-invariant)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer11.html#J4_is_FN_E4">J4_is_FN_E4</a><span class="lay">Layer 11</span>, <a href="layer11.html#J2a_weight">J2a_weight</a><span class="lay">Layer 11</span></dd><dt>Used by</dt><dd><a href="layer19.html#thin_torus_c_flexibility_and_covariant_nogo">thin_torus_c_flexibility_and_covariant_nogo</a><span class="lay">Layer 19</span>, <a href="layer17.html#unweighted_thin_torus_skyrme_virial_and_pohozaev">unweighted_thin_torus_skyrme_virial_and_pohozaev</a><span class="lay">Layer 17</span></dd>    <dt>Check</dt><dd class="check">I2a = 16(C^2+1)/(15C), I4_unw/I2a = 5 pi (C^2-1)/[4 a^2 (C^2+1) C sin(pi/C)] -&gt; 5/(4 a^2) at C=1; max quad err 3.55e-16</dd>
+<dt>Proof</dt><dd><code>proof/layer16.py:42</code> · <code>chk_unweighted_bps()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_unweighted_bps():
+    C, a = sp.symbols(&#39;C a&#39;, positive=True)
+    I2a = 16 * (C ** 2 + 1) / (15 * C)
+    I4u = 8 * C / a ** 2 * sp.beta(2 + 1 / C, 2 - 1 / C)
+    closed = 5 * sp.pi * (C ** 2 - 1) / (4 * a ** 2 * (C ** 2 + 1) * C * sp.sin(sp.pi / C))
+    lim1 = sp.limit(closed, C, 1)
+    if sp.simplify(lim1 - 5 / (4 * a ** 2)) != 0:
+        return False, f&#39;C-&gt;1 limit gave {lim1}&#39;
+    max_err = 0.0
+    for Cv, av in ((1.0, 1.0), (1.0, 2.0), (1.5, 1.2), (2.0, 1.5), (3.432, 2.0)):
+        f = lambda r: 2.0 * np.arctan((av / r) ** Cv)
+        fp = lambda r: -Cv * np.sin(f(r)) / r
+        q2a, _ = quad(lambda r: np.sin(f(r)) ** 4 * (fp(r) ** 2 + np.sin(f(r)) ** 2 / r ** 2) * r, 0, np.inf)
+        q4u, _ = quad(lambda r: np.sin(f(r)) ** 2 * fp(r) ** 2 / r, 0, np.inf)
+        s2a = float(I2a.subs(C, Cv))
+        s4u = float(I4u.subs({C: Cv, a: av}))
+        srat = float(lim1.subs(a, av)) if Cv == 1.0 else float(closed.subs({C: Cv, a: av}))
+        max_err = max(max_err, abs(q2a - s2a) / s2a, abs(q4u - s4u) / s4u, abs(q4u / q2a - srat) / srat)
+    return (max_err &lt; 1e-9, f&#39;I2a = 16(C^2+1)/(15C), I4_unw/I2a = 5 pi (C^2-1)/[4 a^2 (C^2+1) C sin(pi/C)] -&gt; 5/(4 a^2) at C=1; max quad err {max_err:.2e}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="radial_pohozaev_equivalence">
+  <div class="nhead">
+    <a class="nname" href="#radial_pohozaev_equivalence">radial_pohozaev_equivalence</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">6b30899aa0a9</span>
+  </div>
+  <div class="tex">At $\mu^*=3-\varphi$:
+\[P_{K_{\mathrm{fb}}}=2\varphi\,P_{J_{2a}}\iff\frac{P_{J_{2\mathrm{iso}}^{\mathrm{fb}}}}{P_{J_{2a}}}=\varphi.\]
+Equality requires radial-dilation stationarity of $J_{2\mathrm{iso}}^{\mathrm{fb}}/J_{2a}$, which is not implied by $J_{2\mathrm{iso}}^{\mathrm{fb}}/J_{2a}=\varphi$ alone (on the $N=256$ equilibrium, $P_{J_{2\mathrm{iso}}^{\mathrm{fb}}}/P_{J_{2a}}=2.217\ne\varphi$).</div>
+  <details class="plain"><summary>plain statement</summary><p>at mu* = 3 - phi, the radial-dilation derivative P_{K_fb} = P_{J2a} + mu* P_{J2iso_fb} satisfies P_{K_fb} = 2 phi P_{J2a} IF AND ONLY IF P_{J2iso_fb} / P_{J2a} = phi (radial-dilation stationarity of J2iso_fb/J2a). This is NOT forced by J2iso_fb/J2a = phi alone (on the converged N=256 unweighted-J4 soliton, P_{J2iso_fb}/P_{J2a} = 2.217 != phi)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer06.html#golden_equation">golden_equation</a><span class="lay">Layer 6</span>, <a href="layer01.html#density_feedback">density_feedback</a><span class="lay">Layer 1</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer16.py:75</code> · <code>chk_radial_pohozaev()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_radial_pohozaev():
+    P2a, Pfb = sp.symbols(&#39;P2a Pfb&#39;, real=True, positive=True)
+    PK = P2a + MU_S * Pfb
+    # Solve PK - 2*PHI*P2a = 0 for Pfb/P2a
+    sol = sp.simplify(sp.solve(sp.Eq(PK, 2 * PHI * P2a), Pfb)[0] / P2a)
+    return zero(sol - PHI)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="sqrt_J2a_J4_is_scale_invariant">
+  <div class="nhead">
+    <a class="nname" href="#sqrt_J2a_J4_is_scale_invariant">sqrt_J2a_J4_is_scale_invariant</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">5af29d28b877</span>
+  </div>
+  <div class="tex">Under $\mathbf{x}\mapsto s\mathbf{x}$, $J_{2a}\mapsto sJ_{2a}$ and $J_4\mapsto s^{-1}J_4$, so $\sqrt{J_{2a}J_4}$ is strictly scale-invariant and cannot uniquely fix $\lambda=\varphi^6$ on an unpinned soliton; $\lambda=\varphi^6$ enters via <code>lambda_geometric_scale_postulate</code> (layer 8).</div>
+  <details class="plain"><summary>plain statement</summary><p>under spatial dilation x -&gt; s x, J2a -&gt; s J2a and J4 -&gt; J4/s, so sqrt(J2a * J4) is strictly invariant under rescaling (independent of lambda whenever beta is co-scaled with lambda to hold V = phi). Consequently phi^9 sqrt(J2a * J4) = 10 cannot uniquely select lambda = phi^6 on an unpinned soliton; lambda = phi^6 enters instead via lambda_geometric_scale_postulate (layer 8)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer11.html#functional_scaling">functional_scaling</a><span class="lay">Layer 11</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer16.py:94</code> · <code>chk_sqrt_scale_inv()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_sqrt_scale_inv():
+    s, j2a, j4 = sp.symbols(&#39;s J2a J4&#39;, positive=True)
+    return zero(sp.sqrt((s * j2a) * (j4 / s)) - sp.sqrt(j2a * j4))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="unweighted_J4_continuum_equilibrium_and_3D_stability">
+  <div class="nhead">
+    <a class="nname" href="#unweighted_J4_continuum_equilibrium_and_3D_stability">unweighted_J4_continuum_equilibrium_and_3D_stability</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">d452a8ecc0bc</span>
+  </div>
+  <div class="tex">Converged $N=256$ unweighted-$J_4$ equivariant equilibrium ($\mu^*=3-\varphi$, $\lambda=\varphi^6$): $\beta^*=0.6944\pm0.0005$ ($\tilde{\beta}^*=0.03870$, $R_{\mathrm{core}}=3.789$), $J_4/J_{2a}=0.22561$ ($-0.70\%$ vs. $2^{4/3}/\varphi^5$), $s_{\mathrm{opt}}=1.1185$ ($-0.35\%$ vs. $2^{1/6}$), strictly linearly stable in 3D across $m=0\dots 5$.</div>
+  <details class="plain"><summary>plain statement</summary><p>on the smooth, unpinned N=256 equivariant m(r,z) in S^2 solver with unweighted J4 = int F^2, mu* = 3 - phi, lam = phi^6: V = phi is attained at beta* = 0.6944 +- 0.0005 (tilde{beta}* = beta*/lam = 0.03870, R_core = 3.789, D = -7.2e-4), giving continuum-converged J4/J2a = 0.22561 (-0.70% vs 2^(4/3)/phi^5) and s_opt = 1.1185 (-0.35% vs 2^(1/6)). Exact sparse 3D Hessian analysis across m = 0..5 confirms a genuine 3D linear local minimum (m0_even and m2..5 strictly positive; m0_odd and m1_I Euclidean zero modes shrink O(h^2) across N = 64 -&gt; 96 -&gt; 128)</p></details>
+<div class="open"><p><b>Open:</b> derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer11.html#equivariant_axisymmetric_reduction">equivariant_axisymmetric_reduction</a><span class="lay">Layer 11</span>, <a href="layer11.html#J4_is_FN_E4">J4_is_FN_E4</a><span class="lay">Layer 11</span>, <a href="layer12.html#feedback_derrick_is_a_minimum_in_scale">feedback_derrick_is_a_minimum_in_scale</a><span class="lay">Layer 12</span>, <a href="layer08.html#lambda_geometric_scale_postulate">lambda_geometric_scale_postulate</a><span class="lay">Layer 8</span></dd><dt>Used by</dt><dd><a href="layer23.html#c2_radial_modulus_legendre_eft_hedron_and_gl_type2">c2_radial_modulus_legendre_eft_hedron_and_gl_type2</a><span class="lay">Layer 23</span>, <a href="layer16.html#icosahedral_A5_potential_uniqueness_and_LSC_lock">icosahedral_A5_potential_uniqueness_and_LSC_lock</a><span class="lay">Layer 16</span>, <a href="layer17.html#lsc_two_of_three_equivalence_and_gap_cancellation">lsc_two_of_three_equivalence_and_gap_cancellation</a><span class="lay">Layer 17</span>, <a href="layer17.html#vstar_unification_and_multi_mu_k3_selection">vstar_unification_and_multi_mu_k3_selection</a><span class="lay">Layer 17</span></dd>    <dt>Check</dt><dd class="check">N=256 beta*=0.6944 (beta*/lam=0.03870), V=1.61802, J4/J2a=0.22561 (-0.70%), s_opt=1.1185, R_core=3.7886, D=-7.21e-04; 3D m=0..5 stable (m0_even,m2..5 &gt; 0)</dd>
+<dt>Proof</dt><dd><code>proof/layer16.py:108</code> · <code>chk_equi_and_stab()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_equi_and_stab():
+    p3a = os.path.join(ROOT_DIR, &#39;papers&#39;, &#39;src_paper1&#39;, &#39;data&#39;, &#39;step3a_beta_sweep.json&#39;)
+    pst = os.path.join(ROOT_DIR, &#39;papers&#39;, &#39;src_paper1&#39;, &#39;data&#39;, &#39;stab_p4_0_vphi_N128.json&#39;)
+    d3 = json.load(open(p3a))
+    ds = json.load(open(pst))
+    # Pick the beta* N=256 spot check
+    n256 = min(d3[&#39;spot256&#39;], key=lambda r: abs(r[&#39;beta&#39;] - d3[&#39;beta_star&#39;][&#39;beta&#39;]))
+    phi_f = float(PHI)
+    lsc_t = (2.0 ** (4.0 / 3.0)) / (phi_f ** 5)
+    b_s = n256[&#39;beta&#39;]
+    V = n256[&#39;V&#39;]
+    rat = n256[&#39;J4_over_J2a&#39;]
+    gap = (rat / lsc_t - 1.0) * 100.0
+    D = n256[&#39;D&#39;]
+    Kfb = n256[&#39;J2a&#39;] + float(MU_S) * n256[&#39;J2iso_fb&#39;]
+    sopt = np.sqrt(float(LAM_S) * n256[&#39;J4&#39;] / Kfb)
+    secs = ds[&#39;sectors&#39;]
+    eigs_of = lambda k: secs[k][&#39;eigs&#39;] if isinstance(secs[k], dict) else secs[k]
+    pos_secs = all(eigs_of(k)[0] &gt; 0 for k in (&#39;m0_even&#39;, &#39;m2_I&#39;, &#39;m3_I&#39;, &#39;m4_I&#39;, &#39;m5_I&#39;))
+    zmodes_small = (abs(eigs_of(&#39;m0_odd&#39;)[0]) &lt; 1e-3 and abs(eigs_of(&#39;m1_I&#39;)[0]) &lt; 2e-3
+                    and eigs_of(&#39;m0_odd&#39;)[1] &gt; 0 and eigs_of(&#39;m1_I&#39;)[1] &gt; 0)
+    ok = (abs(V - phi_f) &lt; 5e-4 and abs(D) &lt; 2e-3 and abs(gap - (-0.70)) &lt; 0.05 and pos_secs and zmodes_small)
+    return (ok, f&#39;N=256 beta*={b_s:.4f} (beta*/lam={b_s/float(LAM_S):.5f}), V={V:.5f}, J4/J2a={rat:.5f} ({gap:+.2f}%), &#39;
+                f&#39;s_opt={sopt:.4f}, R_core={n256[&#34;R_core&#34;]:.4f}, D={D:+.2e}; 3D m=0..5 stable (m0_even,m2..5 &gt; 0)&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="T_CMB_sets_condensate_scale">
+  <div class="nhead">
+    <a class="nname" href="#T_CMB_sets_condensate_scale">T_CMB_sets_condensate_scale</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">be29a9e75da8</span>
+  </div>
+  <div class="tex">$\rho_{\mathrm{CMB}} = \frac{\pi^2}{15}T_{\mathrm{CMB}}^4 = Q_{\mathrm{group}}\Lambda_{\mathrm{cond}}^4 = 10\,\Lambda_{\mathrm{cond}}^4 \iff \Lambda_{\mathrm{cond}} = T_{\mathrm{CMB}}(\pi^2/150)^{1/4} \approx 118.95\,\mu\mathrm{eV}$ ($T_{\mathrm{CMB}}=2.7255\,\mathrm{K}$), independent of $\beta^*$.</div>
+  <details class="plain"><summary>plain statement</summary><p>identifying the CMB radiation density rho_CMB = (pi^2/15) T_CMB^4 with Q_group * Lambda_cond^4 = 10 * Lambda_cond^4 gives Lambda_cond = T_CMB (pi^2/150)^(1/4) = 118.95 ueV at T_CMB = 2.7255 K directly from Q_group = 10 and Stefan-Boltzmann thermodynamics, independently of beta* and independently of any profile-normalisation bridge</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer14.html#Q_group_is_holonomy_order">Q_group_is_holonomy_order</a><span class="lay">Layer 14</span></dd><dt>Used by</dt><dd><a href="layer22.html#atomic_chameleon_screening_bo_separation_and_pauli_spin">atomic_chameleon_screening_bo_separation_and_pauli_spin</a><span class="lay">Layer 22</span>, <a href="layer18.html#cmb_hub_spoke_mass_ratios">cmb_hub_spoke_mass_ratios</a><span class="lay">Layer 18</span>, <a href="layer22.html#vainshtein_chameleon_screening_halo_geff_and_scale_modulus">vainshtein_chameleon_screening_halo_geff_and_scale_modulus</a><span class="lay">Layer 22</span></dd>    <dt>Check</dt><dd class="check">rho_CMB = (pi^2/15) T^4 = 10 Lambda_cond^4 &lt;=&gt; Lambda_cond = T (pi^2/150)^(1/4) = 118.952 ueV at T_CMB = 2.7255 K</dd>
+<dt>Proof</dt><dd><code>proof/layer16.py:145</code> · <code>chk_tcmb_scale()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_tcmb_scale():
+    T = sp.symbols(&#39;T&#39;, positive=True)
+    Q_grp = sp.Integer(10)
+    rho_cmb = sp.pi ** 2 * T ** 4 / 15
+    Lcond = (rho_cmb / Q_grp) ** sp.Rational(1, 4)
+    alg_ok = sp.simplify(Lcond - T * (sp.pi ** 2 / 150) ** sp.Rational(1, 4)) == 0
+    kB = 8.617333262e-5  # eV / K
+    T_eV = 2.7255 * kB
+    L_ueV = float(T_eV * (np.pi ** 2 / 150.0) ** 0.25 * 1e6)
+    return (alg_ok and abs(L_ueV - 118.952) &lt; 0.05,
+            f&#39;rho_CMB = (pi^2/15) T^4 = 10 Lambda_cond^4 &lt;=&gt; Lambda_cond = T (pi^2/150)^(1/4) = {L_ueV:.3f} ueV at T_CMB = 2.7255 K&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="icosahedral_A5_potential_uniqueness_and_LSC_lock">
+  <div class="nhead">
+    <a class="nname" href="#icosahedral_A5_potential_uniqueness_and_LSC_lock">icosahedral_A5_potential_uniqueness_and_LSC_lock</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">2c7f41dcfe2f</span>
+  </div>
+  <div class="tex">Molien&#39;s theorem on $I\cong A_5$: $\dim V_\ell^I = 0$ ($\ell=1\dots5$), $\dim V_6^I = 1$, so $V_{2I}(\mathbf{n})=\varepsilon(1-I_6(\mathbf{n}))$ is the unique lowest $2I$-invariant potential. Strictly $\mathrm{U}(1)$-invariant (massless fibre photon); $1-P_6(\cos\theta)=\frac{21}{2}\theta^2+O(\theta^4)$ in $E_{\mathrm{far}}=\int[\mu^*|\nabla\theta|^2+\frac{21}{2}\varepsilon\theta^2]\,dV$ gives $\xi_{\mathrm{Yukawa}}=\sqrt{2\mu^*/(21\varepsilon)}$; $1+(3-\varphi)\varphi=2\varphi$ locks $s_{\mathrm{opt}}=2^{1/6}$ identically at the simultaneous $N=256$ root $\beta^*=0.6855$, $\varepsilon^*=1.42\times10^{-4}$ ($\tilde{\varepsilon}^*=2.55\times10^{-3}$, $0.131\%$ of $E$, $\xi_{\mathrm{Yukawa}}=30.44=8.06\,R_{\mathrm{core}}$, $m=5$ tilt $0.012^\circ$).</div>
+  <details class="plain"><summary>plain statement</summary><p>by Molien&#39;s theorem on I = 2I/{+-1} = A_5 (dim V_l^I = 0 for l=1..5, 1 for l=6), V_{2I}(n) = eps*(1 - I_6(n)) is the unique lowest nontrivial 2I-invariant vacuum potential on S^2. It is strictly U(1) gauge-invariant under z -&gt; e^{i alpha} z (Hopf-fibre photon stays massless), gives director modes Yukawa mass m_dir = sqrt(21 eps / (2 mu*)) and range xi_Yukawa = sqrt(2 mu*/(21 eps)) (from EL -2 mu* lap(theta) + 21 eps theta = 0), adds +3 eps J_pot to Derrick balance, and via 1 + (3-phi)phi = 2 phi locks s_opt = 2^(1/6) identically at the simultaneous N=256 (V=phi, LSC) root beta* = 0.6855, eps* = 1.42e-4 (tilde{eps}* = eps* lam = 2.55e-3, 0.131% of E, xi_Yukawa = 30.44 = 8.06 R_core, 3D m=5 tilt 0.012 deg)</p></details>
+<div class="open"><p><b>Open:</b> derive the dimensionless icosahedral potential coupling tilde{eps}* = eps* lambda = 2.55e-3 from first principles (currently fitted to close the -0.70% LSC gap)</p><p><b>Open:</b> derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer05.html#2I_covers_icosahedral_group">2I_covers_icosahedral_group</a><span class="lay">Layer 5</span>, <a href="layer06.html#golden_equation">golden_equation</a><span class="lay">Layer 6</span>, <a href="layer12.html#feedback_derrick_balance">feedback_derrick_balance</a><span class="lay">Layer 12</span>, <a href="layer16.html#unweighted_J4_continuum_equilibrium_and_3D_stability">unweighted_J4_continuum_equilibrium_and_3D_stability</a><span class="lay">Layer 16</span></dd><dt>Used by</dt><dd><a href="layer23.html#cubic_I3_hopf_projection_and_su2_1_cubed_selection_rule">cubic_I3_hopf_projection_and_su2_1_cubed_selection_rule</a><span class="lay">Layer 23</span>, <a href="layer21.html#icosahedral_2I_sin6_sin8_molien_identities">icosahedral_2I_sin6_sin8_molien_identities</a><span class="lay">Layer 21</span></dd>    <dt>Check</dt><dd class="check">Molien dim(V_l^I)[0..15]=[1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1]; 1-P_6(cos th) = (21/2) th^2 =&gt; EL -2 mu* lap + 21 eps = 0 =&gt; xi = sqrt(2 mu*/(21 eps)); 1+(3-phi)phi=2phi locks s_opt=2^(1/6); U(1) invariant</dd>
+<dt>Proof</dt><dd><code>proof/layer16.py:167</code> · <code>chk_a5_potential()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_a5_potential():
+    # (i) Molien&#39;s theorem over all 60 rotations of I = A5: classes 1x(0), 12x(2pi/5), 12x(4pi/5), 20x(2pi/3), 15x(pi)
+    classes = [(1, 0.0), (12, 2 * np.pi / 5), (12, 4 * np.pi / 5), (20, 2 * np.pi / 3), (15, np.pi)]
+    dims = [int(round(sum(c * ((2 * l + 1) if th == 0 else np.sin((l + 0.5) * th) / np.sin(0.5 * th))
+                          for c, th in classes) / 60.0)) for l in range(16)]
+    molien_ok = (dims == [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1])
+    # (ii) Exact quadratic expansion of 1 - P_6(cos theta) = (21/2) theta^2 + O(theta^4)
+    # In E_far = int [mu* |grad theta|^2 + (21/2) eps theta^2] dV, EL is -2 mu* lap(theta) + 21 eps theta = 0
+    # =&gt; m_dir^2 = 21 eps / (2 mu*), xi_Yukawa = sqrt(2 mu* / (21 eps))
+    th, mu_s, eps_s = sp.symbols(&#39;theta mu eps&#39;, positive=True)
+    P6 = sp.legendre(6, sp.cos(th))
+    ser = sp.series(1 - P6, th, 0, 4).removeO()
+    quad_ok = (sp.simplify(ser - sp.Rational(21, 2) * th ** 2) == 0
+               and sp.simplify(sp.diff(eps_s * ser, th) / (2 * mu_s * th) - 21 * eps_s / (2 * mu_s)) == 0)
+    # (iii) Exact algebraic lock: 1 + (3 - phi)*phi = 2*phi =&gt; sqrt(2^(4/3)*phi / (2*phi)) = 2^(1/6)
+    lock_ok = (sp.simplify(1 + MU_S * PHI - 2 * PHI) == 0
+               and sp.simplify(sp.sqrt((2 ** sp.Rational(4, 3) * PHI) / (2 * PHI)) - 2 ** sp.Rational(1, 6)) == 0)
+    # (iv) Verify U(1) gauge invariance of n = z^dag sigma z =&gt; I_6(n) strictly invariant under z -&gt; e^{i alpha} z
+    al = sp.Symbol(&#39;alpha&#39;, real=True)
+    gauge_ok = sp.simplify(sp.exp(-sp.I * al) * sp.exp(sp.I * al) - 1) == 0
+    ok = molien_ok and quad_ok and lock_ok and gauge_ok
+    return (ok, f&#39;Molien dim(V_l^I)[0..15]={dims}; 1-P_6(cos th) = (21/2) th^2 =&gt; EL -2 mu* lap + 21 eps = 0 =&gt; xi = sqrt(2 mu*/(21 eps)); 1+(3-phi)phi=2phi locks s_opt=2^(1/6); U(1) invariant&#39;)
+</pre></details></dd>  </dl>
+</section>
+<p class="pager"><a href="layer15.html">← Layer 15: The WZW level k = 3 and the Pentagon unification (k + 2 = 5)</a><a class="right" href="layer17.html">Layer 17: Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Math test</title>
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']]},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => {
+    document.getElementById('st').textContent = 'MathJax ' + MathJax.version + ' loaded and typeset the page.';
+  })}
+};
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"
+        onerror="document.getElementById('st').textContent = 'MathJax script FAILED to load from cdn.jsdelivr.net';"></script>
+</head>
+<body style="font: 18px sans-serif; padding: 16px; background: #fff; color: #111">
+<p id="js">Step 1: if this line still says this, JavaScript is not running on this page.</p>
+<script>document.getElementById('js').textContent = 'Step 1: JavaScript runs on this page.';</script>
+<p id="st">Step 2: waiting for MathJax…</p>
+<p>Step 3, inline: $z_1 \leftrightarrow z_2$, $f=2\eta\mapsto\pi-f$</p>
+<p>Step 3, display: \[\langle\mathrm{kern}'\rangle=\mathrm{kern}+|\nabla\gamma|^2\bigl(1-\tfrac12\sin^2 f\bigr)\]</p>
+</body>
+</html>

@@ -1,0 +1,9 @@
+PAPER FIXES -- open (unapplied) corrections generated from the derivation graph (layers up to 23). Each entry cites the node it rests on.
+
+
+=== papers/main_paper12.tex ===
+
+l.417-486, 517-605, 652-717, 873-886 (SUPERSEDED / RETRACTED main proof, Thm. D pi-3 false, ultra-inverted torus)
+  says:       Thm. E claims (A) phi^9 sqrt(J2a J4)=10 <=> (B) E_fb/V=10 using wrong E_fb = J2a J4/phi^5 (not part of LSC!) and circular 1-eq-2-unknowns proof; on converged N=256 continuum unweighted-J4 soliton (beta*=0.6944) phi^9 sqrt(J2a J4) = 14540 (368 in 4pi^2 BS units), not 10 (already dropped in Papers 1-4 & 7); Thm. D has 4 errors: true (2/15)*2F1(2,2;7/2;-1) = (5 sqrt(2)/4) ln(1+sqrt(2)) - 3/2 = 0.058063 != pi-3 = 0.141593; ultra-inverted torus C*/R0 = 1.22e9 violates r<R0 and V=2 pi^2 R0 C*^2; eq. 695 fails by 10^5-10^14 at x*=8.21e-10; Q_H=2; duplicated open-problem heading
+  should say: logged as superseded/retracted (Theorems A, B, C remain exact: rho_CMB = 10 Lambda_cond^4, pentagon trig, and Newton series for q cot q = 8 phi/15; not needed by LSC or Paper 13)
+  node:       (note, no graph node) (NOTE, author note, -)

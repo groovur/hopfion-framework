@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 7: McKay correspondence</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group here">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 7</p>
+  <h1>Layer 7: McKay correspondence</h1>
+<p class="trackline"><span class="track-pill tk-group">Double cover, 2I group theory &amp; particle embeddings</span></p>  <p class="counts">2 nodes —
+<span class="pill st-proven">2 PROVEN</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="layer05.html">Layer 5</a> <a href="layer06.html">Layer 6</a></div>
+    <div><b>Used by</b> <a href="layer09.html">Layer 9</a> <a href="layer19.html">Layer 19</a> <a href="layer20.html">Layer 20</a> <a href="layer22.html">Layer 22</a> <a href="layer23.html">Layer 23</a></div>
+  </div>
+  <ol class="toc"><li><a href="#2I_irreducible_characters">2I_irreducible_characters</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#mckay_graph_is_affine_E8">mckay_graph_is_affine_E8</a> <span class="mini st-proven">PROVEN</span></li></ol>
+</div>
+<section class="node kind-derived st-proven" id="2I_irreducible_characters">
+  <div class="nhead">
+    <a class="nname" href="#2I_irreducible_characters">2I_irreducible_characters</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">7a5a6f5f68f5</span>
+  </div>
+  <div class="tex">The 9 class functions $\mathrm{Sym}^k$ ($k=0,\dots,5$, dims $1,\dots,6$), the Galois conjugates $2&#39;,\,3&#39;$ of $\mathrm{Sym}^1,\ \mathrm{Sym}^2$, and $4&#39;=2\otimes2&#39;$ are orthonormal; with 9 classes and $\sum\dim^2=120=|2I|$ they are all the irreducible characters of $2I$.</div>
+  <details class="plain"><summary>plain statement</summary><p>the 9 class functions Sym^k (k = 0..5, dims 1..6), the Galois conjugates 2&#39;, 3&#39; of Sym^1, Sym^2, and 4&#39; = 2 (x) 2&#39; are orthonormal; with 9 classes and sum of dim^2 = 120 = |2I| they are all the irreducible characters of 2I</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer05.html#2I_conjugacy_classes">2I_conjugacy_classes</a><span class="lay">Layer 5</span>, <a href="layer06.html#phi_in_2I">phi_in_2I</a><span class="lay">Layer 6</span>, <a href="layer06.html#galois_pairs">galois_pairs</a><span class="lay">Layer 6</span></dd><dt>Used by</dt><dd><a href="layer07.html#mckay_graph_is_affine_E8">mckay_graph_is_affine_E8</a><span class="lay">Layer 7</span>, <a href="layer20.html#route_d_anomaly_and_2I_flavour_identification">route_d_anomaly_and_2I_flavour_identification</a><span class="lay">Layer 20</span>, <a href="layer20.html#su2_to_2I_spin_branching_and_plaquette_gap">su2_to_2I_spin_branching_and_plaquette_gap</a><span class="lay">Layer 20</span></dd>    <dt>Check</dt><dd class="check">dimensions [&#39;1&#39;, &#39;2&#39;, &#39;3&#39;, &#39;4&#39;, &#39;5&#39;, &#39;6&#39;, &#39;2&#39;, &#39;3&#39;, &#39;4&#39;]; &lt;chi_i, chi_j&gt; = delta_ij for all 81 pairs: True; sum dim^2 = 120</dd>
+<dt>Proof</dt><dd><code>proof/layer7.py:43</code> · <code>chk_chars()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_chars():
+    gram = [[inner(x_, y_) for y_ in chars] for x_ in chars]
+    ortho = all(gram[i][j] == (Q5(1) if i == j else Q5(0)) for i in range(9) for j in range(9))
+    sumsq = sum((d_ * d_ for d_ in dims), Q5(0))
+    return (True if ortho and sumsq == Q5(120) else False,
+            f&#39;dimensions {[str(d_) for d_ in dims]}; &lt;chi_i, chi_j&gt; = delta_ij for all 81 pairs: {ortho}; sum dim^2 = {sumsq}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="mckay_graph_is_affine_E8">
+  <div class="nhead">
+    <a class="nname" href="#mckay_graph_is_affine_E8">mckay_graph_is_affine_E8</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">33d8008e57e3</span>
+  </div>
+  <div class="tex">Tensoring with the defining representation, $2\otimes\rho_i=\sum_j a_{ij}\,\rho_j$, gives $a_{ij}\in\{0,1\}$ forming a tree on the 9 irreducibles with one branch node (dim 6) and arms of lengths $1,2,5$, and the dimensions satisfy $2d_i=\sum$ of neighbours (the affine null vector): the McKay graph of $2I$ is the affine Dynkin diagram $E_8^{(1)}$.</div>
+  <details class="plain"><summary>plain statement</summary><p>tensoring with the defining representation, 2 (x) rho_i = sum_j a_ij rho_j, gives a_ij in {0, 1} forming a tree on the 9 irreducibles with one branch node (dim 6) and arms of lengths 1, 2, 5, and the dimensions satisfy 2 d_i = sum of neighbours (the affine null vector): the McKay graph of 2I is the affine Dynkin diagram E8^(1)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer07.html#2I_irreducible_characters">2I_irreducible_characters</a><span class="lay">Layer 7</span></dd><dt>Used by</dt><dd><a href="layer20.html#binary_dihedral_subgroups_of_2I_and_no_E7">binary_dihedral_subgroups_of_2I_and_no_E7</a><span class="lay">Layer 20</span>, <a href="layer22.html#binary_icosahedral_2I_character_table_and_su2_3_orbifold_spectrum">binary_icosahedral_2I_character_table_and_su2_3_orbifold_spectrum</a><span class="lay">Layer 22</span>, <a href="layer19.html#brieskorn_235_algebraic_uniqueness_and_midpoint">brieskorn_235_algebraic_uniqueness_and_midpoint</a><span class="lay">Layer 19</span>, <a href="layer19.html#colour_invisibility_2I_and_Out2T_correction">colour_invisibility_2I_and_Out2T_correction</a><span class="lay">Layer 19</span>, <a href="layer09.html#extended_E8_equals_mckay">extended_E8_equals_mckay</a><span class="lay">Layer 9</span>, <a href="layer23.html#poincare_2I_twisted_chiral_spectra_eta_cs_and_e8_casimir">poincare_2I_twisted_chiral_spectra_eta_cs_and_e8_casimir</a><span class="lay">Layer 23</span></dd><dt>Source</dt><dd>J. McKay, Proc. Symp. Pure Math. 37, 183 (1980)</dd>    <dt>Check</dt><dd class="check">edges [&#39;1-2&#39;, &#39;2-3&#39;, &#39;3-4&#39;, &#39;4-5&#39;, &#39;5-6&#39;, &#34;6-3&#39;&#34;, &#34;6-4&#39;&#34;, &#34;2&#39;-4&#39;&#34;]; tree on 9 nodes: True; branch node 6 with arms [1, 2, 5]; 2 d_i = sum of neighbour dims at every node: True</dd>
+<dt>Proof</dt><dd><code>proof/layer7.py:61</code> · <code>chk_mckay()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_mckay():
+    A = [[(1 if adj[a][b] == Q5(1) else (0 if adj[a][b] == Q5(0) else None)) for b in range(9)] for a in range(9)]
+    if any(v is None for row in A for v in row):
+        return False, &#39;a multiplicity is not 0 or 1&#39;
+    sym_ok = all(A[a][b] == A[b][a] for a in range(9) for b in range(9)) and all(A[a][a] == 0 for a in range(9))
+    edges = sum(A[a][b] for a in range(9) for b in range(a + 1, 9))
+    seen, dq = {0}, deque([0])
+    while dq:
+        u = dq.popleft()
+        for v in range(9):
+            if A[u][v] and v not in seen:
+                seen.add(v); dq.append(v)
+    deg = [sum(row) for row in A]
+    branch = [i for i in range(9) if deg[i] == 3]
+    arms = []
+    if len(branch) == 1:
+        bnode = branch[0]
+        for start in [v for v in range(9) if A[bnode][v]]:
+            length, prev, cur = 1, bnode, start
+            while deg[cur] == 2:
+                nxt = next(v for v in range(9) if A[cur][v] and v != prev)
+                prev, cur, length = cur, nxt, length + 1
+            arms.append(length)
+    null = all(2 * dims[a] == sum((dims[b] for b in range(9) if A[a][b]), Q5(0)) for a in range(9))
+    ok = sym_ok and edges == 8 and len(seen) == 9 and len(branch) == 1 and sorted(arms) == [1, 2, 5] and null
+    edge_list = [f&#39;{names[a]}-{names[b]}&#39; for a in range(9) for b in range(a + 1, 9) if A[a][b]]
+    return (True if ok else False,
+            f&#39;edges {edge_list}; tree on 9 nodes: {edges == 8 and len(seen) == 9}; branch node {names[branch[0]] if branch else None} &#39;
+            f&#39;with arms {sorted(arms)}; 2 d_i = sum of neighbour dims at every node: {null}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<p class="pager"><a href="layer06.html">← Layer 6: Group-theoretic origin of φ</a><a class="right" href="layer08.html">Layer 8: Forcing the WZW level k = 3 →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_node.html" import card %}
+{% block title %}{{ layer.label }}: {{ layer.title }}{% endblock %}
+{% block body %}
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · {{ layer.label }}</p>
+  <h1>{{ layer.label }}: {{ layer.title }}</h1>
+  {% if layer.track %}<p class="trackline"><span class="track-pill tk-{{ layer.track }}">{{ layer.track_name }}</span></p>{% endif %}
+  <p class="counts">{{ layer.nodes|length }} nodes —
+    {% for s, c in layer.counts.items() if c %}<span class="pill st-{{ s|lower }}">{{ c }} {{ s }}</span>{% endfor %}</p>
+  <div class="deps">
+    <div><b>Builds on</b>{% if layer.builds_on %}{% for d in layer.builds_on %} <a href="{{ d.file }}">{{ d.label }}</a>{% endfor %}{% else %} — (root){% endif %}</div>
+    <div><b>Used by</b>{% if layer.used_by %}{% for d in layer.used_by %} <a href="{{ d.file }}">{{ d.label }}</a>{% endfor %}{% else %} —{% endif %}</div>
+  </div>
+  <ol class="toc">{% for nd in layer.nodes %}<li><a href="#{{ nd.name }}">{{ nd.name }}</a> <span class="mini st-{{ nd.status|lower }}">{{ nd.status }}</span></li>{% endfor %}</ol>
+  {% if figs %}<div class="figs">{% for fg in figs %}<figure class="fig"><a href="{{ fg.html }}" target="_blank" rel="noopener"><img src="{{ fg.png }}" alt="{{ fg.caption }}" loading="lazy"></a><figcaption>{{ fg.caption }} <a href="{{ fg.html }}" target="_blank" rel="noopener">Open the interactive view →</a></figcaption></figure>{% endfor %}</div>{% endif %}
+</div>
+{% for nd in layer.nodes %}{{ card(nd) }}{% endfor %}
+<p class="pager">{% if prev %}<a href="{{ prev.file }}">← {{ prev.label }}: {{ prev.title }}</a>{% endif %}
+  {% if next %}<a class="right" href="{{ next.file }}">{{ next.label }}: {{ next.title }} →</a>{% endif %}</p>
+{% endblock %}

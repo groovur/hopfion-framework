@@ -1,0 +1,567 @@
+{
+  "gko_table": [
+    {
+      "sector": "(0,0,0)",
+      "n_act": 0,
+      "h_tot_SU2_1_cubed": "0",
+      "branches_leading": [
+        {
+          "j12": "0",
+          "j_SU2_3": "0",
+          "h_Ising": "0",
+          "h_TCI": "0",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        }
+      ],
+      "branches_all": [
+        {
+          "j12": "0",
+          "j_SU2_3": "0",
+          "h_Ising": "0",
+          "h_TCI": "0",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "0",
+          "j_SU2_3": "1",
+          "h_Ising": "0",
+          "h_TCI": "3/5",
+          "descendant_level": 1,
+          "leading_zero_level": false
+        },
+        {
+          "j12": "1",
+          "j_SU2_3": "0",
+          "h_Ising": "1/2",
+          "h_TCI": "3/2",
+          "descendant_level": 2,
+          "leading_zero_level": false
+        },
+        {
+          "j12": "1",
+          "j_SU2_3": "1",
+          "h_Ising": "1/2",
+          "h_TCI": "1/10",
+          "descendant_level": 1,
+          "leading_zero_level": false
+        }
+      ]
+    },
+    {
+      "sector": "(0,0,1/2)",
+      "n_act": 1,
+      "h_tot_SU2_1_cubed": "1/4",
+      "branches_leading": [
+        {
+          "j12": "0",
+          "j_SU2_3": "1/2",
+          "h_Ising": "0",
+          "h_TCI": "1/10",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        }
+      ],
+      "branches_all": [
+        {
+          "j12": "0",
+          "j_SU2_3": "1/2",
+          "h_Ising": "0",
+          "h_TCI": "1/10",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "0",
+          "j_SU2_3": "3/2",
+          "h_Ising": "0",
+          "h_TCI": "3/2",
+          "descendant_level": 2,
+          "leading_zero_level": false
+        },
+        {
+          "j12": "1",
+          "j_SU2_3": "1/2",
+          "h_Ising": "1/2",
+          "h_TCI": "3/5",
+          "descendant_level": 1,
+          "leading_zero_level": false
+        },
+        {
+          "j12": "1",
+          "j_SU2_3": "3/2",
+          "h_Ising": "1/2",
+          "h_TCI": "0",
+          "descendant_level": 1,
+          "leading_zero_level": false
+        }
+      ]
+    },
+    {
+      "sector": "(0,1/2,0)",
+      "n_act": 1,
+      "h_tot_SU2_1_cubed": "1/4",
+      "branches_leading": [
+        {
+          "j12": "1/2",
+          "j_SU2_3": "1/2",
+          "h_Ising": "1/16",
+          "h_TCI": "3/80",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        }
+      ],
+      "branches_all": [
+        {
+          "j12": "1/2",
+          "j_SU2_3": "1/2",
+          "h_Ising": "1/16",
+          "h_TCI": "3/80",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "1/2",
+          "j_SU2_3": "3/2",
+          "h_Ising": "1/16",
+          "h_TCI": "7/16",
+          "descendant_level": 1,
+          "leading_zero_level": false
+        }
+      ]
+    },
+    {
+      "sector": "(0,1/2,1/2)",
+      "n_act": 2,
+      "h_tot_SU2_1_cubed": "1/2",
+      "branches_leading": [
+        {
+          "j12": "1/2",
+          "j_SU2_3": "0",
+          "h_Ising": "1/16",
+          "h_TCI": "7/16",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "1/2",
+          "j_SU2_3": "1",
+          "h_Ising": "1/16",
+          "h_TCI": "3/80",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        }
+      ],
+      "branches_all": [
+        {
+          "j12": "1/2",
+          "j_SU2_3": "0",
+          "h_Ising": "1/16",
+          "h_TCI": "7/16",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "1/2",
+          "j_SU2_3": "1",
+          "h_Ising": "1/16",
+          "h_TCI": "3/80",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        }
+      ]
+    },
+    {
+      "sector": "(1/2,0,0)",
+      "n_act": 1,
+      "h_tot_SU2_1_cubed": "1/4",
+      "branches_leading": [
+        {
+          "j12": "1/2",
+          "j_SU2_3": "1/2",
+          "h_Ising": "1/16",
+          "h_TCI": "3/80",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        }
+      ],
+      "branches_all": [
+        {
+          "j12": "1/2",
+          "j_SU2_3": "1/2",
+          "h_Ising": "1/16",
+          "h_TCI": "3/80",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "1/2",
+          "j_SU2_3": "3/2",
+          "h_Ising": "1/16",
+          "h_TCI": "7/16",
+          "descendant_level": 1,
+          "leading_zero_level": false
+        }
+      ]
+    },
+    {
+      "sector": "(1/2,0,1/2)",
+      "n_act": 2,
+      "h_tot_SU2_1_cubed": "1/2",
+      "branches_leading": [
+        {
+          "j12": "1/2",
+          "j_SU2_3": "0",
+          "h_Ising": "1/16",
+          "h_TCI": "7/16",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "1/2",
+          "j_SU2_3": "1",
+          "h_Ising": "1/16",
+          "h_TCI": "3/80",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        }
+      ],
+      "branches_all": [
+        {
+          "j12": "1/2",
+          "j_SU2_3": "0",
+          "h_Ising": "1/16",
+          "h_TCI": "7/16",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "1/2",
+          "j_SU2_3": "1",
+          "h_Ising": "1/16",
+          "h_TCI": "3/80",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        }
+      ]
+    },
+    {
+      "sector": "(1/2,1/2,0)",
+      "n_act": 2,
+      "h_tot_SU2_1_cubed": "1/2",
+      "branches_leading": [
+        {
+          "j12": "0",
+          "j_SU2_3": "0",
+          "h_Ising": "1/2",
+          "h_TCI": "0",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "1",
+          "j_SU2_3": "1",
+          "h_Ising": "0",
+          "h_TCI": "1/10",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        }
+      ],
+      "branches_all": [
+        {
+          "j12": "0",
+          "j_SU2_3": "0",
+          "h_Ising": "1/2",
+          "h_TCI": "0",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "0",
+          "j_SU2_3": "1",
+          "h_Ising": "1/2",
+          "h_TCI": "3/5",
+          "descendant_level": 1,
+          "leading_zero_level": false
+        },
+        {
+          "j12": "1",
+          "j_SU2_3": "0",
+          "h_Ising": "0",
+          "h_TCI": "3/2",
+          "descendant_level": 1,
+          "leading_zero_level": false
+        },
+        {
+          "j12": "1",
+          "j_SU2_3": "1",
+          "h_Ising": "0",
+          "h_TCI": "1/10",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        }
+      ]
+    },
+    {
+      "sector": "(1/2,1/2,1/2)",
+      "n_act": 3,
+      "h_tot_SU2_1_cubed": "3/4",
+      "branches_leading": [
+        {
+          "j12": "0",
+          "j_SU2_3": "1/2",
+          "h_Ising": "1/2",
+          "h_TCI": "1/10",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "1",
+          "j_SU2_3": "1/2",
+          "h_Ising": "0",
+          "h_TCI": "3/5",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "1",
+          "j_SU2_3": "3/2",
+          "h_Ising": "0",
+          "h_TCI": "0",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        }
+      ],
+      "branches_all": [
+        {
+          "j12": "0",
+          "j_SU2_3": "1/2",
+          "h_Ising": "1/2",
+          "h_TCI": "1/10",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "0",
+          "j_SU2_3": "3/2",
+          "h_Ising": "1/2",
+          "h_TCI": "3/2",
+          "descendant_level": 2,
+          "leading_zero_level": false
+        },
+        {
+          "j12": "1",
+          "j_SU2_3": "1/2",
+          "h_Ising": "0",
+          "h_TCI": "3/5",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        },
+        {
+          "j12": "1",
+          "j_SU2_3": "3/2",
+          "h_Ising": "0",
+          "h_TCI": "0",
+          "descendant_level": 0,
+          "leading_zero_level": true
+        }
+      ]
+    }
+  ],
+  "coset_buckets": {
+    "TCI=0,Ising=0": [
+      [
+        "(0,0,0)",
+        0,
+        "0"
+      ],
+      [
+        "(1/2,1/2,1/2)",
+        3,
+        "3/2"
+      ]
+    ],
+    "TCI=1/10,Ising=0": [
+      [
+        "(0,0,1/2)",
+        1,
+        "1/2"
+      ],
+      [
+        "(1/2,1/2,0)",
+        2,
+        "1"
+      ]
+    ],
+    "TCI=3/80,Ising=1/16": [
+      [
+        "(0,1/2,0)",
+        1,
+        "1/2"
+      ],
+      [
+        "(0,1/2,1/2)",
+        2,
+        "1"
+      ],
+      [
+        "(1/2,0,0)",
+        1,
+        "1/2"
+      ],
+      [
+        "(1/2,0,1/2)",
+        2,
+        "1"
+      ]
+    ],
+    "TCI=7/16,Ising=1/16": [
+      [
+        "(0,1/2,1/2)",
+        2,
+        "0"
+      ],
+      [
+        "(1/2,0,1/2)",
+        2,
+        "0"
+      ]
+    ],
+    "TCI=0,Ising=1/2": [
+      [
+        "(1/2,1/2,0)",
+        2,
+        "0"
+      ]
+    ],
+    "TCI=1/10,Ising=1/2": [
+      [
+        "(1/2,1/2,1/2)",
+        3,
+        "1/2"
+      ]
+    ],
+    "TCI=3/5,Ising=0": [
+      [
+        "(1/2,1/2,1/2)",
+        3,
+        "1/2"
+      ]
+    ]
+  },
+  "trilinear_O_I3": {
+    "max_diag_O_I3_vs_I3_err": 2.4147350785597155e-15,
+    "O_125_herm_err": 9.95129960010613e-17,
+    "exact_n_act_flip_rule": true,
+    "nonzero_sector_couplings": {
+      "(0, 0, 0)->(1, 1, 1)": {
+        "n_act_pair": [
+          0,
+          3
+        ],
+        "dims": [
+          1,
+          64
+        ],
+        "Frob2": 0.08333333,
+        "W_avg_per_state": 0.08333333
+      },
+      "(0, 0, 1)->(1, 1, 0)": {
+        "n_act_pair": [
+          1,
+          2
+        ],
+        "dims": [
+          4,
+          16
+        ],
+        "Frob2": 0.08333333,
+        "W_avg_per_state": 0.02083333
+      },
+      "(0, 1, 0)->(1, 0, 1)": {
+        "n_act_pair": [
+          1,
+          2
+        ],
+        "dims": [
+          4,
+          16
+        ],
+        "Frob2": 0.08333333,
+        "W_avg_per_state": 0.02083333
+      },
+      "(0, 1, 1)->(1, 0, 0)": {
+        "n_act_pair": [
+          2,
+          1
+        ],
+        "dims": [
+          16,
+          4
+        ],
+        "Frob2": 0.08333333,
+        "W_avg_per_state": 0.00520833
+      },
+      "(1, 0, 0)->(0, 1, 1)": {
+        "n_act_pair": [
+          1,
+          2
+        ],
+        "dims": [
+          4,
+          16
+        ],
+        "Frob2": 0.08333333,
+        "W_avg_per_state": 0.02083333
+      },
+      "(1, 0, 1)->(0, 1, 0)": {
+        "n_act_pair": [
+          2,
+          1
+        ],
+        "dims": [
+          16,
+          4
+        ],
+        "Frob2": 0.08333333,
+        "W_avg_per_state": 0.00520833
+      },
+      "(1, 1, 0)->(0, 0, 1)": {
+        "n_act_pair": [
+          2,
+          1
+        ],
+        "dims": [
+          16,
+          4
+        ],
+        "Frob2": 0.08333333,
+        "W_avg_per_state": 0.00520833
+      },
+      "(1, 1, 1)->(0, 0, 0)": {
+        "n_act_pair": [
+          3,
+          0
+        ],
+        "dims": [
+          64,
+          1
+        ],
+        "Frob2": 0.08333333,
+        "W_avg_per_state": 0.00130208
+      }
+    },
+    "sv_100_to_011": [
+      0.14433757,
+      0.14433757,
+      0.14433757,
+      0.14433757
+    ],
+    "sv_000_to_111": [
+      0.28867513
+    ],
+    "passed": true
+  },
+  "elapsed_sec": 0.05
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 3: Madelung / quantum-pressure comparison</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root here">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 3</p>
+  <h1>Layer 3: Madelung / quantum-pressure comparison</h1>
+<p class="trackline"><span class="track-pill tk-root">Faddeev–Niemi root &amp; density feedback</span></p>  <p class="counts">6 nodes —
+<span class="pill st-proven">4 PROVEN</span><span class="pill st-cited">1 CITED</span><span class="pill st-defined">1 DEFINED</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="layer01.html">Layer 1</a> <a href="layer02.html">Layer 2</a></div>
+    <div><b>Used by</b> —</div>
+  </div>
+  <ol class="toc"><li><a href="#madelung_bogoliubov">madelung_bogoliubov</a> <span class="mini st-cited">CITED</span></li><li><a href="#gross_pitaevskii">gross_pitaevskii</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#bogoliubov_dispersion">bogoliubov_dispersion</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#same_derivative_order">same_derivative_order</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#different_amplitude_order">different_amplitude_order</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#feedback_anisotropic_stiffness">feedback_anisotropic_stiffness</a> <span class="mini st-proven">PROVEN</span></li></ol>
+</div>
+<section class="node kind-cited st-cited" id="madelung_bogoliubov">
+  <div class="nhead">
+    <a class="nname" href="#madelung_bogoliubov">madelung_bogoliubov</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">debbabfda8ff</span>
+  </div>
+  <div class="tex">Madelung hydrodynamics of the Schrödinger field; the Madelung–Bogoliubov dispersion $\omega^2=c_L^2k^2+D^2k^4$, the $k^4$ term being the quantum-pressure correction.</div>
+  <details class="plain"><summary>plain statement</summary><p>Madelung hydrodynamics of the Schroedinger field; the Madelung-Bogoliubov dispersion omega^2 = c_L^2 k^2 + D^2 k^4, the k^4 term being the quantum-pressure correction</p></details>
+  <dl class="meta">
+<dt>Used by</dt><dd><a href="layer03.html#gross_pitaevskii">gross_pitaevskii</a><span class="lay">Layer 3</span></dd><dt>Source</dt><dd>H. White et al., Phys. Rev. Research 8, 013264 (2026): &#34;The full linearized Madelung dispersion has the form omega^2 = c_L^2 k^2 + D^2 k^4&#34;, D = hbar/(2 m_eff), &#34;the short-wavelength limit of the standard Bogoliubov relation omega^2 = c_s^2 q^2 + (hbar^2/4 m_eff^2) q^4&#34;; E. Madelung, Z. Phys. 40, 322 (1927)</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-definition st-defined" id="gross_pitaevskii">
+  <div class="nhead">
+    <a class="nname" href="#gross_pitaevskii">gross_pitaevskii</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">377d0527256d</span>
+  </div>
+  <div class="tex">$i\psi_t=-\psi_{xx}/(2m)+g|\psi|^2\psi$ ($\hbar=1$), uniform condensate $\psi=\sqrt{n_0}\,e^{-i\mu t}$ with $\mu=gn_0$.</div>
+  <details class="plain"><summary>plain statement</summary><p>i psi_t = -psi_xx/(2m) + g |psi|^2 psi (hbar = 1), uniform condensate psi = sqrt(n0) e^{-i mu t} with mu = g n0</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer03.html#madelung_bogoliubov">madelung_bogoliubov</a><span class="lay">Layer 3</span></dd><dt>Used by</dt><dd><a href="layer03.html#bogoliubov_dispersion">bogoliubov_dispersion</a><span class="lay">Layer 3</span></dd><dt>Source</dt><dd>standard</dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer3.py:34</code>      <details class="code"><summary>show the check code</summary><pre>            [N_mad], check=lambda: zero(sp.I * sp.diff(sp.sqrt(n0) * sp.exp(-sp.I * g * n0 * t), t)
+                                        - g * n0 * sp.sqrt(n0) * sp.exp(-sp.I * g * n0 * t)), source=&#39;standard&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="bogoliubov_dispersion">
+  <div class="nhead">
+    <a class="nname" href="#bogoliubov_dispersion">bogoliubov_dispersion</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">118231f0833a</span>
+  </div>
+  <div class="tex">Linearising GP about the uniform condensate gives a $2\times2$ system for $(u,v)$ whose determinant vanishes iff
+\[\omega^2=c^2k^2+\Bigl(\frac{k^2}{2m}\Bigr)^2,\qquad c^2=gn_0/m:\]
+the Madelung–Bogoliubov form with $D=1/(2m)$; the $k^4$ term is quadratic in the fluctuation amplitude.</div>
+  <details class="plain"><summary>plain statement</summary><p>linearising GP about the uniform condensate gives a 2x2 system for (u, v) whose determinant vanishes iff omega^2 = c^2 k^2 + (k^2/2m)^2, c^2 = g n0/m: the Madelung-Bogoliubov form with D = 1/(2m); the k^4 term is quadratic in the fluctuation amplitude</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Write $\psi=(\sqrt{n_0}+\epsilon\,\delta)\,e^{-i\mu t}$ with $\delta=u\,e^{i(kx-\omega t)}+\bar v\,e^{-i(kx-\omega t)}$ and keep the terms linear in $\epsilon$.</li><li>Coefficient of $e^{i(kx-\omega t)}$: $\ \Big(\omega-\dfrac{k^2}{2m}-gn_0\Big)u-gn_0\,v=0$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Conjugate of the $e^{-i(kx-\omega t)}$ coefficient: $\ -gn_0\,u-\Big(\omega+\dfrac{k^2}{2m}+gn_0\Big)v=0$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Non-trivial $(u,v)$ needs $\det=\Big(gn_0+\dfrac{k^2}{2m}\Big)^2-\omega^2-g^2n_0^2=\dfrac{gn_0}{m}k^2+\Big(\dfrac{k^2}{2m}\Big)^2-\omega^2=0$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>So $\omega^2=c^2k^2+\big(k^2/2m\big)^2$ with $c^2=gn_0/m$; the $k^4$ term enters already at linear order in $\epsilon$, i.e. at quadratic order in the energy.</li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer03.html#gross_pitaevskii">gross_pitaevskii</a><span class="lay">Layer 3</span></dd><dt>Used by</dt><dd><a href="layer03.html#different_amplitude_order">different_amplitude_order</a><span class="lay">Layer 3</span>, <a href="layer03.html#same_derivative_order">same_derivative_order</a><span class="lay">Layer 3</span></dd>    <dt>Check</dt><dd class="check">det = (4*g*k**2*m*n0 + k**4 - 4*m**2*omega**2)/(4*m**2); roots omega^2 = k**2*(g*m*n0 + k**2/4)/m**2</dd>
+<dt>Proof</dt><dd><code>proof/layer3.py:60</code>      <details class="code"><summary>show the check code</summary><pre>             check=lambda: ((True, f&#39;det = {detM}; roots omega^2 = {sp.simplify(sp.solve(detM, w)[0] ** 2) if sp.solve(detM, w) else None}&#39;)
+                            if sp.simplify(sp.solve(detM, w)[0] ** 2 - (g * n0 / m * k ** 2 + eps_k ** 2)) == 0 else (None, f&#39;det = {detM}&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="same_derivative_order">
+  <div class="nhead">
+    <a class="nname" href="#same_derivative_order">same_derivative_order</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">cedf82eea724</span>
+  </div>
+  <div class="tex">Both corrections carry four spatial derivatives: $\beta\,\mathrm{kern}^2\sim(\nabla)^4$ scales as $s^{-4}$ under $x\to sx$, as does $(k^2/2m)^2$ under $k\to k/s$.</div>
+  <details class="plain"><summary>plain statement</summary><p>both corrections carry four spatial derivatives: beta kern^2 ~ (grad)^4 scales as s^-4 under x -&gt; s x, as does (k^2/2m)^2 under k -&gt; k/s</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer01.html#fb_recovers_FN">fb_recovers_FN</a><span class="lay">Layer 1</span>, <a href="layer03.html#bogoliubov_dispersion">bogoliubov_dispersion</a><span class="lay">Layer 3</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer3.py:72</code>      <details class="code"><summary>show the check code</summary><pre>               check=lambda: zero(((K / s ** 2) ** 2 - K ** 2 / s ** 4) + ((k / s) ** 4 / (4 * m ** 2) - eps_k ** 2 / s ** 4)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="different_amplitude_order">
+  <div class="nhead">
+    <a class="nname" href="#different_amplitude_order">different_amplitude_order</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">ad5211a31a95</span>
+  </div>
+  <div class="tex">Around the uniform vacuum the feedback density is $\epsilon^2K-\beta\epsilon^4K^2+O(\epsilon^6)$: the correction is QUARTIC in the fluctuation amplitude, so it adds nothing to the linear dispersion, whereas the quantum-pressure $k^4$ term is quadratic in amplitude.</div>
+  <details class="plain"><summary>plain statement</summary><p>around the uniform vacuum the feedback density is ep^2 K - beta ep^4 K^2 + O(ep^6): the correction is QUARTIC in the fluctuation amplitude, so it adds nothing to the linear dispersion, whereas the quantum-pressure k^4 term is quadratic in amplitude</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>A fluctuation of amplitude $\epsilon$ has $\mathrm{kern}=\epsilon^2K$: $\ \dfrac{\epsilon^2K}{1+\beta\epsilon^2K}=\epsilon^2K\,(1-\beta\epsilon^2K+\dots)=\epsilon^2K-\beta\epsilon^4K^2+O(\epsilon^6)$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>The linear dispersion comes from the $\epsilon^2$ term alone, which is $\epsilon^2K$ for every $\beta$: the feedback correction starts at $\epsilon^4$.</li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer01.html#density_feedback">density_feedback</a><span class="lay">Layer 1</span>, <a href="layer03.html#bogoliubov_dispersion">bogoliubov_dispersion</a><span class="lay">Layer 3</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer3.py:78</code>      <details class="code"><summary>show the check code</summary><pre>             &#39;amplitude&#39;, [L1.N_fb, N_bog], check=lambda: zero(ser - (ep ** 2 * K - b * ep ** 4 * K ** 2)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="feedback_anisotropic_stiffness">
+  <div class="nhead">
+    <a class="nname" href="#feedback_anisotropic_stiffness">feedback_anisotropic_stiffness</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">2f645fbaa2c2</span>
+  </div>
+  <div class="tex">Around a background gradient $G$ (e.g. a tube), the feedback density $|\nabla\rho|^2/(1+\beta|\nabla\rho|^2)$ gives fluctuations a $k^2$ stiffness $(1-3\beta G^2)/(1+\beta G^2)^3$ along $G$ and $1/(1+\beta G^2)^2$ across $G$: softened along the gradient, zero at $\beta G^2=1/3$, negative beyond — a direction-dependent $k^2$ response, not a $k^4$ dispersion term.</div>
+  <details class="plain"><summary>plain statement</summary><p>around a background gradient G (e.g. a tube), the feedback density |grad rho|^2/(1+beta |grad rho|^2) gives fluctuations a k^2 stiffness (1 - 3 beta G^2)/(1 + beta G^2)^3 along G and 1/(1 + beta G^2)^2 across G: softened along the gradient, zero at beta G^2 = 1/3, negative beyond -- a direction-dependent k^2 response, not a k^4 dispersion term</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Background gradient $G\,\mathbf e_x$ plus a fluctuation $\epsilon\nabla u$, $|\nabla u|=q$ at angle $\alpha$ to $\mathbf e_x$: $\ |\nabla\rho|^2=G^2+2\epsilon Gq\cos\alpha+\epsilon^2q^2$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>With $h(X)=\dfrac{X}{1+\beta X}$: $\ h&#39;(X)=\dfrac{1}{(1+\beta X)^2}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$h&#39;&#39;(X)=-\dfrac{2\beta}{(1+\beta X)^3}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\epsilon^2$ coefficient: $h&#39;(G^2)\,q^2+\tfrac12h&#39;&#39;(G^2)\,(2Gq\cos\alpha)^2=\dfrac{q^2}{(1+\beta G^2)^2}-\dfrac{4\beta G^2q^2\cos^2\alpha}{(1+\beta G^2)^3}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Along $G$ ($\alpha=0$): $\dfrac{(1+\beta G^2)-4\beta G^2}{(1+\beta G^2)^3}=\dfrac{1-3\beta G^2}{(1+\beta G^2)^3}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Across $G$ ($\alpha=\pi/2$): $\dfrac{1}{(1+\beta G^2)^2}$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer02.html#parent_lagrangian">parent_lagrangian</a><span class="lay">Layer 2</span>, <a href="layer01.html#fb_saturates">fb_saturates</a><span class="lay">Layer 1</span></dd>    <dt>Check</dt><dd class="check">along G: -(3*G**2*beta - 1)/(G**2*beta + 1)**3; across G: (G**2*beta + 1)**(-2); the along-G stiffness vanishes at G = [sqrt(3)/(3*sqrt(beta))] (beta G^2 = 1/3) and is negative beyond</dd>
+<dt>Proof</dt><dd><code>proof/layer3.py:87</code> · <code>chk_aniso()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_aniso():
+    a_ok = sp.simplify(along - (1 - 3 * b * G ** 2) / (1 + b * G ** 2) ** 3) == 0
+    c_ok = sp.simplify(across - 1 / (1 + b * G ** 2) ** 2) == 0
+    root_ = sp.solve(sp.Eq(1 - 3 * b * G ** 2, 0), G)
+    return (True if a_ok and c_ok else None,
+            f&#39;along G: {along}; across G: {across}; the along-G stiffness vanishes at G = {root_} (beta G^2 = 1/3) and is negative beyond&#39;)
+</pre></details></dd>  </dl>
+</section>
+<p class="pager"><a href="layer02.html">← Layer 2: Parent Lagrangian</a><a class="right" href="layer04.html">Layer 4: Double cover and the two tubes →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

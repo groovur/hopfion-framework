@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 13: The swap: tube exchange, SU(2) path, mixing-angle field</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke here">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 13</p>
+  <h1>Layer 13: The swap: tube exchange, SU(2) path, mixing-angle field</h1>
+<p class="trackline"><span class="track-pill tk-smoke">The smoke ring: functional, Derrick balance &amp; swap</span></p>  <p class="counts">9 nodes —
+<span class="pill st-proven">9 PROVEN</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="root.html">Root</a> <a href="layer04.html">Layer 4</a> <a href="layer05.html">Layer 5</a> <a href="layer11.html">Layer 11</a></div>
+    <div><b>Used by</b> <a href="layer14.html">Layer 14</a> <a href="layer17.html">Layer 17</a></div>
+  </div>
+  <ol class="toc"><li><a href="#swap_is_tube_exchange">swap_is_tube_exchange</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#swap_preserves_connection">swap_preserves_connection</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#swap_preserves_densities">swap_preserves_densities</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#swap_path_is_left_action">swap_path_is_left_action</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#E2_under_gamma_field">E2_under_gamma_field</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#F_under_gamma_field">F_under_gamma_field</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#hopf_charge_under_gamma_field">hopf_charge_under_gamma_field</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#weights_see_gamma">weights_see_gamma</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#azimuthal_average_with_gamma">azimuthal_average_with_gamma</a> <span class="mini st-proven">PROVEN</span></li></ol>
+</div>
+<section class="node kind-derived st-proven" id="swap_is_tube_exchange">
+  <div class="nhead">
+    <a class="nname" href="#swap_is_tube_exchange">swap_is_tube_exchange</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">ee0fdd2a4ee8</span>
+  </div>
+  <div class="tex">$z_1 \leftrightarrow z_2$ sends $(\eta,\xi_1,\xi_2)\mapsto(\tfrac{\pi}{2}-\eta,\;\xi_2,\;\xi_1)$: $f=2\eta\mapsto\pi-f$, $\Phi=\xi_2-\xi_1\mapsto-\Phi$, and $\mathbf n\mapsto(n_1,-n_2,-n_3)$, the $\pi$ rotation of $S^2$ about $n_1$. The inner tube (around $z_2=0$) and the outer tube (around $z_1=0$) are exchanged.</div>
+  <details class="plain"><summary>plain statement</summary><p>z1 &lt;-&gt; z2 sends (eta, xi1, xi2) -&gt; (pi/2 - eta, xi2, xi1): f = 2 eta -&gt; pi - f, Phi = xi2 - xi1 -&gt; -Phi, and n -&gt; (n1, -n2, -n3), the pi rotation of S^2 about n1; the inner tube (around z2 = 0) and the outer tube (around z1 = 0) are exchanged</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$z=(\cos\eta\,e^{i\xi_1},\ \sin\eta\,e^{i\xi_2})$; the swap $z_1\leftrightarrow z_2$ gives $(\sin\eta\,e^{i\xi_2},\ \cos\eta\,e^{i\xi_1})=\big(\cos(\tfrac\pi2-\eta)\,e^{i\xi_2},\ \sin(\tfrac\pi2-\eta)\,e^{i\xi_1}\big)$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>So $\eta\to\tfrac\pi2-\eta$ and $\xi_1\leftrightarrow\xi_2$: $f=2\eta\to\pi-f$ and $\Phi=\xi_2-\xi_1\to-\Phi$.</li><li>The Hopf map: $\mathbf n=z^\dagger\boldsymbol\sigma z=(\sin2\eta\cos\Phi,\ \sin2\eta\sin\Phi,\ \cos2\eta)=(\sin f\cos\Phi,\ \sin f\sin\Phi,\ \cos f)$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>With $\sin(\pi-f)=\sin f$, $\cos(\pi-f)=-\cos f$, $\cos(-\Phi)=\cos\Phi$, $\sin(-\Phi)=-\sin\Phi$: $\mathbf n\to(n_1,-n_2,-n_3)$, the $\pi$ rotation about $n_1$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>The inner core ($\eta=0$, around $z_2=0$) and the outer core ($\eta=\pi/2$, around $z_1=0$) trade places.</li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#inner_outer_tubes">inner_outer_tubes</a><span class="lay">Layer 4</span>, <a href="layer04.html#hopf_map_is_FN_field">hopf_map_is_FN_field</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer13.html#swap_path_is_left_action">swap_path_is_left_action</a><span class="lay">Layer 13</span>, <a href="layer13.html#swap_preserves_connection">swap_preserves_connection</a><span class="lay">Layer 13</span>, <a href="layer13.html#swap_preserves_densities">swap_preserves_densities</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer13.py:49</code>      <details class="code"><summary>show the check code</summary><pre>              check=lambda: zero((ns - sp.Matrix([n0[0], -n0[1], -n0[2]])).dot(ns - sp.Matrix([n0[0], -n0[1], -n0[2]]))
+                                 + (zs - sp.Matrix([sp.cos(sp.pi / 2 - eta) * sp.exp(sp.I * x2),
+                                                    sp.sin(sp.pi / 2 - eta) * sp.exp(sp.I * x1)])).norm() ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="swap_preserves_connection">
+  <div class="nhead">
+    <a class="nname" href="#swap_preserves_connection">swap_preserves_connection</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">fc5c1f4da614</span>
+  </div>
+  <div class="tex">The Hopf connection $A=\cos^2\eta\,\nabla\xi_1+\sin^2\eta\,\nabla\xi_2$ is unchanged by $z_1\leftrightarrow z_2$.</div>
+  <details class="plain"><summary>plain statement</summary><p>the Hopf connection A = cos^2 eta grad xi1 + sin^2 eta grad xi2 is unchanged by z1 &lt;-&gt; z2</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer13.html#swap_is_tube_exchange">swap_is_tube_exchange</a><span class="lay">Layer 13</span>, <a href="layer04.html#hopf_connection">hopf_connection</a><span class="lay">Layer 4</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer13.py:56</code>      <details class="code"><summary>show the check code</summary><pre>               check=lambda: zero(sum((p - q) ** 2 for p, q in zip(Acomp(zs), Acomp(zv)))))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="swap_preserves_densities">
+  <div class="nhead">
+    <a class="nname" href="#swap_preserves_densities">swap_preserves_densities</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">69d1970bb944</span>
+  </div>
+  <div class="tex">Under $f\mapsto\pi-f$, $\Phi\mapsto-\Phi$ ($\nabla f\mapsto-\nabla f$, $\nabla\Phi\mapsto-\nabla\Phi$): $\mathrm{kern}$, the two-tube weights $\sin^2 f$, $\sin^4 f$, and the unweighted $J_4$ density $\sin^2 f\,|\nabla f\times\nabla\Phi|^2$ are unchanged. The swapped field has the same energy.</div>
+  <details class="plain"><summary>plain statement</summary><p>under f -&gt; pi - f, Phi -&gt; -Phi (grad f -&gt; -grad f, grad Phi -&gt; -grad Phi): kern, the two-tube weights sin^2 f, sin^4 f, and the unweighted J4 density sin^2 f |grad f x grad Phi|^2 are unchanged -- the swapped field has the same energy</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer13.html#swap_is_tube_exchange">swap_is_tube_exchange</a><span class="lay">Layer 13</span>, <a href="layer11.html#J2iso_is_FN_E2">J2iso_is_FN_E2</a><span class="lay">Layer 11</span>, <a href="layer11.html#J4_is_FN_E4">J4_is_FN_E4</a><span class="lay">Layer 11</span>, <a href="layer11.html#J2a_weight_is_tube_product_squared">J2a_weight_is_tube_product_squared</a><span class="lay">Layer 11</span></dd><dt>Used by</dt><dd><a href="layer13.html#azimuthal_average_with_gamma">azimuthal_average_with_gamma</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer13.py:67</code>      <details class="code"><summary>show the check code</summary><pre>               check=lambda: zero((sp.sin(sp.pi - fs) ** 2 - sp.sin(fs) ** 2) ** 2
+                                  + (sp.sin(sp.pi - fs) ** 2 * cross_s(sp.pi - fs, -1) - sp.sin(fs) ** 2 * cross_s(fs, 1)) ** 2
+                                  + (kern_s(sp.pi - fs, -1) - kern_s(fs, 1)) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="swap_path_is_left_action">
+  <div class="nhead">
+    <a class="nname" href="#swap_path_is_left_action">swap_path_is_left_action</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">fa89308158e7</span>
+  </div>
+  <div class="tex">$U(\gamma)=\cos\tfrac{\gamma}{2}-i\sin\tfrac{\gamma}{2}\,\sigma_1$ acting on $z$ rotates $\mathbf n$ about $n_1$ by $+\gamma$: $\mathbf n\mapsto R_1(\gamma)\,\mathbf n$. $U(\pi)\,z=-i\,(z_2,z_1)$ is the swap times a common fibre phase (invisible to $\mathbf n$), so $\gamma\in[0,\pi]$ is a continuous path from the field to its tube-exchanged image.</div>
+  <details class="plain"><summary>plain statement</summary><p>U(gamma) = cos(gamma/2) - i sin(gamma/2) sigma1 acting on z rotates n about n1 by +gamma: n -&gt; R1(gamma) n; U(pi) z = -i (z2, z1), the swap times a common fiber phase (invisible to n, layer 4): gamma in [0, pi] is a continuous path from the field to its tube-exchanged image</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$U(\gamma)=\cos\tfrac\gamma2-i\sin\tfrac\gamma2\,\sigma_1$ acts on $z$; then $n&#39;_j=(Uz)^\dagger\sigma_j(Uz)=z^\dagger\,(U^\dagger\sigma_jU)\,z$.</li><li>$U^\dagger\sigma_1U=\sigma_1$ ($U$ commutes with $\sigma_1$) <span class="ok" title="checked by the build (exact)">✓</span></li><li>$U^\dagger\sigma_2U=\cos\gamma\,\sigma_2-\sin\gamma\,\sigma_3$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$U^\dagger\sigma_3U=\cos\gamma\,\sigma_3+\sin\gamma\,\sigma_2$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>So $n_1&#39;=n_1$, $n_2&#39;=\cos\gamma\,n_2-\sin\gamma\,n_3$, $n_3&#39;=\sin\gamma\,n_2+\cos\gamma\,n_3$: $\mathbf n&#39;=R_1(\gamma)\,\mathbf n$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$U(\pi)=-i\sigma_1$, so $U(\pi)\,z=-i\,(z_2,z_1)$: the swap times the common fibre phase $-i$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer05.html#left_action_preserves_fibers">left_action_preserves_fibers</a><span class="lay">Layer 5</span>, <a href="layer13.html#swap_is_tube_exchange">swap_is_tube_exchange</a><span class="lay">Layer 13</span>, <a href="layer04.html#hopf_fibers">hopf_fibers</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer13.html#E2_under_gamma_field">E2_under_gamma_field</a><span class="lay">Layer 13</span>, <a href="layer13.html#F_under_gamma_field">F_under_gamma_field</a><span class="lay">Layer 13</span>, <a href="layer17.html#abanov_wiegmann_worldsheet_wzw_and_no_go">abanov_wiegmann_worldsheet_wzw_and_no_go</a><span class="lay">Layer 17</span>, <a href="layer13.html#weights_see_gamma">weights_see_gamma</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer13.py:78</code>      <details class="code"><summary>show the check code</summary><pre>              check=lambda: zero((nvec(U * zv) - R1(t) * n0).norm() ** 2
+                                 + (sp.simplify(U.subs(t, sp.pi) * zv) + sp.I * zs).norm() ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="E2_under_gamma_field">
+  <div class="nhead">
+    <a class="nname" href="#E2_under_gamma_field">E2_under_gamma_field</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">f6809f47c371</span>
+  </div>
+  <div class="tex">For $\mathbf n&#39;=R_1(\gamma(x))\,\mathbf n$:
+\[(\partial\mathbf n&#39;)^2=(\partial\mathbf n)^2+|\nabla\gamma|^2(1-n_1^2)+2\,\nabla\gamma\cdot(n_2\nabla n_3-n_3\nabla n_2)\]
+(all three directions). A constant $\gamma$ leaves the FN $E_2$ density unchanged.</div>
+  <details class="plain"><summary>plain statement</summary><p>for n&#39; = R1(gamma(x)) n: (d n&#39;)^2 = (d n)^2 + |grad gamma|^2 (1 - n1^2) + 2 grad gamma . (n2 grad n3 - n3 grad n2) (all three directions); a constant gamma leaves the FN E2 density unchanged</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$\partial\mathbf n&#39;=\partial\big(R_1(\gamma)\mathbf n\big)=R_1\big(\partial\mathbf n+\partial\gamma\,L_1\mathbf n\big)$ with $L_1=R_1^{\mathsf T}\,\partial_\gamma R_1$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$L_1\mathbf n=\mathbf e_1\times\mathbf n=(0,-n_3,n_2)$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$R_1$ is orthogonal, so $|\partial\mathbf n&#39;|^2=|\partial\mathbf n|^2+2\,\partial\gamma\;\partial\mathbf n\cdot L_1\mathbf n+(\partial\gamma)^2\,|L_1\mathbf n|^2$</li><li>$\partial\mathbf n\cdot L_1\mathbf n=n_2\,\partial n_3-n_3\,\partial n_2$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$|L_1\mathbf n|^2=n_2^2+n_3^2=1-n_1^2$ ($|\mathbf n|=1$) <span class="ok" title="checked by the build (exact)">✓</span></li><li>Summed over the three directions: $(\partial\mathbf n&#39;)^2=(\partial\mathbf n)^2+|\nabla\gamma|^2(1-n_1^2)+2\,\nabla\gamma\cdot(n_2\nabla n_3-n_3\nabla n_2)$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer13.html#swap_path_is_left_action">swap_path_is_left_action</a><span class="lay">Layer 13</span>, <a href="root.html#FN_hamiltonian">FN_hamiltonian</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer13.html#azimuthal_average_with_gamma">azimuthal_average_with_gamma</a><span class="lay">Layer 13</span>, <a href="layer13.html#weights_see_gamma">weights_see_gamma</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer13.py:94</code>      <details class="code"><summary>show the check code</summary><pre>             check=lambda: zero(sp.expand(E2l - E2r)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="F_under_gamma_field">
+  <div class="nhead">
+    <a class="nname" href="#F_under_gamma_field">F_under_gamma_field</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">321705f1e1e4</span>
+  </div>
+  <div class="tex">$F&#39;_{ij}=F_{ij}+\partial_i\gamma\,\partial_j n_1-\partial_j\gamma\,\partial_i n_1$, i.e. $F&#39;=F+d\gamma\wedge dn_1$; and $F\wedge dn_1=0$ pointwise ($F$ and $dn_1$ are pulled back from $S^2$). A constant $\gamma$ leaves $F$ and the FN $E_4$ density unchanged.</div>
+  <details class="plain"><summary>plain statement</summary><p>F&#39;_ij = F_ij + d_i gamma d_j n1 - d_j gamma d_i n1, i.e. F&#39; = F + d gamma ^ d n1; and F ^ d n1 = 0 pointwise (F and d n1 are pulled back from the 2-sphere); a constant gamma leaves F and the FN E4 density unchanged</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>A rotation leaves the triple product unchanged: $F&#39;_{ij}=\mathbf n\cdot\big[(\partial_i\mathbf n+\partial_i\gamma\,L_1\mathbf n)\times(\partial_j\mathbf n+\partial_j\gamma\,L_1\mathbf n)\big]$</li><li>$=F_{ij}+\partial_j\gamma\;\mathbf n\cdot(\partial_i\mathbf n\times L_1\mathbf n)+\partial_i\gamma\;\mathbf n\cdot(L_1\mathbf n\times\partial_j\mathbf n)$; the $\partial_i\gamma\,\partial_j\gamma$ term has $L_1\mathbf n\times L_1\mathbf n=0$</li><li>With $L_1\mathbf n=\mathbf e_1\times\mathbf n$: $\ \mathbf n\cdot\big(\mathbf a\times(\mathbf e_1\times\mathbf n)\big)=(\mathbf a\cdot\mathbf n)(\mathbf n\cdot\mathbf e_1)-(\mathbf a\cdot\mathbf e_1)(\mathbf n\cdot\mathbf n)$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>For $\mathbf a=\partial_i\mathbf n$: $\partial_i\mathbf n\cdot\mathbf n=0$ ($|\mathbf n|=1$) and $\mathbf n\cdot\mathbf n=1$, so $\mathbf n\cdot(\partial_i\mathbf n\times L_1\mathbf n)=-\partial_in_1$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Hence $F&#39;_{ij}=F_{ij}+\partial_i\gamma\,\partial_jn_1-\partial_j\gamma\,\partial_in_1$, i.e. $F&#39;=F+d\gamma\wedge dn_1$.</li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer13.html#swap_path_is_left_action">swap_path_is_left_action</a><span class="lay">Layer 13</span>, <a href="root.html#FN_field_and_hopf_invariant">FN_field_and_hopf_invariant</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer13.html#azimuthal_average_with_gamma">azimuthal_average_with_gamma</a><span class="lay">Layer 13</span>, <a href="layer13.html#hopf_charge_under_gamma_field">hopf_charge_under_gamma_field</a><span class="lay">Layer 13</span>, <a href="layer13.html#weights_see_gamma">weights_see_gamma</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer13.py:104</code>      <details class="code"><summary>show the check code</summary><pre>            check=lambda: zero(sum(sp.expand(Fx(mx, i, j) - Fx(nx, i, j) - (gx.diff(X[i]) * nx[0].diff(X[j])
+                                                                          - gx.diff(X[j]) * nx[0].diff(X[i]))) ** 2
+                                   for i, j in pairs)
+                               + sp.expand(Fx(nx, 0, 1) * nx[0].diff(X[2]) - Fx(nx, 0, 2) * nx[0].diff(X[1])
+                                           + Fx(nx, 1, 2) * nx[0].diff(X[0])) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="hopf_charge_under_gamma_field">
+  <div class="nhead">
+    <a class="nname" href="#hopf_charge_under_gamma_field">hopf_charge_under_gamma_field</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">1b36f0ca0ccf</span>
+  </div>
+  <div class="tex">With $F=dA$: $F&#39;=d(A+\gamma\,dn_1)$, and
+\[A&#39;\wedge F&#39;=A\wedge F+A\wedge d\gamma\wedge dn_1\]
+(the $\gamma\,dn_1\wedge F$ term vanishes by $F\wedge dn_1=0$, and $dn_1\wedge d\gamma\wedge dn_1=0$). Then $A\wedge d\gamma\wedge dn_1=-d(\gamma\,A\wedge dn_1)+\gamma\,F\wedge dn_1=-d(\gamma\,A\wedge dn_1)$, a total derivative whose boundary term vanishes when $\mathbf n\to$ const at infinity: $Q&#39;=Q$ for every smooth $\gamma(x)$ bounded at infinity.</div>
+  <details class="plain"><summary>plain statement</summary><p>with F = dA: F&#39; = d(A + gamma d n1), and A&#39; ^ F&#39; = A ^ F + A ^ d gamma ^ d n1 (the gamma d n1 ^ F term vanishes by F ^ d n1 = 0, and d n1 ^ d gamma ^ d n1 = 0); A ^ d gamma ^ d n1 = -d(gamma A ^ d n1) + gamma F ^ d n1 = -d(gamma A ^ d n1), a total derivative whose boundary term vanishes when n -&gt; constant at infinity: Q&#39; = Q for every smooth gamma(x) that is bounded at infinity</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$d(\gamma\,dn_1)=d\gamma\wedge dn_1$, so $F&#39;=F+d\gamma\wedge dn_1=d(A+\gamma\,dn_1)$: take $A&#39;=A+\gamma\,dn_1$.</li><li>$A&#39;\wedge F&#39;=A\wedge F+A\wedge d\gamma\wedge dn_1+\gamma\,dn_1\wedge F+\gamma\,dn_1\wedge d\gamma\wedge dn_1$; the third term is $\gamma\,F\wedge dn_1=0$ and the fourth has $dn_1\wedge dn_1=0$.</li><li>In components ($A\wedge d\gamma\wedge dn_1=\mathbf A\cdot(\nabla\gamma\times\nabla n_1)$, $d(\gamma A\wedge dn_1)=\nabla\cdot(\gamma\,\mathbf A\times\nabla n_1)$, $F\wedge dn_1=(\nabla\times\mathbf A)\cdot\nabla n_1$): $\ \mathbf A\cdot(\nabla\gamma\times\nabla n_1)=-\nabla\cdot(\gamma\,\mathbf A\times\nabla n_1)+\gamma\,(\nabla\times\mathbf A)\cdot\nabla n_1$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>With $F\wedge dn_1=0$ the extra term is $-d(\gamma A\wedge dn_1)$, a total derivative; its boundary term vanishes when $\mathbf n\to$ const at infinity, so $Q&#39;=\int A&#39;\wedge F&#39;=\int A\wedge F=Q$.</li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer13.html#F_under_gamma_field">F_under_gamma_field</a><span class="lay">Layer 13</span></dd><dt>Used by</dt><dd><a href="layer14.html#Q_group_is_holonomy_order">Q_group_is_holonomy_order</a><span class="lay">Layer 14</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer13.py:115</code>      <details class="code"><summary>show the check code</summary><pre>            check=lambda: zero(sp.expand(Fx(nx, 0, 1) * nx[0].diff(X[2]) - Fx(nx, 0, 2) * nx[0].diff(X[1])
+                                         + Fx(nx, 1, 2) * nx[0].diff(X[0]))))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="weights_see_gamma">
+  <div class="nhead">
+    <a class="nname" href="#weights_see_gamma">weights_see_gamma</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">4a26ee566f49</span>
+  </div>
+  <div class="tex">$n_3&#39;=\cos\gamma\cos f+\sin\gamma\sin f\sin\Phi$, so $w&#39;=1-n_3&#39;^2$ changes with $\gamma$ while both $J_{2\mathrm{iso}}^{\mathrm{fb}}$ and unweighted $J_4=\int F^2$ are strictly $O(3)$-invariant under constant $\gamma$. At $\gamma=\pi$, $w&#39;=\sin^2 f$. Only the semi-Dirac two-tube term $J_{2a}$ (carrying $w&#39;^2$) singles out the $n_3$ axis ($O(3)\to U(1)$) and carries the constant-$\gamma$ energy dependence along the swap path.</div>
+  <details class="plain"><summary>plain statement</summary><p>n3&#39; = cos(gamma) cos f + sin(gamma) sin f sin Phi, so w&#39; = 1 - n3&#39;^2 changes with gamma while both J2iso_fb and unweighted J4 = int F^2 are strictly O(3)-invariant under constant gamma; at gamma = pi, w&#39; = sin^2 f. Only the semi-Dirac two-tube term J2a (carrying w&#39;^2) singles out the n3 axis (O(3) -&gt; U(1)) and carries the constant-gamma energy dependence along the swap path</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$n_3&#39;=\sin\gamma\,n_2+\cos\gamma\,n_3=\cos\gamma\cos f+\sin\gamma\sin f\sin\Phi$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>At $\gamma=\pi$: $n_3&#39;=-\cos f$, so $\sin^2\!f&#39;=1-n_3&#39;^2=\sin^2\!f$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer13.html#swap_path_is_left_action">swap_path_is_left_action</a><span class="lay">Layer 13</span>, <a href="layer11.html#J4_is_FN_E4">J4_is_FN_E4</a><span class="lay">Layer 11</span>, <a href="layer11.html#J2a_weight_is_tube_product_squared">J2a_weight_is_tube_product_squared</a><span class="lay">Layer 11</span>, <a href="layer13.html#E2_under_gamma_field">E2_under_gamma_field</a><span class="lay">Layer 13</span>, <a href="layer13.html#F_under_gamma_field">F_under_gamma_field</a><span class="lay">Layer 13</span></dd><dt>Used by</dt><dd><a href="layer13.html#azimuthal_average_with_gamma">azimuthal_average_with_gamma</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer13.py:126</code>      <details class="code"><summary>show the check code</summary><pre>            check=lambda: zero((mx[2] - (sp.cos(gx) * sp.cos(fx) + sp.sin(gx) * sp.sin(fx) * sp.sin(Px))) ** 2
+                               + ((1 - mx[2] ** 2).subs(gx, sp.pi) - sp.sin(fx) ** 2) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="azimuthal_average_with_gamma">
+  <div class="nhead">
+    <a class="nname" href="#azimuthal_average_with_gamma">azimuthal_average_with_gamma</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">78b14e2283bc</span>
+  </div>
+  <div class="tex">In the fixed-phase ansatz ($f(r,z)$, $\Phi=\chi+\varphi$) with $\gamma=\gamma(r,z)$, the exact $\varphi$-averages of $\mathbf n&#39;=R_1(\gamma)\mathbf n$ are closed-form functions of $(f,\gamma,\nabla f,\nabla\gamma,\nabla\chi,r)$:
+\[\langle\mathrm{kern}&#39;\rangle=\mathrm{kern}+|\nabla\gamma|^2\bigl(1-\tfrac12\sin^2 f\bigr),\qquad \langle\sin^2 f&#39;\rangle=\sin^2 f+\sin^2\gamma\,\bigl(1-\tfrac32\sin^2 f\bigr),\]
+$\langle w&#39;^2\mathrm{kern}&#39;\rangle$, and unweighted $\langle F&#39;^2\rangle$ (equal to $\sin^2 f\,|\nabla f\times\nabla\Phi|^2$ identically for any constant $\gamma$). At $\gamma=0$ they reduce to $\mathrm{kern}$, $\sin^4 f\,\mathrm{kern}$, and unweighted $\sin^2 f\,|\nabla f\times\nabla\Phi|^2$; they are even under $z\to-z$ and invariant at $\gamma=\pi$ with $f\to\pi-f$.</div>
+  <details class="plain"><summary>plain statement</summary><p>in the fixed-phase ansatz (f(r, z), Phi = chi + varphi) with gamma = gamma(r, z), the exact varphi-averages of n&#39; = R1(gamma) n are closed-form functions of (f, gamma, grad f, grad gamma, grad chi, r): &lt;kern&#39;&gt; = kern + |grad gamma|^2 (1 - sin^2 f/2), &lt;sin^2 f&#39;&gt; = sin^2 f + sin^2 gamma (1 - 3 sin^2 f/2), &lt;w&#39;^2 kern&#39;&gt;, and unweighted &lt;F&#39;^2&gt; (which equals sin^2 f |grad f x grad Phi|^2 identically for any constant gamma). At gamma = 0 they reduce to kern, sin^4 f kern, and unweighted sin^2 f |grad f x grad Phi|^2; they are even under z -&gt; -z and invariant at gamma = pi with f -&gt; pi - f</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Average over the azimuth $\varphi$ (equivalently over $\Phi=\chi+\varphi$): $\langle\cos^2\Phi\rangle=\langle\sin^2\Phi\rangle=\tfrac12$, $\langle\sin\Phi\rangle=0$.</li><li>$\langle1-n_1^2\rangle=1-\sin^2\!f\,\langle\cos^2\Phi\rangle=1-\tfrac12\sin^2\!f$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>So $\langle\mathrm{kern}&#39;\rangle=\mathrm{kern}+|\nabla\gamma|^2\big(1-\tfrac12\sin^2\!f\big)$, the cross term $2\nabla\gamma\cdot\langle n_2\nabla n_3-n_3\nabla n_2\rangle$ averaging to 0 (this node&#39;s check).</li><li>$\langle\sin^2\!f&#39;\rangle=\langle1-n_3&#39;^2\rangle=1-\cos^2\!\gamma\cos^2\!f-\tfrac12\sin^2\!\gamma\sin^2\!f$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$=\sin^2\!f+\sin^2\!\gamma\,\big(1-\tfrac32\sin^2\!f\big)$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer13.html#E2_under_gamma_field">E2_under_gamma_field</a><span class="lay">Layer 13</span>, <a href="layer13.html#F_under_gamma_field">F_under_gamma_field</a><span class="lay">Layer 13</span>, <a href="layer13.html#weights_see_gamma">weights_see_gamma</a><span class="lay">Layer 13</span>, <a href="layer13.html#swap_preserves_densities">swap_preserves_densities</a><span class="lay">Layer 13</span>, <a href="layer11.html#equivariant_axisymmetric_reduction">equivariant_axisymmetric_reduction</a><span class="lay">Layer 11</span>, <a href="layer11.html#grad_Phi_is_A">grad_Phi_is_A</a><span class="lay">Layer 11</span>, <a href="layer11.html#J4_is_FN_E4">J4_is_FN_E4</a><span class="lay">Layer 11</span>, <a href="layer11.html#J2a_weight_is_tube_product_squared">J2a_weight_is_tube_product_squared</a><span class="lay">Layer 11</span></dd>    <dt>Check</dt><dd class="check">gamma = 0 reductions [0, 0, 0]; &lt;kern&#39;&gt; - kern - |grad gamma|^2 (1 - sin^2 f/2) = 0; &lt;w&#39;&gt; form 0; constant-gamma &lt;F&#39;^2&gt; = sin^2 f cross0 (0); z-mirror [0, 0, 0]; gamma = pi with f -&gt; pi - f [0, 0, 0]; terms: &lt;w&#39;^2 kern&#39;&gt; 54, &lt;F&#39;^2&gt; 16</dd>
+<dt>Proof</dt><dd><code>proof/layer13.py:182</code> · <code>chk_avg()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_avg():
+    w_ = sp.expand(1 - m_[2] ** 2)
+    kern_ = sp.expand(sum(v.dot(v) for v in dm))
+    F2_ = sp.expand(sum(m_.dot(dm[i].cross(dm[j])) ** 2 for i, j in pairs))
+    K_av, W_av = avg(kern_), avg(w_)
+    J2a_av, J4_av = avg(w_ ** 2 * kern_), avg(F2_)
+    z_ = lambda e_: sp.Integer(0) if zero(e_)[0] else sp.simplify(e_)
+    red = [z_(K_av.subs(g0) - kern0), z_(J2a_av.subs(g0) - sp.sin(f) ** 4 * kern0),
+           z_(J4_av.subs(g0) - sp.sin(f) ** 2 * cross0)]
+    kform = z_(K_av - kern0 - (gr ** 2 + gz ** 2) * (1 - sp.sin(f) ** 2 / 2))
+    wform = z_(W_av - (sp.sin(f) ** 2 + sp.sin(g) ** 2 * (1 - sp.Rational(3, 2) * sp.sin(f) ** 2)))
+    j4const = z_(J4_av.subs({gr: 0, gz: 0}) - sp.sin(f) ** 2 * cross0)
+    even = [z_(e.subs(mir, simultaneous=True) - e) for e in (K_av, J2a_av, J4_av)]
+    swp = [z_(e.subs({g: sp.pi, gr: 0, gz: 0}).subs(f, sp.pi - f) - e.subs(g0)) for e in (K_av, J2a_av, J4_av)]
+    ok = all(v == 0 for v in red + [kform, wform, j4const] + even + swp)
+    return (True if ok else None,
+            f&#39;gamma = 0 reductions {red}; &lt;kern\&#39;&gt; - kern - |grad gamma|^2 (1 - sin^2 f/2) = {kform}; &lt;w\&#39;&gt; form {wform}; &#39;
+            f&#39;constant-gamma &lt;F\&#39;^2&gt; = sin^2 f cross0 ({j4const}); z-mirror {even}; gamma = pi with f -&gt; pi - f {swp}; &#39;
+            f&#39;terms: &lt;w\&#39;^2 kern\&#39;&gt; {len(sp.expand(J2a_av).args)}, &lt;F\&#39;^2&gt; {len(sp.expand(J4_av).args)}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<p class="pager"><a href="layer12.html">← Layer 12: Derrick balance, E_geom, stability</a><a class="right" href="layer14.html">Layer 14: Q_group = 10 as the holonomy order; the two φ routes →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

@@ -11,7 +11,9 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{physid}[theorem]{Physical Identification}
 \theoremstyle{remark}
 \newtheorem{observation}[theorem]{Observation}
 \newtheorem{remark}[theorem]{Remark}
@@ -30,6 +32,8 @@
 \newcommand{\twoI}{2I}
 \newcommand{\twoT}{2T}
 \newcommand{\QH}{Q_H}
+\newcommand{\QDFH}{Q_{\mathrm{DFH}}}
+\newcommand{\Qgr}{Q_{\mathrm{group}}}
 \newcommand{\vEW}{v_{\mathrm{EW}}}
 \newcommand{\Ztwo}{\mathbb{Z}_2}
 \newcommand{\Zthree}{\mathbb{Z}_3}
@@ -64,80 +68,79 @@ each fail for a specific structural reason.  The paper's own
 Discussion identified two patterns: no mechanism alone
 can supply generation-dependent input, and a dynamical correction
 (beyond any representation-theoretic backbone) is required.
-The present paper confirms and refines this picture.  Two facts
-established in Paper~XVIII change what the calculation is: the
-$\Zthree$ symmetry of the ideal $T_{2,3}$ trefoil is broken from the
-outset by the single perturbation site of the formation event
-(Remark~5.3 of Paper~XVIII~\cite{Paper18}), and %\ref{P18:rem:crossing_path}
-the $\QH=3$ configuration is transient and unstable, so its
-observables are properties of the formation-and-decay process
-rather than of a static geometry.  Quark masses are therefore not
-intrinsic energy scales of the trefoil but characteristic scales of
-how a single incoming perturbation partitions across the trefoil
-geometry during transit.
-We derive four results within this framework.
-(1)~\textbf{The minor radius $r_0=R_0/C_2^*$ is analytically fixed}
-by the $\QH=2$ profile.  The Bogomolny profile
-$f(\rho)=2\arctan(\rho^{-C_2^*})$ has slope $|f'(1)|=C_2^*$ at its
-transition midpoint, giving wall width $\Delta\rho=1/C_2^*$; the
-trefoil's minor radius equals this wall width by the satellite
-construction.  This closes an open problem shared by Papers~XV
-and~XVIII.
+The present paper confirms and refines this picture while applying
+the series' three-tier epistemic separation between unconditional
+mathematical results, explicit \emph{Physical Identifications}, and
+empirical/heuristic observations.  Two facts established in
+Paper~XVIII change what the calculation is: the $\Zthree$ symmetry of
+the ideal $T_{2,3}$ trefoil is broken from the outset by the single
+perturbation site of the formation event (Remark~5.6 of
+Paper~XVIII~\cite{Paper18}), and the $\QH=3$ configuration is
+transient and unstable, so its observables are properties of the
+formation-and-decay process rather than of a static geometry.  Quark
+masses are therefore not intrinsic energy scales of the trefoil but
+characteristic scales of how a single incoming perturbation partitions
+across the trefoil geometry during transit.
+We establish five results within this framework.
+(1)~\textbf{Wall-width benchmark for the minor radius:} the Bogomolny
+profile $f(\rho)=2\arctan(\rho^{-C})$ satisfies $|f'(1)|=C$ identically
+(Lemma~\ref{P19:lem:profile_slope}), giving a 1-radian linearised wall
+width $\Delta\rho=1/C$.  Evaluated at the historical weighted-$J_4$
+benchmark $C_2^*=3.4318$ (retired by Papers~XIV and~XVI in the
+unweighted-$J_4$ additive functional), this reproduces the numerical
+construction value $r_0=0.874$ via $R_0/C_2^*=0.8742$
+(Remark~\ref{P19:thm:r0_derivation}).
 (2)~\textbf{The single-loss-coefficient cascade model is
 analytically falsified.}  Neither the arc-segment density ratio
 $\eta_B=\rho_B/\rho_A=0.81$ (Paper~XVI) nor the per-crossing
 transmission $\eta_{\mathrm{cross}}=0.266$ reproduces observed
 quark mass ratios within either isospin triplet.
 (3)~\textbf{The uniform $\vp$-tower generation multiplier is
-analytically falsified.} A hypothesis $\Delta m_g\propto\vp^{2g}$
+analytically falsified.}  A hypothesis $\Delta m_g\propto\vp^{2g}$
 predicts intra-triplet ratios $\vp^{4}\approx6.85$ that miss
 observed ratios $(m_b/m_d\approx 890$, $m_t/m_u\approx 78600)$ by
-two to four orders of magnitude.  The correct replacement structure,
-identified from the empirical cross-ratio pairing of intra-triplet
-generation gaps (Remark~\ref{P19:rem:cross_ratio}), is a geometric
-ladder of four quark mass ratios with common ratio $\sqrt{\vp}$,
-anchored at $m_s/m_d$
-(Theorem~\ref{P19:thm:sqrt_phi_ladder}).  Combined with
-Paper~XVI's derived $m_s=93.32\,\mathrm{MeV}$ ($0.09\%$) and the
-framework-derived ratio $m_s/m_d=\sqrt{k/2}\cdot e^{8\pi/9}=19.991$
-(equation~\eqref{P19:eq:spin_corrected_ratio}, within $0.047\%$ of
-$n_e=20$), this yields
+two to four orders of magnitude.  As an empirical scaling observation
+at PDG mixed renormalisation scales (Observation~\ref{P19:thm:sqrt_phi_ladder}),
+the four intra-triplet generation gaps approximate a geometric ladder
+with ratio $\sqrt{\vp}$, anchored at $m_s/m_d$ (we note explicitly that
+at a common $\overline{\mathrm{MS}}(M_Z)$ scale the up- and down-type
+inversion ratios split to $r_{\mathrm{up}}\approx 1.11$ and
+$r_{\mathrm{down}}\approx 1.33$).  Combined with Paper~XVI's
+$m_s=93.32\,\mathrm{MeV}$ and the empirical spin-Casimir ansatz
+$m_s/m_d=\sqrt{k/2}\cdot e^{8\pi/9}=19.9905\ldots$ (which is
+transcendental by the Gelfond--Schneider theorem and therefore cannot
+equal the integer $n_e=20$ identically), this reproduces
 $m_b=4214\,\mathrm{MeV}$ ($0.7\%$ off PDG), $m_t/m_c$ at $6\%$,
-and $m_c/m_u$ at $19\%$ (Corollary~\ref{P19:cor:absolute_masses}).
-Notably, $m_s/m_d\approx n_e=20$, the lepton CMB tower level
-derived independently from $T_{\mathrm{CMB}}$ and geometry;
-the spin-Casimir identity $k=4C_2(\tfrac12)$, exact at $k=3$,
-gives the $0.047\%$ residual from the integer (Open Problem~O6).
-(4)~\textbf{The two-triplet mass-scale ratio is predicted at the
+and $m_c/m_u$ at $19\%$ (Remark~\ref{P19:cor:absolute_masses}).
+(4)~\textbf{The two-triplet mass-scale ratio is estimated at the
 $20\%$ level} by the writhe-$\Ztwo$-weighted $z$-tangent
 distribution: $M_{\mathrm{down}}/M_{\mathrm{up}}\approx0.189$ versus
-observed $0.157$ (refined to $0.153$ by the confined breathing mode in
-Paper~XX~\cite{Paper20}).  This is a parameter-free consequence of the
+observed $0.157$ (with a heuristic confined-breathing estimate of
+$0.153$ in Paper~XX~\cite{Paper20}).  This follows from the
 site-tangent geometry of Paper~XVI and the isospin identification
-of Paper~XVIII (Conjecture~5.4 of that paper). %\ref{P18:conj:isospin}
-The four results together sharpen the question: quark masses within
-each triplet are set by the azimuthal-position-dependent
-partition of the incoming perturbation energy, a calculation that
-requires the dynamic integrator infrastructure rather than the
-gradient-flow saddle.  A fifth result resolves Paper~XVIII's Open
-Problem~O4: the multi-component Jones polynomial reaction rule is
-not numerical equality of Jones products but unit-equivalence in
-$\mathbb{Z}[\zeta_5]$; both production channels
-($T(2,2)\sqcup T(2,2)\to T(2,3)\sqcup U$ and
-$T(2,2)\sqcup U\to T(2,3)$) are verified algebraically, with
-specific unit factors $\zeta_5+\zeta_5^4=1/\vp$ and
-$-\vp\cdot\zeta_5$ respectively, reflecting the Hopf-link and
-satellite Jones values $|\Jones_{T(2,2)}(q_5)|=|\Jones_{\rm sat}(q_5)|
-=1/\vp$ established in Paper~XVIII's Theorem~2.3.
+of Paper~XVIII (Conjecture~8.3 of that paper).
+(5)~\textbf{Multi-component Jones algebra in $\mathbb{Z}[\zeta_5]$:}
+addressing Paper~XVIII's Open Problem~O1, we establish the exact
+cyclotomic unit ratios $u_1=\zeta_5+\zeta_5^4=1/\vp$ and
+$u_2=-\vp\cdot\zeta_5$ for the two production channels when the
+2-component satellite invariant $\Jones_{\rm sat}(q_5)=\zeta_5^3/\vp$
+(Paper~XVIII, Theorem~2.1) is used
+(Propositions~\ref{P19:thm:channel_1}--\ref{P19:thm:channel_2}).
+However, we also show that unit-equivalence in $\mathbb{Z}[\zeta_5]$
+is \emph{vacuous} as a selection rule on the satellite alphabet
+$\{1,\,1+\zeta_5^3,\,\zeta_5^3/\vp,\,-\vp\}$ (every generator is already
+a unit of norm~$1$), whereas substituting the 1-component free trefoil
+($\operatorname{Norm}_{\mathbb{Q}(\zeta_5)/\mathbb{Q}}(\Jones_{\rm free}(q_5))=11$,
+a non-unit) would forbid both channels
+(Remark~\ref{P19:thm:unit_reaction_rule}).
 The reconciliation of Conjectures
 \ref{P19:conj:six_quarks_r19} and~\ref{P19:conj:isospin_r19} into a single
 dynamical picture is stated as a sharpened conjecture.
 A cross-sector formal result (Proposition~\ref{P19:prop:solar_angle_jones})
-establishes that the leading-order solar mixing angle satisfies
-$\tan\theta_{12}^{(0)}=1/\vp$ via Paper~XVII's $\mathrm{SU}(2)_3$
-S-matrix; the same modulus $1/\vp$ also equals
-$|\Jones_{T(2,2)}(q_5)|$, a numerical coincidence recorded but not
-established as a derivation (Remark~\ref{P19:rem:solar_physical}).
+records that the $\mathrm{SU}(2)_3$ S-matrix ratio gives
+$\tan\theta_{12}^{(0)}=S_{00}^{(3)}/S_{01}^{(3)}=1/\vp$, matching
+$|\Jones_{T(2,2)}(q_5)|$ numerically without establishing a dynamical
+identity (Remark~\ref{P19:rem:solar_physical}).
 \end{abstract}
 
 \tableofcontents
@@ -170,7 +173,7 @@ established in Paper~XVIII~\cite{Paper18}.
 $\Zthree$ symmetry of the ideal trefoil is a construction fiction.
 The $\QH=3$ trefoil is produced by threading a $\QH=1$ perturbation
 through the neighbourhood $N(\gamma_1)$ of one component of the
-$\QH=2$ Hopf link (Proposition~5.2 of %\ref{P18:prop:satellite}
+$\QH=2$ Hopf link (Proposition~3.5 of
 Paper~XVIII~\cite{Paper18}); this threading event has a
 definite azimuthal location, which fixes a distinguished direction
 on the incipient trefoil.  The three crossings, three lobes, and
@@ -183,15 +186,46 @@ over an ensemble of formations restores $\Zthree$ in expectation.
 \paragraph{Fact 2: $\QH=3$ is transient.}  The satellite Jones
 invariant of the trefoil at the WZW root $q_5=e^{2\pi i/5}$
 satisfies $|\Jones_{\rm sat}(q_5)|=1/\vp$
-(Paper~XVIII~\cite{Paper18}, Theorem~2.3). %\ref{P18:thm:trefoil_satellite_jones}
+(Paper~XVIII~\cite{Paper18}, Theorem~2.1).
 The formation path passes through an unfused intermediate
 configuration with rational satellite invariant ($=1$), providing
 no irrational BPS fixed point during formation; the energy
-landscape has a flat plateau (Remark~10.2 of Paper~XVIII). %\ref{P18:rem:saddle_difficulty}
+landscape has a flat plateau (Remark~7.6 of Paper~XVIII).
 A physical $\QH=3$ condensate does not persist as an equilibrium
 configuration; it forms, cascades, and decays over the collision
 timescale.  Observable quantities associated with it are properties
 of this transit, not of any equilibrium state.
+
+\begin{physid}[Master Dictionary and epistemic conventions for Paper~XIX]
+\label{P19:physid:master}
+In accordance with the series Master Dictionary, we explicitly separate
+three epistemic tiers throughout this paper:
+\begin{enumerate}[noitemsep,label=(\roman*)]
+\item \emph{Mathematical results} (\texttt{Lemma}, \texttt{Proposition},
+  \texttt{Theorem}): unconditional algebraic, analytic, or numerical
+  facts about torus curves, profile functions, modular matrices, and
+  cyclotomic invariants in $\mathbb{Z}[\zeta_5]$.
+\item \emph{Physical Identifications}: the framework bridges associating
+  topological sectors with Standard Model species.  Specifically,
+  following the topological charge dictionary distinguishing additive
+  Hopf degree $\QH\in\pi_3(S^2)=\mathbb{Z}$ from the two-tube count
+  $\QDFH$: an elementary charged lepton (Papers~I--XIV) is a single
+  localised core torus in $\mathbb{R}^3$ paired with the vacuum tube in
+  $S^3$ ($\QH=1$, $\QDFH=2$); a two-component Hopf link $T(2,2)$ in
+  $\mathbb{R}^3$ is a composite $\QH=2$ configuration; a baryon trefoil
+  $T(2,3)$ carries $\QH=3$; and a $\QH=1$ unknot is the $\Ztwo/\SU(2)_1$
+  Majorana twist soliton (distinct from the $\QH=0$, spin-$0$ $q\bar q$
+  pion).  In the WZW correspondence, $\twoI$ maps to $\SU(2)_3$ via
+  $2(k+2)=\Qgr(\twoI)=10$, while $\twoT$ maps to $(E_6)_1\supset\SU(3)_1^{\times 3}$.
+  The physical 3D energy functional is the strictly additive,
+  unweighted-$\Jfour$ density-feedback functional of Papers~XIV and~XVI;
+  the historical weighted-$\Jfour$ root $C_2^*=3.4318$ and product energy
+  $E=K\cdot\Jfour$ are retired.
+\item \emph{Empirical observations and conjectures} (\texttt{Observation},
+  \texttt{Conjecture}, \texttt{Remark}): heuristic scaling laws,
+  scheme-dependent mass-ratio fits, and dynamical partition hypotheses.
+\end{enumerate}
+\end{physid}
 
 \paragraph{Consequence.}  Quark masses in this framework are not
 intrinsic energy scales of the trefoil geometry.  They are
@@ -215,11 +249,12 @@ four constraints that any such calculation must satisfy or
 falsify.
 
 \paragraph{Organisation.}
-Section~\ref{P19:sec:r0_derivation} closes the open problem shared by
-Papers~XV and~XVIII on the physical origin of $r_0$: an analytic
-derivation of $r_0=R_0/C_2^*$ from the $\QH=2$ profile function.
-Section~\ref{P19:sec:reconciliation} reconciles Conjectures~5.1
-and~5.4 of Paper~XVIII (six-quark combinatorics and writhe-based
+Section~\ref{P19:sec:r0_derivation} analyses the wall-width benchmark
+$r_0=R_0/C_2^*$ from the Bogomolny profile slope, noting the retirement
+of the weighted-$\Jfour$ root $C_2^*=3.4318$ in the unweighted-$\Jfour$
+functional.
+Section~\ref{P19:sec:reconciliation} reconciles Conjectures~8.1
+and~8.3 of Paper~XVIII (six-quark combinatorics and writhe-based
 isospin) into a single dynamical picture, resolving an internal
 tension between them.
 Section~\ref{P19:sec:cascade_falsification} formalises the
@@ -228,10 +263,10 @@ it is falsified by observed quark mass ratios (Result~A of the
 paper's analytic constraints).
 Section~\ref{P19:sec:phi_tower_falsification} formalises the
 $\vp^{2g}$ generation-multiplier hypothesis and shows analytically
-that it is falsified (Result~B), then examines whether the surviving
-$\bar n_{\mathrm{up}}/\bar n_{\mathrm{down}}\approx\vp$ structure has
-a Jones-polynomial origin: the direct comparison does not reproduce
-it, and the matter is left as an open question
+that it is falsified (Result~B), records the empirical $\sqrt{\vp}$
+scaling ladder and its RG-scale dependence, and examines whether the
+surviving $\bar n_{\mathrm{up}}/\bar n_{\mathrm{down}}\approx\vp$
+structure has a Jones-polynomial origin
 (Proposition~\ref{P19:prop:jones_modulus_ratio}).
 Section~\ref{P19:sec:tangent_ratio_prediction} derives the two-triplet
 mass-scale ratio $M_{\mathrm{down}}/M_{\mathrm{up}}$ from the
@@ -239,23 +274,23 @@ writhe-$\Ztwo$-weighted $z$-tangent distribution and shows it
 matches observation at the $20\%$ level (Result~C).
 Section~\ref{P19:sec:multi_component_jones} develops the
 multi-component Jones polynomial framework of Paper~XVIII's Open
-Problem~O1, proves the correct reaction rule
-(unit-equivalence in $\mathbb{Z}[\zeta_5]$, not numerical equality),
-and verifies both $\QH=3$ production channels algebraically,
-resolving Paper~XVIII's Open Problem~O4.
+Problem~O1, proves the exact cyclotomic unit identities in
+$\mathbb{Z}[\zeta_5]$ for the two satellite production channels,
+and identifies the vacuity and free-trefoil norm-$11$ obstructions
+of unit-equivalence as a reaction selector.
 Section~\ref{P19:sec:experiment} collects experimental predictions
 and constraints.
 Section~\ref{P19:sec:open} states the sharpened open problems.
 Section~\ref{P19:sec:summary} summarises.
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{The minor radius $r_0 = R_0/C_2^*$ from the $\QH=2$ profile}
+\section{Wall-width benchmark for the minor radius $r_0$}
 \label{P19:sec:r0_derivation}
 %══════════════════════════════════════════════════════════════════════════════
 
 The trefoil's minor tube radius $r_0=0.874$ was introduced in
 Papers~XV and~XVI as a numerical construction parameter, without an
-analytic derivation.  Paper~XV~\cite{Paper15}, Remark~14.5 %\ref{P15:rem:r0_origin}
+analytic derivation.  Paper~XV~\cite{Paper15}, Remark~14.5
 identified the near-coincidence
 \begin{equation}
   r_0 \;\approx\; \frac{R_0}{C_2^*} \;=\; \frac{3}{3.4318} \;=\; 0.874172,
@@ -263,35 +298,42 @@ identified the near-coincidence
 \end{equation}
 matching the construction value to $0.020\%$, motivated by the
 satellite construction (Paper~XVIII~\cite{Paper18},
-Proposition~5.2): the trefoil is built inside $N(\gamma_1)$, %\ref{P18:prop:satellite}
-so $r_0$ should inherit its scale from the $\QH=2$ tube geometry
+Proposition~3.5): the trefoil is built inside $N(\gamma_1)$,
+so $r_0$ should inherit its scale from the parent tube geometry
 rather than from a $\QH=3$-internal saddle condition.  Paper~XV
 noted explicitly that this identification is
 \emph{motivated} by the satellite construction but not
-\emph{derived} from it: the map from $N(\gamma_1)$'s radius to
-$r_0$ was left as an open problem.  Paper~XVIII's
-Remark~10.2 (rem:saddle\_difficulty) confirmed the openness of the %\ref{P18:rem:saddle_difficulty}
-problem and restated the needed derivation.
+\emph{derived} from it; Paper~XVIII's Remark~7.6 confirmed the
+openness of the problem.
 
-We supply the derivation.
+We record the exact profile-slope identity underlying~\eqref{P19:eq:r0_C2},
+together with its historical scope once the weighted-$\Jfour$ root
+$C_2^*=3.4318$ is retired in Papers~XIV and~XVI.
 
-\subsection{The $\QH=2$ profile function and its wall width}
+\subsection{The profile function and its linearised wall width}
 
-Paper~I~\cite{Paper1}, Theorem~3.1 establishes the modified-BPS %\ref{P1:thm:modBPS}
-profile of the $\QH=2$ Hopfion as
+The rational-map / modified-BPS profile family of Paper~I~\cite{Paper1}
+has the form
 \begin{equation}
-  f(\rho) \;=\; 2\arctan\!\bigl(\rho^{-C_2^*}\bigr),
+  f(\rho) \;=\; 2\arctan\!\bigl(\rho^{-C}\bigr),
   \label{P19:eq:profile}
 \end{equation}
 where $\rho$ is the dimensionless radial coordinate (in units of
-$R_0$) around the tube core and $C_2^*$ is the profile-sharpness
-constant, the unique real root of the cubic
+$R_0$) around the tube core and $C>0$ is the profile-sharpness
+exponent.  In the historical weighted-$\Jfour$ functional of Paper~I,
+$C$ was fixed to the unique real root $C_2^*=3.43182008\ldots$ of the
+cubic
 \begin{equation}
   \frac{C(2C+1)}{(C^2+1)(3C-1)}
-  \;=\; \frac{2^{4/3}}{\vp^5},
+  \;=\; \frac{2^{4/3}}{\vp^5}.
   \label{P19:eq:C2_cubic}
 \end{equation}
-giving $C_2^*=3.43182008\ldots$.  The profile function satisfies:
+As established in Papers~XIV and~XVI, however, in the physical
+unweighted-$\Jfour$ additive energy functional the thin-torus
+sharpness $C$ is a flexible variational parameter rather than a fixed
+root of~\eqref{P19:eq:C2_cubic}; hence $C_2^*=3.4318$ is retained here
+solely as a historical benchmark for comparing with Papers~XV--XVIII.
+For any $C>0$, the profile function~\eqref{P19:eq:profile} satisfies:
 \begin{itemize}[noitemsep]
 \item $f(0)=\pi$ (core direction, $\mathbf{n}$ antiparallel to
   the reference axis);
@@ -300,12 +342,12 @@ giving $C_2^*=3.43182008\ldots$.  The profile function satisfies:
   equatorial plane of $S^2$).
 \end{itemize}
 The transition from core ($f\sim\pi$) to vacuum ($f\sim 0$) is a
-domain wall centred at $\rho=1$.  Its width is set by the
+domain wall centred at $\rho=1$.  Its linearised width is set by the
 slope of $f$ at the midpoint.
 
 \begin{lemma}[Profile slope at the transition midpoint]
 \label{P19:lem:profile_slope}
-For the profile function $f(\rho)=2\arctan(\rho^{-C})$,
+For the profile function $f(\rho)=2\arctan(\rho^{-C})$ with any $C>0$,
 \begin{equation}
   f'(1) \;=\; -C.
   \label{P19:eq:fprime_at_1}
@@ -323,110 +365,81 @@ $f'(1)=-2C/2=-C$.
 \qed
 \end{proof}
 
-The wall width $\Delta\rho$ is defined as the radial extent over
-which the profile changes by one unit of $f$ in the linearised
-neighbourhood of $\rho=1$:
+Defining the 1-radian linearised wall width $\Delta\rho$ as the radial
+extent over which $f$ changes by $1\,\mathrm{rad}$ in the linearised
+neighbourhood of $\rho=1$ (note that using the full $\pi$-radian
+transition would multiply this scale by $\pi$, so $\Delta\rho=1/|f'(1)|$
+is a convention rather than a unique topological invariant):
 \begin{equation}
   \Delta\rho \;\equiv\; \frac{1}{|f'(1)|}
-  \;=\; \frac{1}{C_2^*}.
+  \;=\; \frac{1}{C}.
   \label{P19:eq:wall_width}
 \end{equation}
-For $C_2^*=3.4318$, $\Delta\rho=0.2914$ (dimensionless).  In
-dimensional units where the tube core corresponds to $\rho=1$
-matching the ambient scale $R_0$, the wall width is
-$R_0/C_2^*=0.8742$.
+At the historical benchmark $C=C_2^*=3.4318$, $\Delta\rho=0.2914$
+(dimensionless), giving $R_0/C_2^*=0.8742$ at $R_0=3$.
 
-\subsection{The satellite embedding and the physical map to $r_0$}
+\subsection{Satellite-embedding benchmark and epistemic scope}
 
 The satellite construction (Paper~XVIII~\cite{Paper18},
-Proposition~5.2) places the trefoil inside the solid-torus %\ref{P18:prop:satellite}
+Proposition~3.5) places the trefoil inside the solid-torus
 neighbourhood $N(\gamma_1)$ of one component of the $\QH=2$ Hopf
-link, with the $(2,3)$-cable framing.  Geometrically, this
-requires the small solid-torus $D^2\times S^1$ carrying the trefoil
-to embed non-singularly inside $N(\gamma_1)$: the small torus'
-minor radius must fit within the physical thickness of
+link, with the $(2,3)$-cable framing.  Geometrically, the trefoil's
+minor radius $r_0$ must fit within the physical wall thickness of
 $N(\gamma_1)$.
 
-The physical thickness of $N(\gamma_1)$ in the condensate is
-determined by the $\QH=2$ profile: it is the radial extent of the
-domain wall of $f(\rho)$, since inside the wall the field is in
-transition between the core and vacuum orientations and cannot
-support an embedded structure with different topology.  The
-embedded trefoil must sit within this wall.
-
-\begin{theorem}[Analytic derivation of the trefoil minor radius]
+\begin{remark}[Thin-torus wall-width benchmark for the trefoil minor radius]
 \label{P19:thm:r0_derivation}
-The trefoil minor radius equals the $\QH=2$ profile wall width:
+Under the 1-radian wall-width convention~\eqref{P19:eq:wall_width},
+matching the trefoil minor radius to the parent tube wall width gives
+the parametric scaling relation
 \begin{equation}
-  \boxed{\;r_0 \;=\; \frac{R_0}{C_2^*}\;}
+  r_0 \;=\; \frac{R_0}{C}.
   \label{P19:eq:r0_derived}
 \end{equation}
-\end{theorem}
-
-\begin{proof}
-By Lemma~\ref{P19:lem:profile_slope}, the $\QH=2$ profile has slope
-$-C_2^*$ at $\rho=1$.  The wall width, defined by
-equation~\eqref{P19:eq:wall_width}, is $\Delta\rho=1/C_2^*$.
-Restoring the ambient scale (where $\rho=1$ corresponds to $R_0$),
-the wall width in physical units is $R_0/C_2^*$.
-The satellite embedding requires the trefoil's minor radius to
-equal this wall width for the embedding to be non-singular: any
-smaller, and the trefoil sits inside a region of definite field
-orientation with no room to twist; any larger, and the trefoil
-protrudes beyond the wall into either the core or vacuum, breaking
-the satellite topology.  Hence $r_0=R_0/C_2^*$.
-\qed
-\end{proof}
-
-Numerically, $R_0/C_2^*=3/3.4318=0.874172$, matching the numerical
-construction value $r_0=0.874$ to $0.02\%$.  The residual $0.02\%$
-is within the numerical precision of $C_2^*$ itself; no fitting
-parameter is invoked.
+Evaluating~\eqref{P19:eq:r0_derived} at the historical weighted-$\Jfour$
+root $C=C_2^*=3.4318$ and $R_0=3$ yields $R_0/C_2^*=0.87417$, matching
+the numerical construction value $r_0=0.874$ of Papers~XV--XVI to
+$0.02\%$.  Because both the 1-radian convention $\Delta\rho=1/|f'(1)|$
+and the retired weighted-$\Jfour$ root $C_2^*$ enter this identification,
+equation~\eqref{P19:eq:r0_derived} is classified as a parametric
+thin-torus benchmark rather than an unconditional derivation of $r_0$
+from the unweighted-$\Jfour$ 3D PDE.
+\end{remark}
 
 \begin{remark}[Consistency with the solar-angle candidate of Paper~XVII]
 \label{P19:rem:solar_angle_reconcile}
-Paper~XVII~\cite{Paper17}, Remark~10.5 identifies the alternative %\ref{P17:rem:solar_angle}
-candidate $r_0=2R_0/(3\vp+2)=0.8754$ (a $0.16\%$ match) under
+Paper~XVII~\cite{Paper17}, Remark~10.5 identifies the alternative
+candidate $r_0=2R_0/(3\vp+2)=0.8754$ (a $0.16\%$ match to $0.874$) under
 which the midpoint emission angle of the trefoil equals the
 leading-order solar mixing angle $\arctan(1/\vp)$ exactly.
-Theorem~\ref{P19:thm:r0_derivation} shows that the tighter candidate
-$r_0=R_0/C_2^*$ (a $0.02\%$ match, a factor of eight closer) is
-the derived value.  The solar-angle candidate is therefore a
-numerical coincidence of the near-equality
-$C_2^*\approx\vp\, R_0/\sqrt{2}$ at $R_0=3$ specifically:
+At the historical benchmark $C_2^*=3.4318$ and $R_0=3$, the two
+expressions nearly coincide because $C_2^*\approx \vp\,R_0/\sqrt{2}$:
 \begin{equation}
   \frac{R_0}{C_2^*}\;\approx\; \frac{R_0}{\vp\, R_0/\sqrt{2}}
   \;=\;\frac{\sqrt{2}}{\vp} \;=\; 0.8740\ldots,
 \end{equation}
-which is within $0.02\%$ of $2R_0/(3\vp+2)=0.8754$ at $R_0=3$
-though the two expressions have no algebraic equality in general.
-The solar-angle match to $0.16\%$ therefore reflects the same
-underlying $r_0$ value, arrived at via a different (non-derivational)
-route.
+which lies within $0.16\%$ of $2R_0/(3\vp+2)=0.8754$ at $R_0=3$
+(the two expressions have no algebraic equality in general).
 \end{remark}
 
-\begin{corollary}[The Bogomolny consistency $\lambda_3\cdot r_0=2R_0\vp^2$]
+\begin{remark}[Near-coincidence $\lambda_3\cdot r_0\approx 2R_0\vp^2$]
 \label{P19:cor:lambda3_consistency}
-Combining Theorem~\ref{P19:thm:r0_derivation} with the proved
-$\QH=3$ Bogomolny parameter $\lambda_3=\vp^6$
-(Paper~XV~\cite{Paper15}, Corollary~14.3), the equation %\ref{P15:cor:lambda3}
+Combining the historical benchmark $r_0=R_0/C_2^*$ with the
+$\QH=3$ parameter $\lambda_3=\vp^6$ (Paper~XV~\cite{Paper15}) gives
 \begin{equation}
   \lambda_3\cdot r_0 \;=\; \vp^6\cdot\frac{R_0}{C_2^*}
+  \;=\; 15.686 \;\approx\; 2R_0\vp^2 \;=\; 15.708
   \label{P19:eq:lambda3_consistency}
 \end{equation}
-holds identically.  Numerically the right side equals
-$17.944\times 0.8742=15.68$; comparing to $2R_0\vp^2=15.71$
-gives the same $0.16\%$ residual as the solar-angle comparison of
-Paper~XVII, reflecting the same underlying near-equality
-$C_2^*\vp\approx\sqrt{2}\vp^2$ rather than an independent constraint.
-\end{corollary}
+at $R_0=3$, a $0.14\%$ numerical near-coincidence reflecting
+$2C_2^*=6.864\approx \vp^4=6.854$ rather than an independent algebraic
+identity.
+\end{remark}
 
-The result closes the open problem: $r_0$ is determined by the
-$\QH=2$ profile geometry alone, not by any $\QH=3$-internal
-saddle condition.  This is consistent with Paper~XVIII's general
-observation that the $\QH=3$ landscape is flat and admits no unique
-BPS fixed point: $r_0$ is inherited from $\QH=2$, not selected by
-$\QH=3$ dynamics.
+Thus $r_0$ scales naturally with the parent-tube wall width $R_0/C$
+of Lemma~\ref{P19:lem:profile_slope}, consistent with Paper~XVIII's
+observation (Remark~7.6) that the $\QH=3$ landscape is flat and does
+not select $r_0$ through an internal BPS saddle condition.
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{Reconciling the six-quark and isospin conjectures}
@@ -545,7 +558,7 @@ of magnitude.
 
 \subsection{The single-loss cascade}
 
-Under the cascade picture of Paper~XVIII (Remark~9.1), %\ref{P18:rem:implode_explode}
+Under the cascade picture of Paper~XVIII (Remark~7.4),
 $E_{\mathrm{pert}}$ enters the trefoil at the threading site,
 propagates around the tube through the A-segment/crossing chain,
 and exits at each of the three B-segment departure sites in
@@ -621,8 +634,8 @@ The predicted ratios from equation~\eqref{P19:eq:cascade_ratio} are:
 \end{itemize}
 The observed up-type ratios (normalised to $m_t=1$) are
 $m_t:m_c:m_u = 1:0.0074:1.27\times 10^{-5}$: the predicted
-$E_2/E_1$ misses observation by factors of $37$ (for $\eta_B$)
-and $109$ (for $\eta_{\mathrm{cross}}$) at second position, and
+$E_2/E_1$ misses observation by factors of $109$ (for $\eta_B$)
+and $36$ (for $\eta_{\mathrm{cross}}$) at second position, and
 by five orders of magnitude at third position.
 For down-type: $m_b:m_s:m_d = 1:0.0223:0.00112$: predicted
 $E_2/E_1$ misses by factors of $36$ (for $\eta_B$) and $12$ (for
@@ -638,7 +651,7 @@ Proposition~\ref{P19:prop:cascade_falsified} rules out the specific
 model in which the entire intra-triplet mass hierarchy is generated
 by a single per-crossing propagation loss coefficient.  It does not
 rule out cascade physics as such: the primary emission mechanism
-in Paper~XVIII's cascade picture (Proposition~9.1) may still be %\ref{P18:prop:cascade_p18}
+in Paper~XVIII's cascade picture (Proposition~7.3) may still be
 correct, with the failure of equation~\eqref{P19:eq:cascade_ratio}
 signalling that additional physics --- for example, generation-
 dependent contributions from the $\QH=3$-internal string-tension
@@ -746,7 +759,7 @@ polynomial computations of this paper.
 \begin{proposition}[The Hopf-link/quantum-dimension ratio does not account for this ratio]
 \label{P19:prop:jones_modulus_ratio}
 The up-type network's coupling weight is the Hopf link's Jones
-modulus $|\Jones_{T(2,2)}(q_5)|=1/\vp$ (Theorem~\ref{P19:thm:channel_1});
+modulus $|\Jones_{T(2,2)}(q_5)|=1/\vp$ (Proposition~\ref{P19:thm:channel_1});
 the down-type network's coupling weight is the quantum dimension
 $\dimq{3/2}=1$ (Paper~XVIII~\cite{Paper18}, Table~1). %\ref{P18:sec:root_of_unity}
 Their ratio is
@@ -806,94 +819,93 @@ the first (lightest) generation gap of up-type corresponds in value
 to the second (heaviest) generation gap of down-type.
 \end{remark}
 
-\subsection{The $\sqrt{\vp}$ geometric ladder of quark mass ratios}
+\subsection{The empirical $\sqrt{\vp}$ geometric ladder of quark mass ratios}
 
 The cross-ratio structure of Remark~\ref{P19:rem:cross_ratio}
 and the empirical up/down average-ratio observation of
-Remark~\ref{P19:rem:tower_structure} combine into a
-stronger result: the four intra-triplet generation gaps form a
-geometric sequence with common ratio $\sqrt{\vp}$.  (Both inputs are
-accepted-as-exact empirical matches to PDG data, not independent
+Remark~\ref{P19:rem:tower_structure} combine into a concise
+empirical scaling relation at PDG mixed renormalisation scales:
+the four intra-triplet generation gaps approximate a geometric
+sequence with common ratio $\sqrt{\vp}$.  (Both inputs are
+empirical matches to PDG mixed-scale masses, not independent
 derivations; Proposition~\ref{P19:prop:jones_modulus_ratio} --- which
 asks whether either has a Jones-polynomial origin --- is open and is
-not an input to this theorem.)
+not an input here.)
 
-\begin{theorem}[The four quark mass-ratio gaps form a $\sqrt{\vp}$ geometric ladder]
+\begin{observation}[Empirical $\sqrt{\vp}$ geometric ladder at PDG mixed scales]
 \label{P19:thm:sqrt_phi_ladder}
 Let $\Delta n_q^{(g)} = \log_\vp(m_{q,g+1}/m_{q,g})$ denote the
 $g$-th generation gap within isospin triplet $q$ ($g=1$:
-lightest-to-middle, $g=2$: middle-to-heaviest).  The four gaps
-satisfy, to within $4\%$:
+lightest-to-middle, $g=2$: middle-to-heaviest), evaluated using
+PDG~2024~\cite{PDG2024} central values ($\overline{\mathrm{MS}}(2\,\mathrm{GeV})$
+for $u,d,s$; $\overline{\mathrm{MS}}(m_q)$ for $c,b$; pole mass for $t$).
+At these mixed scales, the four gaps satisfy, to within $3.4\%$:
 \begin{equation}
   \bigl(\Delta n_{\mathrm{down}}^{(1)},\;
   \Delta n_{\mathrm{down}}^{(2)},\;
   \Delta n_{\mathrm{up}}^{(2)},\;
   \Delta n_{\mathrm{up}}^{(1)}\bigr)
-  \;=\;
+  \;\approx\;
   x \cdot \bigl(1,\;\sqrt{\vp},\;\vp,\;\vp^{3/2}\bigr),
   \label{P19:eq:sqrt_phi_ladder}
 \end{equation}
-where $x=\Delta n_{\mathrm{down}}^{(1)}=\log_\vp(m_s/m_d)$
+where $x=\Delta n_{\mathrm{down}}^{(1)}=\log_\vp(m_s/m_d)\approx 6.225$
 is the base of the ladder.
-\end{theorem}
+\end{observation}
 
-\begin{proof}
+\noindent\textit{Verification and renormalisation-scale caveat.}
 Define the inversion ratio of each triplet as
 $r_q=(\text{larger gap})/(\text{smaller gap})$.
-For up-type: $r_{\mathrm{up}}=\Delta n_{\mathrm{up}}^{(1)}/
-\Delta n_{\mathrm{up}}^{(2)}=13.26/10.20=1.2993$.
-For down-type: $r_{\mathrm{down}}=\Delta n_{\mathrm{down}}^{(2)}/
-\Delta n_{\mathrm{down}}^{(1)}=7.90/6.23=1.2691$.
-Both are within $2.1\%$ of $\sqrt{\vp}=1.2720$.
-Accepting $r_{\mathrm{up}}=r_{\mathrm{down}}=\sqrt{\vp}$:
-\begin{align*}
-  \Delta n_{\mathrm{up}}^{(1)} &= \sqrt{\vp}\cdot\Delta n_{\mathrm{up}}^{(2)},\\
-  \Delta n_{\mathrm{down}}^{(2)} &= \sqrt{\vp}\cdot\Delta n_{\mathrm{down}}^{(1)}.
-\end{align*}
-Combined with the empirical observation
+At PDG mixed scales, $r_{\mathrm{up}}=\Delta n_{\mathrm{up}}^{(1)}/
+\Delta n_{\mathrm{up}}^{(2)}=13.26/10.20=1.2993$ and
+$r_{\mathrm{down}}=\Delta n_{\mathrm{down}}^{(2)}/
+\Delta n_{\mathrm{down}}^{(1)}=7.90/6.23=1.2691$,
+both within $2.1\%$ of $\sqrt{\vp}=1.2720$.
+Combined with the empirical average-ratio observation
 $(\Delta n_{\mathrm{up}}^{(1)}+\Delta n_{\mathrm{up}}^{(2)})/2 \approx
 \vp\cdot(\Delta n_{\mathrm{down}}^{(1)}+\Delta n_{\mathrm{down}}^{(2)})/2$
-(Remark~\ref{P19:rem:tower_structure}, accepted as exact here as with
-the inversion ratio above --- this is not independently derived; see
-Proposition~\ref{P19:prop:jones_modulus_ratio}, which is open) and the
-inversion condition, one obtains
-$\Delta n_{\mathrm{up}}^{(2)}=\vp\cdot\Delta n_{\mathrm{down}}^{(1)}=\vp\cdot x$
-and hence all four gaps as claimed.  Numerically:
+(Remark~\ref{P19:rem:tower_structure}), setting $r_{\mathrm{up}}=r_{\mathrm{down}}=\sqrt{\vp}$
+gives $\Delta n_{\mathrm{up}}^{(2)}=\vp\cdot x$ and hence all four gaps.
+Numerically, taking $x=\log_\vp(19.991)=6.224$ yields
 $x\cdot(1,\sqrt{\vp},\vp,\vp^{3/2})=(6.22,7.92,10.07,12.81)$
-against observed $(6.23,7.90,10.20,13.26)$, with deviations
-$0.0\%$, $0.2\%$, $1.3\%$, $3.4\%$.
-\qed
-\end{proof}
+against PDG $(6.23,7.90,10.20,13.26)$, with deviations
+$0.02\%$ ($0.2\%$ in rounded two-decimal display), $0.2\%$, $1.3\%$, $3.4\%$.
+\textbf{Scheme and scale dependence:} this match is \emph{not}
+RG-invariant.  When all six running quark masses are evolved to a
+common $\overline{\mathrm{MS}}(M_Z)$ scale, QCD running suppresses the
+light-quark ratios relative to heavy-quark ratios and shifts the
+inversion ratios to $r_{\mathrm{up}}(M_Z)\approx 1.11$ and
+$r_{\mathrm{down}}(M_Z)\approx 1.33$, splitting away from $\sqrt{\vp}=1.272$.
+Accordingly, Observation~\ref{P19:thm:sqrt_phi_ladder} is classified
+as a scheme-dependent empirical scaling pattern rather than a theorem.
 
-\begin{remark}[The strange quark as the algebraic anchor]
+\begin{remark}[The strange quark as the empirical anchor]
 \label{P19:rem:strange_anchor}
 The base of the ladder is $x=\log_\vp(m_s/m_d)$.  The strange
 quark is distinguished in the framework: Paper~XVI~\cite{Paper16}
 reports a $0.09\%$ match between the E$_8$ Coxeter
 exponent mechanism and the strange quark mass after multi-threshold
-QCD running (Table~12, Remark~14.2), %\ref{P16:prop:strange_match}
+QCD running (Table~12, Remark~14.2),
 while all other five quarks undershoot by factors of $1.7$--$49$.
-Theorem~\ref{P19:thm:sqrt_phi_ladder} makes the structural role of
-the strange quark explicit: it is the unit of the ladder, and the
-other three intra-triplet mass ratios are obtained from
-$m_s/m_d$ by raising to successive powers of $\sqrt{\vp}$:
+Observation~\ref{P19:thm:sqrt_phi_ladder} makes the role of
+$m_s/m_d$ as the ladder base explicit:
 \begin{equation}
-  \frac{m_b}{m_s}=\biggl(\frac{m_s}{m_d}\biggr)^{\!\sqrt{\vp}},
+  \frac{m_b}{m_s}\approx\biggl(\frac{m_s}{m_d}\biggr)^{\!\sqrt{\vp}},
   \quad
-  \frac{m_t}{m_c}=\biggl(\frac{m_s}{m_d}\biggr)^{\!\vp},
+  \frac{m_t}{m_c}\approx\biggl(\frac{m_s}{m_d}\biggr)^{\!\vp},
   \quad
-  \frac{m_c}{m_u}=\biggl(\frac{m_s}{m_d}\biggr)^{\!\vp^{3/2}}.
+  \frac{m_c}{m_u}\approx\biggl(\frac{m_s}{m_d}\biggr)^{\!\vp^{3/2}}.
   \label{P19:eq:strange_anchor_predictions}
 \end{equation}
-Numerically (framework value $m_s/m_d=19.991$; differences from
-using $m_s/m_d=20.00$ are sub-$0.1\%$, within the quoted tiers):
+Numerically (using the spin-Casimir ansatz value $m_s/m_d=19.991$;
+differences from using $20.00$ are sub-$0.1\%$):
 \begin{center}
 \begin{tabular}{lcc}
 \toprule
-Ratio & Predicted & Observed\\
+Ratio & Ladder value & PDG mixed-scale\\
 \midrule
 $m_b/m_s=(m_s/m_d)^{\sqrt{\vp}}$
-  & $19.991^{1.272}=45.1$ & $44.8$ ($0.7\%$)\\
+  & $19.991^{1.272}=45.15$ & $44.79$ ($0.8\%$)\\
 $m_t/m_c=(m_s/m_d)^{\vp}$
   & $19.991^{1.618}=127$ & $136$ ($6.1\%$)\\
 $m_c/m_u=(m_s/m_d)^{\vp^{3/2}}$
@@ -901,27 +913,22 @@ $m_c/m_u=(m_s/m_d)^{\vp^{3/2}}$
 \bottomrule
 \end{tabular}
 \end{center}
-The prediction improves from the base of the ladder upward: the
-$m_b/m_s$ ratio is matched at $0.9\%$; the $m_c/m_u$ ratio, three
-rungs from the base, has the same $\approx20\%$ residual as
-Result~C (Section~\ref{P19:sec:tangent_ratio_prediction}).  This
-systematic degradation is consistent with Paper~XVI~\cite{Paper16}'s
-always-positive, generation-growing residual pattern: higher rungs
-of the ladder accumulate more of the missing generation-dependent
-correction.
+The agreement degrades monotonically up the ladder: $m_b/m_s$ matches at
+$0.8\%$, while $m_c/m_u$, three rungs from the base, has the same
+$\approx20\%$ residual as Result~C
+(Section~\ref{P19:sec:tangent_ratio_prediction}).
 \end{remark}
 
-\begin{corollary}[Absolute quark mass predictions from the ladder]
+\begin{remark}[Absolute quark mass estimates from the empirical ladder]
 \label{P19:cor:absolute_masses}
-Paper~XVI~\cite{Paper16}, Proposition~13.2 %\ref{P16:prop:strange_match}
-derives the strange quark mass $m_s=93.32\,\mathrm{MeV}$ at $0.09\%$
-accuracy via the colour-shift formula and multi-threshold QCD running.
-Combined with the framework-derived ratio
-$m_s/m_d=\sqrt{k/2}\cdot e^{8\pi/9}=19.991$
-(Remark~\ref{P19:rem:ms_md_integer}, equation~\eqref{P19:eq:spin_corrected_ratio};
-within $0.047\%$ of the integer $n_e=20$),
-Theorem~\ref{P19:thm:sqrt_phi_ladder}
-yields the following purely internal predictions (no PDG input):
+Combining Paper~XVI~\cite{Paper16}'s one-loop QCD-running benchmark
+$m_s=93.32\,\mathrm{MeV}$ ($0.09\%$, evaluated from Paper~V's retired
+and mathematically invalidated $\delta n^{(C)}=\tfrac12$ colour-shift
+test ansatz) with the empirical
+spin-Casimir ratio $m_s/m_d=\sqrt{k/2}\cdot e^{8\pi/9}=19.991$
+(Remark~\ref{P19:rem:ms_md_integer}, equation~\eqref{P19:eq:spin_corrected_ratio})
+and Observation~\ref{P19:thm:sqrt_phi_ladder} yields the benchmark
+estimates:
 \begin{align}
   m_d &= \frac{m_s}{m_s/m_d}
        = \frac{93.32}{19.991}
@@ -938,171 +945,143 @@ yields the following purely internal predictions (no PDG input):
        = 19.991^{2.058} = 476
        &&\text{(PDG: }589\text{; }\mathbf{19\%}). \label{P19:eq:cu_ratio_pred}
 \end{align}
-All four predictions use only framework-internal quantities:
-$m_s$ (Paper~XVI E$_8$ Coxeter + RG running) and $m_s/m_d$ (spin-Casimir
-formula of Remark~\ref{P19:rem:ms_md_integer}).  No PDG data
-enters as input; PDG values appear only as comparison targets.
-\end{corollary}
-
-\begin{remark}[The bottom quark mass as a framework prediction]
-\label{P19:rem:mb_prediction}
-The $0.7\%$ accuracy of equation~\eqref{P19:eq:mb_pred} uses only
-framework-internal quantities:
-(i)~$m_s=93.32\,\mathrm{MeV}$ (Paper~XVI, $0.09\%$);
-(ii)~$m_s/m_d=\sqrt{k/2}\cdot e^{8\pi/9}=19.991$
-(Remark~\ref{P19:rem:ms_md_integer}); and (iii)~the
-$\sqrt{\vp}$ ladder exponent.  No PDG data enters as input.
-The formula $m_b=m_s\cdot(m_s/m_d)^{\sqrt{\vp}}$ is entirely
-parameter-free: no fitting, no free coefficients.
-The $0.7\%$ residual from PDG $4183\,\mathrm{MeV}$ reflects the
-accumulated errors from both ingredients: $m_s$ is derived at
-$0.09\%$ and $(m_s/m_d)$ at $0.047\%$, so the base-ratio
-contribution is negligible; the dominant residual comes from
-the ladder itself (the same always-positive, generation-growing
-pattern Paper~XVI identified).
-For context: if the integer $n_e=20$ is used for $m_s/m_d$ (rather
-than the framework's $19.991$), the prediction becomes
-$4216\,\mathrm{MeV}$ ($0.8\%$) --- a negligible change.  If instead
-only the pure E$_8$ prediction $e^{8\pi/9}=16.32$ is used (without
-the spin-Casimir correction), the prediction becomes
-$3256\,\mathrm{MeV}$ ($22\%$ off), recovering the systematic undershoot
-of Paper~XVI.  The spin-Casimir factor $\sqrt{k/2}=\sqrt{2C_2(j)}$
-is therefore the key missing piece, not the accuracy of $m_s$.
+Because Observation~\ref{P19:thm:sqrt_phi_ladder} is a mixed-scale
+empirical fit and equation~\eqref{P19:eq:spin_corrected_ratio} is an
+unproved ansatz, these numbers are recorded as empirical cross-checks
+rather than unconditional theorem predictions.
 \end{remark}
 
-\begin{remark}[$m_s/m_d \approx n_e = 20$: the spin-Casimir hypothesis]
+\begin{remark}[The bottom quark mass estimate]
+\label{P19:rem:mb_prediction}
+The $0.7\%$ agreement in equation~\eqref{P19:eq:mb_pred} combines
+(i)~$m_s=93.32\,\mathrm{MeV}$ (Paper~XVI, $0.09\%$);
+(ii)~the spin-Casimir ansatz $m_s/m_d=\sqrt{k/2}\cdot e^{8\pi/9}=19.991$
+(Remark~\ref{P19:rem:ms_md_integer}); and (iii)~the empirical
+$\sqrt{\vp}$ ladder exponent.
+Using the integer $n_e=20$ in place of $19.991$ shifts the estimate
+negligibly to $4216\,\mathrm{MeV}$ ($0.8\%$).  Using only the pure
+Coxeter factor $e^{8\pi/9}=16.32$ gives $3256\,\mathrm{MeV}$ ($22\%$ off),
+recovering the systematic undershoot of Paper~XVI.
+\end{remark}
+
+\begin{remark}[$m_s/m_d \approx n_e = 20$: spin-Casimir ansatz and transcendence obstruction]
 \label{P19:rem:ms_md_integer}
-The framework derives $m_s/m_d = \sqrt{k/2}\cdot e^{8\pi/9}=19.991$
-(equation~\eqref{P19:eq:spin_corrected_ratio}), which is within $0.047\%$
-of the integer $20$.  The PDG central values are
-$m_s=93.4\,\mathrm{MeV}$, $m_d=4.67\,\mathrm{MeV}$, ratio $=20.000$
-(PDG uncertainty range $[17.5,\,22.7]$; both $19.991$ and $20$ are
-comfortably inside).  The integer $20$ occurs in the framework
-independently as the lepton CMB tower level
+The ansatz $m_s/m_d = \sqrt{k/2}\cdot e^{8\pi/9}=19.99054\ldots$
+(equation~\eqref{P19:eq:spin_corrected_ratio}) lies within $0.047\%$
+of the integer $20$ (PDG central ratio $93.4/4.67=20.00$, uncertainty
+range $[17.5,\,22.7]$).  The integer $20$ occurs in the framework
+as the lepton CMB tower level
 \begin{equation}
-  n_e \;=\; 2\,Q_{\mathrm{group}}^{(\ell)} \;=\; 2\times10 \;=\; 20,
+  n_e \;=\; 2\,\Qgr^{(\ell)} \;=\; 2\times10 \;=\; 20,
   \label{P19:eq:ne_20}
 \end{equation}
-derived via $Q_{\mathrm{group}}^{(\ell)}=\mathrm{ord}(q_{2I})=10$
-and the CMB identity $\Efb/V=\rCMB$
-(Paper~XII~\cite{Paper12}, Theorem~A). %\ref{P12:thm:A}
+anchored to $\Qgr^{(\ell)}=\mathrm{ord}(q_{2I})=10$ (noting that
+Paper~XII~\cite{Paper12}'s historical Theorem~A derivation of $n_e$ from the retired
+profile-normalisation conjecture was subsequently revised in
+Papers~XII and~XIV).
 
-\textbf{Three routes fail to derive $m_s/m_d=20$.}
-The colour-shift formula (Paper~XVI, equation~(12)) %\ref{P16:eq:quark_mass_recap}
+\textbf{Three routes fail to derive $m_s/m_d\approx 20$.}
+The retired (and mathematically invalidated) colour-shift test ansatz
+(Paper~XVI, Section~6, equation~(12))
 is generation-universal and gives $m_s/m_d = m_\mu/m_e\approx207$,
-a factor of $10$ too large.  The E$_8$ Coxeter mechanism
-(Paper~XVI, Section~8), assigning Coxeter exponents $s\to13$,
-$d\to17$, gives $m_s/m_d=e^{8\pi/9}=16.32$, an $18\%$ undershoot.
-The Koide constraint (Paper~V~\cite{Paper5}) combined with the
+a factor of $10$ too large (and Paper~XVI's conditional no-go rules out
+any smooth per-generation correction layered on top of it).  The framework's Rule-1 ($k=3$) Coxeter
+ansatz $T^{(m)}=m/(k\,h_{E_8})=m/90$ (distinct from the CIZ $E_8$
+modular invariant at $k_{\mathrm{CIZ}}=28$; Paper~XVI, Section~8),
+assigning Coxeter exponents $s\to13$, $d\to17$, gives
+$m_s/m_d=e^{8\pi/9}=16.32$, an $18\%$ undershoot.
+The Koide constraint (from Paper~V's retired quark section~\cite{Paper5}) combined with the
 $\sqrt{\vp}$ ladder gives $\approx13$ at the PDG scale.
 
-\textbf{The spin-Casimir hypothesis.}
-The E$_8$ prediction $16.32$ and the observed $20$ are related by
+\textbf{The spin-Casimir ansatz.}
+The Coxeter value $16.32$ and the observed ratio $\approx 20$ are related by
 \begin{equation}
   \frac{m_s}{m_d}
   \;\approx\;
   \sqrt{\frac{k}{2}}\;\cdot\; e^{8\pi/9}
   \;=\; \sqrt{\tfrac32}\cdot e^{8\pi/9}
-  \;=\; 19.991,
+  \;=\; 19.99054\ldots,
   \label{P19:eq:spin_corrected_ratio}
 \end{equation}
-within $0.047\%$ of the integer $20$.
+within $0.047\%$ of $20$.
 The factor $\sqrt{k/2}$ at $k=3$ equals $\sqrt{2\,C_2(\tfrac12)}$,
-the square root of twice the quark spin Casimir
-$C_2(j)=j(j+1)=\tfrac34$:
+where $C_2(j)=j(j+1)=\tfrac34$:
 \begin{equation}
   \sqrt{\frac{k}{2}} \;=\; \sqrt{2\,C_2\!\left(\tfrac12\right)}
   \;=\; \sqrt{2\cdot\tfrac34}
   \;=\; \sqrt{\tfrac32},
   \label{P19:eq:spin_casimir_id}
 \end{equation}
-because the WZW level satisfies the structural identity
+reflecting the arithmetic identity
 \begin{equation}
   k \;=\; 4\,C_2\!\left(\tfrac12\right)
   \;=\; 4\cdot\tfrac12\cdot\tfrac32
   \;=\; 3.
   \label{P19:eq:k_casimir_identity}
 \end{equation}
-The identity~\eqref{P19:eq:k_casimir_identity} holds
-\emph{exactly} at the WZW level $k=3$ and for $j=\tfrac12$; it
-does not hold at any other pair $(k,j)$ among the natural values.
 
-\textbf{Physical interpretation.}
-The E$_8$ T-phase formula $T^{(m)}=m/(k\,h_{E_8})$ was derived
-for \emph{bosonic} operators.  Quarks are spin-$\tfrac12$
-\emph{fermions}; the factor $\sqrt{2\,C_2(j)}$ is the spin-statistics
-correction from the quark Casimir, correcting the bosonic E$_8$
-result.  This directly realises the intuition that the half-integer
-spin contributes a correction: the same conformal weight
-$h_\psi=\tfrac12$ that Paper~XVI uses to derive the colour level
-shift $\delta n^{(C)}=h_\psi=\tfrac12$ also governs the
-T-phase correction here.  The two appearances of the number
-$\tfrac12$ are not independent: both trace to the quark being a
-free Weyl fermion with universal OPE
-$\psi(z)\psi^\dagger(0)\sim z^{-1}$.  Whether $\sqrt{2C_2(j)}$
-enters as an amplitude-level correction (square root of the standard
-$C_2(j)$-weighted T-matrix phase) or through the WZW bosonization
-radius ($R=\sqrt{2k}$ implies $R/2=\sqrt{k/2}=\sqrt{2C_2(j)}$
-at $k=3$) is not yet determined; both give the same numerical
-value.
-
-\textbf{The conjectured identity is therefore}
+\textbf{Heuristic interpretation and Gelfond--Schneider obstruction.}
+Heuristically, the Coxeter ansatz $T^{(m)}=m/(k\,h_{E_8})=m/90$ was
+formulated for bosonic exponents, whereas quarks are spin-$\tfrac12$
+fermions with conformal weight $h_\psi=\tfrac12$ and Casimir
+$C_2(\tfrac12)=\tfrac34$.  Comparing to $n_e=20$ yields the near-match
 \begin{equation}
-  \frac{m_s}{m_d}
-  \;=\;
   \sqrt{2\,C_2\!\left(\tfrac12\right)}\;\cdot\;
-  e^{2\pi Q(T_d-T_s)}
-  \;=\; n_e \;=\; 20,
+  e^{2\pi \Qgr^{(\ell)}(T_d-T_s)}
+  \;=\; \sqrt{\tfrac32}\,e^{8\pi/9}
+  \;=\; 19.99054\ldots \;\approx\; n_e \;=\; 20,
   \label{P19:eq:ms_md_ne}
 \end{equation}
-with $(T_d-T_s)=4/90$ from E$_8$ Coxeter exponents ($m_d=17$,
-$m_s=13$) and $Q=Q_{\mathrm{group}}^{(\ell)}=10$.  At $0.047\%$
-accuracy, equation~\eqref{P19:eq:ms_md_ne} is the sharpest analytic
-candidate for the missing derivation of the ladder base.  A proof
-that the spin-$\tfrac12$ Casimir factor $\sqrt{2C_2(j)}$ appears
-in the E$_8$ T-phase ratio --- explaining how the fermionic
-character of quarks corrects the bosonic Coxeter result to give
-exactly $20$ --- constitutes Open Problem~O6.
+with $T_d-T_s=4/90$ ($m_d=17$, $m_s=13$) and $\Qgr^{(\ell)}=10$.
+\emph{Crucial mathematical obstruction:} by the Gelfond--Schneider
+theorem, $e^{8\pi/9}=(-1)^{-8i/9}$ is transcendental (as $-1$ is
+algebraic $\neq 0,1$ and $-8i/9$ is algebraic irrational), so
+$\sqrt{3/2}\,e^{8\pi/9}$ is strictly transcendental and \emph{cannot}
+equal the integer $20$ identically.  The $0.047\%$ discrepancy is an
+irreducible numerical proximity, not a missing correction term;
+accordingly, the earlier exact-equality form of Open Problem~O6 is
+retracted, leaving only the physical question of whether a fermionic
+Casimir factor $\sqrt{2C_2(1/2)}$ actually enters the quark-mass
+formula.
 \end{remark}
 
 \begin{remark}[The physical origin of the $\sqrt{\vp}$ inversion ratio is open]
 \label{P19:rem:sqrt_phi_meaning}
-The inversion ratio $r=\sqrt{\vp}$ within each triplet
-(Theorem~\ref{P19:thm:sqrt_phi_ladder}) is an empirical fit to the
-PDG mass data, independent of the Jones-polynomial computations of
-this paper.  The Jones polynomial modulus $|\Jones_{T(2,2)}(q_5)|=1/\vp$
-does not equal the $\mathrm{SU}(2)_3$ quantum dimension
-$d_{1/2}=\vp$ --- they are reciprocals, not the same quantity --- so
-the previously-proposed picture (the quantum dimension setting a
-``probability level'' and its square root setting an ``amplitude
-level'' shared with the Jones modulus) does not hold as stated.  The
-physical origin of the specific ratio $\sqrt{\vp}$ remains open.
+The inversion ratio $r\approx\sqrt{\vp}$ within each triplet at PDG
+mixed scales (Observation~\ref{P19:thm:sqrt_phi_ladder}) is an empirical
+fit to mixed-scale mass data, independent of the Jones-polynomial
+computations of this paper.  The Jones polynomial modulus
+$|\Jones_{T(2,2)}(q_5)|=1/\vp$ does not equal the $\mathrm{SU}(2)_3$
+quantum dimension $d_{1/2}=\vp$ --- they are reciprocals, not the same
+quantity --- so the previously-proposed picture (the quantum dimension
+setting a ``probability level'' and its square root setting an
+``amplitude level'' shared with the Jones modulus) does not hold as
+stated.  Whether any dynamical mechanism explains the mixed-scale
+inversion ratio remains open.
 \end{remark}
 
 \begin{remark}[The lepton solar angle and the Hopf-link Jones modulus]
 \label{P19:rem:cross_sector_phi}
 The leading-order solar mixing angle in the lepton sector
-(Paper~XVII~\cite{Paper17}, Remark~10.5) %\ref{P17:rem:solar_angle}
+(Paper~XVII~\cite{Paper17}, Remark~10.5)
 satisfies $\tan\theta_{12}^{(0)}=1/\vp$
 (Proposition~\ref{P19:prop:solar_angle_jones}), via the
 $\mathrm{SU}(2)_3$ S-matrix ratio $S_{00}/S_{01}=1/\vp$. The same
 modulus $1/\vp$ equals $|\Jones_{T(2,2)}(q_5)|$
-(Theorem~\ref{P19:thm:channel_1}), a numerical coincidence of moduli
+(Proposition~\ref{P19:thm:channel_1}), a numerical coincidence of moduli
 recorded in Remark~\ref{P19:rem:solar_physical} but not established
 as a derivation. This is a single lepton-sector coincidence; no
 corresponding quark-sector appearance of $\vp$ is established here
 (Proposition~\ref{P19:prop:jones_modulus_ratio} is open, not proved).
-Similarly, the PMNS correction scale $1/(k+2)=1/5$
---- the scale of the $\theta_{23}$ and $\theta_{13}$ deviations from the
-exact permutation $U^{(0)}$ (Paper~XVII~\cite{Paper17},
-Section~11.4) --- %\ref{P17:sec:pmns_corrections}
-is the same $k+2=5$ that enters the spin-Casimir identity
-$k=4C_2(\tfrac12)$ (equation~\eqref{P19:eq:k_casimir_identity}).
+The level parameter $k+2=5$ of $\mathrm{SU}(2)_3$ also sets the
+natural reciprocal scale $1/(k+2)=1/5$ discussed in Paper~XVII
+(noting that Paper~XVII's earlier exact-permutation $U^{(0)}$ and
+branching-$b_1$ derivations were retired in the revised Paper~XVII).
 \end{remark}
 
 \begin{proposition}[Solar mixing angle from the $\mathrm{SU}(2)_3$ S-matrix]
 \label{P19:prop:solar_angle_jones}
-The leading-order solar neutrino mixing angle satisfies
+The leading-order solar neutrino mixing angle ansatz satisfies
 \begin{equation}
   \tan\theta_{12}^{(0)}
   \;=\; \frac{S_{00}^{(3)}}{S_{01}^{(3)}}
@@ -1113,64 +1092,55 @@ giving $\theta_{12}^{(0)}=\arctan(1/\vp)=31.72^\circ$.
 \end{proposition}
 
 \begin{proof}
-Paper~XVII~\cite{Paper17}, Remark~10.5 %\ref{P17:rem:solar_angle}
-establishes $\theta_{12}^{(0)}=\arctan(1/\vp)$ from the
-$\mathrm{SU}(2)_3$ S-matrix: the ratio
-$S_{01}^{(3)}/S_{00}^{(3)}=\sin(3\pi/5)/\sin(\pi/5)=\vp$,
-so $\tan\theta_{12}^{(0)}=S_{00}^{(3)}/S_{01}^{(3)}=1/\vp$.
+In the $\mathrm{SU}(2)_3$ modular $S$-matrix,
+$S_{01}^{(3)}/S_{00}^{(3)}=\sin(2\pi/5)/\sin(\pi/5)=2\cos(\pi/5)=\vp$
+(equivalently $\sin(3\pi/5)/\sin(\pi/5)=\vp$),
+so $S_{00}^{(3)}/S_{01}^{(3)}=1/\vp$.
 \qed
 \end{proof}
 
 The value $\arctan(1/\vp)$ is the established golden-ratio prediction of
 icosahedral ($A_5$) family symmetry~\cite{Everett2009}. The present
-framework does not posit $A_5$ as a flavour symmetry; it supplies the
-same mixing angle a topological origin in the $\mathrm{SU}(2)_3$
-S-matrix of the $2I$ hopfion, of which $A_5$ is the ordinary
-($\mathbb{Z}_2$-central) quotient.
+framework does not posit $A_5$ as a flavour symmetry; it associates
+the same ratio with the $\mathrm{SU}(2)_3$ modular $S$-matrix of the
+$\twoI$ sector, of which $A_5$ is the central $\Ztwo$ quotient.
 
 \begin{remark}[Relation to the Jones polynomial of the Hopf link]
 \label{P19:rem:solar_physical}
 The Hopf link's Jones invariant satisfies $|\Jones_{T(2,2)}(q_5)|=1/\vp$
-(Theorem~\ref{P19:thm:channel_1}), the same modulus as
+(Proposition~\ref{P19:thm:channel_1}), the same modulus as
 $\tan\theta_{12}^{(0)}$ above --- and the reciprocal of the S-matrix
 ratio $S_{01}^{(3)}/S_{00}^{(3)}=\vp$ that produces it. No identity
 between $|\Jones_{T(2,2)}(q_5)|$ and $\tan\theta_{12}^{(0)}$ is
 asserted here beyond this numerical coincidence of moduli; the solar
-angle is derived entirely from the S-matrix route above, independent
-of the Jones-polynomial computation.  The shared modulus is the
-reciprocal virial $1/V^*$, with $V^* = S_{0,1/2}/S_{0,0} = \vp$ proved
-by Witten bosonization (Paper~III~\cite{Paper3}); the same $V^*$ carries
-the fine-structure constant ($\aem^{-1}=k|2I|/V^{*2}$) and the
-cosmological-constant normalisation ($c=\vp^3+V^{*-2Q_H}$,
-Paper~VII~\cite{Paper7}), so the coincidence of moduli is one instance
-of a single proved modular constant recurring across sectors rather than
-an isolated accident --- though, as stated, no dynamical identity between
-the mixing angle and the knot invariant is implied.
+angle ansatz uses the S-matrix ratio directly, independent of the
+Jones-polynomial computation.  Both occurrences stem from the single
+$\mathrm{SU}(2)_3$ modular quantum dimension $d_{1/2}=S_{0,1/2}/S_{0,0}=\vp$
+(which enters Paper~III~\cite{Paper3}'s modular bridge for $\aem^{-1}$;
+note that Paper~III's earlier Witten-bosonization proof of $V^*=\vp$
+and Paper~VII~\cite{Paper7}'s cosmological-constant formula
+$c=\vp^3+V^{*-2Q_H}$ have been retired in the revised papers).
 
 The experimental solar angle $\theta_{12}=33.41^\circ$ exceeds
 $\theta_{12}^{(0)}=31.72^\circ$ by $1.69^\circ$ ($\Delta\sin^2\theta_{12}
-\approx 0.027$).  This deviation arises from corrections external
-to the coset structure of $\mathrm{SU}(2)_3/\mathrm{SU}(2)_1$ ---
-either RG running from $\Lambda_{\mathrm{cond}}$ to $m_Z$ or
-condensate background mixing (Paper~XVII~\cite{Paper17},
-Section~11.4). %\ref{P17:sec:pmns_corrections}
-These corrections are not computable from the present paper's tools;
-they are deferred to Paper~XX~\cite{Paper20} (Open Problem~O7).
+\approx 0.027$).  This deviation arises from corrections external to
+the leading-order GKO coset
+$(\mathrm{SU}(2)_3\times\mathrm{SU}(2)_1)/\mathrm{SU}(2)_4\cong M(5,6)$
+(note that a naive quotient $\mathrm{SU}(2)_3/\mathrm{SU}(2)_1$ is
+invalid because level-$1$ $\mathrm{SU}(2)$ has no conformal embedding
+into $\mathrm{SU}(2)_3$: valid embedding indices yield levels
+$3,12,30,\ldots$) --- either RG running from $\Lambda_{\mathrm{cond}}$
+to $m_Z$ or condensate background mixing (Paper~XVII~\cite{Paper17}).
+Computing these PMNS corrections remains an open problem (Open
+Problem~O7; not addressed in Paper~XX~\cite{Paper20}).
 \end{remark}
 
 Result~B (Proposition~\ref{P19:prop:phi_tower_falsified}) narrows the
 search space in the same manner as Paper~XVI's Section~6.
-Theorem~\ref{P19:thm:sqrt_phi_ladder} provides the replacement
-structure: not a uniform $\vp$-tower, but a $\sqrt{\vp}$ geometric
-ladder of four quark mass ratios anchored at the strange quark.
-Three of the four ratios are predicted from one input ($m_s/m_d$)
-to better than $6\%$; the fourth ($m_c/m_u$) to $19\%$ --- the
-same tier as the two-triplet scale ratio of
-Section~\ref{P19:sec:tangent_ratio_prediction}.
-Corollary~\ref{P19:cor:absolute_masses} converts these ratios to
-absolute mass predictions: $m_b=4214\,\mathrm{MeV}$ at $0.7\%$
-accuracy is the strongest prediction the framework has yet produced
-for the quark sector beyond $m_s$.
+Observation~\ref{P19:thm:sqrt_phi_ladder} records the empirical
+mixed-scale $\sqrt{\vp}$ scaling pattern anchored at $m_s/m_d$, while
+noting its RG-scale dependence and the Gelfond--Schneider obstruction
+preventing $\sqrt{3/2}\,e^{8\pi/9}$ from equalling $20$ identically.
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{The two-triplet mass-scale ratio from $z$-tangent geometry}
@@ -1232,47 +1202,49 @@ For the two networks of
 Conjecture~\ref{P19:conj:six_quarks_reformulated}:
 \begin{align}
   \bigl\langle |\tang_z|^2\bigr\rangle_{\mathrm{up}}
-  &= |\tang_z^C|^2 \;=\; 0, \\
+  &= |\tang_z^C|^2 \;=\; 0,
+  \qquad
+  \bigl\langle 1 - |\tang_z|^2\bigr\rangle_{\mathrm{up}} \;=\; 1, \\
   \bigl\langle |\tang_z|^2\bigr\rangle_{\mathrm{down}}
   &= \tfrac{1}{2}\bigl(|\tang_z^M|^2 + |\tang_z^L|^2\bigr)
   \;=\; \tfrac{1}{2}(0.5249^2 + 0.321^2) \;=\; 0.189.
   \label{P19:eq:network_scales}
 \end{align}
-The up-type ``vanishes at leading order'' means the crossings do
-not by themselves set a mass scale; a genuine up-type scale
-requires a subleading contribution from perturbation memory
-(the Fact~1 azimuthal asymmetry from the formation event), which
-we do not compute here.  For the down-type, the mean-squared
-$z$-momentum is $0.189$.
+Because the crossing tangents are purely horizontal ($|\tang_\perp^C|^2
+= 1 - |\tang_z^C|^2 = 1$), the up-type network carries unit in-plane
+projection of $E_{\mathrm{pert}}$ at leading order, whereas the
+down-type network couples through the out-of-plane projection
+$\langle|\tang_z|^2\rangle_{\mathrm{down}} = 0.189$.  Subleading
+out-of-plane components at the crossings arise only from the
+formation-event azimuthal asymmetry (Fact~1).
 
 \subsection{The prediction and its comparison to observation}
 
-\begin{proposition}[Two-triplet scale ratio prediction]
+\begin{proposition}[Two-triplet scale ratio estimate]
 \label{P19:prop:triplet_ratio}
-Under Conjecture~\ref{P19:conj:six_quarks_reformulated}, the two-triplet
-mass-scale ratio, defined as the geometric mean of the down-type
-triplet divided by the geometric mean of the up-type triplet, is
-predicted at leading order by the down-type network $z$-momentum
-scale:
+Under Conjecture~\ref{P19:conj:six_quarks_reformulated}, taking the
+up-type network's unit in-plane tangent projection
+$\langle 1 - |\tang_z|^2\rangle_{\mathrm{up}}=1$ as the reference scale
+and the down-type network's out-of-plane projection
+$\langle|\tang_z|^2\rangle_{\mathrm{down}}$ as the suppressed coupling,
+the geometric-mean mass ratio of the down-type and up-type triplets is
+estimated at leading order by
 \begin{equation}
   \frac{M_{\mathrm{down}}}{M_{\mathrm{up}}}
   \;\underset{\text{lead}}{\sim}\;
-  \bigl\langle |\tang_z|^2\bigr\rangle_{\mathrm{down}}
+  \frac{\bigl\langle |\tang_z|^2\bigr\rangle_{\mathrm{down}}}
+       {\bigl\langle 1 - |\tang_z|^2\bigr\rangle_{\mathrm{up}}}
   \;=\; 0.189.
   \label{P19:eq:triplet_ratio_pred}
 \end{equation}
 \end{proposition}
 
-The proposition equates a dimensional characteristic scale (the
-$z$-tangent-squared) to a dimensionless mass ratio; this is
-justifiable in the framework because both dimensions of the
-observable mass ratio (down/up) and the network $z$-scale
-(mid/lobe vs.\ crossing) reduce to the same underlying
-dimensionless quantity when expressed in units of the primary
-scale $E_{\mathrm{pert}}$: the crossings carry the full
-$E_{\mathrm{pert}}$ (up to logarithmic redistribution), while the
-midpoint/lobe network carries an $E_{\mathrm{pert}}$ suppressed by
-the $z$-tangent projection factor.
+Both sides of equation~\eqref{P19:eq:triplet_ratio_pred} are
+dimensionless ratios: the geometric-mean mass ratio on the left, and
+the ratio of dimensionless squared unit-tangent projections on the right
+(measuring the fraction of $E_{\mathrm{pert}}$ coupled into the
+out-of-plane midpoint/lobe channel relative to the unit in-plane
+crossing channel).
 
 Using PDG~2024~\cite{PDG2024} values, the geometric-mean mass of
 each triplet is:
@@ -1306,16 +1278,22 @@ identifies for all quark mass predictions: the framework's
 leading-order geometric input is qualitatively correct but
 undershoots the observed values by a systematic factor
 attributable to a missing generation-dependent, always-positive
-contribution (Paper~XVI's Discussion~III).  The two-triplet
-scale-ratio prediction has the same accuracy tier as the
-Paper~XVI colour-shift prediction for the strange quark once
-QCD running is applied, and better accuracy than any of the
-five other single-quark predictions in Paper~XVI's Table~12.
-Paper~XX~\cite{Paper20} computes this residual as the confined
-breathing mode of the transient trefoil---the scale-flat size
-coordinate Airy-quantised in the confinement tension, the
-more sharply-curved up network held more stiffly---refining the
-leading $0.189$ to $0.153$ against the measured $0.157$ ($\approx2\%$).
+contribution (Paper~XVI's Discussion~III).  Unlike Paper~V's retired and
+mathematically invalidated $\delta n^{(C)}=\tfrac12$ colour-shift ansatz
+(whose RG-run test values in Paper~XVI's Table~12 match only the strange
+quark while missing the other five quarks by factors of $1.7$--$49$, and
+whose smooth per-generation repair is ruled out by Paper~XVI's
+conditional no-go Proposition~6.3), the two-triplet scale-ratio estimate
+here follows directly from the trefoil's Frenet geometry without invoking
+the invalidated bosonization step.
+Paper~XX~\cite{Paper20} models this residual heuristically via a
+confined Airy breathing estimate for the transient trefoil---shifting
+$0.189$ to $0.153$ against $0.157$ ($\approx2\%$)---while noting
+explicitly that the scale-flat $E=K\cdot\Jfour$ premise is retired
+and that the actual dilation curvature of the additive feedback
+functional (whose feedback term scales as
+$\mu_{\mathrm{dil}} J_{\mathrm{fb}}(\beta/\mu_{\mathrm{dil}}^2)$) has
+not yet been computed on the trefoil.
 \end{remark}
 
 Result~C is the first parameter-free prediction of a
@@ -1323,11 +1301,13 @@ quark-sector mass observable from the trefoil's Frenet geometry
 alone.  It uses only $\tang_z^M=0.5249$ and $\tang_z^L=0.321$,
 both derived analytically in Paper~XVI, and the isospin identification
 of Conjecture~\ref{P19:conj:isospin_r19}.  The residual $20\%$
-deviation quantitatively places it alongside Paper~XVI's
-$\delta n^{(C)}=\tfrac12$ colour shift and its RG-corrected strange
-prediction: the leading-order geometric mechanism is present, but
-higher-order corrections from the same generation-dependent source
-that Paper~XVI identified are needed for full agreement.
+deviation shows that the leading-order geometric mechanism is present
+(independently of Paper~V's retired and invalidated
+$\delta n^{(C)}=\tfrac12$ colour-shift ansatz, for which Paper~XVI's
+Proposition~6.3 already establishes a conditional no-go against smooth
+per-generation corrections), while higher-order dynamical corrections
+from the same generation-dependent source identified in Paper~XVI are
+needed for full agreement.
 
 \begin{remark}[QCD angular ordering and the first-jet site]
 \label{P19:rem:angular_ordering}
@@ -1350,7 +1330,7 @@ from the threading tangent $\tang(\pi/6)$:
 \underbrace{A_{11\pi/6}}_{167.21^\circ}
 >\underbrace{C_{2\pi/3}}_{150.22^\circ}
 >\underbrace{B_{5\pi/3}}_{141.26^\circ}
->\underbrace{A_{4\pi/3,\,2\pi/3}}_{120.00^\circ}
+>\underbrace{A_{5\pi/6,\,3\pi/2}}_{120.00^\circ}
 >\underbrace{B_{\pi},\,C_0}_{{\sim}84^\circ}
 >\cdots
 \label{P19:eq:angular_ordering_sequence}
@@ -1410,10 +1390,12 @@ ordering gives the mass hierarchy:
   ($t=\pi/6$ and its mirror $t=11\pi/6$) --- the top quark.
 \item \emph{Middle} ($\theta=120^\circ$, \emph{exactly degenerate}):
   A-crossings at $t=5\pi/6$ and $t=3\pi/2$ (both $z=+r_0$).
-  Their exact angular degeneracy is the topological explanation for
-  the charm quark: it arises from the Z$_3$-symmetric crossing pair,
-  and the small $m_t/m_c$ splitting comes from the formation-event
-  azimuthal asymmetry that breaks this degeneracy.
+  Because these two crossings are exactly degenerate in angle, any
+  splitting between them—and the large ($m_t/m_c\approx 136$) gap
+  separating them from the threading-site top channel—cannot arise
+  from a small perturbation of the $120^\circ$-degenerate static
+  angles alone, but requires a strong dynamical asymmetry from the
+  formation event.
 \item \emph{Lightest} ($\theta\leq73^\circ$): lower A-crossings
   ($t=\pi/2$ and $t=7\pi/6$, $z=-r_0$) --- the up quark.
 \end{itemize}
@@ -1431,11 +1413,11 @@ Three natural follow-up questions are addressed here.
 \textbf{(1) Does the angular ordering change the reactor angle?}
 No, directly.  The Paper~XVII estimate
 $\sin^2\theta_{13}\sim 3\varepsilon_M\sin^2\theta_M$
-(Paper~XVII~\cite{Paper17}, Remark~10.5) %\ref{P17:rem:solar_angle}
+(Paper~XVII~\cite{Paper17}, Remark~10.5)
 uses $\theta_M=31.66^\circ$ (the B-midpoint tangent angle, a fixed
 geometric property of the trefoil) and
-$\varepsilon_M\approx\kappa_M/(\kappa_A+\kappa_B+\kappa_C)\approx0.022$
-(the J$_4$ fraction at midpoints, also fixed by geometry).
+$\varepsilon_M\approx\kappa_B/(2\kappa_A+\kappa_B+\kappa_C)\approx0.022$
+(weighting the $6$ crossings against the $3$ midpoints and $3$ lobes).
 Angular ordering tells us \emph{which site emits first}, not the tangent
 angles of the sites themselves; both inputs to the reactor-angle formula
 are independent of the emission ordering.  At subleading order,
@@ -1452,15 +1434,14 @@ $\sin^2\theta_{13}=0.022$ by a factor of~$5$.
 
 \textbf{(2) Does the angular ordering affect the quark mass predictions?}
 The two-triplet scale ratio (Result~C,
-Proposition~\ref{P19:prop:triplet_ratio}) and the $\sqrt{\vp}$ ladder
-(Theorem~\ref{P19:thm:sqrt_phi_ladder}) are unaffected, for different
+Proposition~\ref{P19:prop:triplet_ratio}) and the empirical $\sqrt{\vp}$ ladder
+(Observation~\ref{P19:thm:sqrt_phi_ladder}) are unaffected, for different
 reasons: the triplet ratio uses the $z$-tangent-squared geometry of
 the sites, a fixed property independent of emission ordering; the
-$\sqrt{\vp}$ ladder uses only the accepted-as-exact PDG-empirical
+$\sqrt{\vp}$ ladder uses only the PDG-empirical
 inversion and average-scale ratios (Remarks~\ref{P19:rem:cross_ratio},
 \ref{P19:rem:tower_structure}), not any site geometry or Jones
-polynomial data, so it is likewise unaffected but for a different
-reason: it has no ordering-dependent input to begin with.
+polynomial data, so it is likewise unaffected.
 The angular ordering does refine the physical picture: the exact
 $120^\circ$ degeneracy of the two upper A-crossings
 (equation~\eqref{P19:eq:upper_crossing_angles}) proves that the
@@ -1490,29 +1471,26 @@ not at the leading-order level.
 \label{P19:sec:multi_component_jones}
 %══════════════════════════════════════════════════════════════════════════════
 
-Paper~XVIII~\cite{Paper18}, Section~4 establishes the topological
-reaction rules from single-component Jones polynomials at the WZW
-root of unity $q_5=e^{2\pi i/5}$: the rationality-factorisation rule
-(Theorem~4.1(ii)) %\ref{P18:thm:jones_rule}
-requires that when an irrational-class initial state's reaction
-produces a final state containing a rational-class component (here
-the $\QH=1$ unknot, $\Jones_U(q_5)=1$), at least one other
-final-state component must remain irrational --- satisfied by the
-$\QH=3$ trefoil's own irrational satellite invariant
-$\Jones_{\rm sat}(q_5)=q_5^3/\vp$.  This enforces the pion emission
-$\QH=2+\QH=2\to\QH=3+\QH=1$ as a topological necessity.  The
-extension to reactions involving multi-component initial or final
-states --- Open Problem~O1 of Paper~XVIII --- requires two
-technical inputs: the disjoint-union formula for Jones polynomials,
-and the Skein-algebra action on multi-component states.  This
-section provides both, sufficient to state the multi-component
-reaction rule for the simplest non-trivial channel.
+Paper~XVIII~\cite{Paper18}, Section~4 examines topological reaction
+rules via single-component Jones polynomials~\cite{Jones1985} at the
+WZW root of unity $q_5=e^{2\pi i/5}$: the rationality-class condition
+(Paper~XVIII, Theorem~4.2) pairs the $\QH=1$ unknot ($\Jones_U(q_5)=1$)
+with the 2-component satellite invariant $\Jones_{\rm sat}(q_5)=q_5^3/\vp$
+(Paper~XVIII, Theorem~2.1), alongside charge conservation and
+component counting (Paper~XVIII, Theorem~5.1) for the emission of a
+$\QH=1$ twist soliton (unknot) in $\QH=2+\QH=2\to\QH=3+\QH=1$.
+Extending this calculus to multi-component initial or final states ---
+Open Problem~O1 of Paper~XVIII --- requires the disjoint-union formula
+for Jones polynomials~\cite{Kauffman1987,Rolfsen1976}.  Below we
+compute the exact cyclotomic ratios in $\mathbb{Z}[\zeta_5]$ for both
+satellite channels and document two fundamental obstructions to using
+unit-equivalence in $\mathbb{Z}[\zeta_5]$ as a physical selection rule.
 
 \subsection{The disjoint-union formula}
 
 For an oriented link $L$ that is the disjoint union of two links
-$L_1$ and $L_2$ (no crossings between them), the Kauffman bracket
-satisfies
+$L_1$ and $L_2$ (no crossings between them), the Kauffman
+bracket~\cite{Kauffman1987} satisfies
 \begin{equation}
   \langle L_1 \sqcup L_2 \rangle
   \;=\; (-A^2-A^{-2})\,\langle L_1\rangle\,\langle L_2\rangle,
@@ -1523,14 +1501,13 @@ polynomial via $\Jones_L(q)=(-A)^{-3w(L)}\langle L\rangle$ with $w$
 the writhe:
 \begin{equation}
   \Jones_{L_1\sqcup L_2}(q)
-  \;=\; -(q^{1/2}+q^{-1/2})\,\Jones_{L_1}(q)\,\Jones_{L_2}(q),
+  \;=\; -(q^{1/2}+q^{-1/2})\,\Jones_{L_1}(q)\,\Jones_{L_2}(q).
   \label{P19:eq:jones_disjoint}
 \end{equation}
-where the factor $-(q^{1/2}+q^{-1/2})=-2\cos(\pi/5)\cdot 2^{1/2}$
-at $q=q_5$ equals $-2\cos(2\pi/5)/\cos(\pi/5)\cdot(\ldots)$; a
-compact form suffices:
+Evaluated at $q_5=e^{2\pi i/5}$ (with $q_5^{1/2}=e^{i\pi/5}=-\zeta_5^3$),
+the disjoint-union multiplier simplifies immediately to
 \begin{equation}
-  -(q_5^{1/2}+q_5^{-1/2}) \;=\; -\vp.
+  -(q_5^{1/2}+q_5^{-1/2}) \;=\; -2\cos(\pi/5) \;=\; -\vp.
   \label{P19:eq:disjoint_factor_at_q5}
 \end{equation}
 
@@ -1549,8 +1526,7 @@ $-$ per equation~\eqref{P19:eq:jones_disjoint}.
 \subsection{Multi-component Jones polynomials for the primary reaction channels}
 
 The primary $\QH=3$ production channels of Paper~XVIII
-(Remark~5.4, Remark~5.5) involve multi-component initial or final %\ref{P18:rem:production_conditions}
-states:
+(Remark~5.9) involve multi-component initial or final states:
 \begin{align}
   &\text{Two-tube reaction:}
   \quad \QH=2+\QH=2 \;\to\; \QH=3 + \QH=1
@@ -1561,8 +1537,8 @@ states:
 \end{align}
 Both admit spectator configurations in which additional
 $\QH=k$ objects propagate through without participating; the
-disjoint-union formula supplies the correct Jones-polynomial
-counting for such configurations.
+disjoint-union formula supplies the Jones-polynomial factor for such
+configurations.
 
 \begin{proposition}[Two-component initial state factorisation]
 \label{P19:prop:two_comp_initial}
@@ -1582,30 +1558,16 @@ disjoint-union formula.
 \qed
 \end{proof}
 
-$\Jones_{T(2,2)}(q_5)$ is irrational
-(Theorem~\ref{P19:thm:channel_1}):
-$\Jones_{T(2,2)}(q_5)=1+\zeta_5^3$, whose modulus is $1/\vp$.
-The disjoint-union factor $-\vp$ is also irrational.  The
-product $-\vp\cdot\Jones_{T(2,2)}(q_5)^2$ is therefore irrational,
-consistent with the Paper~XVIII~\cite{Paper18} arithmetic: the
-$\QH=3+\QH=1$ final state has satellite Jones invariant
-$|\Jones_{\rm sat}(q_5)|=1/\vp$ (Theorem~2.3 of Paper~XVIII) %\ref{P18:thm:trefoil_satellite_jones}
-and $\Jones_U(q_5)=1$; the irrational content of the initial
-state is accounted for by the irrational $\Jones_{\rm sat}$, so
-no additional irrational spectator is formally required.
-The topology-forcing argument for pion emission rests on
-charge conservation and component counting
-(Theorem~5.3 of Paper~XVIII), %\ref{P18:thm:pion_forced}
-not on a rationality factorisation rule.
+$\Jones_{T(2,2)}(q_5)=1+\zeta_5^3$ has modulus $1/\vp$
+(Proposition~\ref{P19:thm:channel_1}), and the disjoint-union factor
+$-\vp$ is also irrational.  In the 2-component satellite evaluation
+(Paper~XVIII, Theorem~2.1), $|\Jones_{\rm sat}(q_5)|=1/\vp$ and
+$\Jones_U(q_5)=1$.  The topological forcing of the emitted $\QH=1$
+unknot rests on additive Hopf-charge conservation and component
+counting (Paper~XVIII, Theorem~5.1), not on Jones-polynomial
+rationality alone.
 
-\subsection{The reaction-rule algebra}
-
-The multi-component Jones polynomial arithmetic of
-Proposition~\ref{P19:prop:two_comp_initial} generalises Paper~XVIII's
-integer/irrational selection rule to reactions with multi-component
-initial or final states.  The correct formulation, however, is
-\emph{not} a numerical equality of Jones products; it is an
-equivalence up to a unit in the ring of cyclotomic integers.
+\subsection{Cyclotomic algebra in $\mathbb{Z}[\zeta_5]$: vacuity and the free-trefoil norm-$11$ obstruction}
 
 \begin{definition}[Effective Jones product]
 \label{P19:def:effective_jones}
@@ -1621,106 +1583,107 @@ is
 \end{equation}
 where $\zeta_5=e^{2\pi i/5}$ and the factors $(-\vp)^{N-1}$ arise
 from the disjoint-union formula
-(Lemma~\ref{P19:lem:disjoint_factor}).
+(Lemma~\ref{P19:lem:disjoint_factor}).  Even-component links carry
+half-integer powers $q^{1/2}$, which still lie in $\mathbb{Z}[\zeta_5]$
+at $q_5=e^{2\pi i/5}$ because $q_5^{1/2}=e^{i\pi/5}=-\zeta_5^3\in\mathbb{Z}[\zeta_5]$.
 \end{definition}
 
-\begin{theorem}[Multi-component reaction rule: unit equivalence]
+\begin{remark}[Retraction of unit-equivalence as a reaction selector; free-trefoil norm-$11$ obstruction]
 \label{P19:thm:unit_reaction_rule}
-A reaction
-$\bigsqcup_i L_i^{\mathrm{init}}
-\to
-\bigsqcup_j L_j^{\mathrm{final}}$
-is topologically permitted at the WZW root of unity if and only if
-the effective Jones products of the initial and final states differ
-by a unit in $\mathbb{Z}[\zeta_5]$:
+An earlier draft proposed that a multi-component reaction is permitted
+at $q_5$ if and only if
+$\Jones_{\mathrm{eff}}(\mathrm{init})/\Jones_{\mathrm{eff}}(\mathrm{final})
+\in\mathbb{Z}[\zeta_5]^\times$ (unit-equivalence in the PID
+$\mathbb{Z}[\zeta_5]$, whose unit group is
+$\{\pm\zeta_5^k\vp^n : k\in\mathbb{Z}_5,\,n\in\mathbb{Z}\}$).
+That selection rule is \emph{retracted} for two exact algebraic reasons:
+\begin{enumerate}[noitemsep,label=(\roman*)]
+\item \emph{Vacuity on the satellite alphabet.}
+  Every generator entering the satellite reaction set---$\Jones_U(q_5)=1$,
+  $\Jones_{T(2,2)}(q_5)=1+\zeta_5^3$, $\Jones_{\rm sat}(q_5)=\zeta_5^3/\vp$,
+  and the disjoint-union multiplier $-\vp$---is \emph{already a unit} in
+  $\mathbb{Z}[\zeta_5]^\times$ (each has field norm
+  $\operatorname{Norm}_{\mathbb{Q}(\zeta_5)/\mathbb{Q}}(\cdot)=1$).
+  Consequently, \emph{any} formal reaction between arbitrary products of
+  $\{U, T(2,2), T(2,3)_{\mathrm{sat}}\}$ automatically satisfies
+  $\Jones_{\mathrm{eff}}(\mathrm{init})/\Jones_{\mathrm{eff}}(\mathrm{final})
+  \in\mathbb{Z}[\zeta_5]^\times$, regardless of charge conservation or
+  physical viability.  The condition is therefore vacuous on the
+  satellite sector.
+\item \emph{Failure on the 1-component free trefoil.}
+  For the actual 1-component free trefoil knot $T(2,3)$
+  (without the unlinked companion tube of the 2-component satellite),
+  the Jones polynomial is $\Jones_{\rm free}(t)=t^{-1}+t^{-3}-t^{-4}$,
+  so $\Jones_{\rm free}(q_5)=\zeta_5^4+\zeta_5^2-\zeta_5$, whose field norm
+  is the resultant
+  \begin{equation}
+    \operatorname{Norm}_{\mathbb{Q}(\zeta_5)/\mathbb{Q}}\bigl(\Jones_{\rm free}(q_5)\bigr)
+    \;=\; \operatorname{Res}_x\bigl(x^4+x^2-x,\,\Phi_5(x)\bigr)
+    \;=\; 11 \;\neq\; \pm 1.
+    \label{P19:eq:free_trefoil_norm11}
+  \end{equation}
+  Thus $\Jones_{\rm free}(q_5)$ is \emph{not a unit} in
+  $\mathbb{Z}[\zeta_5]$ (it has modulus $\sqrt{4-\vp}\approx 1.543$).
+  Substituting the genuine 1-component trefoil into Channels~1 and~2
+  gives a ratio of norm $1/11\notin\mathbb{Z}$, so the unit-equivalence
+  rule as originally written would \emph{forbid} both production channels.
+  Channels~1 and~2 below yield units solely because the final state is
+  evaluated using the 2-component satellite invariant
+  $\Jones_{\rm sat}(q_5)=\zeta_5^3/\vp$ rather than $\Jones_{\rm free}(q_5)$.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Correction regarding rationality classes and units]
+\label{P19:rem:rationality_vs_unit}
+An earlier version of this remark claimed that unit-equivalence in
+$\mathbb{Z}[\zeta_5]$ preserves rationality class (Paper~XVIII,
+Theorem~4.2) because ``the product of an irrational element with a unit
+remains irrational.''  That statement is \emph{false}: both $\vp$ and
+$\vp^{-1}=\zeta_5+\zeta_5^4$ are irrational units in
+$\mathbb{Z}[\zeta_5]^\times$, yet their product is $\vp\cdot\vp^{-1}=1\in\mathbb{Q}$.
+Unit-equivalence does not preserve $\mathbb{Q}$-rationality in
+$\mathbb{Z}[\zeta_5]$.
+\end{remark}
+
+\begin{remark}[Algebraic reduction at $N=1$]
+\label{P19:cor:single_channel_recovery}
+At $N_{\mathrm{init}}=N_{\mathrm{final}}=1$,
+$\Jones_{\mathrm{eff}}=\Jones_L(q_5)$ directly; neither production
+channel below has $N_{\mathrm{init}}=1$.
+\end{remark}
+
+\subsection{Exact cyclotomic identities for the two satellite channels}
+
+Recording the exact $\mathbb{Z}[\zeta_5]$ algebra for the 2-component
+satellite evaluation $\Jones_{\rm sat}(q_5)=\zeta_5^3/\vp$ of
+Paper~XVIII~\cite{Paper18}, Theorem~2.1 and Remark~5.9 yields the
+following two unconditional cyclotomic identities.
+
+\begin{proposition}[Channel~1 cyclotomic identity (satellite evaluation)]
+\label{P19:thm:channel_1}
+Using the Hopf-link invariant $\Jones_{T(2,2)}(q_5)=1+\zeta_5^3$, the
+2-component satellite invariant $\Jones_{\rm sat}(q_5)=\zeta_5^3/\vp$,
+and $\Jones_U(q_5)=1$, the ratio of effective Jones products for
+$T(2,2)\sqcup T(2,2)\to T(2,3)_{\mathrm{sat}}\sqcup U$ equals the
+cyclotomic unit
 \begin{equation}
   \frac{\Jones_{\mathrm{eff}}(\mathrm{init})}
        {\Jones_{\mathrm{eff}}(\mathrm{final})}
-  \;=\; u
-  \;\;\in\; \mathbb{Z}[\zeta_5]^\times.
-  \label{P19:eq:unit_rule}
+  \;=\; \zeta_5+\zeta_5^4 \;=\; \frac{1}{\vp}
+  \;\in\; \mathbb{Z}[\zeta_5]^\times.
+  \label{P19:eq:ch1_summary}
 \end{equation}
-The units of $\mathbb{Z}[\zeta_5]$ are
-$\pm\zeta_5^k\cdot\vp^n$ for $k\in\{0,1,2,3,4\}$ and
-$n\in\mathbb{Z}$.
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
-The ring $\mathbb{Z}[\zeta_5]$ is a principal ideal domain
-(class number~$1$ for $p=5$).  The effective Jones product
-$\Jones_{\mathrm{eff}}$ is an algebraic integer in
-$\mathbb{Z}[\zeta_5]$ by construction: each $\Jones_{L_i}(q_5)$
-is an algebraic integer (a polynomial in $q_5$ with integer
-coefficients), and $-\vp=\zeta_5^2+\zeta_5^3\in\mathbb{Z}[\zeta_5]$.
-
-A topological reaction conserves the WZW fusion-rule content of the
-state.  At the level of Jones polynomials, conservation of
-fusion-rule content means that the ideal
-$(\Jones_{\mathrm{eff}}(\mathrm{init}))\subseteq
-\mathbb{Z}[\zeta_5]$ equals the ideal
-$(\Jones_{\mathrm{eff}}(\mathrm{final}))$.  Since
-$\mathbb{Z}[\zeta_5]$ is a PID, equality of principal ideals
-$(a)=(b)$ holds if and only if $a/b$ is a unit.
-\qed
-\end{proof}
-
-\begin{remark}[Relation to Paper~XVIII's rationality-class rule]
-\label{P19:rem:rationality_vs_unit}
-Paper~XVIII~\cite{Paper18}, Theorem~4.1 states the selection rule %\ref{P18:thm:jones_rule}
-at the level of rationality classes (rational integers vs.\
-irrational algebraic integers).  Theorem~\ref{P19:thm:unit_reaction_rule}
-is strictly stronger: unit equivalence implies same rationality
-class (since units are never zero, and the product of an irrational
-element with a unit remains irrational), but not conversely.  Two
-elements in the same rationality class need not differ by a unit
---- they could differ by a non-unit algebraic integer.  The
-unit-equivalence formulation is the correct one for a PID.
-\end{remark}
-
-\begin{corollary}[Recovery of Paper~XVIII's single-channel rules]
-\label{P19:cor:single_channel_recovery}
-In the case $N_{\mathrm{init}}=N_{\mathrm{final}}=1$,
-$\Jones_{\mathrm{eff}}=\Jones_{L}(q_5)$ on both sides, and
-Theorem~\ref{P19:thm:unit_reaction_rule} reduces to
-$\Jones_{L_{\mathrm{init}}}(q_5)/\Jones_{L_{\mathrm{final}}}(q_5)\in
-\mathbb{Z}[\zeta_5]^\times$, recovering Paper~XVIII's single-channel
-picture as the $N=1$ special case of the general rule.  Both
-production channels verified in this paper (Theorems~\ref{P19:thm:channel_1},
-\ref{P19:thm:channel_2}) have $N_{\mathrm{init}}\geq2$, so neither
-is itself an instance of this reduction; no single-component
-$T(2,2)\to T(2,3)$ reaction is physically realised in this
-framework (both channels require a spectator or companion
-component), so this corollary records the algebraic reduction only,
-without a worked single-component numeric example.
-\end{corollary}
-
-\subsection{Verification of both $\QH=3$ production channels}
-
-We now verify Theorem~\ref{P19:thm:unit_reaction_rule} for both
-production channels of Paper~XVIII~\cite{Paper18},
-Remark~5.4. %\ref{P18:rem:production_conditions}
-
-\begin{theorem}[Channel~1 verification: two-tube reaction]
-\label{P19:thm:channel_1}
-The reaction
-$T(2,2)\sqcup T(2,2)\to T(2,3)\sqcup U$
-satisfies the unit-equivalence rule of
-Theorem~\ref{P19:thm:unit_reaction_rule}, with unit factor
-$u=\zeta_5+\zeta_5^4=1/\vp$.
-\end{theorem}
-
-\begin{proof}
-Using Definition~\ref{P19:def:effective_jones} with the Hopf link's
-Jones invariant $\Jones_{T(2,2)}(q_5)=1+\zeta_5^3$
-(verified directly by the Kauffman-bracket engine of
-\texttt{papers/src\_paper18/kauffman\_bracket\_engine.py}: the
-standard Hopf-link polynomial $V(t)=-t^{1/2}-t^{5/2}$ at $t=q_5$
-equals $1+\zeta_5^3$, of modulus $1/\vp$; see Paper~XVIII~\cite{Paper18}, %\ref{P18:rem:richer_criterion}
-the remark on the confinement criterion in Section~2), the
-satellite Jones invariant
-$\Jones_{\rm sat}(q_5)=q_5^3/\vp=\zeta_5^3/\vp$
-(Paper~XVIII~\cite{Paper18}, Theorem~2.3), %\ref{P18:thm:trefoil_satellite_jones}
-$\Jones_U(q_5)=1$, $N_{\rm init}=N_{\rm final}=2$:
+Using Definition~\ref{P19:def:effective_jones} with
+$\Jones_{T(2,2)}(q_5)=1+\zeta_5^3$
+(from the Hopf-link polynomial $V(t)=-t^{1/2}-t^{5/2}$ at $t=q_5$,
+$q_5^{1/2}=-\zeta_5^3$, verified in
+\texttt{papers/src\_paper18/kauffman\_bracket\_engine.py};
+Paper~XVIII~\cite{Paper18}, Remark~2.5),
+$\Jones_{\rm sat}(q_5)=\zeta_5^3/\vp$ (Paper~XVIII, Theorem~2.1),
+$\Jones_U(q_5)=1$, and $N_{\rm init}=N_{\rm final}=2$:
 \begin{align}
   \Jones_{\mathrm{eff}}(\mathrm{init})
   &= (-\vp)^{1}\cdot\Jones_{T(2,2)}(q_5)^2
@@ -1731,142 +1694,102 @@ $\Jones_U(q_5)=1$, $N_{\rm init}=N_{\rm final}=2$:
   \;=\; -\zeta_5^3.
   \label{P19:eq:V_final_ch1}
 \end{align}
-Expanding the square and using $\zeta_5^6=\zeta_5$ (since $\zeta_5^5=1$):
+Expanding the square and using $\zeta_5^6=\zeta_5$:
 \begin{equation}
   (1+\zeta_5^3)^2 \;=\; 1+2\zeta_5^3+\zeta_5^6 \;=\; 1+\zeta_5+2\zeta_5^3.
   \label{P19:eq:ch1_square}
 \end{equation}
-Multiplying by $-\vp=-(1+\zeta_5+\zeta_5^4)$ and reducing every power
-$\zeta_5^k$ with $k\geq4$ using the cyclotomic relation
-$1+\zeta_5+\zeta_5^2+\zeta_5^3+\zeta_5^4=0$ (equivalently
-$\zeta_5^4=-(1+\zeta_5+\zeta_5^2+\zeta_5^3)$) gives
+Multiplying by $-\vp=-(1+\zeta_5+\zeta_5^4)$ and reducing with
+$1+\zeta_5+\zeta_5^2+\zeta_5^3+\zeta_5^4=0$ gives
 \begin{equation}
   (-\vp)(1+\zeta_5+2\zeta_5^3) \;=\; 1+\zeta_5+\zeta_5^3.
   \label{P19:eq:ch1_numerator}
 \end{equation}
-Dividing by $\Jones_{\mathrm{eff}}(\mathrm{final})=-\zeta_5^3$ is the same
-as multiplying by $-\zeta_5^2$ (since $\zeta_5^5=1$, so
-$\zeta_5^{-3}=\zeta_5^2$):
+Dividing by $-\zeta_5^3$ (multiplying by $-\zeta_5^2$):
 \begin{equation}
   \frac{\Jones_{\mathrm{eff}}(\mathrm{init})}
        {\Jones_{\mathrm{eff}}(\mathrm{final})}
   \;=\; -(1+\zeta_5+\zeta_5^3)\zeta_5^2
-  \;=\; -(\zeta_5^2+\zeta_5^3+\zeta_5^5)
   \;=\; -(1+\zeta_5^2+\zeta_5^3)
-  \;=\; \zeta_5+\zeta_5^4,
+  \;=\; \zeta_5+\zeta_5^4 \;=\; \frac{1}{\vp}.
   \label{P19:eq:ch1_unit}
 \end{equation}
-where the last equality is again the cyclotomic relation. This is a
-unit in $\mathbb{Z}[\zeta_5]$: it equals $1/\vp$ exactly (since
-$\vp=1+\zeta_5+\zeta_5^4$ gives $1/\vp=\vp-1=\zeta_5+\zeta_5^4$), and
-the norm $N_{\mathbb{Q}(\zeta_5)/\mathbb{Q}}(\zeta_5+\zeta_5^4)=1$
-(computed as the resultant of $\zeta_5+\zeta_5^4$'s minimal polynomial
-with the cyclotomic polynomial $\Phi_5$; verified symbolically in
-\texttt{papers/src\_paper19/jones\_unit\_equivalence.py}).
-Hence $u=\zeta_5+\zeta_5^4=1/\vp\in\mathbb{Z}[\zeta_5]^\times$.
+Its field norm is
+$\operatorname{Norm}_{\mathbb{Q}(\zeta_5)/\mathbb{Q}}(\zeta_5+\zeta_5^4)
+=\operatorname{Res}_x(x+x^4,\,\Phi_5(x))=1$ (verified symbolically in
+\texttt{papers/src\_paper19/jones\_unit\_equivalence.py}), confirming
+$u_1=\zeta_5+\zeta_5^4=1/\vp\in\mathbb{Z}[\zeta_5]^\times$.
 \qed
 \end{proof}
 
-\begin{theorem}[Channel~2 verification: satellite reaction]
+\begin{proposition}[Channel~2 cyclotomic identity (satellite evaluation)]
 \label{P19:thm:channel_2}
-The reaction
-$T(2,2)\sqcup U\to T(2,3)$
-satisfies the unit-equivalence rule of
-Theorem~\ref{P19:thm:unit_reaction_rule}, with unit factor
-$u=-\vp\cdot\zeta_5$.
-\end{theorem}
+Using $\Jones_{\rm sat}(q_5)=\zeta_5^3/\vp$, the ratio of effective
+Jones products for $T(2,2)\sqcup U\to T(2,3)_{\mathrm{sat}}$ equals
+the cyclotomic unit
+\begin{equation}
+  \frac{\Jones_{\mathrm{eff}}(\mathrm{init})}
+       {\Jones_{\mathrm{eff}}(\mathrm{final})}
+  \;=\; -\vp\cdot\zeta_5 \;\in\; \mathbb{Z}[\zeta_5]^\times.
+  \label{P19:eq:ch2_summary}
+\end{equation}
+\end{proposition}
 
 \begin{proof}
-$N_{\mathrm{init}}=2$ (Hopf link and unknot, disjoint),
-$N_{\mathrm{final}}=1$ (trefoil satellite):
+With $N_{\mathrm{init}}=2$ and $N_{\mathrm{final}}=1$:
 \begin{align}
   \Jones_{\mathrm{eff}}(\mathrm{init})
-  &= (-\vp)\cdot\Jones_{T(2,2)}(q_5)\cdot\Jones_U(q_5) \notag\\
-  &= (-\vp)(1+\zeta_5^3),
+  &= (-\vp)\cdot\Jones_{T(2,2)}(q_5)\cdot\Jones_U(q_5)
+  \;=\; (-\vp)(1+\zeta_5^3),
   \label{P19:eq:V_init_ch2}\\[4pt]
   \Jones_{\mathrm{eff}}(\mathrm{final})
   &= (-\vp)^0\cdot\Jones_{\rm sat}(q_5)
   \;=\; \frac{\zeta_5^3}{\vp}.
   \label{P19:eq:V_final_ch2}
 \end{align}
-Dividing by $\Jones_{\mathrm{eff}}(\mathrm{final})=\zeta_5^3/\vp$ is the
-same as multiplying by $\vp\cdot\zeta_5^{-3}=\vp\zeta_5^2$ (since
-$\zeta_5^5=1$), so the ratio carries an extra factor of $\vp$ beyond
-the one already present in $\Jones_{\mathrm{eff}}(\mathrm{init})$:
+Dividing by $\zeta_5^3/\vp$ (multiplying by $\vp\zeta_5^2$):
 \begin{equation}
   \frac{\Jones_{\mathrm{eff}}(\mathrm{init})}
        {\Jones_{\mathrm{eff}}(\mathrm{final})}
   \;=\; -\vp^2(1+\zeta_5^3)\zeta_5^2.
   \label{P19:eq:ch2_setup}
 \end{equation}
-Using $\vp=1+\zeta_5+\zeta_5^4$ and reducing with the cyclotomic
-relation $1+\zeta_5+\zeta_5^2+\zeta_5^3+\zeta_5^4=0$ throughout,
-\begin{equation}
-  \vp^2 \;=\; (1+\zeta_5+\zeta_5^4)^2 \;=\; 1-\zeta_5^2-\zeta_5^3,
-  \label{P19:eq:phi_squared}
-\end{equation}
-so that
+Since $\vp^2=(1+\zeta_5+\zeta_5^4)^2=1-\zeta_5^2-\zeta_5^3$,
 \begin{equation}
   -\vp^2(1+\zeta_5^3) \;=\; -(1-\zeta_5^2-\zeta_5^3)(1+\zeta_5^3)
   \;=\; \zeta_5+\zeta_5^2,
   \label{P19:eq:ch2_numerator}
 \end{equation}
-and finally, multiplying by $\zeta_5^2$,
+and multiplying by $\zeta_5^2$ yields
 \begin{equation}
   \frac{\Jones_{\mathrm{eff}}(\mathrm{init})}
        {\Jones_{\mathrm{eff}}(\mathrm{final})}
-  \;=\; (\zeta_5+\zeta_5^2)\zeta_5^2
-  \;=\; \zeta_5^3+\zeta_5^4,
+  \;=\; \zeta_5^3+\zeta_5^4 \;=\; -1-\zeta_5-\zeta_5^2 \;=\; -\vp\cdot\zeta_5.
   \label{P19:eq:ch2_unit}
 \end{equation}
-which reduces, via the cyclotomic relation
-($\zeta_5^3+\zeta_5^4=-(1+\zeta_5+\zeta_5^2)$), to $-1-\zeta_5-\zeta_5^2$.
-This equals $-\vp\cdot\zeta_5$: expanding
-$-\vp\zeta_5=-(1+\zeta_5+\zeta_5^4)\zeta_5
-=-(\zeta_5+\zeta_5^2+\zeta_5^5)=-(\zeta_5+\zeta_5^2+1)
-=-1-\zeta_5-\zeta_5^2$, the same expression.
-The unit $u=-\vp\cdot\zeta_5$ is in $\mathbb{Z}[\zeta_5]^\times$:
-$-1$, $\vp=1+\zeta_5+\zeta_5^4$, and $\zeta_5$ are each units, so
-their product is a unit (norm $N(-\vp\zeta_5)=N(-1)N(\vp)N(\zeta_5)=1$,
-verified as the resultant of its minimal polynomial with $\Phi_5$;
-verified symbolically in
-\texttt{papers/src\_paper19/jones\_unit\_equivalence.py}).
+Its field norm is
+$\operatorname{Norm}_{\mathbb{Q}(\zeta_5)/\mathbb{Q}}(-\vp\zeta_5)
+=\operatorname{Res}_x(-1-x-x^2,\,\Phi_5(x))=1$, confirming
+$u_2=-\vp\cdot\zeta_5\in\mathbb{Z}[\zeta_5]^\times$.
 \qed
 \end{proof}
 
-\begin{remark}[The unit factors have physical content]
+\begin{remark}[Algebraic comparison of the two satellite channel ratios]
 \label{P19:rem:unit_meaning}
-The unit factors $u_1=\zeta_5+\zeta_5^4=1/\vp$ (Channel~1, real) and
-$u_2=-\vp\cdot\zeta_5$ (Channel~2) carry physical information beyond
-the bare ``permitted/forbidden'' classification. Their moduli are
-reciprocals, $|u_1|=1/\vp$ and $|u_2|=\vp$,
-so
+The cyclotomic ratios $u_1=\zeta_5+\zeta_5^4=1/\vp$ (Channel~1) and
+$u_2=-\vp\cdot\zeta_5$ (Channel~2) satisfy
 \begin{equation}
   \frac{u_2}{u_1} \;=\; -\vp^2\zeta_5,
   \label{P19:eq:channel_ratio}
 \end{equation}
-an exact identity (verified directly from $u_1,u_2$ above), differing
-from a pure phase by the real factor $\vp^2$.  Channel~2
-($T(2,2)\sqcup U\to T(2,3)$, $N_{\mathrm{init}}=2\to N_{\mathrm{final}}=1$)
-carries one more power of the disjoint-union factor $-\vp$ relative
-to its final state than Channel~1
-($T(2,2)\sqcup T(2,2)\to T(2,3)\sqcup U$, $N_{\mathrm{init}}=2\to
-N_{\mathrm{final}}=2$) does relative to its own --- this asymmetry in
-component-count change is the direct algebraic source of the
-$\vp^2$ factor (Definition~\ref{P19:def:effective_jones}'s
-$(-\vp)^{N-1}$ term). Whether this modulus asymmetry between the
-two production channels has further physical meaning (e.g.\ relative
-reaction rates or energy scales) is open; it is recorded here as an
-exact algebraic fact, not interpreted further.
+reflecting the difference in component-count change
+($N_{\mathrm{init}}-N_{\mathrm{final}}=1$ in Channel~2 versus $0$ in
+Channel~1).  As emphasised in Remark~\ref{P19:thm:unit_reaction_rule},
+both identities rely specifically on using the 2-component satellite
+value $\Jones_{\rm sat}(q_5)=\zeta_5^3/\vp$; replacing it by the
+1-component free trefoil $\Jones_{\rm free}(q_5)$ introduces the
+non-unit prime norm $11$ and breaks unit-equivalence.
 \end{remark}
-
-The verification of both channels closes Paper~XVIII's Open
-Problem~O4 and validates the multi-component framework of
-Theorem~\ref{P19:thm:unit_reaction_rule}.  The reaction rule is
-not a numerical equality of Jones polynomial products but a
-unit-equivalence in the ring of cyclotomic integers --- a
-strictly stronger algebraic constraint than the rationality-class
-rule of Paper~XVIII, Theorem~4.1. %\ref{P18:thm:jones_rule}
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{Experimental Status and Predictions}
@@ -1877,16 +1800,16 @@ We collect the paper's falsifiable predictions and constraints.
 
 \begin{enumerate}[leftmargin=2em,label=\textbf{P\arabic*.}]
 
-\item \textbf{Trefoil minor radius from $\QH=2$ profile.}
-The relation $r_0=R_0/C_2^*$ (Theorem~\ref{P19:thm:r0_derivation}) is
-an exact identity of the framework.  A test would consist of a
-higher-precision numerical solution for the $\QH=2$ profile that
-sharpens $C_2^*$ beyond four decimal places and confirms that
-$r_0$ at the family boundary of the $\QH=3$ gradient flow tracks
-$R_0/C_2^*$ within the profile precision.
+\item \textbf{Trefoil minor radius wall-width benchmark.}
+The relation $r_0=R_0/C$ (Remark~\ref{P19:thm:r0_derivation}, from
+Lemma~\ref{P19:lem:profile_slope}) is a parametric thin-torus
+benchmark under the 1-radian wall-width convention; its numerical match
+to $r_0=0.874$ uses the retired weighted-$\Jfour$ root $C_2^*=3.4318$.
+In the physical unweighted-$\Jfour$ additive functional, $C$ is flexible
+and $r_0$ must be extracted from the full 3D dynamics.
 
 \item \textbf{Two-triplet mass-scale ratio.}
-The prediction $M_{\mathrm{down}}/M_{\mathrm{up}}\approx 0.189$
+The estimate $M_{\mathrm{down}}/M_{\mathrm{up}}\approx 0.189$
 (Proposition~\ref{P19:prop:triplet_ratio}) uses only the
 Frenet-geometric $z$-tangent values at midpoint and lobe sites.
 The observed value is $0.157$, a $20\%$ residual consistent
@@ -1909,20 +1832,21 @@ of the search space, in the style of Paper~XVI's negative results.
 Any successful mechanism for the intra-triplet hierarchy must
 produce different average exponent spacings for the two isospin
 triplets (Remark~\ref{P19:rem:tower_structure}), with the observed
-ratio between them approximately $\vp$.  A uniform per-generation
-$\vp^{2a}$ multiplier is falsified
+mixed-scale ratio between them approximately $\vp$.  A uniform
+per-generation $\vp^{2a}$ multiplier is falsified
 (Proposition~\ref{P19:prop:phi_tower_falsified}); the correct
 mechanism must be more elaborate.
 
-\item \textbf{Multi-component reaction rules (verified).}
-Theorem~\ref{P19:thm:unit_reaction_rule} establishes the
-unit-equivalence reaction rule for multi-component states, and
-Theorems~\ref{P19:thm:channel_1} and~\ref{P19:thm:channel_2} verify it
-for both $\QH=3$ production channels.  A specific consequence:
-any multi-body baryon decay must satisfy the unit-equivalence
-condition in $\mathbb{Z}[\zeta_5]$; a reaction for which the
-ratio of effective Jones products is a non-unit algebraic integer
-is topologically forbidden.
+\item \textbf{Multi-component Jones algebra (satellite vs.\ free trefoil).}
+Propositions~\ref{P19:thm:channel_1} and~\ref{P19:thm:channel_2} record
+the exact cyclotomic ratios $u_1=1/\vp$ and $u_2=-\vp\zeta_5$ for the
+2-component satellite invariant $\Jones_{\rm sat}(q_5)=\zeta_5^3/\vp$,
+while Remark~\ref{P19:thm:unit_reaction_rule} establishes that
+unit-equivalence in $\mathbb{Z}[\zeta_5]$ is vacuous on the satellite
+alphabet and violated (norm~$11$) by the 1-component free trefoil
+$\Jones_{\rm free}(q_5)$.  Any physical multi-component selection rule
+must therefore operate at the full WZW fusion / skein level rather than
+via $\mathbb{Z}[\zeta_5]$-units alone.
 
 \end{enumerate}
 
@@ -1931,17 +1855,13 @@ is topologically forbidden.
 \label{P19:sec:open}
 %══════════════════════════════════════════════════════════════════════════════
 
-The results of this paper close two open problems (the $r_0$
-derivation and the multi-component channel verification),
-substantially resolve a third (the generation-spacing ratio),
-identify a new sharp open problem (O6: $m_s/m_d=n_e=20$)
-whose resolution would close the chain from $T_{\mathrm{CMB}}$ to
-all six quark masses without any PDG input, explicitly
-acknowledge the PMNS $q$-series resummation (O7) deferred
-from Paper~XVII~\cite{Paper17} to Paper~XX~\cite{Paper20}, and record the
-strand-collinearity observation (O8) connecting the trefoil
-fraying geometry to QCD jet structure as a programme for
-Paper~XX.
+The results of this paper establish two analytic falsifications, record
+the exact multi-component cyclotomic identities for the satellite
+evaluation while identifying the vacuity and norm-$11$ obstructions of
+unit-equivalence, clarify the RG-scale dependence of the empirical
+$\sqrt{\vp}$ ladder and the Gelfond--Schneider obstruction on O6, and
+leave the dynamical quark partition (O1), PMNS corrections (O7), and
+QCD jet/angular-ordering programme (O8) open for future work.
 
 \begin{enumerate}[leftmargin=2em,label=\textbf{O\arabic*.}]
 
@@ -1962,108 +1882,69 @@ version of the problem (computing per-site break costs from
 gradient-flow relaxation) is shown to be insufficient by
 Section~\ref{P19:sec:cascade_falsification}.
 
-\item \textbf{The $\sqrt{\vp}$ quark mass-ratio ladder.}
-\emph{Substantially resolved in Section~\ref{P19:sec:phi_tower_falsification}.}
-Theorem~\ref{P19:thm:sqrt_phi_ladder} shows that the four
-intra-triplet generation gaps form a geometric sequence with ratio
-$\sqrt{\vp}$, anchored at the strange-quark ratio $m_s/m_d$
-(Remark~\ref{P19:rem:strange_anchor}).  Combined with
-Paper~XVI's derived $m_s$ (Corollary~\ref{P19:cor:absolute_masses}),
-this predicts $m_b=4216\,\mathrm{MeV}$ at $0.8\%$, $m_t/m_c$ at
-$6\%$, and $m_c/m_u$ at $19\%$.  The residuals grow with rung
-position and match the always-positive, generation-growing
-pattern of Paper~XVI~\cite{Paper16}.
-The structural origin of $\sqrt{\vp}$ (the inversion ratio common
-to both networks) is open: $\sqrt{|\Jones_{T(2,2)}(q_5)|}=1/\sqrt{\vp}$
-does not match the ladder ratio $\sqrt{\vp}$ itself
-(Remark~\ref{P19:rem:sqrt_phi_meaning}), so this candidate
-explanation is not available.  A first-principles derivation
-requires the dynamic integrator to compute
-the position-dependent attenuation function $\alpha(s)$
-along the trefoil and verify that the inversion ratio $r$ converges
-to $\sqrt{\vp}$ independently.
+\item \textbf{The empirical $\sqrt{\vp}$ quark mass-ratio ladder.}
+\emph{Empirical mixed-scale pattern documented in Section~\ref{P19:sec:phi_tower_falsification}.}
+Observation~\ref{P19:thm:sqrt_phi_ladder} shows that at PDG mixed
+scales the four intra-triplet generation gaps approximate a geometric
+sequence with ratio $\sqrt{\vp}$, anchored at $m_s/m_d$
+(Remark~\ref{P19:rem:strange_anchor}), giving $m_b=4214\,\mathrm{MeV}$
+at $0.7\%$, $m_t/m_c$ at $6\%$, and $m_c/m_u$ at $19\%$
+(Remark~\ref{P19:cor:absolute_masses}).  However, evolving all six
+masses to a common $\overline{\mathrm{MS}}(M_Z)$ scale splits the
+inversion ratios to $r_{\mathrm{up}}\approx 1.11$ and
+$r_{\mathrm{down}}\approx 1.33$.  Whether any dynamical attenuation
+mechanism produces the mixed-scale $\sqrt{\vp}$ pattern remains open.
 
 \item \textbf{The subleading $z$-tangent from perturbation memory.}
-Proposition~\ref{P19:prop:triplet_ratio}'s leading-order prediction
-gives $\langle |\tang_z|^2\rangle_{\mathrm{up}}=0$ at the
-crossings (horizontal tangent).  A physical
-$\QH=3$ trefoil formed from an actual perturbation event carries
-azimuthal asymmetry from the formation direction, which contributes
-a subleading $z$-tangent at the crossings that we have not
-computed.  This subleading contribution is required for the up-type
-triplet to have any mass scale at all; its computation from the
-formation-event azimuthal asymmetry is an open problem tied to O1
-above.
+Proposition~\ref{P19:prop:triplet_ratio}'s leading-order estimate
+compares $\langle |\tang_z|^2\rangle_{\mathrm{down}}=0.189$ against
+the up-network's unit in-plane projection
+$\langle 1-|\tang_z|^2\rangle_{\mathrm{up}}=1$ (since
+$\langle|\tang_z|^2\rangle_{\mathrm{up}}=0$ at the crossings).  A
+physical $\QH=3$ trefoil formed from an actual perturbation event
+carries azimuthal asymmetry from the formation direction, which
+contributes a subleading $z$-tangent at the crossings whose dynamical
+effect on the up-type spectrum remains to be computed (tied to O1).
 
-\item \textbf{Verification of the multi-component reaction rule.}
-\emph{Resolved in Section~\ref{P19:sec:multi_component_jones}.}
-Both production channels of Paper~XVIII are verified algebraically:
-Channel~1 ($T(2,2)\sqcup T(2,2)\to T(2,3)\sqcup U$) has unit
-factor $u=\zeta_5+\zeta_5^4=1/\vp$
-(Theorem~\ref{P19:thm:channel_1}); Channel~2
-($T(2,2)\sqcup U\to T(2,3)$) has unit factor
-$u=-\vp\cdot\zeta_5$ (Theorem~\ref{P19:thm:channel_2}).
-The reaction rule is not numerical equality of Jones products
-but unit-equivalence in $\mathbb{Z}[\zeta_5]$
-(Theorem~\ref{P19:thm:unit_reaction_rule}), which is strictly stronger
-than the rationality-class rule of Paper~XVIII, Theorem~4.1. %\ref{P18:thm:jones_rule}
+\item \textbf{Multi-component reaction rules beyond $\mathbb{Z}[\zeta_5]$-units.}
+Section~\ref{P19:sec:multi_component_jones} resolves the cyclotomic
+algebra of Paper~XVIII's Open Problem~O1 for the 2-component satellite
+channels ($u_1=1/\vp$ in Proposition~\ref{P19:thm:channel_1};
+$u_2=-\vp\zeta_5$ in Proposition~\ref{P19:thm:channel_2}), but
+Remark~\ref{P19:thm:unit_reaction_rule} demonstrates that
+unit-equivalence is vacuous on the satellite alphabet and fails
+(norm~$11$) on the 1-component free trefoil.  Formulating a non-vacuous
+WZW fusion/skein selection rule that treats 1-component and
+multi-component links consistently remains open.
 
-\item \textbf{Sharpened production thresholds via multi-component Jones.}
+\item \textbf{Sharpened production thresholds.}
 Paper~XVIII's Open Problem~O6 asks for quantitative production
-thresholds for $\QH=3$.  Theorem~\ref{P19:thm:unit_reaction_rule}
-supplies the multi-component algebra needed to compute the
-relative rates of the various $\QH=3$ production channels;
-combined with the energy scales
+thresholds for $\QH=3$, combining the energy scales
 $\Delta E_{2+2}=E(\QH=3)+E(\QH=1)-2E(\QH=2)$ and
-$\Delta E_{2+1}=E(\QH=3)-E(\QH=2)-E(\QH=1)$
-from Paper~XVII~\cite{Paper17}, the rates and thresholds become
-computable.  The Paper~XVIII Open Problem~O6 is thus sharpened
-into a well-scoped calculation.
+$\Delta E_{2+1}=E(\QH=3)-E(\QH=2)-E(\QH=1)$ in the unweighted-$\Jfour$
+additive functional with multi-component reaction dynamics.
 
-\item \textbf{Derivation of $m_s/m_d = \sqrt{2C_2(1/2)}\cdot e^{8\pi/9} = n_e = 20$.}
-Remark~\ref{P19:rem:ms_md_integer} shows that the observed ratio
-$m_s/m_d=20$ equals, to $0.047\%$, the E$_8$ Coxeter prediction
-multiplied by the spin-Casimir factor $\sqrt{2C_2(j=\tfrac12)}
-=\sqrt{3/2}=\sqrt{k/2}$, where the last equality follows from
-the structural identity $k=4C_2(\tfrac12)$ exact at $k=3$
-(equation~\eqref{P19:eq:k_casimir_identity}).  The factor
-$\sqrt{2C_2(j)}$ arises because quarks are spin-$\tfrac12$
-fermions while the E$_8$ T-phase formula was derived for bosonic
-operators; the same conformal weight $h_\psi=\tfrac12$ that
-produces the colour level shift $\delta n^{(C)}$ in Paper~XVI
-appears here as a spin-statistics multiplicative correction to
-the Coxeter ratio.  A first-principles proof that the fermionic
-character of quarks inserts a factor $\sqrt{2C_2(j)}$ into
-the E$_8$ T-phase mass ratio would derive $m_s/m_d=n_e=20$
-without PDG input and close the chain
-$T_{\mathrm{CMB}}+\mathrm{geometry}\to$ all six quark mass ratios.
+\item \textbf{Spin-Casimir ansatz $m_s/m_d\approx\sqrt{2C_2(1/2)}\cdot e^{8\pi/9}=19.9905\ldots$ (exact equality retracted).}
+Remark~\ref{P19:rem:ms_md_integer} notes that $\sqrt{3/2}\,e^{8\pi/9}
+=19.99054\ldots$ lies within $0.047\%$ of $n_e=20$, but is strictly
+transcendental by the Gelfond--Schneider theorem and therefore
+\emph{cannot} equal the integer $20$ identically.  The earlier exact
+equality $m_s/m_d=n_e=20$ is retracted; what remains open is whether
+a fermionic spin-Casimir factor $\sqrt{2C_2(1/2)}$ actually arises
+from first principles in the quark-sector mass formula.
 
-\item \textbf{PMNS $q$-series resummation and mixing angle corrections
-  (deferred to Paper~XX~\cite{Paper20}).}
-Paper~XVII~\cite{Paper17} derives the leading-order PMNS matrix
-as an exact permutation
-($\mu\to\nu_3$, $\tau\to\nu_2$, $e\to\nu_1$; Theorem~7.1 %\ref{P17:thm:pmns_permutation}
-of Paper~XVII) from the primary branching of
-$\mathrm{SU}(2)_3\to\mathrm{SU}(2)_1\otimes M(5,6)$, and
-computes the level-$1$ branching coefficients
-$b_1^e=0$, $b_1^\mu=-1$, $b_1^\tau=+5$ (Proposition~7.6 %\ref{P17:prop:pmns_b1}
-of Paper~XVII).
-The present paper reaffirms Paper~XVII's leading-order solar angle
-(Proposition~\ref{P19:prop:solar_angle_jones}): $\tan\theta_{12}^{(0)}
-=1/\vp$ via the $\mathrm{SU}(2)_3$ S-matrix; the same modulus $1/\vp$
-also equals $|\Jones_{T(2,2)}(q_5)|$
-(Theorem~\ref{P19:thm:channel_1}), a numerical coincidence recorded
-but not established as a derivation (Remark~\ref{P19:rem:solar_physical}).
-What remains open is the full set of corrections:
-$\Delta\theta_{12}\approx1.69^\circ$ (gap between $31.72^\circ$ and
-the observed $33.41^\circ$), the atmospheric deviation
-$\Delta\sin^2\theta_{23}\approx0.057$, and the reactor angle
-$\sin^2\theta_{13}\approx0.022\approx1/(k+2)^2$.
-All three corrections require either RG running from
-$\Lambda_{\mathrm{cond}}$ to $m_Z$ (Mechanism~A) or
-condensate background mixing from the $\QH=3$ baryon sector
-(Mechanism~B) --- neither of which is computable from the present
-paper's toolkit.  Paper~XX's responsibility is this calculation.
+\item \textbf{PMNS mixing angle corrections.}
+Proposition~\ref{P19:prop:solar_angle_jones} reaffirms the leading-order
+$\mathrm{SU}(2)_3$ S-matrix solar angle ansatz
+$\tan\theta_{12}^{(0)}=1/\vp$ ($\theta_{12}^{(0)}=31.72^\circ$, matching
+$|\Jones_{T(2,2)}(q_5)|$ numerically without implying a dynamical
+identity; Remark~\ref{P19:rem:solar_physical}).  Note that Paper~XVII's
+earlier exact-permutation $U^{(0)}$ and level-$1$ branching ($b_1$)
+derivations were retired in the revised Paper~XVII.  Computing the
+observed deviations $\Delta\theta_{12}\approx1.69^\circ$,
+$\Delta\sin^2\theta_{23}\approx0.057$, and
+$\sin^2\theta_{13}\approx0.022$ from RG running or condensate mixing
+remains open (not addressed in Paper~XX~\cite{Paper20}).
 
 \item \textbf{Strand structure, QCD angular ordering, and the jet hierarchy.}
 The 12-site fraying geometry of the trefoil has a site sequence
@@ -2074,29 +1955,15 @@ $\angle(A,C)=83.94^\circ$ (hard direction)
 The total tangent rotation across one strand is $177.44^\circ\approx180^\circ$.
 The B-midpoints ($\kappa_B\approx0$) provide the collinear propagation
 channel; the C-lobes ($\kappa_C\approx0.349$) provide the wide-angle
-channel.  These correspond to the collinear and hard gluon emission
-channels of perturbative QCD, with the non-zero $\kappa_B=0.026$
-acting as a topological infrared cutoff (O8a).
-
-Applying QCD angular ordering (first emission at the largest angle):
-given threading at the A-crossing $t=\pi/6$, the first-jet site is
-the A-crossing at $t=11\pi/6$ at $167.21^\circ$ --- connected via
-the short C-lobe arc backward.  The $12.79^\circ$ opening angle
-(deviation from perfect back-to-back kinematics) is geometrically
-determined by $\kappa_C$.  Among A-crossings, the angular ordering
-gives: heaviest (t-quark, $\theta=167^\circ$), middle-degenerate
-(c-quark pair, $\theta=120^\circ$ exactly by Z$_3$), lightest
-(u-quark, $\theta\leq73^\circ$).  The $120^\circ$ degeneracy of
-the charm pair is a direct prediction of the Z$_3$-symmetric trefoil
-(O8b).
-
-Making this identification quantitative ---
-(a) deriving $P_{q\to qg}(z)$ from $\kappa(t)$
-    and connecting $\kappa_B$ to $\Lambda_{\mathrm{QCD}}$ (O8a), and
-(b) computing the energy fractions deposited at each A-crossing
-    site from the dynamic integrator and confirming they reproduce
-    the $m_t:m_c:m_u$ ratio (O8b)
---- is a programme for Paper~XX~\cite{Paper20}.
+channel, with $\kappa_B=0.026$ acting as a geometric infrared cutoff (O8a).
+Applying angular ordering from threading at $t=\pi/6$ identifies the
+mirror crossing $t=11\pi/6$ at $167.21^\circ$ ($12.79^\circ$ opening
+angle) and the exact $120^\circ$ degeneracy of the upper pair
+$t=5\pi/6, 3\pi/2$ (O8b).  Making this identification quantitative
+--- (a) relating $\kappa(t)$ to splitting functions and
+$\Lambda_{\mathrm{QCD}}$, and (b) computing dynamical energy fractions
+at each A-crossing site --- remains an open programme for future
+numerical work (not carried out in Paper~XX~\cite{Paper20}).
 
 \end{enumerate}
 
@@ -2112,28 +1979,14 @@ input required for the quark mass hierarchy: the correct
 mechanism must supply a genuinely dynamical, non-combinatorial
 correction on top of any representation-theoretic backbone.
 Paper~XVI's Discussion~I notes that the lepton tower level
-$n_e=20$ is fixed by a thermodynamic matching condition
-(Paper~XII), not by $\twoT$ group structure, and conjectures an
-analogous dynamical origin for the quark sector.  The present
-paper both confirms and refines this picture.  On the one hand,
-the E$_8$ Coxeter mechanism's prediction $m_s/m_d=e^{8\pi/9}=16.32$
---- which is representation-theoretic (McKay correspondence) ---
-is \emph{not} sufficient alone ($18\%$ short of the observed
-integer $20$).  On the other hand, the missing factor
-$\sqrt{2C_2(j=\tfrac12)}=\sqrt{3/2}$ has a purely dynamical,
-non-combinatorial origin: it is the spin-statistics correction
-from the quark being a free Weyl fermion, traced to the universal
-conformal weight $h_\psi=\tfrac12$ --- the same weight that
-Paper~XVI uses to derive the colour level shift $\delta
-n^{(C)}=\tfrac12$.  The correct mechanism is therefore
-\emph{E$_8$ Coxeter backbone $+$ fermionic correction}:
-representation theory supplies the bulk, and quark statistics
-supplies the correction.  This is consistent with Pattern~(I) of
-Paper~XVI: the dynamical, non-combinatorial piece is essential;
-it is just not the \emph{entire} mechanism.
+$n_e=20$ is anchored thermodynamically (subsequently revised in
+Papers~XII and~XIV) rather than by $\twoT$ group structure alone.
+The present paper refines this picture while enforcing explicit
+epistemic separation (Physical Identification~\ref{P19:physid:master})
+between unconditional mathematical results and empirical ans\"atze.
 
-The present paper takes this seriously and reframes the
-problem in light of two facts of Paper~XVIII:
+The paper frames the dynamical quark-mass problem in light of two
+observations from Paper~XVIII:
 
 \begin{enumerate}[label=(\arabic*)]
 \item The $\Zthree$ symmetry of the ideal $T_{2,3}$ trefoil is
@@ -2143,12 +1996,12 @@ carries a memory of its formation location.
 
 \item The $\QH=3$ configuration is transient: gradient-flow searches
 (Papers~XV/XVI) find no stable $\QH=3$ saddle point, consistent with
-a flat-bottomed energy landscape with no restoring force (Remark~10.2
-of Paper~XVIII). %\ref{P18:rem:saddle_difficulty}
+a flat-bottomed energy landscape with no restoring force (Remark~7.6
+of Paper~XVIII).
 It forms, cascades, and decays over the collision timescale, so its
 observables are properties of the formation-and-decay transit, not of
-any static equilibrium.  (The trefoil's own satellite Jones invariant
-is irrational, modulus $1/\vp$ (Theorem~2.3 of Paper~XVIII); %\ref{P18:thm:trefoil_satellite_jones}
+any static equilibrium.  (The trefoil's 2-component satellite Jones
+invariant is irrational, modulus $1/\vp$ (Theorem~2.1 of Paper~XVIII);
 rationality is not the source of the transience.)
 \end{enumerate}
 
@@ -2163,8 +2016,7 @@ golden-section division points of $[3,5]$) and $q_{\rm pol}=4.0$ (a
 local energy minimum of the unrelaxed construction, coinciding with
 the $\QH=4$ sector, which Paper~XVIII acknowledges as charge-conservation-permitted
 but establishes no stability or metastability for
-(Paper~XVIII~\cite{Paper18}, the remark on higher-charge incoming objects
-in the Forced Pion Emission section). %\ref{P18:rem:higher_charge_incoming}
+(Paper~XVIII~\cite{Paper18}, Remark~5.5).
 All three runs completed without triggering any dilution or
 topology-loss halt condition, but none reached an energy plateau:
 all three continued decreasing smoothly through the full step budget,
@@ -2175,7 +2027,7 @@ consistent with all three points draining toward the same
 topologically trivial vacuum at different rates, rather than any of
 them settling near a distinct stable configuration --- the same
 flat-bottomed, no-restoring-force picture already established for
-$\QH=3$ itself (Remark~10.2 of Paper~XVIII) %\ref{P18:rem:saddle_difficulty}
+$\QH=3$ itself (Remark~7.6 of Paper~XVIII)
 extending into this unestablished region.  This is a preliminary,
 unconverged numerical observation, not a proof of instability at
 these $q_{\rm pol}$ values; longer runs or a convergence-based
@@ -2185,89 +2037,64 @@ stopping criterion would be needed to settle the question.
 Quark masses in this framework are therefore not intrinsic energy
 scales of a static trefoil but characteristic scales of how a
 single incoming perturbation energy partitions across the twelve
-trefoil sites during transit.  The paper establishes four
-analytic results within this framework:
+trefoil sites during transit.  The paper establishes five results:
 
 \begin{enumerate}[label=(\Alph*)]
-\item \textbf{The trefoil minor radius is analytically fixed}:
-$r_0=R_0/C_2^*$ from the $\QH=2$ profile wall width
-(Theorem~\ref{P19:thm:r0_derivation}), matching the numerical
-construction value to $0.02\%$.  This closes an open problem
-shared by Papers~XV and~XVIII.
+\item \textbf{Wall-width benchmark for the minor radius}:
+Lemma~\ref{P19:lem:profile_slope} proves $|f'(1)|=C$ identically for
+$f(\rho)=2\arctan(\rho^{-C})$; under the 1-radian wall-width
+convention, $r_0=R_0/C$ matches $r_0=0.874$ at the retired
+weighted-$\Jfour$ root $C_2^*=3.4318$
+(Remark~\ref{P19:thm:r0_derivation}).
 
 \item \textbf{The single-loss cascade is falsified}: neither
 $\eta_B=0.81$ (density ratio) nor $\eta_{\mathrm{cross}}=0.266$
 (per-crossing transmission) reproduces intra-triplet mass ratios
-(Proposition~\ref{P19:prop:cascade_falsified}), miss by three to six
-orders of magnitude.
+(Proposition~\ref{P19:prop:cascade_falsified}), missing by factors of
+$109$ and $36$ at second position in the up-type sector and up to five
+orders of magnitude at third position.
 
 \item \textbf{The uniform $\vp$-tower multiplier is falsified}:
-no integer $a$ satisfies the constraint
-$m^{(g+1)}/m^{(g)}=\vp^{2a}$ for either triplet
-(Proposition~\ref{P19:prop:phi_tower_falsified}).  The correct
-replacement structure is a $\sqrt{\vp}$ geometric ladder: the four
-intra-triplet generation gaps form a geometric sequence with ratio
-$\sqrt{\vp}$, anchored at the strange-quark mass ratio $m_s/m_d$
-(Theorem~\ref{P19:thm:sqrt_phi_ladder}).  Combined with
-Paper~XVI's derived $m_s=93.32\,\mathrm{MeV}$ ($0.09\%$) and the
-framework-derived ratio $m_s/m_d=\sqrt{k/2}\cdot e^{8\pi/9}=19.991$
-(equation~\eqref{P19:eq:spin_corrected_ratio}), this yields
-$m_b=4214\,\mathrm{MeV}$ ($0.7\%$ off PDG $4183\,\mathrm{MeV}$),
-$m_t/m_c$ at $6\%$, and $m_c/m_u$ at $19\%$
-(Corollary~\ref{P19:cor:absolute_masses}).  Whether the
-Jones-polynomial arithmetic of this paper accounts for the ladder's
-common inversion ratio $r=\sqrt{\vp}$ or the up/down generation-spacing
-asymmetry is open (Proposition~\ref{P19:prop:jones_modulus_ratio});
-the direct comparison does not reproduce the observed ratio.
+no integer $a$ satisfies $m^{(g+1)}/m^{(g)}=\vp^{2a}$ for either triplet
+(Proposition~\ref{P19:prop:phi_tower_falsified}).  At PDG mixed scales,
+an empirical $\sqrt{\vp}$ geometric ladder
+(Observation~\ref{P19:thm:sqrt_phi_ladder}) approximates the four
+intra-triplet gaps, though evolving to a common $M_Z$ scale splits the
+inversion ratios ($r_{\mathrm{up}}\approx 1.11$, $r_{\mathrm{down}}\approx 1.33$).
+The spin-Casimir ansatz $\sqrt{3/2}\,e^{8\pi/9}=19.9905\ldots$ lies
+within $0.047\%$ of $n_e=20$ (giving $m_b=4214\,\mathrm{MeV}$ at
+$0.7\%$; Remark~\ref{P19:cor:absolute_masses}), but is strictly
+transcendental by Gelfond--Schneider and cannot equal $20$ identically
+(Remark~\ref{P19:rem:ms_md_integer}).  Whether any Jones-polynomial
+structure relates to the quark hierarchy remains open
+(Proposition~\ref{P19:prop:jones_modulus_ratio}).
 
-A key observation (Remark~\ref{P19:rem:ms_md_integer}): the
-framework-derived ratio $m_s/m_d=19.991$ is within $0.047\%$ of
-the integer $n_e=20$, the lepton CMB tower level the framework
-derives independently from $T_{\mathrm{CMB}}$ and geometry.
-The predictions use no PDG input; PDG values appear only as
-comparison targets.  The dominant residuals (0.7\%, 6\%, 19\%)
-come from the ladder structure, not from the base-ratio accuracy.
-The spin-Casimir identity $k=4C_2(\tfrac12)$ that makes
-$m_s/m_d\approx n_e$ is exact at $k=3$ (Open Problem~O6 seeks a
-proof that the 0.047\% gap closes exactly).
+\item \textbf{The two-triplet scale ratio is estimated at the
+$20\%$ level}: comparing $\langle|\tang_z|^2\rangle_{\mathrm{down}}=0.189$
+against $\langle 1-|\tang_z|^2\rangle_{\mathrm{up}}=1$
+(Proposition~\ref{P19:prop:triplet_ratio}) matches the PDG ratio
+$0.157$ within $20\%$.
 
-\item \textbf{The two-triplet scale ratio is predicted at the
-$20\%$ level}: $M_{\mathrm{down}}/M_{\mathrm{up}}\approx 0.189$
-from the $z$-tangent-squared network geometry
-(Proposition~\ref{P19:prop:triplet_ratio}), matching observation
-$0.157$ within the systematic residual identified in
-Paper~XVI~\cite{Paper16}.
+\item \textbf{Multi-component Jones algebra in $\mathbb{Z}[\zeta_5]$}:
+Section~\ref{P19:sec:multi_component_jones} establishes the exact
+cyclotomic ratios $u_1=\zeta_5+\zeta_5^4=1/\vp$ (Channel~1,
+Proposition~\ref{P19:thm:channel_1}) and $u_2=-\vp\cdot\zeta_5$
+(Channel~2, Proposition~\ref{P19:thm:channel_2}) for the 2-component
+satellite invariant $\Jones_{\rm sat}(q_5)=\zeta_5^3/\vp$, while
+retracting unit-equivalence as a reaction selector because all
+satellite generators are units (vacuity) whereas the 1-component free
+trefoil has norm~$11$ (non-unit; Remark~\ref{P19:thm:unit_reaction_rule})
+and unit multiplication does not preserve rationality
+(Remark~\ref{P19:rem:rationality_vs_unit}, noting Paper~XVIII, Theorem~4.2).
 \end{enumerate}
 
-A fifth result is exact: the multi-component Jones polynomial
-framework required for reactions with two or more disjoint
-components is developed in
-Section~\ref{P19:sec:multi_component_jones}.  The reaction rule is
-\emph{unit-equivalence} in the ring
-of cyclotomic integers $\mathbb{Z}[\zeta_5]$
-(Theorem~\ref{P19:thm:unit_reaction_rule}), not mere rationality-class
-equality (Paper~XVIII, Theorem~4.1 %\ref{P18:thm:jones_rule}),
-and not numerical equality of Jones products.  Both $\QH=3$ production
-channels of Paper~XVIII are verified algebraically:
-$T(2,2)\sqcup T(2,2)\to T(2,3)\sqcup U$ with unit factor
-$\zeta_5+\zeta_5^4=1/\vp$ (Theorem~\ref{P19:thm:channel_1}), and
-$T(2,2)\sqcup U\to T(2,3)$ with unit factor
-$-\vp\cdot\zeta_5$ (Theorem~\ref{P19:thm:channel_2}).
-This closes Paper~XVIII's Open Problem~O4 and upgrades
-Paper~XVIII's rationality-class selection rule to the strictly
-stronger unit-equivalence formulation.
-
 A formal result in the lepton sector:
-Proposition~\ref{P19:prop:solar_angle_jones} proves that the
-leading-order solar mixing angle satisfies
-$\tan\theta_{12}^{(0)}=1/\vp=1/d_{1/2}$, where $d_{1/2}$ is the
-$\mathrm{SU}(2)_3$ quantum dimension of the spin-$\tfrac12$ primary,
-via Paper~XVII's S-matrix.  The same modulus $1/\vp$ also equals
-$|\Jones_{T(2,2)}(q_5)|$ (Theorem~\ref{P19:thm:channel_1}), a
-numerical coincidence recorded but not established as a derivation
-(Remark~\ref{P19:rem:solar_physical}).  Whether $\vp$ also plays a
-role in the quark-sector generation hierarchy is open
-(Proposition~\ref{P19:prop:jones_modulus_ratio}).
+Proposition~\ref{P19:prop:solar_angle_jones} records the
+$\mathrm{SU}(2)_3$ S-matrix ratio
+$\tan\theta_{12}^{(0)}=S_{00}^{(3)}/S_{01}^{(3)}=1/\vp=1/d_{1/2}$.
+The same modulus $1/\vp$ also equals $|\Jones_{T(2,2)}(q_5)|$
+(Proposition~\ref{P19:thm:channel_1}), a numerical coincidence recorded
+without implying a dynamical identity (Remark~\ref{P19:rem:solar_physical}).
 
 Two conjectures of Paper~XVIII are reconciled: the six-quark
 combinatorial (Conjecture~\ref{P19:conj:six_quarks_r19}) and the
@@ -2305,22 +2132,22 @@ Zenodo (2026).
 
 \bibitem{Paper5}
 F.~Manfredi,
-\textit{Colour Confinement, the QCD Scale, and Hadronic Structure
-  from the Density-Feedback Hopfion},
+\textit{Colour Confinement, the QCD Scale, Strong CP, and the $2I$ Orbifold Spectrum
+  from the Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19638857}{doi:10.5281/zenodo.19638857}
 
 \bibitem{Paper7}
 F.~Manfredi,
-\textit{Emergent Gravity, Inflation, Dark Energy, and the Weak
-  Equivalence Principle from the Density-Feedback Hopfion Condensate},
+\textit{Emergent Gravity, Director-Strain Dark Matter, and Cosmological
+  Constraints from the Density-Feedback Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19646953}{doi:10.5281/zenodo.19646953}
 
 \bibitem{Paper12}
 F.~Manfredi,
-\textit{The Profile Normalisation Conjecture ---
-  Proof via CMB Energy Identity and Two-Route Equivalence},
+\textit{The CMB Energy Identity, Pentagon Identities, and the Icosahedral
+  Newton Series (Revised)},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.20210460}{doi:10.5281/zenodo.20210460}
 
@@ -2347,7 +2174,7 @@ Zenodo (2026).
 \bibitem{Paper18}
 F.~Manfredi,
 \textit{Preimage Topology and Confinement: The $Q_H=3$ Sector of the Density-Feedback Hopfion},
-Zenodo (2026) - DRAFT.
+Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.21047750}{doi:10.5281/zenodo.21047750}
 
 \bibitem{Paper20}

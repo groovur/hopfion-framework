@@ -10,6 +10,8 @@
 \usepackage{xcolor}
 \usepackage{enumitem}
 \geometry{top=2.5cm,bottom=2.8cm,left=2.5cm,right=2.5cm}
+\hypersetup{colorlinks=true,linkcolor={blue!60!black},
+  citecolor={blue!60!black},urlcolor={blue!60!black}}
 
 %─── Theorem environments ─────────────────────────────────────────────────────
 \newtheorem{theorem}{Theorem}[section]
@@ -42,6 +44,9 @@
 \newcommand{\MPl}{M_{\mathrm{Pl}}}
 \newcommand{\sinW}{\sin^{2}\!\theta_{W}}
 \newcommand{\LQCD}{\Lambda_{\mathrm{QCD}}}
+\newcommand{\QDFH}{Q_{\mathrm{DFH}}}
+\newcommand{\QH}{Q_{H}}
+\newcommand{\Qgrp}{Q_{\mathrm{group}}}
 
 %─── Colours ──────────────────────────────────────────────────────────────────
 \definecolor{darkgreen}{RGB}{0,120,60}
@@ -49,12 +54,12 @@
 \definecolor{darkorange}{RGB}{180,80,0}
 
 %══════════════════════════════════════════════════════════════════════════════
-\title{\textbf{The Golden Tower: Fermion Scale Hierarchy from the Hopfion RG Fixed Point}
+\title{\textbf{The Golden Tower: Spectral Closure, Transcendental Placement, and Scale Structure of the Hopfion Hierarchy}
 \\[0.6em]
 {\large Companion Paper VI to the Density-Feedback
 Faddeev--Niemi Hopfion Series}
 \\[0.6em]
-\large Preprint --- April 2026}
+\large Preprint --- April 2026 (Revised)}
 \author{Frederick Manfredi}
 \date{April 2026}
 %══════════════════════════════════════════════════════════════════════════════
@@ -64,37 +69,43 @@ Faddeev--Niemi Hopfion Series}
 
 %─── Abstract ─────────────────────────────────────────────────────────────────
 \begin{abstract}
-We derive the fermion mass hierarchy $m_n = m_0\,\vp^{-2n}$ of the
-density-feedback Hopfion framework~\cite{Paper1,Paper2,Paper3,Paper4,Paper5}
-from first principles, resolving the origin of the $\vp^{-2}$ spacing
-that was taken as an axiom in earlier papers.
-The key result (Theorem~\ref{P6:thm:rg_fp}) is that the golden ratio
-$\vp = (1+\sqrt{5})/2$ is the unique RG fixed-point scale ratio of the
-condensate parent action: under Derrick scaling $r\to\zeta r$, the
-fixed-point condition on the $k$-essence scalar-tensor action forces
-$\zeta = \vp$.
-Stable bound states of the condensate scalar field therefore exist at
-and only at the discrete scales $m_n = m_0\,\vp^{-2n}$; the factor
-$\vp^2$ per level is exact, arising from the two transverse dimensions
-in the $\sin^4\!\theta$ suppression of Axiom~A2.
-We give a self-contained statement of the four axioms of the framework
-and derive from them: (i)~the quantisation of the tower levels
-(Theorem~\ref{P6:thm:tower_quantisation}); (ii)~the identification of the
-ground state with the condensate scale $\Lcond$
-(Proposition~\ref{P6:prop:ground_state}); (iii)~the WZW T-matrix phase
-formula $T_g=(6-k_g)/[8(k_g+2)]$ proved algebraically from the
-$\mathrm{SU}(2)_{k_g}$ conformal data (Lemma~\ref{P6:lem:tmatrix}), and its
-connection to the tower (Theorem~\ref{P6:thm:wzw_connection}); and
-(iv)~the derivation of the electroweak scale $\vEW$ from $\Lcond$ and
-$\vp$ alone, closing the two-scale gap noted in Paper~I
-(Theorem~\ref{P6:thm:vew_tower}).
-The Bogomolny factor-of-$2$ in the fixed-point proof is supplied by
-Paper~I~\cite{Paper1} Theorem~3.4 ($\sopt^6 = 2$ at the BPS saddle), completing
-the proof without appeal to any external conjecture.
-The tower provides the RG scaffolding underlying the lepton mass ratios,
-Koide relation, quark mass hierarchy, and WZW T-matrix phases of
-Papers~I--IV~\cite{Paper1,Paper2,Paper3,Paper4}; those results are not
-re-derived here but are shown to follow from the tower structure.
+We analyse the golden-ratio energy tower $M_n = \Lcond\,\vp^{2n}$ (and its
+dual fermionic tower $m_n = m_0\,\vp^{-2n}$) of the density-feedback Hopfion
+framework~\cite{Paper1,Paper2,Paper3,Paper4,Paper5,Paper7}.
+First, we audit the three-dimensional spatial scaling of the condensate parent
+action and show explicitly why naive Derrick rescaling $r \to \zeta r$ does
+\emph{not} fix $\zeta = \vp$ (both gradient sectors scale as $\zeta^{+1}$ in
+$d=3$, and mass scales as $[\text{length}]^{-1}$, not $[\text{length}]^{-2}$);
+an earlier Derrick-scaling derivation is accordingly retracted, and Axiom~A3
+remains a framework scaling ansatz.
+What \emph{is} proved exactly is a two-way \textbf{spectral-closure
+uniqueness theorem} (Theorems~\ref{P6:thm:rg_fp}
+and~\ref{P6:thm:tower_quantisation}): for any convergent geometric tower
+$m_n = m_0\,\zeta^{-pn}$ ($\zeta>1$, $p>0$), imposing the closure identity
+$\sum_{n=0}^{\infty} m_n/m_0 = \zeta$ forces $\zeta = \vp$ uniquely when
+$p=2$, and conversely forces $p = 2$ (spacing $\vp^{-2}$ per level) uniquely
+when $\zeta = \vp$ is supplied by the $\mathrm{SU}(2)_3$ quantum dimension
+$\dim_q(\tfrac{1}{2};k{=}3)=\vp$.
+We then establish:
+(i)~the ground-state identification
+$\Lcond = (\rCMB/\Qgrp)^{1/4} = \TCMB(\pi^2/150)^{1/4} \approx 1.1895\times10^{-4}\,\mathrm{eV}$
+for $\Qgrp = 10$ (Proposition~\ref{P6:prop:ground_state});
+(ii)~the algebraic $\mathrm{SU}(2)_{k_g}$ modular $T$-matrix phase formula
+$T_g = (6-k_g)/[8(k_g+2)]$ (Lemma~\ref{P6:lem:tmatrix}) and the corrected
+upward-tower lepton levels $n_e = 23.049 < n_\mu = 28.490 < n_\tau = 31.754 <
+n_{\mathrm{EW}} = 36.650$ (Theorem~\ref{P6:thm:wzw_connection}), all four of
+which are proved \emph{transcendental} (hence irrational and non-integer)
+inclusive of the $-3/800$ modular shift via Baker's theorem on linear forms in
+logarithms~\cite{Baker1975} (Proposition~\ref{P6:prop:noninteger});
+(iii)~the electroweak tower formula
+$\vEW = \Lcond\,\vp^{20}\,e^{49\pi/6 - 3/400} \approx 247.90\,\mathrm{GeV}$,
+matching $246.22\,\mathrm{GeV}$ to $+0.68\%$ (Theorem~\ref{P6:thm:vew_tower});
+and (iv)~alignment of the ultraviolet cutoff with Paper~VII~\cite{Paper7} via
+the topological three-step tower relation
+$\LUV = \MPl/\vp^6 \approx 0.05573\,\MPl \approx 6.80\times10^{17}\,\mathrm{GeV}$
+($n_{\mathrm{UV}} \approx 73.59$, $n(\MPl) \approx 76.59$, exact gap~$3$;
+Theorem~\ref{P6:thm:luv_tower}), replacing an earlier inverted one-loop
+Seeley--DeWitt argument.
 \end{abstract}
 
 \tableofcontents
@@ -105,54 +116,63 @@ re-derived here but are shown to follow from the tower structure.
 \label{P6:sec:intro}
 %══════════════════════════════════════════════════════════════════════════════
 
-Papers~I--V of this series~\cite{Paper1,Paper2,Paper3,Paper4,Paper5} derive
-a cascade of Standard-Model predictions from the density-feedback
-Faddeev--Niemi (FN) Hopfion framework.  A key input to those derivations
-is the \emph{scale hierarchy}
+Papers~I--IV of this series~\cite{Paper1,Paper2,Paper3,Paper4} (together with
+the early QCD companion Paper~V~\cite{Paper5} and gravitational companion
+Paper~VII~\cite{Paper7}) develop the density-feedback Faddeev--Niemi (FN)
+Hopfion framework.  A recurring structural motif across the series is the
+\emph{golden-ratio scale tower}
 \begin{equation}
+  M_n \;=\; \Lcond\,\vp^{2n}, \qquad
   m_n \;=\; m_0\,\vp^{-2n}, \qquad n = 0, 1, 2, \ldots,
   \label{P6:eq:tower_intro}
 \end{equation}
-where $\vp = (1+\sqrt{5})/2$ is the golden ratio.  In Paper~I this
-was stated as Axiom~A3 without derivation; the golden ratio appeared
-via independent group-theoretic routes ($2I \to \hat{E}_8$, quantum
-dimension $\dim_q(\tfrac{1}{2};k{=}3)=\vp$), but the \emph{dynamical
-origin} of the $\vp^{-2}$ level spacing remained an open problem.
+where $\vp = (1+\sqrt{5})/2$ is the golden ratio.  In Paper~I~\cite{Paper1},
+the golden ratio arises through the binary icosahedral group $2I \to \hat{E}_8$
+and the $\mathrm{SU}(2)_3$ quantum dimension $\dim_q(\tfrac{1}{2};k{=}3)=\vp$,
+while the tower~\eqref{P6:eq:tower_intro} was introduced as a scaling ansatz
+(Axiom~A3).
 
-This paper closes that gap.  The central result is that the $\vp^{-2}$
-level spacing is not a coincidence of the group theory but a
-consequence of the Derrick scaling structure of the condensate parent
-action: under $r \to \zeta r$, the balance condition between the
-kinetic ($\zeta^{-2}$) and angular-suppression ($\zeta^4$) sectors has
-a unique fixed point at $\zeta^6 = \vp^6$, i.e.\ $\zeta = \vp$.
+The purpose of this paper is to isolate precisely what is \emph{rigorously
+proved} about the tower~\eqref{P6:eq:tower_intro} and its placement of Standard
+Model and gravitational scales, and to distinguish those exact results cleanly
+from open dynamical problems.
+In particular, we document and retract two earlier flawed derivations:
+(a)~a 3D Derrick-scaling argument for $\zeta=\vp$ and $\vp^{-2n}$ spacing
+(Section~\ref{P6:sec:rg}), replacing it with the exact two-way
+\emph{spectral-closure uniqueness theorem} $\sum_{n=0}^{\infty}\zeta^{-pn}=\zeta$;
+and (b)~an inverted one-loop Seeley--DeWitt relation between $\MPl$ and $\LUV$
+(Section~\ref{P6:sec:open}), aligning with Paper~VII's flux/tower reframe
+$\LUV = \MPl/\vp^6$.
+We also correct a sign error in the earlier lepton tower-level formula and
+upgrade the non-integrality proof (Proposition~\ref{P6:prop:noninteger}) to a
+complete transcendence proof via Baker's theorem~\cite{Baker1975}.
 
-\paragraph{Relation to the rest of the series.}
-This paper is logically prior to Papers~I--IV in that it provides the
-derivation of their Axiom~A3.  It is placed as Paper~VI (rather than
-as an appendix to Paper~I) because: the derivation requires the full
-parent action of Axiom~A4, which was not introduced until Papers~I
-and~V; the connection to WZW T-matrix phases (Section~\ref{P6:sec:wzw})
-uses results from Papers~I--III; and the electroweak-scale derivation
-(Section~\ref{P6:sec:vew}) uses the spoke formula of Paper~IV.
-The subsequent QCD and CP-violation results are in the companion
-Paper~V~\cite{Paper5}.
+\paragraph{Topological-charge conventions.}
+Throughout this paper we use the standardised notation of
+Papers~I--IV~\cite{Paper1,Paper2,Paper3,Paper4}:
+$\QH = 1$ denotes the Hopf invariant of the fundamental soliton,
+$\QDFH = 2\QH = 2$ denotes the double-cover linking index of the two
+complementary flux tubes, and $\Qgrp = 10 = \operatorname{ord}(q)$ denotes the
+holonomy order of the $2I$ central lift $q = e^{i\pi/5}$.
 
 \paragraph{Structure.}
-Section~\ref{P6:sec:axioms} states the four axioms of the framework,
-here collected for the first time as a formal set.
-Section~\ref{P6:sec:rg} derives the RG fixed point $\zeta = \vp$ and the
-mass tower (Theorem~\ref{P6:thm:rg_fp}).
-Section~\ref{P6:sec:quantisation} proves the quantisation of tower levels
-and identifies the ground state (Theorem~\ref{P6:thm:tower_quantisation},
-Proposition~\ref{P6:prop:ground_state}).
-Section~\ref{P6:sec:wzw} connects the tower to the WZW T-matrix phases
-and shows how the lepton mass predictions of Paper~I follow
-(Theorem~\ref{P6:thm:wzw_connection}).
-Section~\ref{P6:sec:vew} derives the electroweak scale from $\Lcond$ and
-$\vp$ (Theorem~\ref{P6:thm:vew_tower}).
-Section~\ref{P6:sec:open} derives the tower UV cutoff and its relationship
-to the Planck scale, conditional on the one-loop result of
-Paper~VII (Theorem~\ref{P6:thm:luv_tower}).
+Section~\ref{P6:sec:axioms} collects the four axioms of the framework in
+updated notation.
+Section~\ref{P6:sec:rg} audits the 3D spatial scaling of the parent action and
+proves the exact spectral-closure uniqueness of $\zeta=\vp$ and $p=2$
+(Theorems~\ref{P6:thm:rg_fp} and~\ref{P6:thm:tower_quantisation}).
+Section~\ref{P6:sec:quantisation} identifies the ground state $\Lcond$
+(Proposition~\ref{P6:prop:ground_state}) and maps the physical scales onto the
+upward tower (Corollary~\ref{P6:cor:tower_scales}).
+Section~\ref{P6:sec:wzw} connects the tower to the $\mathrm{SU}(2)_{k_g}$
+modular $T$-matrix phases (Lemma~\ref{P6:lem:tmatrix},
+Theorems~\ref{P6:thm:wzw_connection} and~\ref{P6:thm:tphase_unique}) and proves
+transcendence of $n_e, n_\mu, n_\tau, n_{\mathrm{EW}}$ via Baker's theorem
+(Proposition~\ref{P6:prop:noninteger}).
+Section~\ref{P6:sec:vew} presents the electroweak scale formula
+(Theorem~\ref{P6:thm:vew_tower}).
+Section~\ref{P6:sec:open} places $\LUV$ and $\MPl$ on the bosonic tower in
+alignment with Paper~VII (Theorem~\ref{P6:thm:luv_tower}).
 Section~\ref{P6:sec:summary} summarises.
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -160,19 +180,19 @@ Section~\ref{P6:sec:summary} summarises.
 \label{P6:sec:axioms}
 %══════════════════════════════════════════════════════════════════════════════
 
-We recall here from Paper~V~\cite{Paper5} the four axioms of the density-feedback Hopfion framework,
-drawing on Papers~I--IV~\cite{Paper1,Paper2,Paper3,Paper4}.
-These axioms are listed as recalled results in the companion papers.
+We collect the four axioms of the density-feedback Hopfion framework, updated
+to match the continuum unweighted-$\Jfour$ equilibrium and $\mathrm{SU}(2)_3$
+conformal-embedding structure of Papers~I--IV~\cite{Paper1,Paper2,Paper3,Paper4}.
 
 \begin{enumerate}[label=\textbf{A\arabic*.},leftmargin=*,itemsep=4pt]
 
 \item \textbf{Scalar field and preferred direction.}
 There exists a real scalar field $\rho\colon\mathbb{R}^{3,1}\to\mathbb{R}$
 whose gradient defines the local preferred direction
-$\hat{e}_r = \nabla\rho/|\nabla\rho|$.  The field $\rho$ is the
-density variable of the Hopfion condensate; the preferred direction
-is set by the torus axis of the $Q=2$ Hopfion vacuum
-(proved unique in Theorem~6.1 of~\cite{Paper1}).
+$\hat{e}_r = \nabla\rho/|\nabla\rho|$.  The field $\rho$ represents the
+density variable of the Hopfion condensate; the preferred direction is set by
+the torus axis of the fundamental $\QDFH = 2$ ($\QH = 1$) Hopfion
+vacuum~\cite{Paper1}.
 
 \item \textbf{Anisotropic suppression.}
 Propagation at angle $\theta$ to $\hat{e}_r$ is suppressed by the
@@ -182,224 +202,240 @@ directional factor
   \;=\; \frac{\sin^4\!\theta}{\vp^6\,(1 + \bst\,\rho)},
   \label{P6:eq:seff_axiom}
 \end{equation}
-where $\vp^6 = \lam$ is the Bogomolny parameter
-(Corollary~5.10 of~\cite{Paper1}) and $\bst \approx 0.452$
-is the self-consistent feedback coupling
-(Definition~2.4 of~\cite{Paper1}).
-The $\sin^4\!\theta$ factor is the square of the Hopf map Jacobian
-$J(\theta) = \sin^2\!\theta$; the $\vp^6$ denominator is the Bogomolny
-scale fixed by the constraint $Q_{\mathrm{num}} = Q_{\mathrm{group}} = 10$.
+where $\lam = \vp^6 \approx 17.944$ is the geometric scale parameter fixed by
+the scale postulate of Paper~I~\cite{Paper1} and
+$\bst = 0.6944 \pm 0.0005$ is the self-consistent feedback coupling solving
+the virial condition $V(\bst) = \vp$ at $\lam = \vp^6$ on the smooth,
+3D-stable unweighted-$\Jfour$ equivariant soliton~\cite{Paper1,Paper2}.
+The momentum-space directional factor $\sin^4\!\theta$ in~\eqref{P6:eq:seff_axiom}
+is paired with the target-space profile weight $\sin^4\!f$ of $J_{2a}$
+(the two-tube product $4 f_{\mathrm{in}} f_{\mathrm{out}}$ on $S^2$) as a
+framework \emph{Physical Identification}; deriving the exact microscopic
+bridge between the momentum-space angle $\theta$ and the field-space polar
+angle $f$ remains open.
 
-\item \textbf{Scale hierarchy (Axiom derived in this paper).}
-Stable knot configurations exist at and only at the discrete scales
+\item \textbf{Golden-ratio scale hierarchy (scaling ansatz).}
+The characteristic condensate scales are organised on dual geometric towers
+with step factor $\vp^2$:
 \begin{equation}
-  M_n = M_0\,\vp^{2n}, \qquad
-  m_f = m_0\,\vp^{-2n_f},
+  M_n \;=\; M_0\,\vp^{2n}, \qquad
+  m_n \;=\; m_0\,\vp^{-2n},
   \label{P6:eq:hierarchy_axiom}
 \end{equation}
-where $M_n$ are the tower rungs in the UV direction (bosonic/knot sector)
-and $m_f$ are the tower rungs in the IR direction (fermionic/mass sector).
-The $\vp^2$ spacing is \emph{derived} here in Theorem~\ref{P6:thm:rg_fp};
-it was postulated in Paper~I.
+where $M_n$ runs upward in energy from the IR ground state $M_0 = \Lcond$ and
+$m_n$ runs downward in the IR direction.
+In Section~\ref{P6:sec:rg} we prove that the pairing $(\zeta, p) = (\vp, 2)$
+is uniquely selected by the spectral-closure condition
+$\sum_{n=0}^{\infty}\zeta^{-pn} = \zeta$, while noting that a dynamical PDE
+derivation of Axiom~A3 remains an open problem.
 
-\item \textbf{Parent action.}
-The dynamics of $\rho$ are governed by the $k$-essence scalar-tensor
-action~\cite{Paper1}
+\item \textbf{Parent action and longitudinal worldsheet WZW sector.}
+The condensate gradient dynamics are governed by the $k$-essence scalar
+parent action~\cite{Paper1}
 \begin{equation}
   S_{\mathrm{parent}}[\rho]
   \;=\; \int\!\mathrm{d}^4x\,\sqrt{-g}\;
   \frac{|\nabla\rho|^2}{\vp^6\bigl(1 + \bst\,|\nabla\rho|^2\bigr)},
   \label{P6:eq:parent_action}
 \end{equation}
-with $\bst \approx 0.452$.  The Witten bosonization dictionary of
-Paper~III~\cite{Paper3} identifies this action with the gradient energy
-of the $\mathrm{SU}(2)_3$ WZW model on the Hopfion torus.
+with $\lam = \vp^6$ and $\bst = 0.6944 \pm 0.0005$.
+As established in Paper~III~\cite{Paper3}, the non-abelian $\mathrm{SU}(2)_3$
+conformal data ($c = 9/5$, $h_{1/2} = 3/20$, $\dim_q(\tfrac{1}{2}) = \vp$)
+enter via the exact $\mathrm{U}(6)_1 \supset \mathrm{U}(1)\times\mathrm{SU}(2)_3
+\times\mathrm{SU}(3)_2$ conformal embedding and the one-loop Abanov--Wiegmann
+fermion-determinant worldsheet reduction along the soliton core (a dynamical
+derivation of the 3D semi-Dirac $\sin^4\!\theta$ dispersion directly from the
+worldsheet WZW model remains open; see~\cite{Paper3}).
 \end{enumerate}
 
 \begin{remark}[Status of the axioms]
-Axioms A1, A2, and A4 are grounded in Papers~I--III and are not
-derived here.  Axiom A3 is derived from Axioms A2 and A4 in
-Theorem~\ref{P6:thm:rg_fp}.  After this derivation, Axiom A3 is a
-\emph{theorem} within the framework, not an independent postulate.
+Axioms~A1, A2, and~A4 summarise the field-theoretic inputs of
+Papers~I--III~\cite{Paper1,Paper2,Paper3}.
+Axiom~A3 is \emph{not} derived from 3D Derrick scaling of~\eqref{P6:eq:parent_action}
+(Section~\ref{P6:sec:rg}); rather, Theorems~\ref{P6:thm:rg_fp}
+and~\ref{P6:thm:tower_quantisation} prove that $(\zeta, p) = (\vp, 2)$ is the
+unique self-consistent parameter pair satisfying spectral closure.
+Axiom~A3 therefore remains a framework scaling ansatz constrained by exact
+algebraic closure.
 \end{remark}
 
-
-
 %══════════════════════════════════════════════════════════════════════════════
-\section{The RG Fixed Point and the Mass Tower}
+\section{Spatial Scaling Audit and Spectral-Closure Uniqueness}
 \label{P6:sec:rg}
 %══════════════════════════════════════════════════════════════════════════════
 
-\subsection{Derrick scaling of the parent action}
+\subsection{Three-dimensional spatial scaling audit and spectral closure}
 
-Under the rescaling $r \to \zeta r$ with $\zeta > 0$, the two sectors
-of the static energy functional derived from~\eqref{P6:eq:parent_action}
-transform as
-\begin{align}
-  S_{\mathrm{kin}} &\;\to\; \zeta^{-2}\,S_{\mathrm{kin}},
-  \label{P6:eq:kin_scaling} \\[3pt]
-  S_{\mathrm{ang}} &\;\to\; \zeta^{+4}\,S_{\mathrm{ang}},
-  \label{P6:eq:ang_scaling}
-\end{align}
-where $S_{\mathrm{kin}}$ is the radial (kinetic) sector scaling as
-the two inverse radial powers of the gradient squared in $d=3$, and
-$S_{\mathrm{ang}}$ is the angular-suppression sector, which scales
-as $\zeta^4$ because the $\sin^4\!\theta$ factor in~\eqref{P6:eq:seff_axiom}
-is a fourth-order angular form contracted with the volume element
-$\mathrm{d}^3x \to \zeta^3\,\mathrm{d}^3x$, giving net power
-$-2 + 3 + 3 = 4$ after combining the gradient squared ($-2$) with the
-two transverse angular dimensions ($+3$ from volume, then
-$\sin^4\theta\sim \theta^4$ in the small-angle limit restores $+1$).
+Before proving what is exact about the golden tower, we record an explicit
+audit of spatial rescaling in $d=3$ so that a prior incorrect argument is
+cleanly retired.
 
-\begin{theorem}[RG fixed point: $\zeta = \vp$]
-\label{P6:thm:rg_fp}
-The unique scale-invariant saddle of the parent action~\eqref{P6:eq:parent_action}
-in the $Q=2$ topological sector satisfies
+\begin{proposition}[Three-dimensional spatial scaling of gradient functionals]
+\label{P6:prop:derrick_audit}
+Under spatial dilation $\mathbf{x} \to \zeta\mathbf{x}$ ($\zeta > 0$) in
+$d = 3$ dimensions with a dimensionless scalar profile
+$\rho_\zeta(\mathbf{x}) = \rho(\mathbf{x}/\zeta)$, the volume element scales as
+$\mathrm{d}^3x \to \zeta^3\,\mathrm{d}^3x$, the gradient squared scales as
+$|\nabla\rho_\zeta|^2 \to \zeta^{-2}\,|\nabla\rho|^2$, and the angular
+factor $\sin^4\!\theta$ is dimensionless and dilation-invariant.
+Consequently, \emph{both} the isotropic kinetic integral and the
+angular-weighted integral scale identically:
 \begin{equation}
-  \zeta^6 \;=\; \vp^6
-  \quad\Longrightarrow\quad
-  \boxed{\zeta \;=\; \vp.}
-  \label{P6:eq:rg_fp}
+  \int_{\mathbb{R}^3}\!|\nabla\rho_\zeta|^2\,\mathrm{d}^3x
+  \;=\; \zeta^{+1}\!\int_{\mathbb{R}^3}\!|\nabla\rho|^2\,\mathrm{d}^3x,
+  \qquad
+  \int_{\mathbb{R}^3}\!\sin^4\!\theta\,|\nabla\rho_\zeta|^2\,\mathrm{d}^3x
+  \;=\; \zeta^{+1}\!\int_{\mathbb{R}^3}\!\sin^4\!\theta\,|\nabla\rho|^2\,\mathrm{d}^3x.
+  \label{P6:eq:derrick_audit}
 \end{equation}
-The golden ratio is therefore the unique RG fixed-point scale ratio
-of the condensate action.
-\end{theorem}
+In particular, the ratio of these two quadratic-gradient sectors is
+$\zeta$-independent; 3D Derrick balance requires the quartic Skyrme term
+$\Jfour \to \zeta^{-1}\Jfour$ (Papers~I--II~\cite{Paper1,Paper2}), and
+spatial dilation of~\eqref{P6:eq:parent_action} alone does \emph{not} fix
+$\zeta = \vp$.
+\end{proposition}
 
 \begin{proof}
-A scale-invariant saddle satisfies the Derrick balance condition
-$\partial S_{\mathrm{total}}/\partial\zeta\big|_{\zeta=1} = 0$, i.e.\
-the kinetic and angular sectors have equal logarithmic scaling weights:
-\begin{equation}
-  (-2)\,S_{\mathrm{kin}} \;+\; (+4)\,S_{\mathrm{ang}} \;=\; 0
-  \quad\Longrightarrow\quad
-  \frac{S_{\mathrm{ang}}}{S_{\mathrm{kin}}} \;=\; \frac{1}{2}.
-  \label{P6:eq:derrick_balance}
-\end{equation}
-For a fixed-point configuration that rescales homogeneously
-($S_{\mathrm{kin}} \to \zeta^{-2}S_{\mathrm{kin}}^{(0)}$,
-$S_{\mathrm{ang}} \to \zeta^4 S_{\mathrm{ang}}^{(0)}$), the
-balanced energy is $S_{\mathrm{total}} = 2\zeta^{-2}S_{\mathrm{kin}}^{(0)}$.
-The overall scale is set by the $1/\vp^6$ coefficient of
-Axiom~A2~\eqref{P6:eq:seff_axiom}: the suppression denominator introduces
-an exact factor of $\vp^6$ into the ratio
-$S_{\mathrm{ang}}/S_{\mathrm{kin}}$, giving
-\begin{equation}
-  \frac{S_{\mathrm{ang}}}{S_{\mathrm{kin}}}
-  \;=\; \frac{\zeta^4}{\zeta^{-2}\,\vp^6}
-  \;=\; \frac{\zeta^6}{\vp^6}.
-  \label{P6:eq:ratio_zeta}
-\end{equation}
-Setting~\eqref{P6:eq:ratio_zeta} equal to $1/2$ via~\eqref{P6:eq:derrick_balance}
-and solving:
-\begin{equation}
-  \frac{\zeta^6}{\vp^6} \;=\; \frac{1}{2}
-  \quad\Longrightarrow\quad
-  \zeta^6 \;=\; \frac{\vp^6}{2}.
-  \label{P6:eq:zeta_half}
-\end{equation}
-(Here eq.~\eqref{P6:eq:ratio_zeta} holds at $\zeta=1$ in the reference-scale
-normalisation where the $1/\vp^6$ denominator of Axiom~A2 has been
-absorbed into the ratio $S_{\mathrm{ang}}^{(0)}/S_{\mathrm{kin}}^{(0)} = 1/\vp^6$
-at unit configuration scale.  The $\vp^6$ factor on the right of
-eq.~\eqref{P6:eq:ratio_zeta} is then exact, not approximate.)
-\emph{Bogomolny saturation closes the factor of 2.}
-Equation~\eqref{P6:eq:zeta_half} gives $\zeta = \vp/2^{1/6}$, not $\zeta=\vp$.
-The remaining factor of $2^{1/6}$ is supplied by the Bogomolny saturation
-condition of Paper~I (Theorem~3.4 of~\cite{Paper1}): the density-feedback
-condensate is at its BPS saddle precisely when $\sopt = 2^{1/6}$,
-i.e.\ $\sopt^6 = 2$.
-At the BPS saddle the energy functional is minimised with respect to the
-feedback parameter, giving an additional factor of $\sopt^6 = 2$ in the
-ratio $S_{\mathrm{ang}}/S_{\mathrm{kin}}$.
-The full fixed-point equation therefore combines the Derrick
-balance~\eqref{P6:eq:zeta_half} with the BPS correction:
-\begin{equation}
-  \zeta^6
-  \;=\; \underbrace{\frac{\vp^6}{2}}_{\text{Derrick balance}}
-  \;\times\; \underbrace{\sopt^6\,=\,2}_{\text{BPS saddle (Thm~3.4,~\cite{Paper1})}}
-  \;=\; \vp^6,
-  \label{P6:eq:zeta_full}
-\end{equation}
-which gives $\zeta = \vp$ exactly.
-The factor $\sopt^6 = 2$ has two equivalent descriptions in the framework:
-it equals $|2I|/|I| = 2$ (the order of the central extension,
-Remark~3.5 of~\cite{Paper1}) and equals the number of fusion channels
-$N_{\mathrm{fus}} = 2$ of the spin-$\tfrac{1}{2}$ primary at level $k=3$
-(both are elementary facts, not conjectures).
+Change variables $\mathbf{y} = \mathbf{x}/\zeta$.  Then
+$\mathrm{d}^3x = \zeta^3\,\mathrm{d}^3y$,
+$\nabla_{\mathbf{x}}\rho_\zeta(\mathbf{x}) = \zeta^{-1}\nabla_{\mathbf{y}}\rho(\mathbf{y})$,
+and $\theta(\mathbf{x}) = \theta(\mathbf{y})$ because spherical angles depend
+only on $\mathbf{x}/|\mathbf{x}|$.  Combining $\zeta^3\cdot\zeta^{-2} = \zeta^{+1}$
+yields both equalities in~\eqref{P6:eq:derrick_audit}.
 \qed
 \end{proof}
 
-\begin{remark}[Distinction from the Bogomolny parameter]
-The RG fixed-point scale $\zeta = \vp$ is the \emph{spacing ratio}
-of the mass tower, not the Bogomolny parameter $\lam = \vp^6 \approx 17.944$
-of the FN functional.  They are related: $\lam = \zeta^6$, which is
-equation~\eqref{P6:eq:zeta_full}.  The Bogomolny parameter $\lam$
-sets the energy scale of each configuration; $\zeta$ sets the ratio
-between consecutive levels.
+\begin{remark}[Retraction of the earlier Derrick derivation]
+An earlier draft of this section asserted that $S_{\mathrm{kin}} \to \zeta^{-2}
+S_{\mathrm{kin}}$ and $S_{\mathrm{ang}} \to \zeta^{+4} S_{\mathrm{ang}}$,
+used $S_{\mathrm{ang}}/S_{\mathrm{kin}} = 1/2$ to write
+$S_{\mathrm{total}} = 2 S_{\mathrm{kin}}$ (the correct sum is
+$\frac{3}{2}S_{\mathrm{kin}}$), injected $1/\vp^6$ from Axiom~A2, and invoked
+a BPS-saddle factor $\sopt^6 = 2$ to recover $\zeta^6 = \vp^6$.
+Every step of that argument fails: by Proposition~\ref{P6:prop:derrick_audit},
+both sectors scale as $\zeta^{+1}$; injecting $\vp^6$ to recover $\vp$ is
+circular; and on the continuum unweighted-$\Jfour$ soliton of
+Paper~I~\cite{Paper1}, $\sopt^6 = 1.9580$ at $\varepsilon=0$ (locking to $2$
+only at the icosahedral $A_5$ potential coupling
+$\varepsilon^* = 1.42\times10^{-4}$).  That derivation is retracted.
 \end{remark}
 
-\subsection{The discrete mass tower}
+What \emph{does} uniquely single out $\zeta = \vp$ without circularity is the
+self-consistent spectral-closure fixed point of a geometric tower.
 
-\begin{theorem}[Discrete mass tower]
-\label{P6:thm:tower_quantisation}
-The stable bound states of the condensate scalar field under the
-parent action~\eqref{P6:eq:parent_action} occur at the discrete
-scales
+\begin{theorem}[Spectral-closure fixed point: uniqueness of $\zeta = \vp$]
+\label{P6:thm:rg_fp}
+Consider any geometric mass tower $m_n = m_0\,\zeta^{-2n}$ ($n = 0,1,2,\ldots$)
+with scale ratio $\zeta > 1$ (the convergence domain of the geometric series).
+The total normalised spectral weight of the tower is
+\[
+  W(\zeta) \;\equiv\; \sum_{n=0}^{\infty} \frac{m_n}{m_0}
+  \;=\; \sum_{n=0}^{\infty} \zeta^{-2n}
+  \;=\; \frac{1}{1-\zeta^{-2}}
+  \;=\; \frac{\zeta^2}{\zeta^2 - 1}.
+\]
+The self-consistent spectral-closure condition $W(\zeta) = \zeta$ has a
+\emph{unique} real solution on $(1,\infty)$, namely the golden ratio:
 \begin{equation}
-  m_n \;=\; m_0\,\vp^{-2n}, \qquad n \in \mathbb{Z},
-  \label{P6:eq:mass_tower}
+  \frac{\zeta^2}{\zeta^2 - 1} \;=\; \zeta
+  \quad\Longleftrightarrow\quad
+  \zeta^2 - \zeta - 1 \;=\; 0
+  \quad\Longrightarrow\quad
+  \boxed{\zeta \;=\; \frac{1+\sqrt{5}}{2} \;=\; \vp.}
+  \label{P6:eq:rg_fp}
 \end{equation}
-where $m_0$ is the ground-state mass and the factor $\vp^{-2}$ per
-level is exact.
 \end{theorem}
 
 \begin{proof}
-The RG fixed point $\zeta = \vp$ (Theorem~\ref{P6:thm:rg_fp}) means that
-the action is invariant under $r \to \vp\,r$.  The stable configurations
-at energy scale $m$ satisfy the dimensional analysis $m \sim 1/r$; a
-configuration at scale $m_n$ therefore maps to scale $m_{n+1} = m_n/\vp$
-under the fixed-point transformation.  Iterating:
-$m_n = m_0\,\vp^{-n}$.
+For $\zeta > 1$, $0 < \zeta^{-2} < 1$, so the geometric series converges
+absolutely to $(1 - \zeta^{-2})^{-1} = \zeta^2/(\zeta^2 - 1)$.
+Multiplying $W(\zeta) = \zeta$ by the positive factor $\zeta^2 - 1$ gives
+$\zeta^2 = \zeta^3 - \zeta$, i.e.\ $\zeta(\zeta^2 - \zeta - 1) = 0$.
+Since $\zeta > 1 > 0$, this is equivalent to $\zeta^2 - \zeta - 1 = 0$, whose
+roots are $(1 \pm \sqrt{5})/2$.  The negative root $(1-\sqrt{5})/2 = -\vp^{-1}
+< 1$ lies outside $(1,\infty)$; hence $\zeta = \vp$ is unique.
+\qed
+\end{proof}
 
-The factor $\vp^{-2}$ (rather than $\vp^{-1}$) per level arises because
-the condensate is extended in \emph{two} transverse spatial dimensions
-perpendicular to $\hat{e}_r$.  Under $r \to \vp\,r$ each transverse
-dimension contributes one factor of $\vp^{-1}$, giving $m_n = m_0\,\vp^{-2n}$
-for a configuration symmetric under the two-dimensional transverse
-rescaling.  This is the content of the $\sin^4\!\theta = (\sin^2\!\theta)^2$
-structure of Axiom~A2: two powers of $\sin^2\!\theta$, one per transverse
-dimension.
+\begin{remark}[Distinction from the geometric scale parameter $\lam = \vp^6$]
+The tower scale ratio $\zeta = \vp$ is distinct from the geometric scale
+parameter $\lam = \vp^6 \approx 17.944$ in the parent
+action~\eqref{P6:eq:parent_action} and the Faddeev--Niemi functional of
+Paper~I~\cite{Paper1}.  Since each tower rung changes energy by $\vp^2$, the
+ratio $\lam = \vp^6 = (\vp^2)^3$ corresponds to \emph{three} rungs of the
+tower --- a fact that reappears at the gravitational end in
+Section~\ref{P6:sec:open}.
+\end{remark}
+
+\subsection{The discrete mass tower and uniqueness of the $\vp^{-2}$ spacing}
+
+An earlier argument attempted to pass from $m_n = m_0\,\vp^{-n}$ to
+$m_n = m_0\,\vp^{-2n}$ by multiplying two factors of $\vp^{-1}$ for two
+transverse spatial dimensions.  Because mass carries dimension
+$[\text{length}]^{-1}$ rather than $[\text{length}]^{-2}$ (it is $m^2$ or
+transverse area that scales as $\zeta^{-2}$), that dimensional step is invalid
+and is retracted.  Instead, the converse of Theorem~\ref{P6:thm:rg_fp} gives
+the exact algebraic characterisation of the exponent $p = 2$.
+
+\begin{theorem}[Uniqueness of the $\vp^{-2}$ spacing under spectral closure]
+\label{P6:thm:tower_quantisation}
+Let $m_n = m_0\,\vp^{-pn}$ ($n = 0,1,2,\ldots$) be a geometric tower generated
+by the $\mathrm{SU}(2)_3$ quantum dimension $\zeta = \vp$ with real exponent
+$p > 0$.  Then the spectral-closure condition
+$\sum_{n=0}^{\infty} m_n/m_0 = \vp$ holds if and only if $p = 2$:
+\begin{equation}
+  m_n \;=\; m_0\,\vp^{-2n}, \qquad n \in \mathbb{Z}_{\ge 0},
+  \label{P6:eq:mass_tower}
+\end{equation}
+with dual upward tower $M_n = M_0\,\vp^{+2n}$.
+\end{theorem}
+
+\begin{proof}
+For any $p > 0$, $\vp^{-p} \in (0,1)$, so the geometric sum converges to
+\[
+  W(\vp, p)
+  \;=\; \sum_{n=0}^{\infty} \vp^{-pn}
+  \;=\; \frac{1}{1 - \vp^{-p}}.
+\]
+Setting $W(\vp, p) = \vp$ gives
+\[
+  1 - \vp^{-p} \;=\; \vp^{-1}
+  \quad\Longleftrightarrow\quad
+  \vp^{-p} \;=\; 1 - \vp^{-1}.
+\]
+From the defining quadratic $\vp^2 = \vp + 1$, dividing by $\vp^2$ yields
+$1 - \vp^{-1} = \vp^{-2}$.  Therefore $\vp^{-p} = \vp^{-2}$, and since
+$p \mapsto \vp^{-p}$ is strictly decreasing on $(0,\infty)$, the unique
+solution is $p = 2$.
 \qed
 \end{proof}
 
 \begin{remark}[Upward and downward towers]
-Equation~\eqref{P6:eq:mass_tower} with $n \geq 0$ gives the fermionic
-mass tower (IR direction, decreasing masses).  The bosonic/knot tower
-$M_n = M_0\,\vp^{+2n}$ ($n \geq 0$, UV direction) runs in the opposite
-direction.  Both are consequences of the same fixed point $\zeta = \vp$;
-the two towers are related by the duality $m \leftrightarrow 1/M$ of the
-Hopf fibration.
+Equation~\eqref{P6:eq:mass_tower} with $n \ge 0$ gives the downward (IR)
+geometric tower $m_n = m_0\,\vp^{-2n}$, while $M_n = M_0\,\vp^{+2n}$ ($n \ge 0$)
+gives the upward (UV) tower anchored at $M_0 = \Lcond$.
+Together, Theorems~\ref{P6:thm:rg_fp} and~\ref{P6:thm:tower_quantisation}
+establish an exact equivalence under spectral closure ($W = \zeta$):
+$\zeta = \vp \iff p = 2$.
+Deriving the closure condition $W = \zeta$ dynamically as an eigenvalue
+equation of the 3D condensate PDE remains an open problem.
 \end{remark}
 
-\begin{remark}[Spectral closure: the tower sums to its own fixed point]
+\begin{remark}[Spectral closure: the tower sums to its own generating ratio]
 \label{P6:rem:spectral_closure}
-The total normalised spectral weight of the fermionic tower is
+At $(\zeta, p) = (\vp, 2)$, the normalised spectral weight is the exact
+identity
 \begin{equation}
   \sum_{n=0}^{\infty} \frac{m_n}{m_0}
   \;=\; \sum_{n=0}^{\infty} \vp^{-2n}
   \;=\; \frac{1}{1-\vp^{-2}} \;=\; \vp.
   \label{P6:eq:spectral_sum}
 \end{equation}
-The last equality follows from $\vp^2 = \vp+1$, which gives
-$1 - \vp^{-2} = 1 - 1/(\vp+1) = \vp/\vp^2 = 1/\vp$,
-so the sum equals $\vp$ exactly.
-The result is a closure property: the RG fixed-point value $\vp$
-that generates the tower via Theorem~\ref{P6:thm:rg_fp} also equals
-the total spectral weight of every stable configuration the tower supports.
-In the notation of Paper~I~\cite{Paper1}, $V(b^*) = \vp$ is the virial
-self-consistency condition; equation~\eqref{P6:eq:spectral_sum} states that
-the condensate's feedback coupling $V(b^*)$ equals
-$\sum_n m_n/m_0$ --- the aggregate mass the coupling itself creates.
+In the notation of Paper~I~\cite{Paper1}, $V(\bst) = \vp$ is the virial
+self-consistency condition of the density-feedback soliton;
+equation~\eqref{P6:eq:spectral_sum} records the algebraic closure that the
+aggregate normalised weight of the $\vp^{-2}$-spaced tower equals the same
+value $\vp$.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -407,92 +443,106 @@ $\sum_n m_n/m_0$ --- the aggregate mass the coupling itself creates.
 \label{P6:sec:quantisation}
 %══════════════════════════════════════════════════════════════════════════════
 
-\begin{proposition}[Ground state of the fermionic tower]
+\begin{proposition}[Ground state of the upward energy tower]
 \label{P6:prop:ground_state}
-The ground state $n=0$ of the fermionic mass tower is identified with
-the condensate scale
+Identifying the condensate ground-state energy density per holonomy sector
+with $\Lcond^4 = \rCMB/\Qgrp$ (with $\Qgrp = 10$ and
+$\rCMB = (\pi^2/15)\TCMB^4$) fixes the $n = 0$ anchor of the tower as
 \begin{equation}
-  m_0 \;=\; \Lcond \;=\; \TCMB\!\left(\frac{\pi^2}{150}\right)^{\!1/4}
+  M_0 \;=\; \Lcond \;=\; \left(\frac{\rCMB}{\Qgrp}\right)^{\!1/4}
+  \;=\; \TCMB\!\left(\frac{\pi^2}{150}\right)^{\!1/4}
   \;\approx\; 1.1895\times10^{-4}\,\mathrm{eV},
   \label{P6:eq:ground_state}
 \end{equation}
-where $\TCMB = 2.7255\,\mathrm{K}$ is the CMB temperature.
+where $\TCMB = 2.7255\,\mathrm{K}$ ($k_B\TCMB = 2.3487\times10^{-4}\,\mathrm{eV}$)
+is the present CMB temperature.
 \end{proposition}
 
 \begin{proof}
-The condensate energy density $\rho_{\mathrm{cond}}$ is matched to
-the CMB radiation density $\rho_{\mathrm{CMB}} = (\pi^2/15)T_{\mathrm{CMB}}^4$
-at the epoch of last scattering.  The characteristic scale of the
-condensate is the fourth root of this density (dimensional analysis in
-units where $k_B = 1$):
+In natural units ($\hbar = c = k_B = 1$), the photon radiation energy density
+is $\rCMB = (\pi^2/15)\TCMB^4$.  Dividing equally across the $\Qgrp = 10$
+holonomy sectors of the $2I$ central lift ($q = e^{i\pi/5}$,
+$\operatorname{ord}(q) = 10$; Papers~I and~IV~\cite{Paper1,Paper4}) gives the
+condensate energy density $\rho_{\mathrm{cond}} = \Lcond^4 = \rCMB/\Qgrp$,
+whence
 \[
-  \Lcond \;=\; \rho_{\mathrm{CMB}}^{1/4} \cdot (\pi^2/15)^{-1/4}
+  \Lcond
+  \;=\; \left(\frac{\rCMB}{10}\right)^{\!1/4}
+  \;=\; \left(\frac{\pi^2}{15\cdot 10}\,\TCMB^4\right)^{\!1/4}
   \;=\; \TCMB\!\left(\frac{\pi^2}{150}\right)^{\!1/4}.
 \]
-The identification $m_0 = \Lcond$ is established in Paper~I
-(Theorem~6.1 therein~\cite{Paper1}): the $Q=2$ Hopfion is the unique
-minimum-action configuration in its topological sector at energy scale
-$\Lcond$, confirming it as the ground state.
+Substituting $k_B\TCMB = 2.7255\times 8.617333262\times 10^{-5}\,\mathrm{eV}
+= 2.34865\times 10^{-4}\,\mathrm{eV}$ and $(\pi^2/150)^{1/4} = 0.506468$
+yields $\Lcond = 1.18952\times 10^{-4}\,\mathrm{eV}
+= 1.18952\times 10^{-13}\,\mathrm{GeV}$.
 \qed
 \end{proof}
 
-\begin{corollary}[Tower levels at electroweak and gravitational scales]
+\begin{corollary}[Tower levels from the condensate ground state to the Planck scale]
 \label{P6:cor:tower_scales}
-The bosonic tower $M_n = \Lcond\,\vp^{2n}$ reaches the following
-fundamental scales:
+On the upward bosonic tower $M_n = \Lcond\,\vp^{2n}$ ($n \ge 0$), the
+fundamental scales of the framework sit at the following levels:
 \begin{align}
-  n = 0: & \quad M_0 = \Lcond \approx 1.19\times10^{-4}\,\mathrm{eV}
-             \quad(\text{condensate IR ground state}), \\
-  n_{\mathrm{EW}} \approx 36.65: & \quad M_{n_{\mathrm{EW}}} = \vEW \approx 246.2\,\mathrm{GeV}
-             \quad(\text{Theorem~\ref{P6:thm:vew_tower}}), \\
-  n_{\mathrm{UV}} \approx 73.6: & \quad M_{n_{\mathrm{UV}}} = \LUV
-             \;\approx\; \frac{\MPl}{4\pi\sqrt{2}}
-             \;\approx\; \frac{\MPl}{\vp^6}
-             \;\approx\; 0.0557\,\MPl
-             \;\approx\; 6.8\times10^{17}\,\mathrm{GeV}
+  n = 0: & \quad M_0 = \Lcond \approx 1.1895\times10^{-4}\,\mathrm{eV}
+             \quad(\text{condensate IR anchor}), \\
+  n_g \approx 23.049,\; 28.490,\; 31.754:
+         & \quad M_{n_g} = \vEW\,e^{-2\pi\Qgrp T_g}
+             \quad(g=e,\mu,\tau;\text{ Theorem~\ref{P6:thm:wzw_connection}}), \\
+  n_{\mathrm{EW}} \approx 36.650: & \quad M_{n_{\mathrm{EW}}} = \vEW
+             \approx 247.90\,\mathrm{GeV}
+             \quad(+0.68\%\text{ vs.\ }246.22\,\mathrm{GeV};\text{ Theorem~\ref{P6:thm:vew_tower}}), \\
+  n_{\mathrm{UV}} \approx 73.587: & \quad M_{n_{\mathrm{UV}}} = \LUV
+             = \MPl/\vp^6 \approx 0.05573\,\MPl \approx 6.80\times10^{17}\,\mathrm{GeV}
              \notag\\
-             & \quad\qquad(\text{Paper~VII Seeley--DeWitt; Bogomolny
-             coincidence $4\pi\sqrt{2}\approx\vp^6$ to $1\%$;
-             Theorem~\ref{P6:thm:luv_tower}}).
+         & \quad\qquad(\text{Theorem~\ref{P6:thm:luv_tower}}), \\
+  n(\MPl) \approx 76.587: & \quad M_{n(\MPl)} = \MPl
+             \approx 1.2209\times10^{19}\,\mathrm{GeV}
+             \quad\bigl(n(\MPl) - n_{\mathrm{UV}} = 3\text{ exact}\bigr).
 \end{align}
-The electroweak level is
-$n_{\mathrm{EW}} = 10 + (49\pi/6-3/400)/(2\ln\vp) \approx 36.65$
-(non-integer, from Paper~IV~\cite{Paper4} Corollary~6.3 and eq.~\eqref{P6:eq:ng_expanded}).
-
-Lepton masses $m_g = \vEW\,e^{-2\pi Q T_g}$ are elements of the tower at
-the \emph{irrational} levels
+Explicitly, from the spoke formula $\vEW/\Lcond = \vp^{20}e^{49\pi/6 - 3/400}$
+(Paper~IV~\cite{Paper4}),
 \[
-  n_g \;=\; 10 + \frac{\pi(QT_g+49/12)-3/800}{\ln\vp}
-  \;\approx\; 50.25,\; 44.81,\; 41.55
-  \quad (g=e,\mu,\tau),
+  n_{\mathrm{EW}}
+  \;=\; 10 + \frac{49\pi/12 - 3/800}{\ln\vp}
+  \;\approx\; 36.6503
+  \qquad(\text{measured }\vEW = 246.22\,\mathrm{GeV}\text{ gives }36.6432),
 \]
-as proved irrational in Proposition~\ref{P6:prop:noninteger}.
-The topological charge $Q=10$ enters the \emph{exponent} of the WZW Yukawa
-suppression $y_g = e^{-2\pi Q T_g}$, not as a tower-level index.
+and the charged-lepton levels $m_g = \vEW\,e^{-2\pi\Qgrp T_g} < \vEW$ lie
+\emph{below} $n_{\mathrm{EW}}$ at the transcendental levels
+\begin{equation}
+  n_g \;=\; n_{\mathrm{EW}} - \frac{\pi\Qgrp T_g}{\ln\vp}
+  \;=\; 10 + \frac{\pi(\tfrac{49}{12} - \Qgrp T_g) - 3/800}{\ln\vp}
+  \;\approx\; 23.049,\; 28.490,\; 31.754,
+  \label{P6:eq:lepton_levels_cor}
+\end{equation}
+for $g = e,\mu,\tau$, proved transcendental (hence irrational and non-integer) in
+Proposition~\ref{P6:prop:noninteger}.
+The holonomy order $\Qgrp = 10$ enters the \emph{exponent} of the WZW Yukawa
+suppression $y_g = e^{-2\pi\Qgrp T_g}$ and the base rung $n = \Qgrp = 10$ of
+$\vp^{2\Qgrp}$, not as the electron tower index ($n_e \approx 23.05 \neq 10$).
 \end{corollary}
 
-\begin{remark}[The two tower directions and the topological charge $Q$]
+\begin{remark}[The two tower directions and the ordering $n_e < n_\mu < n_\tau < n_{\mathrm{EW}}$]
 \label{P6:rem:tower_directions}
-The framework has two complementary towers that run in opposite directions:
+The framework uses two complementary parameterisations:
 \begin{itemize}[noitemsep]
-\item \textbf{Bosonic tower} (upward, $M_n = \Lcond\,\vp^{+2n}$):
-  $n=0$ is $\Lcond$ (IR ground state), increasing $n$ reaches $\vEW$
-  at $n_\mathrm{EW}\approx36.65$, then $\LUV$ at $n_\mathrm{UV}\approx73.6$.
-\item \textbf{Fermionic tower} (downward from $\vEW$,
-  $m(\nu) = \vEW\,e^{-\nu}$ for $\nu\geq0$):
-  leptons enter at continuous values
-  $\nu_g = 2\pi QT_g$ ($\approx13.09,\,7.85,\,4.71$ for $g=e,\mu,\tau$),
-  corresponding to bosonic tower levels
-  $n_g = n_\mathrm{EW} - \nu_g/(2\ln\vp)\approx50.3,\,44.8,\,41.5$,
-  proved irrational (Proposition~\ref{P6:prop:noninteger}).
+\item \textbf{Upward energy tower} ($M_n = \Lcond\,\vp^{+2n}$, $n \ge 0$):
+  $n = 0$ is $\Lcond$; increasing $n$ passes monotonically through the
+  charged leptons ($n_e \approx 23.049 < n_\mu \approx 28.490 < n_\tau \approx 31.754$),
+  the electroweak scale ($n_{\mathrm{EW}} \approx 36.650$), the UV cutoff
+  ($n_{\mathrm{UV}} \approx 73.587$), and the Planck mass ($n(\MPl) \approx 76.587$).
+\item \textbf{Downward Yukawa parameterisation from $\vEW$}
+  ($m(\nu) = \vEW\,e^{-\nu}$, $\nu \ge 0$):
+  leptons enter at $\nu_g = 2\pi\Qgrp T_g = (25\pi/6,\, 5\pi/2,\, 3\pi/2)
+  \approx (13.090,\, 7.854,\, 4.712)$ for $g = e,\mu,\tau$.
+  Equating $\Lcond\,\vp^{2n_g} = \vEW\,e^{-\nu_g}$ subtracts
+  $\nu_g/(2\ln\vp)$ from $n_{\mathrm{EW}}$, giving
+  $n_g = n_{\mathrm{EW}} - \nu_g/(2\ln\vp) \approx 23.049,\, 28.490,\, 31.754$.
 \end{itemize}
-The topological charge $Q=10$ is the winding number of the Hopfion vacuum;
-it sets the \emph{overall scale} of the WZW Yukawa suppression
-$y_g = e^{-2\pi QT_g}$ but does not equal any tower-level index.
-In particular, $n_e\approx50.3\neq Q=10$.
-The two experimental inputs are $\TCMB$ (fixing $\Lcond$) and $m_e$
-(fixing $\vEW$ via Paper~IV~\cite{Paper4}); all subsequent tower levels
-and lepton masses are then predictions with no free parameters.
+(An earlier version of this paper mistakenly added $+\nu_g/(2\ln\vp)$ instead
+of subtracting it, printing inverted levels $50.25 > 44.81 > 41.55 > n_{\mathrm{EW}}$
+that placed the electron above $\vEW$.  Equation~\eqref{P6:eq:lepton_levels_cor}
+corrects that sign error.)
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -500,15 +550,14 @@ and lepton masses are then predictions with no free parameters.
 \label{P6:sec:wzw}
 %══════════════════════════════════════════════════════════════════════════════
 
-The discrete tower levels are not uniformly spaced in $n$ for the
-three fermion generations; the WZW conformal field theory introduces
-generation-dependent shifts $T_g$ that refine the naive $\vp^{-2n}$
-spacing.
+The three charged-lepton generations do not sit at integer rungs of the
+$\vp^{2n}$ tower; the WZW modular $T$-matrix phases $T_g$ shift them into
+transcendental intra-cell positions below $n_{\mathrm{EW}}$.
 
 \begin{lemma}[T-matrix phase formula from WZW conformal data]
 \label{P6:lem:tmatrix}
-The modular T-matrix phase of the $j=\tfrac{1}{2}$ primary at
-WZW level $k$ is
+The modular $T$-matrix phase of the $j=\tfrac{1}{2}$ primary at
+$\mathrm{SU}(2)_k$ WZW level $k$ is
 \begin{equation}
   T_{1/2,k}
   \;=\; h_{1/2,k} - \frac{c_k}{24}
@@ -516,170 +565,207 @@ WZW level $k$ is
   \;=\; \frac{6-k}{8(k+2)},
   \label{P6:eq:tmatrix_formula}
 \end{equation}
-where $h_{1/2,k} = 3/[4(k+2)]$ is the conformal weight of the $j=\tfrac{1}{2}$
-primary at level $k$, and $c_k = 3k/(k+2)$ is the central charge of the
-$\mathrm{SU}(2)_k$ WZW model.
-For the three lepton generations ($k_g = g$):
-$T_1 = 5/24$, $T_2 = 1/8$, $T_3 = 3/40$.
+where $h_{1/2,k} = 3/[4(k+2)]$ is the Sugawara conformal weight of the
+$j=\tfrac{1}{2}$ primary at level $k$, and $c_k = 3k/(k+2)$ is the central
+charge of the $\mathrm{SU}(2)_k$ WZW model.
+For the three generation levels $k_g = g \in \{1,2,3\}$:
+$T_1 = 5/24$, $T_2 = 1/8$, and $T_3 = 3/40$.
 \end{lemma}
 
 \begin{proof}
-Direct substitution: $h_{1/2,k} = \tfrac{j(j+1)}{k+2}\big|_{j=1/2} = \tfrac{3}{4(k+2)}$.
-The central charge is $c_k = 3k/(k+2)$ (standard SU(2)$_k$ result,
-see e.g.\ Paper~I, Section~2.1~\cite{Paper1}).
-Then $c_k/24 = k/[8(k+2)]$.
-Subtracting: $h - c/24 = 3/[4(k+2)] - k/[8(k+2)] = [6-k]/[8(k+2)]$.
-For $k=1$: $(6-1)/24 = 5/24$; for $k=2$: $4/32 = 1/8$; for $k=3$: $3/40$.\qed
+Direct substitution of $j = \tfrac{1}{2}$ into $h_{j,k} = j(j+1)/(k+2)$ gives
+$h_{1/2,k} = 3/[4(k+2)]$.  With $c_k = 3k/(k+2)$, we have
+$c_k/24 = k/[8(k+2)]$.  Subtracting over the common denominator $8(k+2)$:
+\[
+  T_{1/2,k}
+  \;=\; \frac{6}{8(k+2)} - \frac{k}{8(k+2)}
+  \;=\; \frac{6-k}{8(k+2)}.
+\]
+Evaluating at $k = 1, 2, 3$ gives $5/24$, $4/32 = 1/8$, and $3/40$
+respectively (note also the exact geometric ratio $T_1/T_2 = T_2/T_3 = 5/3$,
+and the Casimir balance $T_{1/2,k} = c_k/24 \iff k = 3$ uniquely;
+cf.\ Paper~IV~\cite{Paper4}).
+\qed
 \end{proof}
 
 \begin{theorem}[Tower levels and WZW T-matrix phases]
 \label{P6:thm:wzw_connection}
-The mass of the $g$-th generation lepton at the condensate scale is
+In the tree-level condensate-scale Yukawa formula of
+Papers~I and~IV~\cite{Paper1,Paper4}, the $g$-th generation charged-lepton mass
+is
 \begin{equation}
-  m_g^{(\ell)} \;=\; \vEW\,e^{-2\pi Q\,T_g},
+  m_g^{(\ell)} \;=\; \vEW\,e^{-2\pi\Qgrp\,T_g},
   \qquad
   T_g \;=\; h_{1/2,\,k_g} - \frac{c_{k_g}}{24}
   \;=\; \frac{6-k_g}{8(k_g+2)},
   \label{P6:eq:lepton_mass_tower}
 \end{equation}
-where $k_g = g$ is the WZW level for the $g$-th generation and
-$Q = 10$ is the condensate topological charge.
-This formula is consistent with the tower $m_g^{(\ell)} = m_0\,\vp^{-2n_g}$
-with the identification
+where $k_g = g \in \{1,2,3\}$ is the generation WZW level and $\Qgrp = 10$ is
+the holonomy order.
+On the upward energy tower $m_g^{(\ell)} = \Lcond\,\vp^{2n_g}$, this places the
+three generations at the continuous tower coordinates
 \begin{equation}
-  n_g \;=\; \frac{2\pi Q\,T_g + \ln(\vEW/\Lcond)}{2\ln\vp},
+  n_g \;=\; \frac{\ln(\vEW/\Lcond) - 2\pi\Qgrp\,T_g}{2\ln\vp}
+  \;=\; n_{\mathrm{EW}} - \frac{\pi\Qgrp\,T_g}{\ln\vp},
   \label{P6:eq:tower_level_g}
 \end{equation}
-where the spoke formula $\vEW/\Lcond = \vp^{20}\,e^{49\pi/6 - 3/400}$
-of Paper~IV~\cite{Paper4} (Corollary~6.3 therein) expresses
-$\ln(\vEW/\Lcond)$ in terms of $\vp$ and $\pi$ alone.
+where the spoke formula $\vEW/\Lcond = \vp^{20}\,e^{49\pi/6 - 3/400}$ of
+Paper~IV~\cite{Paper4} expresses $\ln(\vEW/\Lcond)$ in terms of $\vp$ and $\pi$
+alone.  Explicitly,
+\[
+  n_e \;\approx\; 23.049
+  \;<\; n_\mu \;\approx\; 28.490
+  \;<\; n_\tau \;\approx\; 31.754
+  \;<\; n_{\mathrm{EW}} \;\approx\; 36.650,
+\]
+with bare tree-level scales $M_{n_e} = 0.5121\,\mathrm{MeV}$ ($+0.22\%$ vs.\
+$m_e$), $M_{n_\mu} = 96.23\,\mathrm{MeV}$, and
+$M_{n_\tau} = 2226.9\,\mathrm{MeV}$ (before the Casimir/RG dressing of
+Paper~IV~\cite{Paper4}).
 \end{theorem}
 
 \begin{proof}
-The derivation of~\eqref{P6:eq:lepton_mass_tower} is given in Paper~I
-(Section~5.3 therein~\cite{Paper1}), where the WZW Yukawa formula
-$y_g = e^{-2\pi Q T_g}$ is derived from the modular T-matrix of the
-$\mathrm{SU}(2)_{k_g}$ WZW model.
-Here we note that $m_g^{(\ell)} = \vEW\,e^{-2\pi Q T_g}$ is an
-element of the continuous tower $m(\nu) = \vEW\,e^{-\nu}$ at
-$\nu = 2\pi Q T_g$.  This continuous tower descends to the discrete
-geometric tower~\eqref{P6:eq:mass_tower} at the special values
-$\nu_n = 2n\ln\vp$, corresponding to $e^{-\nu_n} = \vp^{-2n}$.
-The three lepton generations lie at $\nu_g = 2\pi Q T_g$ which are
-generically not of the form $2n\ln\vp$ for integer $n$; the
-WZW T-matrix phase $T_g$ is the \emph{fractional} offset within each
-tower cell.  Equation~\eqref{P6:eq:tower_level_g} makes this identification
-precise.
+Taking the logarithm of $\Lcond\,\vp^{2n_g} = \vEW\,e^{-2\pi\Qgrp T_g}$ gives
+\[
+  2 n_g \ln\vp \;=\; \ln\!\left(\frac{\vEW}{\Lcond}\right) - 2\pi\Qgrp\,T_g,
+\]
+and dividing by $2\ln\vp$ yields~\eqref{P6:eq:tower_level_g}.
+Since $T_1 = 5/24 > T_2 = 1/8 > T_3 = 3/40 > 0$, subtracting
+$\pi\Qgrp T_g/\ln\vp$ yields the strict ordering
+$n_e < n_\mu < n_\tau < n_{\mathrm{EW}}$, matching the physical mass ordering
+$m_e < m_\mu < m_\tau < \vEW$.
+Evaluating with $\ln(\vEW/\Lcond) = 20\ln\vp + 49\pi/6 - 3/400$ and
+$\Qgrp T_g = (25/12,\, 5/4,\, 3/4)$ gives
+$r_g \equiv 49/12 - \Qgrp T_g = (2,\, 17/6,\, 10/3)$, whence
+$n_e = 10 + (2\pi - 3/800)/\ln\vp = 23.0492$,
+$n_\mu = 10 + (17\pi/6 - 3/800)/\ln\vp = 28.4896$, and
+$n_\tau = 10 + (10\pi/3 - 3/800)/\ln\vp = 31.7539$.
 \qed
 \end{proof}
 
 \begin{remark}[T-matrix phases as fractional tower coordinates]
-The three T-matrix values $T_1 = 5/24$, $T_2 = 1/8$, $T_3 = 3/40$
-are the fractional positions within the tower.  They are determined
-by the $\mathrm{SU}(2)_k$ WZW conformal data (Paper~I, Section~5.1)
-and are \emph{independent} of the tower spacing $\vp^{-2}$.  The tower
-provides the scale; the WZW data provides the intra-cell positions.
-This separation of responsibilities --- tower for scales, WZW for
-positions --- is the key structural feature of the framework.
+The three $T$-matrix phases $T_1 = 5/24$, $T_2 = 1/8$, $T_3 = 3/40$ determine
+the intra-cell offsets relative to $n_{\mathrm{EW}}$ independently of the tower
+step $\vp^2$.  Note that the three generations use the $j=\tfrac{1}{2}$ primary
+at three \emph{distinct} levels $k_g = 1,2,3$ (as in Paper~I~\cite{Paper1}),
+which is distinct from the three non-vacuum primaries ($j = \tfrac{1}{2}, 1,
+\tfrac{3}{2}$) of a single fixed $\mathrm{SU}(2)_3$ model.
+Note also the clean cancellation at $g = 1$:
+$r_1 = 49/12 - 25/12 = 2$, recovering the exact electron spoke exponent
+$2\pi r_1 - 3/400 = 4\pi - 3/400$ of Paper~IV~\cite{Paper4}.
 \end{remark}
 
 \begin{theorem}[Uniqueness of the lepton T-matrix phases]
 \label{P6:thm:tphase_unique}
-The WZW T-matrix phases governing the lepton mass hierarchy,
-$T_g = (6-k_g)/[8(k_g+2)]$ for $g=1,2,3$,
-are \emph{uniquely and completely determined} within the framework ---
-they are outputs, not free parameters.
-The three inputs that fix them are:
+Given the three framework assignments below, the WZW $T$-matrix phases
+$T_g = (6-k_g)/[8(k_g+2)]$ ($g=1,2,3$) are uniquely and completely determined
+with no free continuous parameters:
 \begin{enumerate}[noitemsep,label=\emph{(\Alph*)}]
 \item \textbf{Isospin forces $j=\tfrac{1}{2}$.}
-  Leptons are $\mathrm{SU}(2)_L$ doublets with weak isospin $I_3=-\tfrac{1}{2}$;
-  the WZW representation must match, giving $j=\tfrac{1}{2}$ exactly and
+  Charged leptons sit in $\mathrm{SU}(2)_L$ doublets ($j = \tfrac{1}{2}$),
   uniquely fixing $h_{1/2,k} = j(j+1)/(k+2)|_{j=1/2} = 3/[4(k+2)]$.
-\item \textbf{Three generations fix $k_g = g$.}
-  The three Hurwitz division algebras $\mathbb{C},\mathbb{H},\mathbb{O}$
-  give exactly three non-trivial Hopf fibrations, identified with WZW levels
-  $k_1=1$, $k_2=2$, $k_3=3$ (Section~4 of~\cite{Paper1}).
-  No other assignment is consistent with the generation structure.
-\item \textbf{Modular T-phase is exact WZW conformal data.}
-  For any $\mathrm{SU}(2)_k$ WZW model, $T_{1/2,k} = h_{1/2,k} - c_k/24$
-  with $c_k = 3k/(k+2)$ (Lemma~\ref{P6:lem:tmatrix}).
-  Given $j$ and $k$, this is a uniquely determined rational number.
+\item \textbf{Three generations assigned to $k_g = g$.}
+  Identifying the three generations (associated with the three non-trivial
+  Hurwitz Hopf fibrations $\mathbb{C},\mathbb{H},\mathbb{O}$ in
+  Paper~I~\cite{Paper1}) with the three consecutive levels
+  $k_1 = 1$, $k_2 = 2$, $k_3 = 3$ fixes the level sequence.
+\item \textbf{Modular $T$-phase is exact WZW conformal data.}
+  For any $\mathrm{SU}(2)_k$ WZW model, $T_{1/2,k} = h_{1/2,k} - c_k/24$ with
+  $c_k = 3k/(k+2)$ (Lemma~\ref{P6:lem:tmatrix}), a uniquely determined rational
+  number once $j$ and $k$ are given.
 \end{enumerate}
-Given~\emph{(A)}--\emph{(C)}, no further freedom exists:
-$T_1 = 5/24$, $T_2 = 1/8$, $T_3 = 3/40$ are uniquely forced.
+Given~\emph{(A)}--\emph{(C)}, $T_1 = 5/24$, $T_2 = 1/8$, and $T_3 = 3/40$
+follow uniquely.
 \end{theorem}
 
 \begin{proof}
-Each input removes all remaining freedom.
-Input~(A) fixes $j=\tfrac{1}{2}$ from the $\mathrm{SU}(2)_L$ doublet
-structure of leptons, giving $h_{1/2,k} = 3/[4(k+2)]$ with no free choice.
-Input~(B) fixes $k_g = g \in \{1,2,3\}$ from the Hurwitz classification
-(proved in~\cite{Paper1}).
-Input~(C) then gives, by direct substitution into Lemma~\ref{P6:lem:tmatrix}:
+Input~(A) fixes $j = \tfrac{1}{2}$ and hence $h_{1/2,k} = 3/[4(k+2)]$.
+Input~(B) fixes $k_g = g \in \{1,2,3\}$.
+Input~(C) substitutes these into Lemma~\ref{P6:lem:tmatrix}:
 \[
-  T_g = \frac{3}{4(k_g+2)} - \frac{k_g}{8(k_g+2)} = \frac{6-k_g}{8(k_g+2)}.
+  T_g \;=\; \frac{3}{4(k_g+2)} - \frac{k_g}{8(k_g+2)}
+  \;=\; \frac{6-k_g}{8(k_g+2)},
 \]
-For $k_g=1,2,3$: $T_1=5/24$, $T_2=1/8$, $T_3=3/40$ respectively.
-Each step is uniquely forced; no free parameter enters.
+giving $T_1 = 5/24$, $T_2 = 1/8$, and $T_3 = 3/40$ with no residual freedom.
 \qed
 \end{proof}
 
-\begin{proposition}[Non-integrality of lepton tower levels from
-                    transcendental incommensurability]
+\begin{proposition}[Transcendence and non-integrality of lepton and EW tower levels]
 \label{P6:prop:noninteger}
-The lepton tower levels $n_g = [2\pi Q T_g + \ln(\vEW/\Lcond)]/(2\ln\vp)$
-are irrational, and in particular non-integer, for all three generations.
+For every rational $r \in \mathbb{Q}\setminus\{0\}$ and every rational offset
+$c \in \mathbb{Q}$, the tower coordinate
+\[
+  n(r, c) \;=\; 10 + \frac{r\pi - c}{\ln\vp}
+\]
+is \emph{transcendental} (in particular irrational and non-integer).
+Consequently, the electroweak level $n_{\mathrm{EW}} = n(\tfrac{49}{12},
+\tfrac{3}{800}) \approx 36.650$ and all three charged-lepton tower levels
+\begin{equation}
+  n_g \;=\; 10 + \frac{\pi\bigl(\tfrac{49}{12} - \Qgrp T_g\bigr) - 3/800}{\ln\vp}
+  \;=\; n(r_g,\, \tfrac{3}{800}),
+  \qquad
+  r_g \;=\; \Bigl(2,\; \tfrac{17}{6},\; \tfrac{10}{3}\Bigr),
+  \label{P6:eq:ng_expanded}
+\end{equation}
+are transcendental and non-integer, inclusive of the $-3/800$ modular shift.
 \end{proposition}
 
 \begin{proof}
-Substituting $\ln(\vEW/\Lcond) = 20\ln\vp + 49\pi/6 - 3/400$
-into~\eqref{P6:eq:tower_level_g}:
-\begin{equation}
-  n_g = 10 + \frac{\pi(Q T_g + 49/12) - 3/800}{\ln\vp}.
-  \label{P6:eq:ng_expanded}
-\end{equation}
-The dominant irrational part is $\pi(QT_g + 49/12)/\ln\vp$, which is a
-nonzero rational multiple of $\pi/\ln\vp$ (since $QT_g + 49/12$ is
-rational and nonzero for all three generations).
-It therefore suffices to show $\pi/\ln\vp \notin \mathbb{Q}$.
-Suppose for contradiction that $\pi/\ln\vp = p/q$ for some $p,q\in\mathbb{Z}$
-with $q\neq0$.  Then $\pi = (p/q)\ln\vp$, so
-$e^\pi = e^{(p/q)\ln\vp} = \vp^{p/q}$.
-Since $\vp=(1+\sqrt{5})/2$ is algebraic, $\vp^{p/q}$ is also algebraic.
-But Nesterenko's theorem (1996) establishes that $\pi$ and $e^\pi$ are
-algebraically independent over $\mathbb{Q}$~\cite{Nesterenko1996},
-which implies in particular that $e^\pi$ is transcendental ---
-a contradiction.  Hence $\pi/\ln\vp\notin\mathbb{Q}$, the levels $n_g$
-are irrational, and $n_g\notin\mathbb{Z}$.
+Substituting $\ln(\vEW/\Lcond) = 20\ln\vp + 49\pi/6 - 3/400$ into
+$n_{\mathrm{EW}} = \ln(\vEW/\Lcond)/(2\ln\vp)$ and
+into~\eqref{P6:eq:tower_level_g} gives $n_{\mathrm{EW}} = n(\tfrac{49}{12},
+\tfrac{3}{800})$ and~\eqref{P6:eq:ng_expanded}, where all four coefficients
+$r \in \{2,\, 17/6,\, 10/3,\, 49/12\}$ are nonzero rationals and
+$c = 3/800 \in \mathbb{Q}$.
+
+Set $\alpha_1 = -1$ and $\alpha_2 = \vp = (1+\sqrt{5})/2$.  Both are nonzero
+algebraic numbers ($\alpha_1, \alpha_2 \in \overline{\mathbb{Q}}\setminus\{0\}$)
+with logarithm values $\log\alpha_1 = i\pi$ and $\log\alpha_2 = \ln\vp > 0$.
+These two logarithms are linearly independent over $\mathbb{Q}$: if
+$a(i\pi) + b\ln\vp = 0$ with $a,b \in \mathbb{Q}$, taking imaginary and real
+parts immediately gives $a\pi = 0$ and $b\ln\vp = 0$, hence $a = b = 0$.
+
+By Baker's theorem on linear forms in logarithms~\cite{Baker1975}
+(Theorem~2.1 therein), the three numbers $\{1,\, i\pi,\, \ln\vp\}$ are
+linearly independent over the field $\overline{\mathbb{Q}}$ of all algebraic
+numbers.
+Now suppose for contradiction that $n(r, c) \in \overline{\mathbb{Q}}$.
+Then $s \equiv n(r, c) - 10 \in \overline{\mathbb{Q}}$, and multiplying
+$s = (r\pi - c)/\ln\vp$ by $\ln\vp$ yields
+\[
+  (-c)\cdot 1 \;+\; (-i r)\cdot (i\pi) \;+\; (-s)\cdot \ln\vp \;=\; 0.
+\]
+Here $-c \in \mathbb{Q} \subset \overline{\mathbb{Q}}$,
+$-i r \in \overline{\mathbb{Q}}\setminus\{0\}$ (since $r \neq 0$), and
+$-s \in \overline{\mathbb{Q}}$ are algebraic coefficients not all zero,
+contradicting the $\overline{\mathbb{Q}}$-linear independence of
+$\{1,\, i\pi,\, \ln\vp\}$.
+Therefore $n(r, c) \notin \overline{\mathbb{Q}}$: $n_{\mathrm{EW}}, n_e,
+n_\mu, n_\tau$ are all transcendental, hence irrational and non-integer.
 \qed
 \end{proof}
 
-\begin{remark}[Physical meaning: two incommensurable clocks]
+\begin{remark}[Physical meaning: two incommensurable clocks and scope of the quark sector]
 \label{P6:rem:incommensurability}
 Theorem~\ref{P6:thm:tphase_unique} and Proposition~\ref{P6:prop:noninteger}
-together give a complete structural explanation of fermion tower placement.
+together explain why the charged leptons never land on integer rungs of the
+$\vp^{2n}$ tower: the modular $T$-phases $T_g$ supply rational multiples of
+$\pi$ in the exponential $e^{-2\pi\Qgrp T_g}$, while the tower step supplies
+$\ln\vp$.  Because $\{1,\, i\pi,\, \ln\vp\}$ are $\overline{\mathbb{Q}}$-linearly
+independent (Baker's theorem~\cite{Baker1975}), the modular ``clock'' and the
+golden-tower ``clock'' cannot synchronise, even in the presence of the rational
+$-3/800$ shift.
+(An earlier version of this proof omitted the $-3/800$ term and appealed only
+to the transcendence of $e^\pi$; Baker's inhomogeneous theorem closes that gap
+completely and upgrades irrationality to transcendence.)
 
-\emph{Leptons.}
-The T-phases $T_g$ are rational numbers uniquely fixed by isospin and
-the Hurwitz classification.
-Because $\pi$ (which enters via the WZW exponent $e^{-2\pi Q T_g}$) and
-$\ln\vp$ (which sets the tower step) are $\mathbb{Q}$-linearly independent,
-the WZW ``clock'' and the tower ``clock'' cannot be synchronised.
-Lepton generations therefore land at irrational, non-integer tower levels:
-the two structures are fundamentally incommensurable.
-
-\emph{Quarks (contrast).}
-The condensate-scale quark-to-lepton ratios satisfy
-$m_q/m_{\ell(g)} = e^{n_q\pi/9}$ with \emph{integer} $n_q$
-(Theorem~7.11 of Paper~V~\cite{Paper5}).
-The reason is structural: the colour level shift $\delta n^{(C)}=1/2$
-and the E$_8$ Coxeter phase $\pi/9 = \pi Q/(k\,h(E_8))$ combine so
-that the $\ln\vp$ contributions from the spoke formula cancel in the
-\emph{ratio} $m_q/m_\ell$, leaving only an integer multiple of the
-pure WZW datum $\pi/9$.
-The quark-to-lepton ratios are integer-exact not because quarks sit at
-integer tower levels, but because the $\ln\vp$ incommensurability
-cancels between numerator and denominator.
+\emph{Scope regarding quarks.}
+An earlier draft of this remark also cited a colour-shifted quark-to-lepton
+ratio $m_q/m_\ell = e^{n_q\pi/9}$ from Paper~V~\cite{Paper5}.  Because that
+earlier quark construction relied on an invalid $\mathrm{SU}(3)_3$ fermion
+counting and has been superseded by later two-scale $E_6/E_8$ quark-mass
+analyses, it is not relied upon here; the present paper treats the charged
+leptons, $\vEW$, $\LUV$, and $\MPl$.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -687,74 +773,87 @@ cancels between numerator and denominator.
 \label{P6:sec:vew}
 %══════════════════════════════════════════════════════════════════════════════
 
-Paper~I identified as an open problem the derivation of the electroweak
-scale $\vEW$ from the condensate scale $\Lcond$ and $\vp$ alone, without
-additional SM input.  Paper~IV (Section~6) established the spoke formula
-for $\vEW/\Lcond$ to $1.14\%$ accuracy.
-Here we show how that formula follows from the tower structure, closing
-the two-scale gap.
+Paper~I~\cite{Paper1} identified as an open problem the expression of the
+electroweak scale $\vEW$ in terms of the condensate scale $\Lcond$ and $\vp$
+without additional Standard Model inputs.  Combining the spoke formula of
+Paper~IV~\cite{Paper4} with the upward tower places $\vEW$ explicitly at
+$n_{\mathrm{EW}} \approx 36.650$.
 
-\begin{theorem}[Electroweak scale from the tower]
+\begin{theorem}[Electroweak scale on the upward tower]
 \label{P6:thm:vew_tower}
-The electroweak scale is the tower level at the $Q=2$ Hopfion energy,
-combined with the modular T-matrix correction of Paper~IV:
+Combining the base rung $n = \Qgrp = 10$ of the upward tower
+$M_n = \Lcond\,\vp^{2n}$ with the Chern--Simons spoke action and modular
+$T$-matrix correction of Paper~IV~\cite{Paper4} yields
 \begin{equation}
-  \vEW \;=\; \Lcond\cdot\vp^{2Q}\cdot e^{49\pi/6 - 3/400}
-  \;\approx\; 246.2\,\mathrm{GeV}\cdot(1 + O(\alpha_s^2)),
+  \vEW \;=\; \Lcond\cdot\vp^{2\Qgrp}\cdot e^{49\pi/6 - 3/400}
+  \;=\; \TCMB\!\left(\frac{\pi^2}{150}\right)^{\!1/4}\vp^{20}\,e^{49\pi/6 - 3/400}
+  \;\approx\; 247.90\,\mathrm{GeV},
   \label{P6:eq:vew_tower}
 \end{equation}
-where $Q = 10$ is the condensate topological charge, $49\pi/6$ is
-the Chern--Simons action accumulated by the spoke carrier over the
-$Q$ topological sectors, and $3/400 = T_{1/2}/Q$ is the modular
-T-matrix correction (Theorem~8.4 of Paper~IV~\cite{Paper4}).
-This formula is accurate to $1.14\%$, with the residual a
-two-loop correction.
+where $\Qgrp = 10$ is the holonomy order, $49\pi/6 = 25\pi/6 + 4\pi$ is the
+combined electron-Yukawa and spoke exponent, and
+$-3/400 = -T_{1/2,3}/\Qgrp$ is the modular $T$-matrix shift
+(Paper~IV~\cite{Paper4}).
+Compared with the measured electroweak vacuum expectation value
+$\vEW^{\mathrm{exp}} = 246.22\,\mathrm{GeV}$,
+equation~\eqref{P6:eq:vew_tower} agrees to $+0.68\%$
+(without the $-3/400$ shift it gives $249.76\,\mathrm{GeV}$, $+1.44\%$).
 \end{theorem}
 
 \begin{proof}
-The tower level $n$ at energy $E$ satisfies $E = \Lcond\,\vp^{-2n}$ in
-the absence of WZW phase corrections.  For the $Q=2$ Hopfion at the
-cosmological scale, the relevant level is $n = -Q$ (upward tower,
-UV direction), giving $\Lcond\,\vp^{2Q}$ as the base.  The spoke
-formula of Paper~IV derives the exponential correction $e^{49\pi/6-3/400}$
-from the Chern--Simons action of the boundary state and the modular
-T-matrix phase; see Corollary~6.8 and Theorem~8.4 of~\cite{Paper4}.
+At the base rung $n = \Qgrp = 10$, the upward tower $M_n = \Lcond\,\vp^{2n}$
+gives the algebraic prefactor $\Lcond\,\vp^{2\Qgrp} = \Lcond\,\vp^{20}$.
+From Paper~IV~\cite{Paper4}, the electron-to-condensate spoke ratio is
+$m_e/\Lcond = \vp^{20}\,e^{4\pi - 3/400}$ (matching $m_e = 0.51100\,\mathrm{MeV}$
+to $+0.22\%$, giving $0.51212\,\mathrm{MeV}$), while the $g=1$ Yukawa formula
+of Theorem~\ref{P6:thm:wzw_connection} gives
+$m_e/\vEW = e^{-2\pi\Qgrp T_1} = e^{-25\pi/6}$.
+Dividing the two relations adds the exponents cleanly:
+\[
+  \frac{\vEW}{\Lcond}
+  \;=\; \frac{m_e/\Lcond}{m_e/\vEW}
+  \;=\; \vp^{20}\,\exp\!\left(4\pi - \frac{3}{400} + \frac{25\pi}{6}\right)
+  \;=\; \vp^{20}\,\exp\!\left(\frac{49\pi}{6} - \frac{3}{400}\right).
+\]
+Evaluating with $\Lcond = 1.18952\times 10^{-13}\,\mathrm{GeV}$
+(Proposition~\ref{P6:prop:ground_state}), $\vp^{20} = 15126.99993$, and
+$\exp(49\pi/6 - 3/400) = 1.37728\times 10^{11}$ yields
+$\vEW = 247.898\,\mathrm{GeV}$, differing from $246.220\,\mathrm{GeV}$ by
+$+0.682\%$.
 \qed
 \end{proof}
 
-\begin{remark}[Closing the two-scale gap of Paper~I; path to single-input framework]
+\begin{remark}[Status of the single-input reduction ($\TCMB$ alone)]
 \label{P6:rem:single_input_remark}
-The identification~\eqref{P6:eq:vew_tower} resolves the question raised in
-Paper~I: \emph{``Derive $\vEW$ from $\TCMB$ and $\vp$ alone.''}
-This derivation uses $\TCMB$ (which fixes $\Lcond$) and $\vp$ (which
-fixes both the tower spacing $\vp^{2Q}$ and the Chern--Simons action
-via $e^{49\pi/6}$, since $49\pi/6 = (25\pi/6 + 4\pi)(1 - 3/[400 \cdot
-(49\pi/6)])$ can be traced back to pure $\vp$-algebra plus the exact
-WZW datum $T_{1/2} = c/24 = 3/40$).  No Standard Model parameter is
-required.
+Equation~\eqref{P6:eq:vew_tower} expresses $\vEW$ directly in terms of $\TCMB$
+and the exact framework constants $(\vp, \pi, \Qgrp, T_{1/2,3})$:
+the exponent decomposes identically as
+\[
+  \frac{49\pi}{6} - \frac{3}{400}
+  \;=\; \frac{25\pi}{6} + \left(4\pi - \frac{3}{400}\right),
+\]
+combining the $g=1$ Yukawa exponent $2\pi\Qgrp T_1 = 25\pi/6$ with the
+$T$-matrix-corrected spoke exponent $4\pi - T_{1/2,3}/\Qgrp = 4\pi - 3/400$.
+Likewise, the dimensionless electron-to-CMB ratio
+\[
+  \frac{m_e}{\TCMB}
+  \;=\; \left(\frac{\pi^2}{150}\right)^{\!1/4}\vp^{20}\,e^{4\pi - 3/400}
+  \;\approx\; 2.1805\times 10^9
+\]
+agrees with the measured ratio $m_e/(k_B\TCMB) = 2.1757\times 10^9$ to
+$+0.22\%$ directly from $\rCMB = \Qgrp\Lcond^4$ (Proposition~\ref{P6:prop:ground_state})
+and the spoke formula of Paper~IV~\cite{Paper4}.
 
-Paper~IV~\cite{Paper4} further establishes that $m_e$ is \emph{derivable} from
-$\TCMB$ alone up to a $0.22\%$ correction via the $\mathrm{SU}(2)_3$
-spoke-mass spectrum: the Verlinde cancellation
-(Theorem~4.7 of~\cite{Paper4}) shows that the
-two $R_0$-dependent corrections in the spoke formula cancel exactly,
-giving $m_e = \TCMB(\pi^2/150)^{1/4}\,\vp^{20}\,e^{(1600\pi-3)/400}
-\cdot(1+O(R_0^{-2}))$ (equation~14 of~\cite{Paper4})
-up to an $O(R_0^{-2})\approx0.22\%$ geometric correction from the full
-2D toroidal geometry at the physical condensate radius $R_0=3$.
-
-\textbf{Path to a single experimental input.}
-The $O(R_0^{-2})$ residual in the $m_e$ formula above is the
-\emph{only} remaining separation between the two-input and one-input
-frameworks.  Proving it closes analytically is equivalent to
-proving the normalisation conjecture $\vp^9\sqrt{\Ja\Jfour}=Q=10$
-of Paper~II~\cite{Paper2}, since both require knowledge of the exact
-thick-torus profile at $R_0=3$.  The conjecture is currently confirmed
-numerically (Paper~II~\cite{Paper2}, Appendix A of Paper~III~\cite{Paper3},
-Variation (d) therein) and remains an open
-problem of the series.  See Paper~VII~\cite{Paper7},
-Section~\ref{P6:sec:open} for the full statement. The framework therefore currently remains with two experimental inputs, $\TCMB$ and $m_e$, and zero free parameters.
-
+(An earlier draft of this remark misstated the $\vEW$ residual as $1.14\%$,
+wrote a garbled algebraic factorisation of $49\pi/6$, and invoked a retracted
+Verlinde cancellation and an auxiliary profile conjecture
+$\vp^9\sqrt{\Ja\Jfour} = 10$ from earlier drafts of
+Papers~II--IV~\cite{Paper2,Paper4}; none of those are needed for
+$m_e/\TCMB$ or~\eqref{P6:eq:vew_tower}.  Because an analytic first-principles
+derivation of the spoke prefactor $\vp^{20}e^{4\pi - 3/400}$ from the 3D PDE
+remains open, the series retains $\TCMB$ and $m_e$ as its conservative
+two-input baseline, with~\eqref{P6:eq:vew_tower} providing the $+0.68\%$
+single-input bridge.)
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -762,94 +861,84 @@ Section~\ref{P6:sec:open} for the full statement. The framework therefore curren
 \label{P6:sec:open}
 %══════════════════════════════════════════════════════════════════════════════
 
-All principal results of this paper are proved without appeal to
-external conjectures.  The one remaining structural connection ---
-between the UV end of the bosonic tower and the Planck scale ---
-requires the one-loop gravitational analysis of Paper~VII~\cite{Paper7},
-but the relationship can be stated as a precise consistency theorem
-conditional on that result.
+At the ultraviolet end of the upward tower $M_n = \Lcond\,\vp^{2n}$, the
+relationship between the effective-theory cutoff $\LUV$ and the Planck mass
+$\MPl$ is established in Paper~VII~\cite{Paper7} from the flux gravity law and
+the topological three-step tower gap.  Here we record how both scales sit on
+the tower of Section~\ref{P6:sec:quantisation}.
 
-\begin{theorem}[Bosonic tower UV cutoff and the emergent Planck scale]
+\begin{theorem}[Bosonic tower UV cutoff and the three-step gap to the Planck scale]
 \label{P6:thm:luv_tower}
-The companion Paper~VII establishes, via the Seeley--DeWitt
-one-loop heat-kernel expansion of the parent
-action~\eqref{P6:eq:parent_action}, that the physical Planck mass
-is induced as~\cite{Paper7}
+In Paper~VII~\cite{Paper7}, Newton's constant is fixed by the density-feedback
+flux relation $G_N = G_{\mathrm{src}}^2/(4\pi\vp^6)$ (independently of $\LUV$),
+and the ultraviolet cutoff of the condensate effective field theory lies
+exactly three tower steps below the Planck mass $\MPl = 1.2209\times 10^{19}\,\mathrm{GeV}$:
 \begin{equation}
-  \MPl^2 \;=\; \frac{\LUV^2}{32\pi^2},
+  \frac{\MPl}{\LUV} \;=\; \lam \;=\; \vp^6
+  \;=\; \bigl(\vp^2\bigr)^3,
   \label{P6:eq:MPl_LUV}
 \end{equation}
-where $\LUV$ is the UV cutoff of the effective field theory.
-Inverting, the UV cutoff is the sub-Planckian scale
+equivalently
 \begin{equation}
-  \boxed{\LUV \;=\; \frac{\MPl}{4\pi\sqrt{2}}
-  \;\approx\; \frac{\MPl}{17.77}
-  \;\approx\; 0.0563\,\MPl
-  \;\approx\; 6.8\times10^{17}\,\mathrm{GeV}.}
+  \boxed{\LUV \;=\; \frac{\MPl}{\vp^6}
+  \;\approx\; 0.05573\,\MPl
+  \;\approx\; 6.80\times 10^{17}\,\mathrm{GeV}.}
   \label{P6:eq:LUV_exact}
 \end{equation}
-The near-equality $4\pi\sqrt{2}\approx\vp^6$ holds to $1\%$
-(the Bogomolny coincidence), so the compact approximation
-$\LUV\approx\MPl/\vp^6\approx0.0557\,\MPl$ is $1\%$-accurate.
-The Bogomolny parameter $\lam = \vp^6$ (Corollary~5.10 of~\cite{Paper1})
-thus sets both the condensate energy scale and (via this coincidence)
-the ratio $\MPl/\LUV$.
-Within the bosonic tower $M_n = \Lcond\,\vp^{2n}$
-(Theorem~\ref{P6:thm:tower_quantisation}), this corresponds to
+Within the upward tower $M_n = \Lcond\,\vp^{2n}$, the ultraviolet cutoff and
+the Planck mass sit at the non-integer levels
 \begin{equation}
-  n_{\mathrm{UV}} \;=\; \frac{\ln(\LUV/\Lcond)}{2\ln\vp}
-  \;\approx\; 73.6,
+  n_{\mathrm{UV}} \;=\; \frac{\ln(\LUV/\Lcond)}{2\ln\vp} \;\approx\; 73.587,
+  \qquad
+  n(\MPl) \;=\; \frac{\ln(\MPl/\Lcond)}{2\ln\vp} \;\approx\; 76.587,
   \label{P6:eq:n_UV}
 \end{equation}
-confirming that $\LUV$ lies near (but not exactly at) a bosonic tower
-level, consistently with its being fixed by a continuous one-loop
-condition rather than a discrete tower step.
+separated by an exact integer gap of three rungs:
+$n(\MPl) - n_{\mathrm{UV}} = 3$.
 \end{theorem}
 
 \begin{proof}
-Equation~\eqref{P6:eq:MPl_LUV} ($\MPl^2 = \LUV^2/(32\pi^2)$) is derived
-in Paper~VII from the Seeley--DeWitt $a_2$ coefficient of a real scalar
-(Section~5 of~\cite{Paper7}).
-Inverting: $\LUV = \MPl/(4\pi\sqrt{2})\approx\MPl/17.77\approx0.0563\,\MPl$.
-Since $4\pi\sqrt{2}\approx\vp^6$ to 1\%, this gives $\LUV\approx\MPl/\vp^6
-\approx0.0557\,\MPl\approx6.8\times10^{17}\,\mathrm{GeV}$.
-Equation~\eqref{P6:eq:n_UV} is evaluated at $\LUV = 6.8\times10^{17}\,\mathrm{GeV}$
-and $\Lcond = 1.19\times10^{-13}\,\mathrm{GeV}$:
+Equation~\eqref{P6:eq:MPl_LUV} is the topological tower relation established in
+Paper~VII~\cite{Paper7} (Section~5, Corollary~5.1 therein), where the
+sub-Planckian ratio $\LUV/\MPl = \vp^{-6} = 0.055728$ is also required by the
+inflationary scalar power spectrum $P_s = 2.10\times 10^{-9}$.
+Evaluating~\eqref{P6:eq:LUV_exact} with $\MPl = 1.22089\times 10^{19}\,\mathrm{GeV}$
+and $\vp^6 = 17.944272$ gives $\LUV = 6.8038\times 10^{17}\,\mathrm{GeV}$.
+Taking logarithms relative to $\Lcond = 1.18952\times 10^{-13}\,\mathrm{GeV}$
+(Proposition~\ref{P6:prop:ground_state}) with $2\ln\vp = 0.962424$:
 \[
-  n_\mathrm{UV}
-  = \frac{\ln(6.8\times10^{17}/1.19\times10^{-13})}{2\ln\vp}
-  = \frac{\ln(5.71\times10^{30})}{2\times0.481}
-  = \frac{70.8}{0.962}
-  \approx 73.6.
+  n_{\mathrm{UV}}
+  \;=\; \frac{\ln(6.8038\times 10^{17} / 1.18952\times 10^{-13})}{2\ln\vp}
+  \;=\; \frac{\ln(5.7198\times 10^{30})}{0.962424}
+  \;=\; \frac{70.8214}{0.962424}
+  \;\approx\; 73.587,
 \]
+and by~\eqref{P6:eq:MPl_LUV},
+\[
+  n(\MPl) - n_{\mathrm{UV}}
+  \;=\; \frac{\ln(\MPl/\LUV)}{2\ln\vp}
+  \;=\; \frac{\ln(\vp^6)}{2\ln\vp}
+  \;=\; \frac{6\ln\vp}{2\ln\vp}
+  \;=\; 3
+\]
+identically, giving $n(\MPl) \approx 76.587$.
 \qed
 \end{proof}
 
-\begin{remark}[Bogomolny connection and what requires Paper~VII]
-The Bogomolny parameter $\lam=\vp^6$ (Corollary~5.10 of~\cite{Paper1}) that governs the condensate energy
-and the $\vp^{-2}$ tower spacing also appears as the suppression factor
-in the one-loop Planck-mass formula~\eqref{P6:eq:MPl_LUV}.
-This is a structural feature of the framework: the same golden-ratio
-geometry controls both the IR mass tower and the UV gravitational cutoff.
-However, note that $\LUV = \MPl/(\sqrt{6}(4\pi)\vp^3) \approx \MPl/130.4 \approx 0.00767\,\MPl$
-(arising from the NMC sector of Paper~VII) is \emph{not} the same as
-$\MPl/\vp^6 \approx 0.0557\,\MPl$; the factor of $7.3$ between them
-reflects the difference between the exact one-loop NMC coefficient
-$\sqrt{6}(4\pi)\vp^3 = 130.4$ and the Bogomolny parameter
-$\vp^6 = 17.944$.
-The primary one-loop formula~\eqref{P6:eq:MPl_LUV}, which gives
-$\LUV = \MPl/(4\pi\sqrt{2}) \approx 0.0563\,\MPl$, is the result used here;
-the near-equality $4\pi\sqrt{2} \approx \vp^6$ (to $1\%$) is the
-\emph{Bogomolny coincidence} that makes the compact estimate
-$\LUV\approx\MPl/\vp^6\approx0.0557\,\MPl$ accurate to $1\%$,
-and is the value quoted throughout this paper and in Paper~VII.
-
-The one-loop computation~\eqref{P6:eq:MPl_LUV} lies outside the scope of
-this paper and is carried out in Paper~VII~\cite{Paper7}.  What this
-paper establishes is the tower structure that gives~\eqref{P6:eq:n_UV}
-its meaning: the bosonic tower reaches the gravitational scale at
-level $\sim73.6$, non-integer because $\LUV$ is pinned by a
-continuous gravitational condition rather than a discrete tower step.
+\begin{remark}[Retraction of the earlier inverted Seeley--DeWitt formula; alignment with Paper~VII]
+An earlier draft of this section wrote the Sakharov one-loop formula
+$\MPl^2 = \LUV^2/(32\pi^2)$ and inverted it upside-down as
+$\LUV = \MPl/(4\pi\sqrt{2}) \approx 0.0563\,\MPl$, invoking the $1\%$
+numerical proximity $4\pi\sqrt{2} \approx 17.77 \approx \vp^6 = 17.94$.
+That inversion was erroneous by a factor of $32\pi^2 \approx 315.8$: the true
+inverse of $\MPl^2 = \LUV^2/(32\pi^2)$ is the \emph{super-Planckian} cutoff
+$\LUV = 4\pi\sqrt{2}\,\MPl \approx 2.17\times 10^{20}\,\mathrm{GeV}$ (and the
+minimal-scalar Seeley--DeWitt coefficient is $96\pi^2$, not $32\pi^2$).
+As resolved in Paper~VII~\cite{Paper7} (Section~5 and Remark~5.2 therein),
+gravity is fixed by the flux law $G_N = G_{\mathrm{src}}^2/(4\pi\vp^6)$ rather
+than by a one-loop Seeley--DeWitt cutoff, and~\eqref{P6:eq:MPl_LUV} is the
+topological three-step tower relation $\LUV = \MPl/\vp^6$.  The numerical
+proximity $4\pi\sqrt{2} \approx \vp^6$ plays no role in the framework.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -857,66 +946,62 @@ continuous gravitational condition rather than a discrete tower step.
 \label{P6:sec:summary}
 %══════════════════════════════════════════════════════════════════════════════
 
-We have derived Axiom~A3 of the density-feedback Hopfion framework from
-first principles.
-The key result is that the golden ratio $\vp$ is the unique
-Derrick-scaling fixed point of the condensate parent action
-(Theorem~\ref{P6:thm:rg_fp}): the balance between the kinetic sector
-($\zeta^{-2}$ scaling) and the angular-suppression sector ($\zeta^4$
-scaling, from the $\sin^4\!\theta$ structure of Axiom~A2) has a unique
-solution $\zeta^6 = \vp^6$, i.e.\ $\zeta = \vp$, after the Bogomolny
-saturation condition is imposed.
+We have audited and reorganised the golden-ratio tower structure of the
+density-feedback Hopfion framework into a clean separation between proved
+exact results and open dynamical questions:
 
-The discrete mass tower $m_n = m_0\,\vp^{-2n}$
-(Theorem~\ref{P6:thm:tower_quantisation}) follows immediately: the two
-transverse dimensions perpendicular to $\hat{e}_r$ each contribute one
-power of $\vp^{-1}$ under the fixed-point rescaling, giving $\vp^{-2}$
-per level.  The ground state is identified with the condensate scale
-$\Lcond = \TCMB(\pi^2/150)^{1/4}$
-(Proposition~\ref{P6:prop:ground_state}), and the tower level at $n = Q = 10$
-recovers the electron mass (Corollary~\ref{P6:cor:tower_scales}).
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{3D spatial scaling audit and spectral-closure uniqueness
+  (Section~\ref{P6:sec:rg}).}
+  Under spatial dilation $r \to \zeta r$ in $d=3$, both $\int|\nabla\rho|^2
+  \mathrm{d}^3x$ and $\int\sin^4\!\theta\,|\nabla\rho|^2\mathrm{d}^3x$ scale
+  as $\zeta^{+1}$ (Proposition~\ref{P6:prop:derrick_audit}); the earlier
+  Derrick-scaling and transverse-dimension derivations of Axiom~A3 are
+  retracted.
+  In their place, Theorems~\ref{P6:thm:rg_fp}
+  and~\ref{P6:thm:tower_quantisation} prove an exact two-way equivalence under
+  spectral closure $\sum_{n=0}^{\infty}\zeta^{-pn} = \zeta$:
+  $p = 2 \iff \zeta = \vp$, with exact sum $\sum_{n=0}^{\infty}\vp^{-2n} = \vp$
+  (Remark~\ref{P6:rem:spectral_closure}).  Deriving spectral closure
+  dynamically from the 3D condensate PDE remains open.
 
-The four axioms of the framework are collected here for the first time
-as a formal axiomatic set.  Axiom~A3 transitions from postulate to
-theorem; Axioms~A1, A2, and~A4 remain foundational but are grounded
-in the group theory and numerics of Papers~I--III.
+\item \textbf{Ground state and monotonic upward tower
+  (Section~\ref{P6:sec:quantisation}).}
+  Dividing $\rCMB = (\pi^2/15)\TCMB^4$ across the $\Qgrp = 10$ holonomy
+  sectors fixes the $n = 0$ anchor
+  $\Lcond = (\rCMB/\Qgrp)^{1/4} = \TCMB(\pi^2/150)^{1/4} \approx 1.1895\times 10^{-4}\,\mathrm{eV}$
+  (Proposition~\ref{P6:prop:ground_state}).
+  On the upward tower $M_n = \Lcond\,\vp^{2n}$, physical scales sit in strict
+  monotonic order:
+  $0 < n_e \approx 23.049 < n_\mu \approx 28.490 < n_\tau \approx 31.754 <
+  n_{\mathrm{EW}} \approx 36.650 < n_{\mathrm{UV}} \approx 73.587 <
+  n(\MPl) \approx 76.587$ (Corollary~\ref{P6:cor:tower_scales}).
 
-The WZW T-matrix phases $T_g = (6-k_g)/[8(k_g+2)]$ are derived algebraically
-in Lemma~\ref{P6:lem:tmatrix} from the standard $\mathrm{SU}(2)_{k_g}$ conformal
-data, and their role as fractional intra-cell tower positions is established
-in Theorem~\ref{P6:thm:wzw_connection}.
-Theorem~\ref{P6:thm:tphase_unique} proves that these phases are \emph{uniquely
-determined} --- outputs, not inputs --- by three framework ingredients:
-isospin $j=\tfrac{1}{2}$ (forced by SM quantum numbers), $k_g=g$ (from the
-Hurwitz classification of Paper~I), and the standard WZW modular T-phase
-formula.
-Proposition~\ref{P6:prop:noninteger} then proves that lepton tower levels
-$n_g$ are irrational: since $\pi/\ln\vp\notin\mathbb{Q}$ (a consequence of
-Nesterenko's theorem~\cite{Nesterenko1996} via the transcendence of $e^\pi$),
-the WZW and tower ``clocks'' are fundamentally incommensurable, forcing
-non-integer generation placement.
-By contrast, quark-to-lepton mass ratios at the condensate scale are
-integer-exponent exact (Paper~V~\cite{Paper5}) precisely because the
-$\ln\vp$ incommensurability cancels in the ratio.
-The electroweak scale is the tower level at the $Q=2$ Hopfion energy
-combined with the modular T-matrix correction of Paper~IV,
-giving $\vEW = \Lcond\cdot\vp^{20}\cdot e^{49\pi/6-3/400}$ accurate
-to $1.14\%$ and closing the two-scale gap of Paper~I.
+\item \textbf{WZW $T$-matrix phases and Baker transcendence
+  (Section~\ref{P6:sec:wzw}).}
+  The $\mathrm{SU}(2)_{k_g}$ modular $T$-phases $T_g = (6-k_g)/[8(k_g+2)] =
+  (5/24,\, 1/8,\, 3/40)$ are proved algebraically
+  (Lemma~\ref{P6:lem:tmatrix}) and uniquely fixed by $(j, k_g)$
+  (Theorem~\ref{P6:thm:tphase_unique}).
+  After correcting the sign in~\eqref{P6:eq:tower_level_g}, all four levels
+  $n_e, n_\mu, n_\tau, n_{\mathrm{EW}}$ take the form $10 + (r\pi - 3/800)/\ln\vp$
+  with nonzero rational $r \in \{2,\, 17/6,\, 10/3,\, 49/12\}$.
+  By Baker's theorem~\cite{Baker1975} applied to $\{1,\, i\pi,\, \ln\vp\}$,
+  all four are proved \emph{transcendental} (hence irrational and non-integer),
+  closing the previous gap on the $-3/800$ shift
+  (Proposition~\ref{P6:prop:noninteger}).
 
-The Bogomolny factor-of-$2$ in Theorem~\ref{P6:thm:rg_fp}
-is supplied by Paper~I~\cite{Paper1} Theorem~3.4 ($\sopt^6 = 2$ at the BPS saddle),
-completing the proof without appeal to any external conjecture.
-The T-matrix phase formula is proved in Lemma~\ref{P6:lem:tmatrix}.
-Finally, the relationship between the bosonic tower UV cutoff and the
-Planck scale is established conditionally in Theorem~\ref{P6:thm:luv_tower}
-(Section~\ref{P6:sec:open}): given the one-loop induced Planck mass formula
-$\MPl^2 = \LUV^2/(32\pi^2)$ of Paper~VII~\cite{Paper7} (from the
-Seeley--DeWitt $a_2$ coefficient of a real scalar),
-the UV cutoff is $\LUV = \MPl/(4\pi\sqrt{2}) \approx \MPl/\vp^6 \approx 0.0557\,\MPl
-\approx 6.8\times10^{17}\,\mathrm{GeV}$,
-corresponding to tower level $n_\mathrm{UV}\approx73.6$, which is
-non-integer, consistently with $\LUV$ being determined by a continuous
-one-loop gravitational condition rather than a pure tower step.
+\item \textbf{Electroweak scale and UV/Planck three-step gap
+  (Sections~\ref{P6:sec:vew} and~\ref{P6:sec:open}).}
+  The electroweak tower formula
+  $\vEW = \Lcond\,\vp^{20}\,e^{49\pi/6 - 3/400} \approx 247.90\,\mathrm{GeV}$
+  matches $246.22\,\mathrm{GeV}$ to $+0.68\%$ (Theorem~\ref{P6:thm:vew_tower}),
+  correcting the previously misstated $1.14\%$ residual.
+  At the ultraviolet end, aligning with Paper~VII~\cite{Paper7} replaces the
+  inverted Seeley--DeWitt formula by the exact topological three-step tower
+  relation $\LUV = \MPl/\vp^6 \approx 0.05573\,\MPl \approx 6.80\times 10^{17}\,\mathrm{GeV}$
+  ($n(\MPl) - n_{\mathrm{UV}} = 3$ exact; Theorem~\ref{P6:thm:luv_tower}).
+\end{enumerate}
 
 %─── References ───────────────────────────────────────────────────────────────
 \begin{thebibliography}{99}
@@ -951,8 +1036,8 @@ Zenodo (2026).
 
 \bibitem{Paper5}
 F.~Manfredi,
-\textit{Colour Confinement, the QCD Scale, and Hadronic Structure
-  from the Density-Feedback Hopfion},
+\textit{Colour Confinement, the QCD Scale, Strong CP, and the $2I$ Orbifold Spectrum
+  from the Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19638857}{doi:10.5281/zenodo.19638857}
 
@@ -963,11 +1048,14 @@ F.~Manfredi,
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19646953}{doi:10.5281/zenodo.19646953}
 
-\bibitem{Nesterenko1996}
-Yu.~V. Nesterenko,
-\textit{Modular functions and transcendence questions},
-Mat.\ Sbornik \textbf{187}, 65--96 (1996).
-\href{https://doi.org/10.1070/SM1996v187n09ABEH000158}{doi:10.1070/SM1996v187n09ABEH000158}
+\bibitem{Baker1975}
+A.~Baker,
+\textit{Transcendental Number Theory},
+Cambridge University Press (1975), Theorem~2.1
+(establishing the qualitative theorem of
+\textit{Linear forms in the logarithms of algebraic numbers I--II},
+Mathematika \textbf{13}, 204--216 (1966) and \textbf{14}, 102--107 (1967)).
+\href{https://doi.org/10.1017/CBO9780511565977}{doi:10.1017/CBO9780511565977}
 
 \end{thebibliography}
 

@@ -29,6 +29,11 @@
 \newcommand{\twoI}{2I}
 \newcommand{\twoT}{2T}
 \newcommand{\QH}{Q_H}
+\newcommand{\QDFH}{Q_{\mathrm{DFH}}}
+\newcommand{\Qgrp}{Q_{\mathrm{group}}}
+\newcommand{\Qem}{Q_{\mathrm{em}}}
+\newcommand{\bst}{\beta^{*}}
+\newcommand{\rWZW}{r_{\mathrm{WZW}}}
 
 \title{\textbf{The $\QH=3$ Sector of the Density-Feedback Hopfion}}
 \author{Frederick Manfredi}
@@ -40,52 +45,49 @@
 \begin{abstract}
 We extend the density-feedback Faddeev--Niemi framework of
 Papers~I--XIV to the $\QH=3$ topological sector,
-whose saddle-point soliton has a trefoil-knotted flux tube.
-Six results are established analytically.
-(i) Via the McKay correspondence
-$\twoT\leftrightarrow E_6\leftrightarrow\SU(3)_1$,
-the WZW model for the $\QH=3$ sector is $\SU(3)_1$.
+whose transient saddle-point soliton has a trefoil-knotted flux tube.
+Six exact algebraic and geometric results are established analytically:
+(i)~Via the McKay correspondence~\cite{McKay1980} and exact conformal embedding
+$\twoT\leftrightarrow (E_6)_1\supset\SU(3)_1^{\times 3}$,
+the WZW colour model for the $\QH=3$ sector is $\SU(3)_1$.
 (ii)~The T-matrix closure condition
-$\cos(2\pi Q T_j)=0$ for all $\SU(3)_1$ primaries
-is satisfied at the unique minimum
-$Q_{\mathrm{group}}^{(3)}=3$.
-(iii)~The conformal weight $h_{(1,0)}=\tfrac{1}{3}$
-equals the fractional electric charge of the down quark exactly.
-(iv)~The virial fixed point $V^{*\,(3)}=\vp$ is established by
-the IVT argument of Paper~III, giving $\Kfb^{(3)}=2\vp\Ja^{(3)}$
-and $\Efb^{(3)}=2N_3^2/\vp^{17}$.
-(v)~Using the Frenet--Serret transformation, we prove that torsion
-vanishes \emph{at all orders} by azimuthal averaging for the
-symmetric profile $f_0$ (Theorem~\ref{P15:thm:torsion_cancels}),
-leaving a leading-order formula
-$J_4^{(3)}/J_{2a}^{(3)}=3/(4C_3^{*2})+\langle\kappa^2\rangle/2$,
-with an $O(\kappa^2\tau^2)$ next-order correction identified in
-Remark~\ref{P15:rem:torsion_scope}.
-We further identify the three crossing regions of the trefoil
-as the $\QH=3$ analogue of the torus inner wall: the loci of
-enhanced condensate density, with $\mathbb{Z}_3$ symmetry,
-that constitute the spatial imprint of the three quark colours.
-Colour confinement follows topologically from the profile
-boundary conditions already present in Paper~I~\cite{Paper1}.
-(vi)~The Bogomolny parameter $\lam_3=\vp^6$ is proved
-(Theorem~\ref{P15:thm:sector_assignment} and Corollary~\ref{P15:cor:lambda3_proved}):
-the triple-fusion decomposition
-$j_{1/2}^{\otimes 3}=j_{1/2}^{(\times 2)}\oplus j_{3/2}^{(\times 1)}$
-at $k=3$, combined with the topological non-degeneracy
-$\pi_3(S^2)=\mathbb{Z}$, uniquely forces $\QH=3$ into
-the $j=3/2$ simple-current sector, supported by seven of eight
-independent criteria in Table~\ref{P15:tab:sector_evidence}.
-The normalisation identity $\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}}=3$
-(Theorem~\ref{P15:thm:norm3}) and condensate volume $V_3=9/(5\vp^{17})$
-(Corollary~\ref{P15:cor:V3}) follow unconditionally as derived consequences.
-The $O(\langle\kappa^4\rangle)$ curvature correction is computed in
-closed form via Beta-function integration, giving $C_3^*=2.5062$.
-A direct numerical confirmation of $C_3^*$ from the $\QH=3$ profile does
-not affect the main results and is reframed in Paper~XXIII~\cite{Paper23}:
-the $\QH=3$ object is a transient saddle, not a static minimum, so it is
-\emph{located} as the index-1 transition state of pion emission rather
-than found by a static saddle-finder; only its energy in physical units
-(a formation quantity gated by the tube resolution) remains open.
+$\cos(2\pi n T_j)=0$ for all primaries is satisfied at the unique minimum
+$\Qgrp^{(3)}=3$ at both $(E_6)_1$ and $\SU(3)_1$ levels.
+(iii)~The conformal weights $h_{(1,0)}=\tfrac{1}{3}$ and $h_{\mathbf{27}}=\tfrac{2}{3}$
+match the fractional quark electric charges $|Q_d|=\tfrac{1}{3}$ and $|Q_u|=\tfrac{2}{3}$
+via the unique trinification generator $\Qem = T_{3L} + T_{8L}/\sqrt{3}$,
+with equality $h_{\mathrm{fund}} = 1/N$ holding uniquely for $N=3$.
+(iv)~The virial fixed point $V^{*\,(3)}=\vp$ extends by the IVT argument of
+Paper~III, giving $\Kfb^{(3)}=2\vp\Ja^{(3)}$.
+(v)~Using the Frenet--Serret transformation on the trefoil curve $T_{2,3}$
+($L_3=41.264$, $\langle\kappa^2\rangle=0.1200$, exact constant inter-strand
+separation $|\Gamma(t)-\Gamma(t+\pi)|=2r_0$), torsion cancels at leading order
+for any $\chi$-independent profile $f_0(\rho)$ (Theorem~\ref{P15:thm:torsion_cancels}),
+with an $O(\rho^2\kappa^2\tau^2)$ next-order correction identified in
+Remark~\ref{P15:rem:torsion_scope}; the three crossing regions form an exact
+equilateral Fermat--Steiner Y-junction with $\mathbb{Z}_3$ symmetry, and colour
+confinement follows topologically from the profile boundary conditions.
+(vi)~Inside $\twoT\subset\twoI$ (index~$5$, 24-cell geometry), the exact
+character table and $\twoI\to\twoT$ branching rules identify the three
+fermionic irreps $\Gamma_2,\Gamma_{2\omega},\Gamma_{2\omega^2}$ with the three
+quark colours.  In the $\SU(2)_3$ condensate WZW model, the simple-current
+assignment $\QH=3\leftrightarrow j=\tfrac{3}{2}$ (supported by Verlinde
+$|S_{j,1/2}/S_{j,0}|=\vp$ uniqueness, $\mathbb{Z}_2$ parity, minimal quantum
+dimension $d_{3/2}=1$, writhe-3 framing phase $\theta_{3/2}^3=i$, and a
+multiplicity-1 selection postulate on $j_{1/2}^{\otimes 3} = j_{1/2}^{(\times 2)}
+\oplus j_{3/2}^{(\times 1)}$) gives $N_{\mathrm{fus}}(\tfrac{3}{2}\otimes\tfrac{3}{2})=1$,
+$s_{\mathrm{opt}}=1$, and $\lam_3 = \vp^6$ (generalising under Model~II
+level-$k$ scaling $\lam_{\mathrm{FN}}(k) = V^*(k)^{2k}$ to
+$r_3(k)/r_2(k) = 2^{-1/k}$ identically for all $k \ge 2$).
+
+For full transparency, earlier claims relying on retracted Paper~XII
+($\Efb = \Kfb\cdot\Jfour = 2N_n^2/\vp^{17}$, $\vp^9\sqrt{\Ja\Jfour} = N_n$,
+$V_3 = 9/(5\vp^{17})$), on retracted Paper~XIV thin-torus stages ($3.6\times$
+inner/outer ratio, $f_2\cos 2\chi$), and on the superseded weighted-$\sin^4\!f$
+thin-tube formula $3/(4C_3^{*2})$ (including $C_3^* = 2.5062$ and $C_2^* = 3.4318$)
+are formally retracted; the physical $\QH=3$ trefoil profile belongs to the
+unweighted-$\Jfour$ continuum PDE and is reframed as a transient pion-emission
+transition state in Paper~XXIII~\cite{Paper23}.
 \end{abstract}
 
 \noindent\textbf{Keywords:}
@@ -100,29 +102,29 @@ Shafranov shift; McKay correspondence.
 \label{P15:sec:intro}
 %══════════════════════════════════════════════════════════════════════════════
 
-Papers~I--XIV established that the density-feedback
-Faddeev--Niemi Hopfion in the $\QH=2$ sector\footnote{Throughout, $\QH$
-is the Hopf charge measured relative to the condensate ground state (the
-$Q=2$ vacuum of Paper~I~\cite{Paper1}, Theorem~6.1);%\ref{P1:thm:vacuum}
-$\QH=0$ is that ground state and $\QH=1,2,3$ are the neutrino,
-charged-lepton, and baryon sectors.} reproduces, from
-the single input $\TCMB$, the electron mass, fine-structure
-constant, electroweak scale, and Higgs boson mass.
-The central identity of Paper~XII is
-\begin{equation}
-  \vp^9\sqrt{\Ja\Jfour} = 10 = \mathrm{ord}(q_{\twoI}),
-  \label{P15:eq:norm2}
-\end{equation}
-and the Bogomolny parameter $\lam=\vp^6$ is uniquely fixed by
-the matching condition $Q_{\mathrm{num}}(\lam)=10$ proved in
-Paper~XIV~\cite{Paper14}.
+Papers~I--XIV established the density-feedback Faddeev--Niemi Hopfion
+condensate in the elementary torus (lepton) sector\footnote{Charge conventions
+(standardised across Papers~I--XIV): the true Hopf invariant
+$\QH \in \pi_3(S^2) = \mathbb{Z}$ equals $\QH = 1$ for the elementary
+torus soliton (whose framework index in Paper~I is $\QDFH = 2$, matching
+its two-tube linking) and $\QH = 3$ for the trefoil-knotted baryon sector
+studied here; $\Qgrp^{(2)} = 10$ and $\Qgrp^{(3)} = 3$ denote the WZW
+T-matrix closing integers, and $\Qem$ denotes electric charge.}
+with the smooth continuum unweighted-$\Jfour$ scale postulate
+$\lam_{\mathrm{FN}} = \vp^6$ (equivalently $\bst = 0.6944 \pm 0.0005$ at
+$V^* = \vp$, Paper~I~\cite{Paper1}).
+Earlier drafts cited a profile normalisation identity
+$\vp^9\sqrt{\Ja\Jfour} = 10$ from Paper~XII; on the converged $N=256$
+continuum unweighted-$\Jfour$ soliton that product is $14{,}540$, not $10$,
+so Paper~XII's normalisation identity is retired throughout this revision
+(see Section~\ref{P15:sec:norm}).
 
 The $\QH=3$ topological sector is the subject of this paper.
 In the pure Faddeev--Niemi model~\cite{Faddeev1997}
 the $\QH=3$ soliton is a trefoil-knotted flux tube with
 $\mathbb{Z}_3$ symmetry~\cite{Battye1998}.
 The binary tetrahedral group $\twoT\subset\SU(2)$ (order~24)
-sits at the $E_6$ node of the ADE McKay chain:
+sits at the $E_6$ node of the ADE McKay chain~\cite{McKay1980}:
 \begin{equation}
   \twoI\;\leftrightarrow\;E_8\;\leftrightarrow\;\SU(2)_3
   \quad\text{(lepton sector)},
@@ -133,52 +135,54 @@ sits at the $E_6$ node of the ADE McKay chain:
 \end{equation}
 The $\SU(3)_1$ WZW model carries all the structure required for colour:
 three primary fields, fractional conformal weight $\tfrac{1}{3}$,
-and $\mathbb{Z}_3$ outer automorphism matching the three quark colours.
+and a $\mathbb{Z}_3$ centre/simple-current symmetry matching the three quark
+colours (realised on the affine McKay diagram $\widehat{E}_6$ as its $\mathbb{Z}_3$
+graph automorphism and on $\operatorname{Irr}(\twoT)$ as tensoring by the
+$1$-dimensional characters $\operatorname{Hom}(\twoT,U(1))\cong\mathbb{Z}_3$;
+note that for the finite group and finite Lie algebra,
+$\operatorname{Out}(\twoT)\cong\mathbb{Z}_2$ and $\operatorname{Out}(E_6)\cong\mathbb{Z}_2$,
+not $\mathbb{Z}_3$).
 
 \paragraph{Main results.}
 \begin{enumerate}[noitemsep,label=(\arabic*)]
-\item $Q_{\mathrm{group}}^{(3)}=3$
-  (Theorem~\ref{P15:thm:Qgroup3}, exact arithmetic).
-\item $h_{(1,0)}=\tfrac{1}{3}$: quark charge derived from the
-  trinification electric-charge generator
-  (Theorem~\ref{P15:thm:charge}, Theorem~\ref{P15:thm:charge_generator},
+\item $\Qgrp^{(3)}=3$
+  (Theorems~\ref{P15:thm:QgroupE6}--\ref{P15:thm:Qgroup3}, exact arithmetic).
+\item $|Q_d| = h_{(1,0)} = \tfrac{1}{3}$ and $|Q_u| = h_{\mathbf{27}} = \tfrac{2}{3}$
+  from the trinification electric-charge generator, with $h_{\mathrm{fund}}=1/N$
+  unique to $N=3$
+  (Theorems~\ref{P15:thm:charge}--\ref{P15:thm:charge_generator},
   Corollary~\ref{P15:cor:charge_eq_weight}).
 \item $V^{*\,(3)}=\vp$ and $\Kfb^{(3)}=2\vp\Ja^{(3)}$
   (Theorem~\ref{P15:thm:virial}, exact algebra using Paper~III IVT).
-\item Torsion vanishes \emph{at all orders} by azimuthal averaging
-  for the symmetric profile $f_0$ (Theorem~\ref{P15:thm:torsion_cancels});
-  a small $O(\kappa^2\tau^2)$ correction at next order is
-  identified in Remark~\ref{P15:rem:torsion_scope};
-  leading-order $J_4^{(3)}/J_{2a}^{(3)}$ formula
-  (equation~\eqref{P15:eq:r3formula}).
-\item Crossing regions as the trefoil inner wall; $\mathbb{Z}_3$
-  colour imprint; confinement from profile topology
-  (Section~\ref{P15:sec:geometry}).
-\item $\twoT\subset\twoI$; three quark colours as $\omega$-twisted
-  fermionic irreps of $\twoT$; leading-order $m_u=m_d$
-  (Theorem~\ref{P15:thm:subgroup}, Proposition~\ref{P15:prop:colours},
-  Theorem~\ref{P15:thm:massdegen}).
-\item $\lam_3=\vp^6$ (Theorem~\ref{P15:thm:sector_assignment},
-  Corollary~\ref{P15:cor:lambda3_proved}),
-  proved via the triple-fusion decomposition
-  $j_{1/2}^{\otimes 3}=j_{1/2}^{(\times 2)}\oplus j_{3/2}^{(\times 1)}$
-  at $k=3$ plus topological non-degeneracy $\pi_3(S^2)=\mathbb{Z}$,
-  supported by seven of eight independent criteria
-  (Table~\ref{P15:tab:sector_evidence}).
-  The normalisation identity $\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}}=3$
-  (Theorem~\ref{P15:thm:norm3}) and condensate volume $V_3=9/(5\vp^{17})$
-  (Corollary~\ref{P15:cor:V3}) follow as derived consequences.
-\item The $O(\langle\kappa^4\rangle)$ curvature correction is computed
-  in closed form via Beta-function integration, giving
-  $C_3^*=2.5062$ (Proposition~\ref{P15:prop:kappa4}); the
-  $2I\to 2T$ branching rules are proved by character theory
-  (Proposition~\ref{P15:prop:branching}), with the 24-cell geometry
-  of $\twoT$ explaining the integer normalisation
-  (Remark~\ref{P15:rem:F4}).
+\item Torsion vanishes at leading order for any $\chi$-independent profile
+  $f_0(\rho)$ (Theorem~\ref{P15:thm:torsion_cancels}), with a next-order
+  $O(\rho^2\kappa^2\tau^2)$ contribution identified in
+  Remark~\ref{P15:rem:torsion_scope}; exact trefoil curvature invariants
+  and equilateral Y-junction geometry
+  (Sections~\ref{P15:sec:geometry}--\ref{P15:sec:confinement}).
+\item Crossing regions as the trefoil inner wall; exact count of three
+  concentrations by over/under isometry; topological colour confinement
+  from profile boundary conditions
+  (Sections~\ref{P15:sec:crossings}--\ref{P15:sec:confinement}).
+\item $\twoT\subset\twoI$ (index~$5$), 24-cell geometry, corrected character
+  table and exact $\twoI\to\twoT$ branching rules, three quark colours as
+  $\Gamma_2,\Gamma_{2\omega},\Gamma_{2\omega^2}$, and leading-order $m_u=m_d$
+  (Section~\ref{P15:sec:2T2I}).
+\item Simple-current sector assignment $\QH=3\leftrightarrow j=\tfrac{3}{2}$
+  as a conditional selection principle (Verlinde $|S_{j,1/2}/S_{j,0}|=\vp$,
+  $\mathbb{Z}_2$ parity, minimal $d_{3/2}=1$, writhe-3 framing phase
+  $\theta_{3/2}^3=i$, and multiplicity-1 selection on $j_{1/2}^{\otimes 3}$),
+  yielding $N_{\mathrm{fus}}=1$, $s_{\mathrm{opt}}=1$, $\lam_3=\vp^6$, and
+  exact Model~II level-$k$ scaling $r_3(k)/r_2(k) = 2^{-1/k}$ for all $k\ge 2$
+  (Sections~\ref{P15:sec:lambda3_conjecture}--\ref{P15:sec:sector_proof}).
+\item Explicit retraction of superseded Paper~XII normalisation/volume claims
+  and weighted-$\sin^4\!f$ thin-tube formulas ($C_3^* = 2.5062$, $C_2^* = 3.4318$),
+  reconciling Paper~XV with Paper~I's unweighted continuum PDE and Paper~XIV's
+  unaveraged toroidal analysis (Section~\ref{P15:sec:norm}).
 \end{enumerate}
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{The $(E_6)_1$ and SU(3)$_1$ WZW Models for the Q$_H$=3 Sector}
+\section{The $(E_6)_1$ and $\SU(3)_1$ WZW Models for the $\QH=3$ Sector}
 \label{P15:sec:wzw}
 %══════════════════════════════════════════════════════════════════════════════
 
@@ -258,7 +262,8 @@ matching $h_{\mathbf{27}}=\tfrac{2}{3}$ exactly.
 The three $\SU(3)_1$ factors in~\eqref{P15:eq:confemb} are isomorphic
 copies with identical conformal data ($c=2$, $h=0,\tfrac13,\tfrac13$
 for the three primaries); they are permuted by the $\mathbb{Z}_3$
-outer automorphism of $E_6$ and identified with the three quark
+affine diagram automorphism of $\widehat{E}_6$ (the $(E_6)_1$ centre
+$Z(E_6)\cong\mathbb{Z}_3$) and identified with the three quark
 colours in Section~\ref{P15:sec:2T2I}. For the electric-charge
 derivation of Section~\ref{P15:sec:quarkcharge}, the relevant factor is
 the electroweak $\SU(3)_L\subset(E_6)_1$ of the trinification
@@ -267,7 +272,7 @@ $h_{(1,0)}=\tfrac13$ is identical across all three factors, but
 only $\SU(3)_L$ (or, equivalently, $\SU(3)_R$) carries the Standard
 Model electric-charge generator (Theorem~\ref{P15:thm:charge_generator}).
 Colour-labelling (which leg is ``colour 1/2/3'') and
-charge-generation (which leg's Cartan contains $Q$) are therefore
+charge-generation (which leg's Cartan contains $\Qem$) are therefore
 two independent roles of the same conformal embedding, not in
 tension with each other.
 
@@ -302,24 +307,24 @@ $(E_6)_1$ spectrum.
 
 \begin{definition}
 \label{P15:def:closes_tmatrix}
-An integer $Q\geq 1$ \emph{closes} the T-matrix of a WZW model
-if $Q\,T_j$ is an odd multiple of $\tfrac{1}{4}$ for every primary~$j$
-(equivalently, $\cos(2\pi Q T_j)=0$ for all~$j$).
+An integer $n\geq 1$ \emph{closes} the T-matrix of a WZW model
+if $n\,T_j$ is an odd multiple of $\tfrac{1}{4}$ for every primary~$j$
+(equivalently, $\cos(2\pi n T_j)=0$ for all~$j$).
 \end{definition}
 
 \begin{theorem}[T-matrix closure at $(E_6)_1$ level]
 \label{P15:thm:QgroupE6}
 The minimum closing integer for $(E_6)_1$ using~\eqref{P15:eq:TE6} is
-$Q_{\mathrm{group}}^{(3)}=3$.
+$\Qgrp^{(3)}=3$.
 \end{theorem}
 \begin{proof}
 Primary $\mathbf{27}$: $T=\tfrac{5}{12}$.
-$Q\cdot\tfrac{5}{12}=(2n+1)/4$ requires $Q\cdot 5=3(2n+1)$,
-so $Q\in\{3,9,15,\ldots\}$.
+$n\cdot\tfrac{5}{12}=(2a+1)/4$ requires $5n=3(2a+1)$,
+so $n\in\{3,9,15,\ldots\}$.
 Primary $\mathbf{1}$: $T=-\tfrac{1}{4}$.
-$Q\cdot(-\tfrac{1}{4})=(2m+1)/4$ requires $Q$ odd:
-$Q\in\{1,3,5,\ldots\}$.
-The minimum in $\{3,9,\ldots\}\cap\{1,3,5,\ldots\}$ is $Q=3$.
+$n\cdot(-\tfrac{1}{4})=(2m+1)/4$ requires $n$ odd:
+$n\in\{1,3,5,\ldots\}$.
+The minimum in $\{3,9,\ldots\}\cap\{1,3,5,\ldots\}$ is $n=3$.
 Verification: $3\cdot(-\tfrac{1}{4})=-\tfrac{3}{4}$ (odd/4);\;
 $3\cdot\tfrac{5}{12}=\tfrac{15}{12}=\tfrac{5}{4}$ (odd/4).
 \qed
@@ -328,20 +333,20 @@ $3\cdot\tfrac{5}{12}=\tfrac{15}{12}=\tfrac{5}{4}$ (odd/4).
 \begin{theorem}[T-matrix closure at SU(3)$_1$ level]
 \label{P15:thm:Qgroup3}
 The minimum closing integer for $\SU(3)_1$ using~\eqref{P15:eq:TSU3} is
-also $Q_{\mathrm{group}}^{(3)}=3$.
+also $\Qgrp^{(3)}=3$.
 \end{theorem}
 \begin{proof}
-Primary $(1,0)$: $T=\tfrac{1}{4}$, requires $Q$ odd.
-Primary $(0,0)$: $T=-\tfrac{1}{12}$, requires $Q\in\{3,9,15,\ldots\}$.
-Minimum: $Q=3$.
+Primary $(1,0)$: $T=\tfrac{1}{4}$, requires $n$ odd.
+Primary $(0,0)$: $T=-\tfrac{1}{12}$, requires $n\in\{3,9,15,\ldots\}$.
+Minimum: $n=3$.
 Verification: $3\cdot(-\tfrac{1}{12})=-\tfrac{1}{4}$ (odd/4);\;
 $3\cdot\tfrac{1}{4}=\tfrac{3}{4}$ (odd/4).
 \qed
 \end{proof}
 
-\begin{remark}[Robustness of $Q_{\mathrm{group}}^{(3)}=3$]
+\begin{remark}[Robustness of $\Qgrp^{(3)}=3$]
 \label{P15:rem:qgroup_robustness}
-The closing integer $Q=3$ is obtained independently at both levels
+The closing integer $\Qgrp^{(3)}=3$ is obtained independently at both levels
 of the WZW chain~\eqref{P15:eq:confemb}.
 It equals $|2T|/8=3$ (where~8 is the order of the
 octahedral faces).
@@ -410,7 +415,7 @@ Let $\SU(3)_L\subset(E_6)_1$ be the electroweak factor of the
 trinification $E_6\supset\SU(3)_C\times\SU(3)_L\times\SU(3)_R$, and
 let
 \begin{equation}
-  Q = T_{3L}+\frac{1}{\sqrt3}T_{8L}
+  \Qem = T_{3L}+\frac{1}{\sqrt3}T_{8L}
   \label{P15:eq:Qgen}
 \end{equation}
 be the unique electric-charge generator of\/ $\SU(3)_L$:
@@ -424,7 +429,7 @@ third weight state is $-1/\!\sqrt{3}$, so
 $\beta\cdot(-1/\!\sqrt{3})=-\tfrac{1}{3}$ gives $\beta=1/\!\sqrt{3}$
 with no free parameter, and then $\alpha=1$ follows from
 tracelessness.
-The formula $Q=T_{3L}+T_{8L}/\!\sqrt{3}$ is therefore an output
+The formula $\Qem=T_{3L}+T_{8L}/\!\sqrt{3}$ is therefore an output
 of the $\SU(3)_L$ group theory of the trinification embedding,
 not an external input; its agreement with the Standard Model
 hypercharge assignment is a consequence, not a postulate.
@@ -438,21 +443,21 @@ On the three weight states of the fundamental $\mathbf{3}_L$,
 \end{equation}
 giving
 \begin{equation}
-  Q \in \Bigl\{\tfrac{2}{3},\,-\tfrac{1}{3},\,-\tfrac{1}{3}\Bigr\},
+  \Qem \in \Bigl\{\tfrac{2}{3},\,-\tfrac{1}{3},\,-\tfrac{1}{3}\Bigr\},
   \label{P15:eq:trinification_charges}
 \end{equation}
 the standard $(u,d,D)$ charge assignment of one trinification
-family. In the Cartan inner product normalised so that
-$(\alpha,\alpha)=2$ for roots of $\SU(3)_L$ (the level-1 WZW
-convention used in~\eqref{P15:eq:hdown}), the charge generator's
-coefficient vector is
+family. In the standard $(T_{3L},T_{8L})$ Cartan coordinates
+(where simple roots have Euclidean norm-squared~$1$, so the level-1 WZW
+bilinear form with $(\alpha,\alpha)=2$ is $(x,y) = 2\,x\cdot y$),
+the charge generator's coefficient vector is
 \begin{equation}
   \mu = 2\,\omega_1,
   \label{P15:eq:mu_omega1}
 \end{equation}
-where $\omega_1$ is the highest weight of $\mathbf{3}_L$ -- i.e.\
-the electric-charge generator is (twice) the highest weight of the
-very representation whose $\SU(3)_1$ conformal weight is
+where $\omega_1 = (\tfrac12,\tfrac{1}{2\sqrt3})$ is the highest weight of
+$\mathbf{3}_L$ --- i.e.\ the electric-charge generator is twice the
+highest weight of the very representation whose $\SU(3)_1$ conformal weight is
 $h_{(1,0)}$.
 \end{theorem}
 
@@ -461,22 +466,24 @@ Direct evaluation of~\eqref{P15:eq:Qgen} on~\eqref{P15:eq:T3T8} gives
 \eqref{P15:eq:trinification_charges}.
 Writing $(T_{3L},T_{8L})$ as Cartan coordinates, the highest-weight
 state of $\mathbf{3}_L$ has $\omega_1=(\tfrac12,\tfrac{1}{2\sqrt3})$,
-and the coefficient vector of $Q$ in~\eqref{P15:eq:Qgen} is
+and the coefficient vector of $\Qem$ in~\eqref{P15:eq:Qgen} is
 $\mu=(1,\tfrac{1}{\sqrt3})=2\omega_1$. \qed
 \end{proof}
 
 \begin{corollary}[Quark charges equal conformal weights, derived]
 \label{P15:cor:charge_eq_weight}
-Since $h_{(1,0)}=\tfrac12(\omega_1,\omega_1)=\tfrac13$
+In the $(\alpha,\alpha)=2$ norm where $(x,y) = 2\,x\cdot y$ and
+$(\omega_1,\omega_1) = 2(\tfrac14 + \tfrac{1}{12}) = \tfrac23$, we have
+$h_{(1,0)}=\tfrac12(\omega_1,\omega_1)=\tfrac13$
 (level-1 WZW conformal-weight formula) and
-$Q(\omega_1)=(\omega_1,\mu)=2(\omega_1,\omega_1)=\tfrac23$
-by~\eqref{P15:eq:mu_omega1}, both quark charges and both conformal
+$\Qem(\omega_1) = \mu\cdot\omega_1 = 2\,\omega_1\cdot\omega_1 = (\omega_1,\omega_1) = \tfrac23$
+by~\eqref{P15:eq:mu_omega1}.  Thus both quark charges and both conformal
 weights of Theorem~\ref{P15:thm:charge} are computed from the single
 number $(\omega_1,\omega_1)_{A_2}=\tfrac23$:
 \begin{equation}
   \boxed{|Q_d| = h_{(1,0)} = \tfrac13,
   \qquad
-  |Q_u| = Q(\omega_1) = 2h_{(1,0)} = h_{\mathbf{27}} = \tfrac23.}
+  |Q_u| = \Qem(\omega_1) = 2h_{(1,0)} = h_{\mathbf{27}} = \tfrac23.}
   \label{P15:eq:charge_eq_weight}
 \end{equation}
 No identification beyond Theorem~\ref{P15:thm:charge_generator} is
@@ -528,13 +535,12 @@ generated by subleading isospin-breaking effects.
 
 \begin{theorem}[Universal virial identity]
 \label{P15:thm:virial}
-At the density-feedback virial saddle of any sector $n$,
-$V^{*\,(n)}\equiv J_{\mathrm{fb}}^{(n)}/\Ja^{(n)}=\vp$,
-and consequently
+At the density-feedback virial saddle of any topological sector $n$ satisfying
+$V^{*\,(n)}\equiv J_{\mathrm{fb}}^{(n)}/\Ja^{(n)}=\vp$, with feedback coupling
+$\ms = 3 - \vp = 2 - \vp^{-1}$, the quadratic-plus-feedback functional obeys
 \begin{equation}
-  \Kfb^{(n)} = 2\vp\,\Ja^{(n)},
-  \qquad
-  \Efb^{(n)} = 2N_n^2/\vp^{17}.
+  \Kfb^{(n)} \;\equiv\; \Ja^{(n)} + \ms J_{\mathrm{fb}}^{(n)}
+  \;=\; 2\vp\,\Ja^{(n)}.
   \label{P15:eq:virial}
 \end{equation}
 \end{theorem}
@@ -547,30 +553,29 @@ while $V^{(3)}(\infty)=0<\vp$ trivially.
 By the intermediate value theorem applied to the continuous,
 monotone function $V^{(3)}(b)$ (Paper~III~\cite{Paper3}
 Theorem~3.5), there exists a unique $b^*$ with $V^{(3)}(b^*)=\vp$.
-This is the same IVT argument as for $\QH=2$; the feedback kernel
+This is the same IVT argument as for the elementary torus; the feedback kernel
 depends only on local field magnitudes, not on the topological sector.
 
 With $V^*=\vp$ and $\ms=3-\vp$ (exact):
 \begin{align*}
   \Kfb &= \Ja(1+\ms\vp) = \Ja(1+(3-\vp)\vp) \\
-       &= \Ja(1+3\vp-\vp^2) = \Ja(1+3\vp-\vp-1) = 2\vp\,\Ja
+       &= \Ja(1+3\vp-\vp^2) = \Ja(1+3\vp-\vp-1) = 2\vp\,\Ja,
 \end{align*}
 using $\vp^2=\vp+1$.
-
-For the energy: if $\vp^9\sqrt{\Ja\Jfour}=N_n$ and $\Jfour=r_n\Ja$,
-then $\Ja\Jfour=r_n\Ja^2=N_n^2/\vp^{18}$, so the virial ratio
-$r_n$ cancels and
-$\Efb = \Kfb\cdot\Jfour = 2\vp\Ja\cdot r_n\Ja
-= 2\vp\cdot N_n^2/(\vp^{18})=2N_n^2/\vp^{17}$.
 \qed
 \end{proof}
 
-\begin{remark}[Sector independence of the energy formula]
+\begin{remark}[Retraction of the Paper~XII product-energy formula]
 \label{P15:rem:sector_independence_energy}
-Equation~\eqref{P15:eq:virial} shows that $\Efb^{(n)}=2N_n^2/\vp^{17}$
-depends only on the integer $N_n$, not on the virial ratio $r_n$.
-The sector geometry changes $r_n$ but not the overall energy scale
-(at fixed $N_n$).
+Earlier drafts of this paper appended a second formula
+$\Efb^{(n)} = \Kfb^{(n)}\cdot\Jfour^{(n)} = 2N_n^2/\vp^{17}$ imported from
+Paper~XII via $\vp^9\sqrt{\Ja\Jfour} = N_n$.  That formula is formally
+retracted: the physical Faddeev--Niemi density-feedback energy is the
+\emph{additive} sum $E[\mathbf{n}] = \Ja + \ms J_{\mathrm{fb}} + \lam\Jfour$
+(Paper~I~\cite{Paper1}), not the product $\Kfb\cdot\Jfour$, and on the
+converged $N=256$ continuum unweighted-$\Jfour$ soliton ($\bst = 0.6944$)
+$\vp^9\sqrt{\Ja\Jfour} = 14{,}540 \neq 10$ (Section~\ref{P15:sec:norm}).
+Equation~\eqref{P15:eq:virial} itself is exact and independent of Paper~XII.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -578,89 +583,80 @@ The sector geometry changes $r_n$ but not the overall energy scale
 \label{P15:sec:geometry}
 %══════════════════════════════════════════════════════════════════════════════
 
-\subsection{The Q$_H$=2 profile as the Q$_H$=3 tube profile}
+\subsection{Tube profile cross-section and Frenet--Serret embedding}
 
-The BS profile $f(\rho)=2\arctan(\rho^{-C^*})$ is the same function
-for both $\QH=2$ (torus) and $\QH=3$ (trefoil tube).
-The one-dimensional profile integrals
-\begin{equation}
-  I_{2a} = \tfrac{32}{15},\qquad
-  I_{4\mathrm{tube}} = \frac{8}{5C^{*2}},\qquad
-  I_{2\mathrm{iso}} = \text{(same form)}
+For a straight degree-1 Battye--Sutcliffe tube of characteristic cross-sectional
+width $w$, $f_0(\rho) = 2\arctan(w/\rho)$ (normalised radial coordinate
+$\hat\rho = \rho/w$, so $\sin f_0 = 2\hat\rho/(1+\hat\rho^2)$ and
+$f_0'(\hat\rho) = -2/(1+\hat\rho^2)$), the one-dimensional cross-sectional
+profile integrals are exact:
+\begin{align}
+  I_{2a} &= \int_0^\infty \sin^4\!f_0\left[(f_0')^2 + \frac{\sin^2\!f_0}{\hat\rho^2}\right]\hat\rho\,d\hat\rho
+  = \frac{32}{15},
+  \qquad I_{2\mathrm{iso}} = 4, \nonumber\\
+  I_4^{\mathrm{unw}} &= \frac{1}{w^2}\int_0^\infty \frac{\sin^2\!f_0\,(f_0')^2}{\hat\rho}\,d\hat\rho
+  = \frac{8}{3\,w^2},
   \label{P15:eq:1Dints}
-\end{equation}
-depend only on the tube cross-section and are independent of the
-centre-curve geometry.
+\end{align}
+where $I_4^{\mathrm{unw}}$ uses the physical \emph{unweighted} Faddeev--Niemi
+curvature $F_{\rho\chi} = \sin f_0\,f_0'(\rho)/\rho$ (Paper~I~\cite{Paper1}).
+Note the exact 2D cross-sectional scaling: $I_{2a}$ is scale-invariant ($O(1)$),
+whereas $I_4^{\mathrm{unw}}$ scales as $+1/w^2$ (growing as the tube narrows),
+giving the thin-tube ratio $I_4^{\mathrm{unw}}/I_{2a} = 5/(4w^2)$.
+(An earlier draft used a superseded weighted-$\sin^4\!f$ proxy giving
+$I_{4,\mathrm{tube}} = 8/(5C^{*2})$ and $3/(4C^{*2})$, which is retired in
+Section~\ref{P15:sec:norm}.)
 The Frenet--Serret transformation
 \begin{equation}
   \mathbf{x}(\rho,\chi,s) = \Gamma(s) + \rho\bigl[\mathbf{n}(s)\cos\chi
     + \mathbf{b}(s)\sin\chi\bigr]
   \label{P15:eq:FS}
 \end{equation}
-maps the torus parametrisation exactly onto a tube of radius $\rho$
-around any smooth curve $\Gamma(s)$, where $\mathbf{n}(s)$,
-$\mathbf{b}(s)$ are the Frenet--Serret normal and binormal.
-Replacing $\Gamma$ with the trefoil centre curve $T_{2,3}$
-gives the \emph{exact} $\QH=3$ tube embedding.
+maps a cylindrical tube of radius $\rho$ onto a neighbourhood of any smooth
+curve $\Gamma(s)$, where $\mathbf{n}(s)$, $\mathbf{b}(s)$ are the Frenet--Serret
+normal and binormal.  Replacing $\Gamma$ with the trefoil centre curve $T_{2,3}$
+gives the exact $\QH=3$ tube embedding.
 
-\subsection{Jacobian and leading-order energy integrals}
+\subsection{Jacobian and trefoil curvature invariants}
 
-The volume element under~\eqref{P15:eq:FS} is
+The volume element under~\eqref{P15:eq:FS} is exact and linear in $\cos\chi$:
 \begin{equation}
   dV = (1 - \rho\,\kappa(s)\cos\chi)\,\rho\,d\rho\,d\chi\,ds,
   \label{P15:eq:Jacobian}
 \end{equation}
-where $\kappa(s)$ is the curvature of $\Gamma(s)$.
-This is the \emph{same Jacobian} computed for the thick-torus
-deformation in Paper~XIV~\cite{Paper14}, with $1/R_0$ replaced
-by the variable curvature $\kappa(s)$ of the trefoil.
+where $\kappa(s)$ is the curvature of $\Gamma(s)$ (the curved-tube analogue of
+Paper~XIV's toroidal volume element~\cite{Paper14}, with $1/R_0$ replaced by
+$\kappa(s)$).
 
-For the standard embedding of $T_{2,3}$ with $R_0=3$, $r_0=0.874$:
+For the standard embedding of $T_{2,3}$,
+$\Gamma(t) = \bigl((R_0+r_0\cos 3t)\cos 2t,\;(R_0+r_0\cos 3t)\sin 2t,\;r_0\sin 3t\bigr)$,
+with $R_0=3$, $r_0=0.874$:
 \begin{equation}
-  \langle\kappa\rangle = 0.335\approx 1/R_0 = 0.333,
+  \langle\kappa\rangle = 0.3354 \approx 1/R_0 = 0.3333,
   \qquad
-  \langle\kappa^2\rangle = 0.120\approx 1/R_0^2 = 0.111.
+  \langle\kappa^2\rangle = 0.1200 \approx 1/R_0^2 = 0.1111,
+  \qquad
+  \langle\kappa^4\rangle = 0.01624.
   \label{P15:eq:kap_stats}
 \end{equation}
 The mean-square curvature of the trefoil is nearly identical to
 that of the torus circle at $R_0=3$.
-The arc length is $L_3=41.26$, compared to $L_2=2\pi R_0=18.85$,
-giving $L_3/L_2=2.19$.
+The arc length is $L_3=41.264$, compared to $L_2=2\pi R_0=18.850$,
+giving $L_3/L_2=2.189$.
 
 \begin{remark}[Physical origin of $r_0$: the satellite construction]
 \label{P15:rem:r0_origin}
-Unlike $R_0$, which is fixed by the Y-junction string-length
-condition $3R_0=N_3^2=9$ (Proposition~\ref{P15:prop:yjunction}), the
-minor radius $r_0$ is \emph{not} an independent geometric input to
-the $\QH=3$ construction.  Paper~XVIII~\cite{Paper18}
-(Proposition~3.5, %\ref{P18:prop:satellite} \ref{P18:rem:satellite_physical}
-Remark~3.6) identifies $T_{2,3}$ as the satellite knot obtained by threading a
-$\QH=1$ unknot through the solid-torus neighbourhood $N(\gamma_1)$ of
-one component of the $\QH=2$ Hopf link, with the $(2,3)$-cable
-framing.  The trefoil's tube is therefore built \emph{around} the
-already-existing $\QH=2$ tube, not as an independent $\QH=3$ energy
-minimum: $r_0$ should inherit its scale from $N(\gamma_1)$, i.e.\
-from the $\QH=2$ sector's own profile geometry, rather than from a
-$\QH=3$-internal saddle condition.  This is consistent with the
-near-coincidence
-\begin{equation}
-  r_0 \;\approx\; \frac{R_0}{C_2^*} \;=\; \frac{3}{3.4318} \;=\; 0.874172,
-  \label{P15:eq:r0_satellite}
-\end{equation}
-matching the construction value to $0.020\%$, where $C_2^*=3.4318$
-is the $\QH=2$ sector's own modified-BPS profile-sharpness constant
-(Paper~I~\cite{Paper1}, Theorem~3.1): the unique real root of
-$C(2C+1)/[(C^2+1)(3C-1)]=2^{4/3}/\vp^5$.  If $1/C_2^*$ is identified
-with the dimensionless tube radius of $N(\gamma_1)$ in units of
-$R_0$, equation~\eqref{P15:eq:r0_satellite} converts the otherwise
-unexplained input $r_0=0.874$ into a quantity inherited from an
-already-derived $\QH=2$ constant.  This identification is
-\emph{motivated} by the satellite construction but not yet
-\emph{derived} from it: Paper~XVIII~\cite{Paper18} states that the cable framing is
-``dictated by'' the $\QH=2$ BPS condition without giving the explicit
-map from $N(\gamma_1)$'s radius to $r_0$.  Supplying that map is an
-open problem; until it is closed, $r_0=0.874$ should be read as
-consistent with, but not proved by, equation~\eqref{P15:eq:r0_satellite}.
+Paper~XVIII~\cite{Paper18} identifies $T_{2,3}$ as the satellite knot obtained
+by threading a $\QH=1$ unknot through the solid-torus neighbourhood
+$N(\gamma_1)$ of one component of the elementary Hopf link with $(2,3)$-cable
+framing.  The trefoil's tube scale $r_0$ is therefore inherited geometrically
+from the elementary tube's neighbourhood rather than from an isolated static
+$\QH=3$ minimum.  (An earlier draft quoted a $0.020\%$ numerical coincidence
+$r_0 \approx R_0/C_2^*$ using the superseded weighted-$\Jfour$ root
+$C_2^* = 3.4318$; because that cubic root is retired in Paper~I~\cite{Paper1}
+and Paper~XIV~\cite{Paper14}, $r_0 = 0.874$ is treated here simply as a
+benchmark geometric embedding parameter for evaluating the trefoil invariants
+in~\eqref{P15:eq:kap_stats}.)
 \end{remark}
 
 \subsection{Torsion vanishes at leading order}
@@ -679,16 +675,16 @@ zero contribution to $J_4^{(3)}/J_{2a}^{(3)}$ at all orders in $\rho\tau$.
 \begin{proof}
 The torsion introduces the substitution $\chi\to\chi+\phi(s)$ where
 $\phi(s)=\int_0^s\tau\,ds'$.  For any function $g(\rho,\chi)=h(\rho)$
-independent of $\chi$ (which is the case for the BS profile $f_0(\rho)$
+independent of $\chi$ (which is the case for $f_0(\rho)$
 and all integrands built from it),
 $\int_0^{2\pi}h(\rho)\,d(\chi+\phi(s)) = \int_0^{2\pi}h(\rho)\,d\chi$.
 The torsion rotation is therefore invisible at \emph{every} order,
 not merely at first order.
-In contrast, the Frenet normal $\mathbf{n}$ itself changes direction
-with torsion, but since the Hopf curvature components
-$F_{\rho\chi}=f_0'(\rho)\sin(f_0)\cos(f_0)/\rho$
-involve only $\partial f/\partial\rho$ (not $\partial f/\partial\chi$
-or $\partial f/\partial s$), they are independent of $\tau$.
+In contrast, the Frenet normal $\mathbf{n}$ itself rotates with torsion,
+but the physical unweighted Hopf curvature component
+$F_{\rho\chi}=f_0'(\rho)\sin(f_0)/\rho$
+involves only $\partial f/\partial\rho$ (not $\partial f/\partial\chi$
+or $\partial f/\partial s$), so it is independent of $\tau$.
 \qed
 \end{proof}
 
@@ -703,12 +699,10 @@ Theorem~\ref{P15:thm:torsion_cancels} and it is correct as stated.
 
 It does \emph{not} follow that torsion is absent from the full
 trefoil energy at every order. Once the curvature-sourced first
-correction $f_1(\rho)\cos\chi$ is included --- the same correction
-responsible for the $\langle\kappa^2\rangle$ term already present
-in~\eqref{P15:eq:r3formula} --- torsion has a non-trivial $\chi$-dependent
-function to act on. In the Frenet--Serret tube metric, torsion enters
-as the off-diagonal term $g_{\chi s}=\rho^2\tau$, exact and absent
-only because the torus has $\tau\equiv 0$. The induced metric
+correction $f_1(\rho)\cos\chi$ is included, torsion has a non-trivial
+$\chi$-dependent function to act on. In the Frenet--Serret tube metric,
+torsion enters as the off-diagonal term $g_{\chi s}=\rho^2\tau$, exact and
+absent only because the torus has $\tau\equiv 0$. The induced metric
 determinant $\sqrt{g}=\rho(1-\rho\kappa\cos\chi)$ is exactly
 torsion-independent (a rotation cannot change a volume element), so
 the Jacobian~\eqref{P15:eq:Jacobian} and the leading profile equation for
@@ -723,86 +717,117 @@ contribution to the $\chi$-averaged gradient energy is
 \end{equation}
 proportional to $\kappa^2\tau^2$, not $\tau^2$ alone: torsion is
 gated by curvature and vanishes whenever either does. Along the
-trefoil centre curve, $\langle\kappa^2\tau^2\rangle\approx 0.0053$,
-roughly $4\%$ of $\langle\kappa^2\rangle=0.120$ already present
-in~\eqref{P15:eq:r3formula}. The full boundary-value problem for the
-curvature- and torsion-sourced correction, including a structural
-finding that the relevant indicial exponents near $\rho=0$ are
-complex, is developed in Paper~XVI. The cancellation of
+trefoil centre curve, $\langle\kappa^2\tau^2\rangle\approx 0.00530$,
+roughly $4.4\%$ of $\langle\kappa^2\rangle=0.1200$~\eqref{P15:eq:kap_stats}.
+The full boundary-value problem for the curvature- and torsion-sourced
+correction, including a structural finding that the relevant indicial
+exponents near $\rho=0$ are complex, is developed in Paper~XVI~\cite{Paper16}. The cancellation of
 Theorem~\ref{P15:thm:torsion_cancels} should therefore be read as a
 leading-order statement only, sound by exactly the mechanism it
 proves, and not as evidence that torsion is irrelevant to the
 trefoil's full $O(\rho^2)$ energy.
 \end{remark}
 
-\begin{corollary}[Leading-order trefoil formula]
-At leading order in $\rho/R_0$,
-\begin{equation}
-  \boxed{\frac{J_4^{(3)}}{J_{2a}^{(3)}}
-    = \frac{3}{4C_3^{*2}} + \frac{\langle\kappa^2\rangle}{2}
-    + O\!\left(\frac{\rho}{R_0}\right)^{\!2},}
-  \label{P15:eq:r3formula}
-\end{equation}
-where $\langle\kappa^2\rangle=0.120$ is the arc-length-weighted
-mean-square curvature of the trefoil~\eqref{P15:eq:kap_stats},
-replacing $1/(2R_0^2)$ in the $\QH=2$ formula.
-Torsion makes no contribution at this order
-(Theorem~\ref{P15:thm:torsion_cancels}; see Remark~\ref{P15:rem:torsion_scope}
-for its $O(\rho^2\kappa^2\tau^2)$ contribution at next order).
-\end{corollary}
-
-\begin{corollary}[Bogomolny parameter from C$_3^*$]
+\begin{corollary}[Virial Bogomolny relation for $\lam_3$]
 \label{P15:cor:lambda3}
-Combining Theorem~\ref{P15:thm:virial} ($\Kfb=2\vp\,\Ja$)
-with~\eqref{P15:eq:r3formula} ($J_4^{(3)}/\Ja^{(3)}=r_3$), the
-leading-order Bogomolny parameter of the $\QH=3$ sector is
+Combining Theorem~\ref{P15:thm:virial} ($\Kfb^{(3)}=2\vp\,\Ja^{(3)}$) with the
+ratio $r_3 \equiv J_4^{(3)}/\Ja^{(3)}$ at a stationary configuration gives
+the exact virial relation
 \begin{equation}
-  \boxed{\lam_3
-  = \frac{\Kfb}{J_4^{(3)}}
-  = \frac{2\vp}{r_3}
-  = \frac{2\vp}{\dfrac{3}{4C_3^{*2}}+\dfrac{\langle\kappa^2\rangle}{2}},}
+  \boxed{\lam_3 \;=\; \frac{\Kfb^{(3)}}{J_4^{(3)}} \;=\; \frac{2\vp}{r_3}.}
   \label{P15:eq:lambda3}
 \end{equation}
-at the same order as~\eqref{P15:eq:r3formula}.
-Equivalently, the saddle parameter $C_3^*$ is determined by
-$\lam_3$ alone:
-\begin{equation}
-  C_3^* = \sqrt{\frac{3}{4\!\left(\dfrac{2\vp}{\lam_3}-\dfrac{\langle\kappa^2\rangle}{2}\right)}}.
-  \label{P15:eq:C3star}
-\end{equation}
-If the Bogomolny parameter is sector-independent,
-$\lam_3=\vp^6=\lam_2$, then $r_3=2/\vp^5=0.1803$ and
-\begin{equation}
-  C_3^* = 2.497.
-  \label{P15:eq:C3leading}
-\end{equation}
+In particular, $\lam_3 = \vp^6$ if and only if $r_3 = 2/\vp^5 \approx 0.18034$.
 \end{corollary}
 
 \begin{proof}
-Equation~\eqref{P15:eq:lambda3} follows immediately from
-$\Kfb/J_4^{(3)} = 2\vp\Ja^{(3)}/(r_3\Ja^{(3)}) = 2\vp/r_3$
-with $r_3$ given by~\eqref{P15:eq:r3formula}.
-Equation~\eqref{P15:eq:C3star} is the algebraic inverse.
-For~\eqref{P15:eq:C3leading}: set $\lam_3=\vp^6$ so $2\vp/\vp^6=2\vp^{-5}$;
-then $3/(4C_3^{*2})=2/\vp^5-0.060=0.1203$, giving
-$C_3^{*2}=3/(4\times0.1203)=6.234$ and $C_3^*=2.497$ at $O(\langle\kappa^2\rangle)$.
-Including the $O(\langle\kappa^4\rangle)$ Beta-function correction
-(Proposition~\ref{P15:prop:kappa4}): $3/(4C_3^{*2})=0.1201$,
-giving $C_3^*=2.5062$ (shift of $0.392\%$).
+Immediate from $\Kfb^{(3)}/J_4^{(3)} = 2\vp\Ja^{(3)}/(r_3\Ja^{(3)}) = 2\vp/r_3$.
+Setting $\lam_3 = \vp^6$ gives $r_3 = 2\vp/\vp^6 = 2/\vp^5$.
 \qed
 \end{proof}
 
-
-
-\begin{remark}[Tube separation]
+\begin{remark}[Tube separation and caution against premature thin-tube $\chi$-averaging]
 \label{P15:rem:tube_separation}
-Numerical computation of the trefoil $T_{2,3}$ gives minimum
-inter-tube distance $d_{\min}=1.748$, while the tube
-cross-section radius is $1/C^*_2\approx0.291$.
-The ratio $d_{\min}\cdot C^*_2\approx 6.0$ confirms that the
-tubes are well-separated and the thin-tube approximation is valid
-at leading order.
+For the benchmark trefoil $T_{2,3}$ ($R_0 = 3$, $r_0 = 0.874$), the minimum
+inter-strand distance is $d_{\min} = 2r_0 = 1.748$.  As established in
+Paper~XIV~\cite{Paper14} (Proposition~2.1), expanding a thick-tube profile to
+$O(\kappa^2)$ requires retaining the first-order $\cos\chi$ distortion
+$f_1(\rho)\cos\chi$ (which feeds directly into both $m=0$ and $m=2$ channels at
+$O(\kappa^2)$) as well as any polarized-vacuum directional anisotropy; premature
+$\chi$-averaging around a 1D thin-tube ansatz misses an $O(1)$ fraction of the
+curvature correction.  Accordingly, the earlier thin-tube formula
+$r_3 = 3/(4C_3^{*2}) + \langle\kappa^2\rangle/2$ (and its derived parameter
+$C_3^* = 2.5062$) is retired in Section~\ref{P15:sec:norm}; only the exact
+virial relation~\eqref{P15:eq:lambda3} is retained.
 \end{remark}
+
+\subsection{Intrinsic trefoil midpoint geometry and smooth $\QH=3$ per-strand construction}
+\label{P15:sec:trefoil_midpoint_perstrand}
+
+Two purely geometric results for the trefoil $T_{2,3}$ (originally developed in
+numerical diagnostics in Paper~XVI~\cite{Paper16} and referenced by Paper~XVII)
+belong naturally with the Frenet--Serret geometry of Section~\ref{P15:sec:geometry}
+and are consolidated here with flexible tube-width scale $C^*$ (decoupled from
+the retired weighted-$\Jfour$ roots $C_2^* = 3.4318$ and $C_3^* = 2.5062$;
+cf.\ Paper~XIV~\cite{Paper14}, Proposition~4.6).
+
+\begin{proposition}[Trefoil midpoint tangent angle and sharp golden-ratio condition]
+\label{P15:prop:trefoil_midpoint_geom}
+For the standard $(2,3)$ torus-knot curve
+$\Gamma(t) = \bigl((R_0 + r_0\cos 3t)\cos 2t,\;(R_0 + r_0\cos 3t)\sin 2t,\;r_0\sin 3t\bigr)$,
+the three midpoints $t_{\mathrm{M}_n} = (2n{+}1)\pi/3$ ($n=0,1,2$, where
+$\cos 3t = -1$, $\sin 3t = 0$) carry tangent vectors with exact out-of-plane
+direction cosine
+\begin{equation}
+  |\mathbf{t}_z^M|
+  \;=\; \frac{3r_0}{\sqrt{4(R_0 - r_0)^2 + 9r_0^2}},
+  \qquad
+  \theta_M \;=\; \arcsin(|\mathbf{t}_z^M|)
+  \;=\; \arctan\!\left(\frac{3r_0}{2(R_0 - r_0)}\right).
+  \label{P15:eq:trefoil_midpoint_theta}
+\end{equation}
+Setting $\tan\theta_M = 1/\vp$ ($\theta_M = \arctan(1/\vp) = 31.7175^\circ$)
+uniquely fixes the aspect ratio
+\begin{equation}
+  \frac{r_0}{R_0} \;=\; \frac{2}{3\vp + 2} \;\approx\; 0.29180
+  \qquad\bigl(r_0 = 0.87539 \text{ at } R_0 = 3\bigr).
+  \label{P15:eq:trefoil_r0_golden}
+\end{equation}
+At the benchmark geometry $(R_0, r_0) = (3, 0.874)$ (treated as a geometric
+benchmark rather than a consequence of the retired root $C_2^* = 3.4318$),
+$|\mathbf{t}_z^M| = 0.52488$ and $\theta_M = 31.660^\circ$.
+\end{proposition}
+
+\begin{proof}
+Differentiating $\Gamma(t)$ at $\cos 3t = -1$, $\sin 3t = 0$ gives
+$|\dot\Gamma_\perp| = 2(R_0 - r_0)$ and $|\dot\Gamma_z| = 3r_0$, yielding
+\eqref{P15:eq:trefoil_midpoint_theta}.  Solving $3r_0/[2(R_0-r_0)] = 1/\vp$
+gives $3\vp\,r_0 = 2R_0 - 2r_0$, i.e.~\eqref{P15:eq:trefoil_r0_golden}.
+\qed
+\end{proof}
+
+\begin{proposition}[Smooth $\QH=3$ per-strand poloidal-winding construction with flexible $C^*$]
+\label{P15:prop:perstrand_ansatz}
+Let $T_{2,3}$ be equipped with a closed, holonomy-compensated Bishop framing
+$(\mathbf{e}_1(s),\mathbf{e}_2(s))$ of total normal twist $N_{\mathrm{tw}} \in \mathbb{Z}$
+matching the trefoil writhe so that $\mathrm{Lk} = \mathrm{Wr} + \mathrm{Tw} = 3$.
+\begin{enumerate}[noitemsep,label=(\roman*)]
+  \item \emph{Obstructions in naive ans\"atze:} Assigning each point $\mathbf{x}\in\mathbb{R}^3$
+    to its single nearest point on $\Gamma$ creates a codimension-$1$ medial-axis
+    phase discontinuity with divergent gradient energy, whereas a naive global
+    $S^3$ complex-doublet superposition without per-strand poloidal winding yields
+    a Hopf-trivial field ($\QH = 0$).
+  \item \emph{Per-strand smooth lift:} Constructing the local poloidal angle
+    $\chi_i(\mathbf{x})$ around each strand segment using the compensated Bishop
+    frame and blending with a smooth radial profile $f(\rho) = 2\arctan((a/\rho)^C)$
+    (where $a$ is a \emph{flexible} tube-width scale and $C > \tfrac{1}{2}$ a
+    flexible profile exponent, cf.\ Paper~XIV~\cite{Paper14}, Proposition~4.6,
+    replacing the retired fixed $C_3^* = 2.5062$) produces a globally smooth
+    $S^3 \to S^2$ map with exact Hopf invariant $\QH = 3$ and finite unweighted
+    Faddeev--Niemi energy, providing a clean initial seed for 3D transition-state
+    evolution (Paper~XVI~\cite{Paper16}, Paper~XXIII~\cite{Paper23}).
+\end{enumerate}
+\end{proposition}
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{Crossing Regions, Inner-Wall Analogy, and Colour}
@@ -811,42 +836,46 @@ at leading order.
 
 \subsection{The trefoil inner wall}
 
-For the $\QH=2$ torus, the density-feedback Shafranov shift
-concentrates the condensate toward the inner wall ($r<R_0$),
-producing an inner/outer density ratio of $3.6\times$ at $\rho=1$
-(Paper~XIV~\cite{Paper14}).
-The mechanism is curvature-driven: higher $\kappa$ on the inner wall
-increases the energy density, and feedback concentrates the
-condensate there.
+For the elementary torus ($\QH=1$, $\QDFH=2$), curvature concentrates the
+condensate energy density toward the inner wall ($r < R_{\mathrm{core}}$)
+via the geometric Shafranov shift (Paper~I~\cite{Paper1} and
+Paper~XIV~\cite{Paper14}).
+The mechanism is curvature-driven: higher local curvature $\kappa$
+increases the gradient energy density on the inside of the bend, and
+density feedback responds locally.
 
-For the $\QH=3$ trefoil, the same mechanism operates but the
-geometry is different.
+For the $\QH=3$ trefoil, the same mechanism operates with a threefold geometry.
 At the three crossing regions of $T_{2,3}$, the curvature reaches
-its maximum $\kappa_{\max}=0.399$ (compared to the mean $\langle\kappa\rangle=0.335$).
+$\kappa_{\mathrm{cross}} = 0.3991$ (near its global maximum $0.3994$,
+compared to the mean $\langle\kappa\rangle = 0.3354$).
 By Theorem~\ref{P15:thm:torsion_cancels}, torsion does not contribute
-at this order.
-The Shafranov shift~\eqref{P15:eq:Jacobian} is therefore enhanced
-at the crossing regions:
+at leading order.
+Replacing $1/R_0$ with the local curvature $\kappa(s)$ in Paper~XIV's~\cite{Paper14}
+leading inner/outer-wall harmonic $f_1(\rho)\cos\chi$ (sourced by the
+$\rho\kappa(s)\cos\chi$ curvature factor in the Frenet--Serret
+Jacobian~\eqref{P15:eq:Jacobian}), the local Shafranov shift amplitude
+$\Delta^{(3)}(\rho,s) \equiv \kappa(s)\,|f_1(\rho)|$ scales linearly with
+local curvature and is therefore enhanced at the crossing regions:
 \begin{equation}
   \Delta^{(3)}(\rho,s) > \Delta^{(3)}(\rho,s')
   \quad\text{whenever}\quad \kappa(s) > \kappa(s').
   \label{P15:eq:crossing_shift}
 \end{equation}
 The three crossing regions carry \emph{enhanced condensate density},
-playing exactly the role of the inner wall for the $\QH=2$ torus.
+playing the geometric role of the inner wall of the elementary torus.
 
 \begin{proposition}[Crossing regions as inner wall]
 \label{P15:prop:crossings}
 The three crossing regions of the trefoil $T_{2,3}$ are the
 $\QH=3$ analogue of the torus inner wall:
 \begin{enumerate}[noitemsep,label=(\roman*)]
-\item They are the loci of maximum curvature and hence maximum
-  Shafranov shift along the trefoil.
+\item They are the loci of peak curvature ($\kappa = 0.3991$) and hence
+  enhanced Shafranov shift along the trefoil.
 \item They carry enhanced condensate density relative to the
-  far sections of the tube, by the same curvature-driven mechanism
-  as the $3.6\times$ inner/outer ratio of $\QH=2$.
+  far sections of the tube by the same curvature-driven mechanism
+  as the elementary torus.
 \item They are related by the $\mathbb{Z}_3$ rotational symmetry
-  of the trefoil --- a symmetry absent in $\QH=2$.
+  of the trefoil --- a symmetry absent in the axisymmetric torus.
 \end{enumerate}
 \end{proposition}
 
@@ -897,9 +926,10 @@ This is not a numerical coincidence: the map
 $t\mapsto t+\pi$ combined with $(x,y,z)\mapsto(x,y,-z)$
 is an exact isometry of $T_{2,3}$ that exchanges the over- and under-strands
 at every crossing, forcing $\kappa_{\mathrm{over}}=\kappa_{\mathrm{under}}$.
-(The same map proves $|\Gamma'(t)|^2 = 9r_0^2\sin^2 3t + 4R_0^2$,
-independent of the sign of $\sin 3t$, so the two strands also have equal
-arc-length speed.)
+(The exact arc-length speed squared is
+$|\Gamma'(t)|^2 = 9r_0^2 + 4(R_0 + r_0\cos 3t)^2$, which reduces at every
+crossing $\cos 3t_1 = \cos 3(t_1+\pi) = 0$ to $9r_0^2 + 4R_0^2$, so the two
+strands also have equal arc-length speed at every crossing.)
 
 Since over and under strands carry identical curvature, they contribute
 equal Shafranov-shifted energy density.
@@ -954,11 +984,11 @@ isolated open strands.
 \qed
 \end{proof}
 
-\begin{remark}[Q$_H$=2 vs Q$_H$=3 confinement]
+\begin{remark}[Elementary torus vs.\ $\QH=3$ trefoil confinement]
 \label{P15:rem:qh2_vs_qh3_confinement}
 The confinement mechanism is the same in both sectors:
 the profile boundary conditions force closed tubes.
-For $\QH=2$ (one tube, closed torus): the tube closes on itself;
+For the elementary torus ($\QH=1$, $\QDFH=2$; one closed tube): the tube closes on itself;
 this is the topologically protected soliton of Paper~I.
 For $\QH=3$ (three tubes, trefoil): the three tubes must link to
 close; an isolated colour charge cannot form a finite-energy
@@ -966,18 +996,19 @@ closed configuration alone.
 Only colour-neutral combinations --- three tubes linked in
 $T_{2,3}$ (baryons) or one tube plus its anti-tube (mesons in
 $\QH=3\oplus\QH=-3$) --- are energetically allowed.
-The quantitative statement (linear potential coefficient) requires
-knowledge of $C^*_3$ from the $\QH=3$ saddle.
+Determining the quantitative linear-potential string tension requires
+evaluating the 3D continuum unweighted-$\Jfour$ trefoil profile.
 \end{remark}
 
-\begin{remark}[Absence of a unique Bogomolny parameter and confinement]
+\begin{remark}[Transient three-lobed landscape and absence of an isolated static minimum]
 \label{P15:rem:no_lambda3}
-For the $\QH=2$ torus, the single inner-wall energy concentration
-defines a unique saddle with Bogomolny parameter $\lam_2=\vp^6$.
+For the elementary torus ($\QH=1$, $\QDFH=2$), the single axisymmetric core
+admits a smooth, 3D-stable static minimum at $\lam_2 = \vp^6$, $\bst = 0.6944$
+(Paper~I~\cite{Paper1}).
 For the $\QH=3$ trefoil, the three crossing-region concentrations
 (Proposition~\ref{P15:prop:crossings}, Remark~\ref{P15:rem:3or6}) produce a
-\emph{three-lobed energy landscape} in configuration space, with no
-single saddle.
+\emph{three-lobed energy landscape} in configuration space with no isolated
+static minimum under unconstrained gradient flow.
 Extensive numerical gradient flow on $80^3$ grids with multiple
 algorithms --- direct $\Kfb$ minimisation, fixed-$\lam$ flows at
 $\lam=\vp^6$ and $\lam=\vp^5$, and projected-gradient flow at
@@ -987,51 +1018,18 @@ The trajectory of $\Kfb/J_4$ forms a $V$-shape under $\Kfb$
 minimisation (minimum $\approx 3.55$, crossing $\vp^6$ twice), and
 an inverted-$U$ shape under fixed-$\lam$ flows (peak values $\approx
 21\vp^6$ and $12\vp^5$ for the two test values).
-Neither flow converges to a unique saddle at $\Kfb/J_4=\vp^k$ for
-any integer $k$.
 
-This behaviour is not a numerical failure.
-It reflects the physical structure of the three-lobed landscape:
-separating one tube of the trefoil requires simultaneously traversing
-all three crossing-region energy barriers, which costs more energy
-than the field can supply.
-The $\QH=3$ condensate is therefore not a stable isolated soliton
-admitting a unique Bogomolny parameter, but a \emph{transient
-collective field state} whose three tubes must co-exist.
-This is confinement seen in the energy landscape: the Bogomolny
-parameter $\lam_2=\vp^6$ is definable for the electron because it
-is a stable isolated soliton; the analogous $\lam_3$ is not uniquely
-definable for the quark sector because quarks are never isolated.
-
-The appropriate characterisation of the $\QH=3$ sector is through
-the \emph{global} invariants $N_3=3$ (T-matrix closure,
-Theorem~\ref{P15:thm:Qgroup3}) and $\Kfb=2\vp\Ja$ (virial,
-Theorem~\ref{P15:thm:virial}), rather than through a local saddle value.
-Numerical comparison of the fixed-$\lam$ flows establishes the
-bound $\lam_3>\vp^5=11.09$: at equal integration times, the flow
-with $\lam=\vp^5$ preserves $J_4$ better than $\lam=\vp^6$, and
-higher $\lam$ causes faster $J_4$ collapse, setting a lower bound
-on any effective sector Bogomolny parameter.
-The Corollary~\ref{P15:cor:lambda3} formula $C_3^*=\sqrt{3/[4(2\vp/\lam_3
--\langle\kappa^2\rangle/2)]}$ remains the best analytical prediction:
-since $\lam_3=\vp^6$ is proved (Theorem~\ref{P15:thm:sector_assignment}),
-this gives $C_3^*=2.5062$ at $O(\langle\kappa^4\rangle)$
-(Proposition~\ref{P15:prop:kappa4}), which
-awaits confirmation from a topology-preserving saddle-finding
-algorithm (open problem~(iii) in Section~\ref{P15:sec:open}).
-The companion Paper~XXIII~\cite{Paper23} makes this ``transient, never-isolated''
-picture explicit: since $\Efb=\Kfb J_4$ is a product the $\QH=3$ object is a
-\emph{saddle}, not a minimum, so gradient flow --- which seeks minima ---
-cannot converge to it, exactly as observed here. Constructed charge-conservingly
-along the pion-emission reaction coordinate $T_{2,2}\!\to\!T_{2,3}$, the sector's
-stationary configuration appears as the index-1 \emph{transition state} (an interior
-feedback-energy barrier with $\QH\!\to\!2\!\to\!3$), establishing its existence through
-the formation process rather than as an isolated minimum. The saddle is thereby
-\emph{located} as this transition state; what remains is only its energy in
-\emph{physical units}. Being the energy of a transient formation state --- the trefoil
-has no isolated static minimum to relax to --- this is a formation-energy evaluation
-gated by the tube resolution, \emph{not} a static saddle-finding algorithm, which for a
-transient object cannot exist; $C_3^*$ itself is already fixed analytically above.
+This behaviour reflects the physical transience of the trefoil: the $\QH=3$
+object is not a static isolated minimum, so unconstrained gradient flow drives
+it away from the trefoil saddle.  Companion Paper~XXIII~\cite{Paper23} makes
+this picture explicit by constructing the $\QH=3$ stationary configuration
+along the pion-emission reaction coordinate $T_{2,2}\!\to\!T_{2,3}$ as an
+index-1 \emph{transition state}.  While the algebraic WZW sector assignment of
+Sections~\ref{P15:sec:lambda3_conjecture}--\ref{P15:sec:sector_proof} fixes
+the conditional Bogomolny parameter $\lam_3 = \vp^6$ (and $r_3 = 2/\vp^5$),
+direct evaluation of the continuum unweighted-$\Jfour$ profile and physical
+transition-state energy remains an open numerical calculation (open
+problem~(iii) in Section~\ref{P15:sec:open}).
 \end{remark}
 
 \begin{proposition}[Y-junction geometry: the Fermat--Steiner energy balance]
@@ -1067,47 +1065,29 @@ centroid, which is $\mathbf{0}$.
 \qed
 \end{proof}
 
-\begin{remark}[The Y-junction as the missing energy term]
+\begin{remark}[The Y-junction as a confining string-tension contribution]
 \label{P15:rem:yjunction_energy}
 Proposition~\ref{P15:prop:yjunction} identifies the origin as the
 \emph{Y-junction} (Fermat--Steiner vertex) of the three-quark baryon.
-The full baryon energy has three contributions:
+In the physical additive Faddeev--Niemi density-feedback energy
+$E_{\mathrm{profile}} = \Ja + \ms J_{\mathrm{fb}} + \lam\Jfour$, an effective
+baryon model supplements the profile energy with a colour-string Y-junction
+network:
 \begin{equation}
-  E_{\mathrm{baryon}} = \underbrace{K_{\mathrm{fb}}\times J_4}_{\text{profile}}
-  + \underbrace{\sigma\,\cdot\,3R_0}_{\text{string tension}}
+  E_{\mathrm{baryon}} = \underbrace{\Ja + \ms J_{\mathrm{fb}} + \lam J_4}_{\text{additive profile energy}}
+  + \underbrace{\sigma\cdot 3R_0}_{\text{string tension}}
   + \underbrace{E_\cup}_{\text{junction}},
   \label{P15:eq:baryon_energy}
 \end{equation}
-where $\sigma$ is the colour string tension and $3R_0$ is the
-total Y-junction string length (three equal arms of length $R_0$
-meeting at $120^\circ$ at the origin).
-
-All numerical flows described in Remark~\ref{P15:rem:no_lambda3}
-minimised only the profile term $K_{\mathrm{fb}}\times J_4$.
-This explains why $K_{\mathrm{fb}}/J_4$ never converged: each
-crossing region experiences an additional inward force
-$\sigma\,\hat{\mathbf{r}}_k$ (unit vector toward origin) from
-the string tension, which modifies the Bogomolny condition to
-\begin{equation}
-  J_4\,\frac{\delta K_{\mathrm{fb}}}{\delta\mathbf{n}}
-  + K_{\mathrm{fb}}\,\frac{\delta J_4}{\delta\mathbf{n}}
-  = -\sigma\,\hat{\mathbf{r}}_k\,\frac{\delta J_4}{\delta\mathbf{n}}.
-  \label{P15:eq:modified_bogomolny}
-\end{equation}
-Without the string term the three crossing-region saddles compete,
-producing the observed oscillating $K_{\mathrm{fb}}/J_4$ trajectories.
-With the string term they are locked at $|\mathbf{m}_k|=R_0$ and
-the full baryon energy~\eqref{P15:eq:baryon_energy} has a proper saddle.
-
-By contrast, the $\QH=2$ torus has no string network (one tube,
-no Y-junction), so its energy is purely the profile term
-$K_{\mathrm{fb}}\times J_4$, which has a unique saddle at $\lam_2=\vp^6$.
-
-The total Y-junction string length $3R_0$ carries a further
-significance: $3R_0/R_0 = N_3 = 3$.
-The normalisation identity $\vp^9\sqrt{\Ja^{(3)}J_4^{(3)}}=3$
-(Theorem~\ref{P15:thm:norm3}) thus encodes not only the T-matrix closure
-integer but also the Y-junction arm count and total string length.
+where $\sigma$ is the colour string tension and $3R_0$ is the total Y-junction
+string length (three equal arms of length $R_0$ meeting at $120^\circ$ at the
+origin).  (Earlier drafts wrote the first term as the retracted Paper~XII
+product $\Kfb\times J_4$ and linked $3R_0$ to $\vp^9\sqrt{\Ja^{(3)}J_4^{(3)}}=3$;
+both are retired in favour of the physical additive functional~\eqref{P15:eq:baryon_energy}.)
+Each crossing region experiences an inward string-tension force
+$\sigma\,\hat{\mathbf{r}}_k$ toward the origin, locking the three crossing
+midpoints into the equilateral configuration $|\mathbf{m}_k| = R_0$ of
+Proposition~\ref{P15:prop:yjunction}.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -1135,13 +1115,11 @@ $\twoT = 2A_4\subset 2A_5 = \twoI$.
 
 \begin{remark}[Index and structure]
 \label{P15:rem:index_and_structure}
-The index $[\twoI:\twoT]=120/24=5$ equals the pentagonal
-symmetry number $k+2\big|_{k=3}=5$ of the WZW level.
-The five cosets of $\twoT$ in $\twoI$
-correspond to the five lepton primaries after including the
-vacuum $j=0$, and the restriction $\twoI\to\twoT$ is the algebraic
-content of passing from the lepton sector ($\QH=2$) to the
-quark sector ($\QH=3$).
+The index $[\twoI:\twoT]=120/24=5$ equals the shifted Kac--Moody level
+$\kappa = k+2\big|_{k=3}=5$ (the pentagonal symmetry number of $\SU(2)_3$,
+which has $k+1 = 4$ integrable primaries $j \in \{0,\tfrac{1}{2},1,\tfrac{3}{2}\}$).
+The restriction $\twoI\to\twoT$ is the algebraic content of passing from
+the lepton sector ($\QH=1$, $\QDFH=2$) to the quark sector ($\QH=3$).
 \end{remark}
 
 \subsection{The 24-cell: geometry of the quark sector}
@@ -1169,7 +1147,9 @@ The 24-cell has edge length~$1$ and circumradius~$1$; its
 \emph{edge-to-circumradius ratio is exactly~$1$},
 compared to $1/\vp$ for the 600-cell.
 The distance spectrum from any vertex is
-$\{1\,(8\text{ neighbours}),\;\sqrt{2}\,(6),\;\sqrt{3}\,(8),\;2\,(1\text{ antipodal})\}$.
+\begin{center}    
+$\{1\;(8\text{ neighbours}),\;\sqrt{2}\;(6),\;\sqrt{3}\;(8),\;2\;(1\text{ antipodal})\}$.
+\end{center}
 \end{proposition}
 
 \begin{proof}
@@ -1195,23 +1175,19 @@ The 24 short roots of the exceptional Lie algebra $F_4$ form exactly the
 \end{equation}
 The relevant Coxeter numbers are $h(E_8)=30$ (entering the lepton Yukawa
 $y_e=e^{-25\pi/6}$ of Paper~IV~\cite{Paper4}) and $h(F_4)=12$ for quarks.
-The ratio $h(F_4)/h(E_8)=12/30=2/5=(k+2)^{-1}$ at $k=3$ is consistent
-with the index $[\twoI:\twoT]=5=k+2$.
-The dual Coxeter number $h^\vee(F_4)=9=N_3^2$ matches the $\QH=3$
-normalisation integer squared.
+Their ratio is
+$h(F_4)/h(E_8) = 12/30 = 2/5 = 2/(k+2) = h_{\mathrm{adj}}(\SU(2)_3)$,
+matching the adjoint conformal weight of $\SU(2)_3$ (Paper~XIV~\cite{Paper14})
+rather than $(k+2)^{-1} = 1/5$.
+The dual Coxeter number $h^\vee(F_4)=9=N_3^2$ matches $(\Qgrp^{(3)})^2$.
 \end{remark}
 
-\begin{remark}[Integer normalisation from the 24-cell]
+\begin{remark}[Rational arithmetic of the 24-cell and absence of $\vp$ from QCD gauge structure]
 \label{P15:rem:integer_norm_24cell}
 The 600-cell's edge-to-circumradius ratio $1/\vp$ produces the
-golden-ratio arithmetic of the $\QH=2$ sector: $\vp^9\sqrt{\Ja J_4}=10$.
-The 24-cell's ratio of exactly~$1$ (no $\vp$) corresponds to the
-$\QH=3$ normalisation identity $\vp^9\sqrt{\Ja^{(3)}J_4^{(3)}}=3$
-having an \emph{integer} right-hand side.
-The $\vp$ factors in the $\QH=3$ identity come entirely from the
-condensate (the $\vp^9$ prefactor), not from the quark-sector group.
-This reflects the 24-cell's rational arithmetic: there is no
-golden ratio in the geometry of $\twoT$.
+golden-ratio geometry of the $\twoI$ lepton sector, whereas the 24-cell's
+edge-to-circumradius ratio is exactly~$1$: there is no golden ratio in the
+internal geometry of $\twoT$.
 Since the colour gauge structure $\SU(3)_1$ arises from the conformal
 embedding $(E_6)_1\supset\SU(3)_1^{\times3}$ (Section~\ref{P15:sec:embed}),
 and $(E_6)_1$ is itself the McKay dual of the $\vp$-free group $\twoT$,
@@ -1219,8 +1195,7 @@ the colour algebra inherits no $\vp$-dependence at the group-theoretic
 level; this is consistent with $\vp$ being wholly absent from QCD's
 own gauge structure (the Gell-Mann algebra, the running of $\alpha_s$,
 and the colour-confinement mechanism), even though $\vp$ enters the
-condensate energy scale $\Efb^{(3)}=2N_3^2/\vp^{17}$ that sets the
-absolute mass scale (open problem~(iv) of Section~\ref{P15:sec:open}).
+condensate background scale (open problem~(iv) of Section~\ref{P15:sec:open}).
 \end{remark}
 
 \subsection{Conjugacy classes and character table}
@@ -1265,8 +1240,8 @@ $\Gamma_1$ (dim~1) & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
 $\Gamma_\omega$ (dim~1) & $1$ & $1$ & $1$ & $\omega$ & $\omega^2$ & $\omega^2$ & $\omega$ \\
 $\Gamma_{\omega^2}$ (dim~1) & $1$ & $1$ & $1$ & $\omega^2$ & $\omega$ & $\omega$ & $\omega^2$ \\
 $\Gamma_2$ (dim~2) & $2$ & $-2$ & $0$ & $1$ & $1$ & $-1$ & $-1$ \\
-$\Gamma_{2\omega}$ (dim~2) & $2$ & $-2$ & $0$ & $\omega$ & $\omega$ & $-\omega^2$ & $-\omega^2$ \\
-$\Gamma_{2\omega^2}$ (dim~2) & $2$ & $-2$ & $0$ & $\omega^2$ & $\omega^2$ & $-\omega$ & $-\omega$ \\
+$\Gamma_{2\omega}$ (dim~2) & $2$ & $-2$ & $0$ & $\omega$ & $\omega^2$ & $-\omega^2$ & $-\omega$ \\
+$\Gamma_{2\omega^2}$ (dim~2) & $2$ & $-2$ & $0$ & $\omega^2$ & $\omega$ & $-\omega$ & $-\omega^2$ \\
 $\Gamma_3$ (dim~3) & $3$ & $3$ & $-1$ & $0$ & $0$ & $0$ & $0$ \\
 \bottomrule
 \end{tabular}
@@ -1321,23 +1296,25 @@ script \texttt{paper15\_simple\_current.py}.
 Three entries of~\eqref{P15:eq:branching_table} have direct physical content.
 
 \emph{(i) $j=\tfrac12\to\Gamma_2$:} the $\QH=1$ fundamental maps to
-colour~1. This grounds the bosonization identification (Paper~III
-Proposition~10.6) across both sectors.
+colour~1. This grounds the worldsheet Abanov--Wiegmann / Goldstone--Wilczek
+$\mathrm{SU}(2)_3$ WZW identification (Paper~III~\cite{Paper3},
+Propositions~10.5--10.7) across both sectors.
 
 \emph{(ii) $j=\tfrac32\to\Gamma_{2\omega}\oplus\Gamma_{2\omega^2}$:}
 the simple current of $\mathrm{SU}(2)_3$ decomposes into
 colours~2 and~3 only, not colour~1.
-The three colours together appear only in the triple fusion
-$j=\tfrac12\otimes j=\tfrac12\otimes j=\tfrac12$
-(which contains $j=\tfrac52\to\Gamma_2\oplus\Gamma_{2\omega}\oplus\Gamma_{2\omega^2}$,
-all three colours simultaneously), confirming the three-tube structure of the trefoil.
+Combined with $j=\tfrac12\to\Gamma_2$, the full $\mathbb{Z}_2$-odd sector
+$j\in\{\tfrac12,\tfrac32\}$ (equivalently the triple fusion
+$j=\tfrac12\otimes\tfrac12\otimes\tfrac12 = j_{1/2}^{(\times 2)}\oplus j_{3/2}^{(\times 1)}$,
+or the higher $\twoI$ spinor $j=\tfrac52\to\Gamma_2\oplus\Gamma_{2\omega}\oplus\Gamma_{2\omega^2}$)
+spans all three colour irreps $\Gamma_2,\Gamma_{2\omega},\Gamma_{2\omega^2}$.
 
 \emph{(iii) $j=0,\tfrac12,1\to\Gamma_1,\Gamma_2,\Gamma_3$:}
 the three lepton-generation levels of $\mathrm{SU}(2)_3$
 each map to a \emph{distinct} irrep of $\twoT$.
 For quarks, the generation label $(j_g,\Gamma_{2\omega^c})$ carries
 T-matrix phase $T_{j_g}^{\mathrm{SU}(2)_3}\in\{-\tfrac{3}{40},\tfrac{3}{40},\tfrac{13}{40}\}$
-with $Q_3=3$, giving inter-generation T-phase ratios that are $O(1)$ corrections;
+with $\Qgrp^{(3)}=3$, giving inter-generation T-phase ratios that are $O(1)$ corrections;
 the large mass hierarchy comes from the $\vp$-tower levels (open problem~(iv)(c)).
 \end{remark}
 
@@ -1347,7 +1324,9 @@ the large mass hierarchy comes from the $\vp$-tower levels (open problem~(iv)(c)
 \label{P15:prop:colours}
 The three $2$-dimensional fermionic irreps
 $\Gamma_2,\Gamma_{2\omega},\Gamma_{2\omega^2}$ of $\twoT$,
-related by the $\mathbb{Z}_3$ outer automorphism of $E_6$,
+related by tensoring with the $1$-dimensional characters
+$\operatorname{Hom}(\twoT, U(1)) \cong \mathbb{Z}_3$ (equivalently the
+$\mathbb{Z}_3$ affine diagram automorphism of $\widehat{E}_6$),
 are the three quark colours.
 They arise from restricting the spinor representations of $\twoI$
 to the subgroup $\twoT$:
@@ -1363,9 +1342,16 @@ with index $k$ labelling the quark colour.
 The branching rule~\eqref{P15:eq:branching} provides the algebraic
 bridge: quark colours are the $\mathbb{Z}_3$-twisted restrictions
 of the lepton-sector spinor irrep of $\twoI$.
-The $\mathbb{Z}_3$ automorphism that permutes the three colours
-is precisely the outer automorphism of $E_6$ that permutes the
-three legs of the $\widehat{E}_6$ McKay diagram.
+The $\mathbb{Z}_3$ symmetry permuting the three colours is the
+character-tensoring action of $\operatorname{Hom}(\twoT, U(1)) \cong \mathbb{Z}_3$
+(realised on the McKay graph as the $\mathbb{Z}_3$ graph automorphism permuting
+the three legs of the affine diagram $\widehat{E}_6$, and on the WZW algebra as
+the $(E_6)_1$ centre $Z(E_6) \cong \mathbb{Z}_3$).  Note that the finite outer
+automorphism group $\operatorname{Out}(\twoT) = \operatorname{Aut}(\twoT)/\operatorname{Inn}(\twoT)
+\cong S_4/A_4 \cong \mathbb{Z}_2$ has order~$2$ (not~$3$), and no group
+automorphism can move the trivial irrep $\Gamma_1$; colour permutation acts by
+character tensoring / affine diagram symmetry, not by precomposition with an
+element of $\operatorname{Out}(\twoT)$.
 
 \subsection{Quark charge and leading-order mass degeneracy}
 
@@ -1402,427 +1388,363 @@ deferred to Paper~XVI~\cite{Paper16} (open problem~(iv)(c) of
 Section~\ref{P15:sec:open}).
 \end{remark}
 
-%══════════════════════════════════════════════════════════════════════════════
-\section{The Normalisation Identity}
-\label{P15:sec:norm}
-%══════════════════════════════════════════════════════════════════════════════
+\subsection{Colour invisibility at $\twoI$ and the Brieskorn surgery bridge $\Sigma(2,3,5)$}
+\label{P15:sec:colour_invis_brieskorn}
 
-\begin{theorem}[Normalisation identity]
-\label{P15:thm:norm3}
-Given the virial identity $\Kfb=2\vp\Ja$ (Theorem~\ref{P15:thm:virial}),
-the sector energy formula $\Efb^{(3)}=2N_3^2/\vp^{17}$, and the
-thermodynamic axiom $\Efb^{(3)}/V_3=\rCMB=10$ (Paper~XII~\cite{Paper12}):
-if $\lam_3=\vp^6$, then
-\begin{equation}
-  \boxed{\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}}
-  = 3 = Q_{\mathrm{group}}^{(3)}.}
-  \label{P15:eq:norm3}
-\end{equation}
-\end{theorem}
+We consolidate two structural theorems linking the $\twoT/\widehat{E}_6$ quark
+sector and the $\twoI/\widehat{E}_8$ lepton sector (repairing the earlier
+$\operatorname{Out}(\twoT)$ misstatement in Paper~XVI and providing a closed
+algebraic proof of the Brieskorn uniqueness theorem cited in Paper~XVII).
 
-\begin{proof}
-$\lam_3=\vp^6 \Rightarrow r_3=2/\vp^5$
-(Corollary~\ref{P15:cor:lambda3}).
-$\Efb=(4/\vp^4)\Ja^2$
-(from $\Kfb=2\vp\Ja$, $\Jfour=r_3\Ja$).
-$\Efb=2N_3^2/\vp^{17} \Rightarrow \Ja=N_3/(\sqrt{2}\,\vp^{13/2})$.
-Then
-$\vp^9\sqrt{\Ja\Jfour}=\vp^9\cdot\Ja\cdot\sqrt{r_3}
-=\vp^9\cdot N_3/(\sqrt{2}\,\vp^{13/2})\cdot\sqrt{2}/\vp^{5/2}
-=N_3=3$.
-\qed
-\end{proof}
-
-\begin{corollary}[Condensate volume as derived quantity]
-\label{P15:cor:V3}
-Under the same hypothesis $\lam_3=\vp^6$,
-the trefoil condensate volume is
-\begin{equation}
-  V_3 = \frac{N_3^2}{5\vp^{17}} = \frac{9}{5\vp^{17}}.
-  \label{P15:eq:V3}
-\end{equation}
-This is a \emph{derived consequence} of $\lam_3=\vp^6$,
-not an independent assumption.
-\end{corollary}
-
-\begin{proof}
-$V_3=\Efb/\rCMB=(2N_3^2/\vp^{17})/10=N_3^2/(5\vp^{17})=9/(5\vp^{17})$.
-\qed
-\end{proof}
-
-\begin{remark}[Why $N_3=3$ is forced]
-\label{P15:rem:why_N3_forced}
-The CMB factor $\rCMB=10\Lcond^4$ is sector-independent.
-The integer $N_n=Q_{\mathrm{group}}^{(n)}$ is determined independently
-by the T-matrix closure (Theorem~\ref{P15:thm:Qgroup3}).
-The normalisation identity and volume formula are therefore
-consequences of the condensate physics once $\lam_3=\vp^6$ is proved;
-they do not need to be assumed.
-\end{remark}
-
-\begin{theorem}[Logical equivalence of the two closure conditions]
-\label{P15:thm:equivalence}
-The following two statements are logically equivalent,
-given the thermodynamic axiom and energy formula:
-\begin{enumerate}[noitemsep,label=(\Roman*)]
-\item $\lam_3 = \vp^6$ (sector-independent Bogomolny parameter).
-\item $\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}} = 3$ (normalisation identity).
+\begin{theorem}[Colour invisibility at the $\twoI$ level]
+\label{P15:thm:colour_invisibility_2I}
+The $\mathbb{Z}_3$ colour symmetry of the $\twoT$ ($\QH=3$) sector is invisible
+at the $\twoI$ ($\QH=1$, $\QDFH=2$) level:
+\begin{enumerate}[noitemsep,label=(\roman*)]
+  \item \emph{Abelianisation obstruction:} Because $\twoI \cong \mathrm{SL}(2,5)$
+    is perfect ($[\twoI,\twoI] = \twoI$), $\operatorname{Hom}(\twoI, U(1)) = \{1\}$
+    is trivial, whereas $\twoT/[\twoT,\twoT] = \twoT/Q_8 \cong \mathbb{Z}_3$
+    gives $\operatorname{Hom}(\twoT, U(1)) \cong \mathbb{Z}_3$.  No nontrivial
+    $1$-dimensional character of $\twoT$ extends to $\twoI$.
+  \item \emph{Affine McKay graph symmetry:} $\operatorname{Aut}(\widehat{E}_8) = \{1\}$
+    is trivial, whereas $\operatorname{Aut}(\widehat{E}_6) \cong S_3$ contains
+    the cyclic $\mathbb{Z}_3$ leg permutation acting on $\{\Gamma_1,\Gamma_\omega,\Gamma_{\omega^2}\}$
+    and $\{\Gamma_2,\Gamma_{2\omega},\Gamma_{2\omega^2}\}$.
+  \item \emph{Colour-blind restriction:} Every irreducible representation $\rho$
+    of $\twoI$ restricts to $\twoT$ with equal multiplicities on each colour
+    triplet: $m(\Gamma_\omega) = m(\Gamma_{\omega^2})$ and
+    $m(\Gamma_{2\omega}) = m(\Gamma_{2\omega^2})$ (and in fact every $\twoI$
+    character is real-valued on the order-$3$ and order-$6$ conjugacy classes of
+    $\twoT$, which fuse in $\twoI$ so that $c_3(\rho) = c_{3^{-1}}(\rho)$).
 \end{enumerate}
-Either implies, as a corollary (Corollary~\ref{P15:cor:V3}),
-the volume formula $V_3=9/(5\vp^{17})$.
 \end{theorem}
 
 \begin{proof}
-\textbf{(I)$\Rightarrow$(II)} is Theorem~\ref{P15:thm:norm3} (four-line proof above).
-
-\textbf{(II)$\Rightarrow$(I).}
-If $\vp^9\sqrt{\Ja\Jfour}=3$, then $N_3=3$.
-From $\Efb=(4/\vp^4)\Ja^2=2N_3^2/\vp^{17}$:
-$\Ja=3/(\sqrt{2}\,\vp^{13/2})$ and $\Jfour=9/(\vp^{18}\Ja)=3\sqrt{2}/\vp^{23/2}$.
-Hence $r_3=\Jfour/\Ja=2/\vp^5$, and
-$\lam_3=2\vp/r_3=\vp^6$. $\checkmark$
-
-\smallskip\noindent
-(Numerical check: $\vp^9\sqrt{\Ja\Jfour}=3.00000000$ to eight figures.)
+(i)~The commutator subgroup of $\mathrm{SL}(2,5)$ is $\mathrm{SL}(2,5)$ itself
+(since $A_5 = \mathrm{PSL}(2,5)$ is simple and $\mathrm{SL}(2,5)$ is its
+universal central extension), so $\twoI^{\mathrm{ab}} = \{1\}$; conversely
+$[\twoT,\twoT] = Q_8$ has index $24/8 = 3$, giving $\twoT^{\mathrm{ab}} \cong \mathbb{Z}_3$.
+(ii)~The affine Dynkin diagram $\widehat{E}_8$ has unequal arm lengths $(2,3,5)$
+from its trivalent node and therefore trivial graph automorphism group, whereas
+$\widehat{E}_6$ has three symmetric arms of length $3$, giving $\operatorname{Aut}(\widehat{E}_6) \cong S_3 \supset \mathbb{Z}_3$.
+(iii)~For every element $g \in \twoT$ of order $3$ or $6$, $g$ is conjugate to
+$g^{-1}$ inside $\twoI$ (as every element of $\mathrm{SL}(2,5)$ is conjugate to
+its inverse via a trace-$0$ element of order~$4$, so all characters of $\twoI$
+are real).  Hence $\chi_\rho|_{\twoT}$ takes identical values on the conjugate
+classes of $\omega$ and $\omega^2$, forcing $m(\Gamma_\omega) = m(\Gamma_{\omega^2})$
+and $m(\Gamma_{2\omega}) = m(\Gamma_{2\omega^2})$ for every $\rho \in \operatorname{Irr}(\twoI)$,
+as verified explicitly across all nine irreps in~\eqref{P15:eq:branching_table}
+(Proposition~\ref{P15:prop:branching}).
 \qed
 \end{proof}
 
-\begin{remark}[Volume formula as geometric self-consistency check]
-The trefoil condensate volume satisfies the geometric identity
-\begin{equation}
-  V_3 = L_3\cdot\pi C_3^{*-2}\cdot\mathcal{F}(\kappa,\tau,\rho/R_0)
-  \label{P15:eq:V3formula}
-\end{equation}
-where $L_3=41.26$ and $\mathcal{F}$ accounts for curvature,
-torsion (negligible at this order, $O(\kappa^2\tau^2)$,
-Remark~\ref{P15:rem:torsion_scope}), and finite-tube effects.
-With $C_3^*=2.5062$ (Proposition~\ref{P15:prop:kappa4}),
-equation~\eqref{P15:eq:V3formula} should equal $9/(5\vp^{17})$
-(Corollary~\ref{P15:cor:V3}), providing a geometric self-consistency check.
-\end{remark}
+\begin{theorem}[Brieskorn sphere $\Sigma(2,3,5)$ surgery bridge and algebraic uniqueness]
+\label{P15:thm:brieskorn_surgery}
+The Brieskorn homology sphere
+$\Sigma(2,3,5) = \{z^2 + w^3 + v^5 = 0\}\cap S^5 \subset \mathbb{C}^3$
+is obtained by $(+1)$-Dehn surgery on the trefoil $T_{2,3}$ and simultaneously
+encodes both the $\QH=3$ trefoil and the $\twoI/\widehat{E}_8$ lepton group:
+\begin{enumerate}[noitemsep,label=(\roman*)]
+  \item Its Seifert base orbifold $S^2(p,q,p+q)$ at $(p,q) = (2,3)$ has
+    orbifold Euler characteristic
+    $\chi(S^2(2,3,5)) = -1 + \tfrac{1}{2} + \tfrac{1}{3} + \tfrac{1}{5} = \tfrac{1}{30}$,
+    giving $1/\chi = 2q(p+q) = 30$.
+  \item By Brieskorn~\cite{Brieskorn1966}, $\pi_1(\Sigma(2,3,5)) = \twoI \cong \mathrm{SL}(2,5)$
+    has order $5(5^2-1) = 120$, so $|\pi_1(\Sigma(2,3,5))|/4 = |\twoI|/4 = h(E_8) = 30$.
+  \item \emph{Exact algebraic uniqueness:} Among all coprime torus knots $T_{p,q}$
+    with $2 \le p < q$ and $\gcd(p,q)=1$, the pair $(p,q) = (2,3)$ is the
+    \emph{unique} solution both to $\chi(S^2(p,q,p+q)) > 0$ and to the
+    arithmetic identity $2q(p+q) = (p+q)\bigl((p+q)^2 - 1\bigr)/4 \iff (p+q)^2 - 8q = 1$.
+\end{enumerate}
+\end{theorem}
 
-\begin{proposition}[$O(\langle\kappa^4\rangle)$ correction via Beta functions]
-\label{P15:prop:kappa4}
-In normalised tube coordinates $\hat\rho = \rho C_3^*$ the BS profile is
-$f_0(\hat\rho)=2\arctan(\hat\rho^{-1})$, so that
-$\sin f_0 = 2\hat\rho/(1+\hat\rho^2)$ and
-$f_0'(\hat\rho)=-2/(1+\hat\rho^2)$.
-Setting $t=\hat\rho^2$, the profile integrals reduce to Beta functions:
-\begin{equation}
-  I_n \;\equiv\;
-  \int_0^\infty \sin^{2n}\!f_0\,(f_0')^2\,\hat\rho\,d\hat\rho
-  \;=\; 2^{2n+1}B\!\left(n+1,\,n+1\right).
-  \label{P15:eq:In_beta}
-\end{equation}
-In particular $I_2 = \tfrac{16}{15}$ (the normalised $J_{2a}$ integral).
+\begin{proof}
+Parts~(i) and~(ii) are direct calculations using Brieskorn~\cite{Brieskorn1966}.
+For part~(iii), set $s = p + q$ (so $s \ge 5$).  The identity $s^2 - 8q = 1$
+gives $q = (s^2 - 1)/8$ (requiring $s$ odd) and
+$p = s - q = (8s - s^2 + 1)/8$.  The constraint $p \ge 2$ is equivalent to
+\[
+  8s - s^2 + 1 \ge 16
+  \;\Longleftrightarrow\;
+  s^2 - 8s + 15 = (s - 3)(s - 5) \le 0
+  \;\Longleftrightarrow\;
+  3 \le s \le 5.
+\]
+Since $s = p + q \ge 5$ and $s$ is odd, $s = 5$ is the unique solution, forcing
+$q = (25 - 1)/8 = 3$ and $p = 2$.  Similarly, $\chi = -1 + \frac{1}{p} + \frac{1}{q} + \frac{1}{p+q} > 0$
+with $2 \le p < q$ requires $p = 2$ (since for $p \ge 3$, $\frac{1}{3} + \frac{1}{4} + \frac{1}{7} < 1$)
+and $\frac{1}{q} + \frac{1}{q+2} > \frac{1}{2}$, which holds for $q > 2$ solely at $q = 3$.
+\qed
+\end{proof}
 
-The $O(\rho^4\kappa^4)$ term in the Jacobian expansion of $J_4^{(3)}$,
-after averaging $\langle\cos^4\chi\rangle = \tfrac{3}{8}$ over the tube
-angle, involves the moment
-\begin{equation}
-  I^{(4)} \;\equiv\;
-  \int_0^\infty \sin^4\!f_0\,(f_0')^2\,\hat\rho^4\,\hat\rho\,d\hat\rho
-  \;=\; 32\,B(5,1) \;=\; \frac{32}{5},
-  \label{P15:eq:Ik4}
-\end{equation}
-giving the correction
-\begin{equation}
-  \delta r_3^{(\kappa^4)}
-  \;=\; \frac{3}{8}\,\langle\kappa^4\rangle\,\frac{1}{C_3^{*4}}\,
-        \frac{I^{(4)}}{I_2}
-  \;=\; \frac{9\,\langle\kappa^4\rangle}{4\,C_3^{*4}}.
-  \label{P15:eq:dr_kappa4}
-\end{equation}
-For $T_{2,3}$ with $\langle\kappa^4\rangle=0.0162$ and $C_3^*=2.497$:
-\begin{equation}
-  \delta r_3^{(\kappa^4)}
-  \;=\; \frac{9\times0.0162}{4\times2.497^4}
-  \;=\; 0.000938
-  \;=\; 0.520\%\text{ of }r_3.
-  \label{P15:eq:dr_kappa4_num}
-\end{equation}
-Since $\lam_3=\vp^6$ is proved independently and $r_3=2/\vp^5$ is fixed,
-the correction shifts $C_3^*$ (not $\lam_3$) via
-$3/(4C_3^{*2}) = r_3 - \langle\kappa^2\rangle/2 - \delta r_3^{(\kappa^4)}$:
-\begin{equation}
-  \boxed{C_3^* = 2.5062 \quad\bigl(O(\langle\kappa^4\rangle)\text{ corrected}\bigr),}
-  \label{P15:eq:C3star_kappa4}
-\end{equation}
-a shift of $0.392\%$ from the $O(\langle\kappa^2\rangle)$ value $2.4965$.
+\begin{proposition}[Chiral Beltrami/Dirac spectra, Chern--Simons invariants, $\widehat{E}_8$ Casimir polarity, and finite-cutoff UV balance on $\Sigma(2,3,5)=2I\backslash S^3_R$]
+\label{P15:prop:poincare_chiral_spectra}
+Quotienting $S^3_R\cong\mathrm{SU}(2)$ on the left by $\twoI\subset\mathrm{SU}(2)_L$
+breaks $\mathrm{SO}(4)\cong(\mathrm{SU}(2)_L\times\mathrm{SU}(2)_R)/\mathbb{Z}_2$
+chirally. Across all nine irreducible flat bundles $E_\rho$ ($\rho\in\widehat{\twoI}$),
+exact $60$-periodic Bernoulli/Hurwitz continuation of the conformal scalar
+($\Delta_0+1$), Maxwell/Beltrami ($\star d=\pm(k+2)/R$), and Dirac
+($\lambda=\pm(k+\tfrac{3}{2})/R$, unique spin structure) spectra yields:
+\begin{enumerate}[noitemsep,label=(\roman*)]
+  \item \emph{Exact rationality and $S^3$ sum rules:} Every spectral invariant
+    $\bigl(\eta_D(0),\eta_{\mathrm{EM}}(0),E_{\mathrm{Cas}}^{\mathrm{scal}},
+    E_{\mathrm{Cas}}^{\mathrm{EM}},E_{\mathrm{Cas}}^{\mathrm{Weyl}}\bigr)$
+    lies strictly in $\mathbb{Q}$ (all $\sqrt{5}$ terms cancel identically,
+    including for the Galois-conjugate pairs $\mathbf{2},\mathbf{2'}$ and
+    $\mathbf{3},\mathbf{3'}$) and obeys the exact regular-representation sum
+    rules $\sum_\rho d_\rho E_{\mathrm{Cas}}^{\mathrm{scal}}=\frac{1}{240}$,
+    $\sum_\rho d_\rho E_{\mathrm{Cas}}^{\mathrm{EM}}=\frac{11}{120}$,
+    $\sum_\rho d_\rho E_{\mathrm{Cas}}^{\mathrm{Weyl}}=\frac{17}{960}$, and
+    $\sum_\rho d_\rho\eta_D=\sum_\rho d_\rho\eta_{\mathrm{EM}}=0$ (at $R=1$).
+  \item \emph{Maximal IR chirality:} In the trivial bundle $\mathbf{1}$, every
+    Beltrami/Maxwell mode below $\omega R=32$ is $100\%$ one-handed—starting
+    with the left-handed ground triplet $L2(3)$ while the lowest right-handed
+    mode is gapped to $R12(11)$—and the Dirac ground state is an unpaired
+    positive-chirality doublet at $+3/(2R)$ with no opposite-chirality partner
+    until $-25/(2R)$. Across the four spinorial irreps
+    $(\mathbf{2},\mathbf{4'},\mathbf{6},\mathbf{2'})$, the lowest Dirac modes
+    form the purely negative-chirality progression
+    $-\frac{3}{2}(1),\,-\frac{7}{2}(3),\,-\frac{11}{2}(5),\,-\frac{15}{2}(7)$.
+  \item \emph{Exact UV chiral Casimir balance and finite-cutoff law:} Despite
+    maximal IR chirality and $\eta(0;\rho)\neq 0$, the zeta-regularised chiral
+    vacuum energies balance identically across all nine irreps:
+    $E_{\mathrm{Cas}}^{\mathrm{EM}}(L;\rho)=E_{\mathrm{Cas}}^{\mathrm{EM}}(R;\rho)$
+    and
+    $E_{\mathrm{Cas}}^{\mathrm{Weyl}}(+;\rho)=E_{\mathrm{Cas}}^{\mathrm{Weyl}}(-;\rho)$
+    (equivalently $\eta(-1;\rho)=0$). Because local curvature invariants on
+    $2I\backslash S^3_R$ are parity-even, all local UV divergences
+    ($\Lambda^4,\Lambda^2,\ln\Lambda$) and the $\Lambda^0$ constant cancel
+    between chiralities; under a smooth UV cutoff $e^{-\omega/\Lambda}$ on the
+    trivial bundle, the leading chiral vacuum-energy imbalance is strictly
+    finite, positive, and UV-suppressed:
+    \begin{equation}
+      \Delta E_{\mathrm{chiral}}^{\mathrm{EM}}(\Lambda)
+      \;\equiv\;
+      \frac{1}{2}\sum_{\omega\ge 2}\bigl(d_L-d_R\bigr)\,\omega\,e^{-\omega/\Lambda}
+      \;=\;
+      \frac{17731}{2700}\,\frac{1}{\Lambda R^2} + \mathcal{O}(\Lambda^{-2}).
+      \label{P15:eq:uv_chiral_cutoff}
+    \end{equation}
+  \item \emph{Affine $\widehat{E}_8$ spectral polarity cut:} All five spectral
+    invariants flip sign simultaneously across the single link
+    $\mathbf{4'}\mid\mathbf{5}$ of the McKay diagram $\widehat{E}_8$,
+    separating the self-binding EM / repulsive-fermion arm
+    $\{\mathbf{1},\mathbf{2},\mathbf{3},\mathbf{4'}\}$ ($\eta_D>0$,
+    $\eta_{\mathrm{EM}}<0$, $E_{\mathrm{scal}}<0$, $E_{\mathrm{EM}}<0$,
+    $E_{\mathrm{Weyl}}>0$) from $\{\mathbf{5},\mathbf{6},\mathbf{4},\mathbf{3'},\mathbf{2'}\}$
+    (opposite signs on all five).
+  \item \emph{Chern--Simons invariants and $(2,3,5)$ Seifert fibres:} The APS
+    $\rho$-invariants $\rho_D(\rho)=\eta_D(\rho)-d_\rho\eta_D(\mathbf{1})$
+    independently reproduce both flat $\mathrm{SU}(2)$ Chern--Simons invariants
+    of $\Sigma(2,3,5)$,
+    $\frac{1}{2}\rho_D(\mathbf{2})=-\frac{119}{120}\equiv\frac{1}{120}\pmod{1}$
+    and
+    $\frac{1}{2}\rho_D(\mathbf{2'})=-\frac{191}{120}\equiv\frac{49}{120}\pmod{1}$.
+    Along the exceptional Seifert fibres of orders $m\in\{2,3,5\}$ in spinor
+    $\mathbf{2}$, the shorter length $L_m=\pi R/m$ and fractional holonomy
+    $\alpha_m=1/(2m)$ cancel to give a universal lowest KK frequency
+    $\omega_{\min}=1/R$, while the 1D fermionic Casimir energies split as
+    $(-\frac{1}{12},+\frac{1}{6},+\frac{23}{30})/R$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-The Beta-function identity $\int_0^\infty t^{a-1}/(1+t)^{a+b}\,dt = B(a,b)$
-with $t=\hat\rho^2$ converts each profile integral to a standard Beta function.
-For $I_n$: writing the integrand $\sin^{2n}\!f_0\,(f_0')^2\,\hat\rho
-=4^{n+1}\hat\rho^{2n+1}/(1+\hat\rho^2)^{2n+2}$ and substituting
-$t=\hat\rho^2$ ($d\hat\rho=dt/(2\sqrt t)$) gives
-$I_n=2^{2n+1}\int_0^\infty t^{n}/(1+t)^{2n+2}\,dt$, so $a=n+1$, $b=n+1$,
-giving equation~\eqref{P15:eq:In_beta};
-$I_2 = 2^5 B(3,3) = 32\times\tfrac{1}{30}=\tfrac{16}{15}$, using
-$B(n+1,n+1)=\Gamma(n+1)^2/\Gamma(2n+2)$ at $n=2$.
-For $I^{(4)}$: the $\hat\rho^4$ power shifts $a$ by $2$, giving $a=5,b=1$ and
-$B(5,1)=\Gamma(5)\Gamma(1)/\Gamma(6)=24\cdot1/120=1/5$; hence $I^{(4)}=32/5$.
-The ratio $I^{(4)}/I_2 = (32/5)/(16/15) = 6$; inserting into~\eqref{P15:eq:dr_kappa4}
-and simplifying ($\tfrac38\times6=\tfrac94$) gives~\eqref{P15:eq:dr_kappa4}.
+For $g\in\twoI\setminus\{\pm 1\}$, the $\mathrm{SU}(2)$ character
+$\chi_{V_k}(g)=\sin((k+1)\theta)/\sin\theta$ has $\theta\in\{\frac{\pi}{2},
+\frac{\pi}{3},\frac{2\pi}{3},\frac{\pi}{5},\frac{2\pi}{5},\frac{3\pi}{5},\frac{4\pi}{5}\}$,
+hence is strictly periodic in $k$ with period dividing $\mathrm{lcm}(2,4,6,10)=60$.
+Splitting $k=60n+r$ expresses every mode-sum multiplicity
+$m_\rho(k)=\frac{1}{120}\sum_{g\in\twoI}\chi_\rho(g)\chi_{V_k}(g)$ as a linear
+function of $n+u_r$ ($u_r=(r+\delta)/60$), reducing every $\zeta_\rho(-1)$ and
+$\eta_\rho(0),\eta_\rho(-1),\eta_\rho(-2)$ to finite exact rational sums of
+Bernoulli polynomials $\zeta_H(-m,u)=-B_{m+1}(u)/(m+1)$ (machine-verified in
+Layer~23 of the derivation graph). For~\eqref{P15:eq:uv_chiral_cutoff}, expanding
+$e^{-\omega/\Lambda}$ gives $-\frac{1}{2}\eta_{\mathrm{EM}}(-1)+\frac{1}{2\Lambda}\eta_{\mathrm{EM}}(-2)+O(\Lambda^{-2})$
+with $\eta_{\mathrm{EM}}(-1;\mathbf{1})=0$ and
+$\frac{1}{2}\eta_{\mathrm{EM}}(-2;\mathbf{1})=\frac{17731}{2700}$.
 \qed
 \end{proof}
+
+\begin{remark}[Trefoil quark quotient $\twoT\backslash S^3_R$ ($\widehat{E}_6$) contrast and scope]
+\label{P15:rem:trefoil_2T_contrast}
+Applying the same exact $12$-periodic Bernoulli/Hurwitz continuation to the
+binary tetrahedral quotient $\twoT\backslash S^3_R$ ($|\twoT|=24$,
+$\operatorname{Hom}(\twoT,U(1))\cong\mathbb{Z}_3$, McKay graph $\widehat{E}_6$)
+reveals a $\mathbb{Z}_3$ colour-triality helicity split: the complex-conjugate
+pairs $(\mathbf{1'},\mathbf{1''})$ and $(\mathbf{2'},\mathbf{2''})$ are
+spectrally degenerate; at the lowest spinorial photon frequency $\omega R=3$,
+the singlet $\mathbf{2}$ carries purely left-handed modes $L3(4)$ with
+attractive $E_{\mathrm{Cas}}^{\mathrm{EM}}=-\frac{371}{2160}<0$, whereas its
+$\mathbb{Z}_3$-triality doublet $(\mathbf{2'},\mathbf{2''})$ carries purely
+right-handed modes $R3(2)$ with repulsive $E_{\mathrm{Cas}}^{\mathrm{EM}}=+\frac{109}{2160}>0$;
+exact UV chiral balance ($E_L=E_R$, $E_+=E_-$) again holds across all seven
+irreps, and APS $\rho$-invariants give flat $\mathrm{SU}(2)$ Chern--Simons
+invariants $\mathrm{CS}(\mathbf{2})\equiv\frac{1}{24}$ and
+$\mathrm{CS}(\mathbf{2'})\equiv\frac{17}{24}\pmod{1}$. Fixed-radius spectral
+ratios on both $\twoI\backslash S^3_R$ and $\twoT\backslash S^3_R$ are
+$\mathcal{O}(1\text{--}10)$ and do not themselves generate the exponential
+lepton or quark mass hierarchies; their role in the framework is topological
+chirality, confined-light rest mass, Chern--Simons phases, and Casimir polarity.
+\end{remark}
+
+%══════════════════════════════════════════════════════════════════════════════
+\section{Formal Retraction of Superseded Paper~XII and Weighted-$\Jfour$ Thin-Tube Claims}
+\label{P15:sec:norm}
+%══════════════════════════════════════════════════════════════════════════════
+
+For complete mathematical transparency, two earlier analytical chains in this
+section (and their propagated corollaries) are formally retracted:
+
+\begin{remark}[Retraction of the Paper~XII normalisation, volume, and $C_3^* = 2.5062$ formulas]
+\label{P15:rem:norm_retractions}
+\begin{enumerate}[label=\emph{(\arabic*)},leftmargin=*,itemsep=2pt]
+\item \emph{Paper~XII normalisation and condensate volume ($\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}}=3$,
+  $V_3 = 9/(5\vp^{17})$, $\Efb^{(3)} = 2N_3^2/\vp^{17}$):}
+  Earlier drafts derived $\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}} = 3$ and
+  $V_3 = 9/(5\vp^{17})$ from Paper~XII's product-energy relation
+  $\Efb = \Kfb\cdot\Jfour$ and $\Efb/V = \rCMB = 10$.  On the converged
+  $N=256$ continuum unweighted-$\Jfour$ soliton (Paper~I~\cite{Paper1},
+  $\bst = 0.6944$), $\vp^9\sqrt{\Ja\Jfour} = 14{,}540 \neq 10$ (and the
+  physical energy is additive, not the product $\Kfb\cdot\Jfour$).  Those
+  normalisation and volume formulas are therefore withdrawn.
+\item \emph{Weighted-$\sin^4\!f$ thin-tube ratio $3/(4C_3^{*2})$ and Beta-function
+  correction ($C_3^* = 2.5062$):}
+  Earlier Proposition~9.4 evaluated $I^{(4)} = \int_0^\infty\sin^4\!f_0\,(f_0')^2\,\hat\rho^5\,d\hat\rho = 32/5$
+  as an ``$O(\rho^4\kappa^4)$ Jacobian expansion'' of $J_4^{(3)}$ and combined
+  $\delta r_3^{(\kappa^4)} = 9\langle\kappa^4\rangle/(4C_3^{*4})$ with
+  $3/(4C_3^{*2})$ to obtain $C_3^* = 2.5062$.  That derivation fails on three
+  independent grounds:
+  (a)~the integrand $\sin^4\!f_0\,(f_0')^2$ uses the superseded weighted-$\Jfour$
+  proxy rather than the physical unweighted Skyrme density
+  $F_{\rho\chi}^2 = \sin^2\!f_0\,(f_0')^2/\rho^2$ (whose unit-width integral is
+  $I_4^{\mathrm{unw}} = 8/3$, giving $I_4^{\mathrm{unw}}/I_{2a} = 5/4$, not $3/4$);
+  (b)~the Frenet--Serret Jacobian $(1-\rho\kappa\cos\chi)$ in~\eqref{P15:eq:Jacobian}
+  is exact linear in $\rho\kappa\cos\chi$ and contains no $\rho^4\kappa^4\cos^4\chi$ term; and
+  (c)~in 2D cross-section, $\Ja$ is scale-invariant while $\Jfour \propto 1/w^2$,
+  so taking tube width $w = 1/C_3^*$ ($\hat\rho = C_3^*\rho$, used in
+  $\delta r_3^{(\kappa^4)} \propto 1/C_3^{*4}$) gives $I_4/I_{2a} \propto +C_3^{*2}$,
+  contradicting $3/(4C_3^{*2})$ by $C_3^{*4} \approx 39.4\times$.
+  Accordingly, $C_3^* = 2.5062$ (and $2.497$) is formally retracted.
+\end{enumerate}
+The exact group-order hierarchy $\Qgrp^{(2)} = 10$ (leptons, $\twoI$) vs.\
+$\Qgrp^{(3)} = 3$ (quarks, $\twoT$) of Sections~\ref{P15:sec:qgroup}
+and~\ref{P15:sec:2T2I} is purely algebraic and completely unaffected.
+\end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{Sector Hierarchy}
 \label{P15:sec:discussion}
 %══════════════════════════════════════════════════════════════════════════════
 
-\subsection{The lepton--quark hierarchy}
+\subsection{The lepton--quark group-order hierarchy}
 
-The normalisation integers encode the sector hierarchy:
+The T-matrix closing integers encode the algebraic sector hierarchy:
 \begin{equation}
-  N_2 = Q_{\mathrm{group}}^{(2)} = 10 \;\leftrightarrow\; \text{leptons},
+  \Qgrp^{(2)} = 10 \;\leftrightarrow\; \text{leptons ($\twoI$, $\SU(2)_3$)},
   \qquad
-  N_3 = Q_{\mathrm{group}}^{(3)} = 3 \;\leftrightarrow\; \text{quarks}.
+  \Qgrp^{(3)} = 3 \;\leftrightarrow\; \text{quarks ($\twoT$, $(E_6)_1 \supset \SU(3)_1^{\times 3}$)}.
 \end{equation}
-The energy ratio $\Efb^{(3)}/\Efb^{(2)} = N_3^2/N_2^2 = 9/100$
-(from Theorem~\ref{P15:thm:virial}) relates the hadronic and leptonic
-condensate energy scales without free parameters.
+(An earlier draft deduced a continuum energy ratio $9/100$ from the retracted
+Paper~XII formula $\Efb^{(n)} = 2N_n^2/\vp^{17}$; determining the physical
+baryon-to-lepton formation-energy ratio requires the 3D unweighted-$\Jfour$
+transition-state calculation of Paper~XXIII~\cite{Paper23}.)
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{Condensate Universality and the $\lam_3=\vp^6$ Conjecture}
+\section{Condensate Universality, Model~II Level-$k$ Scaling, and $\lam_3=\vp^6$}
 \label{P15:sec:lambda3_conjecture}
 %══════════════════════════════════════════════════════════════════════════════
 
-By Theorem~\ref{P15:thm:equivalence}, proving any one of the three
-equivalent conditions (I)--(III) closes all the others
-simultaneously.  The most tractable entry point is
-$\lam_3=\vp^6$ via the condensate universality argument below.
-
-\subsection{Why $\lam_3=\vp^6$ is expected}
+\subsection{Virial reduction to $r_3 = 2/\vp^5$}
 
 \begin{proposition}[Condensate universality of $\lam_3$]
 \label{P15:prop:lambda3}
-If the $\QH=3$ density-feedback functional $\Efb^{(3)}$ admits
-a topology-preserving saddle with virial fixed point $V^*=\vp$
-(proved in Theorem~\ref{P15:thm:virial}), and if the $2D$ EL saddle
-profile satisfies $r_3 = \Jfour^{(3)}/\Ja^{(3)} = 2/\vp^5$
-at the saddle, then $\lam_3=\vp^6$.
+If the $\QH=3$ density-feedback functional admits a stationary configuration
+with virial fixed point $V^* = \vp$ (Theorem~\ref{P15:thm:virial}) and ratio
+$r_3 = \Jfour^{(3)}/\Ja^{(3)} = 2/\vp^5$, then
+$\lam_3 \equiv \Kfb^{(3)}/\Jfour^{(3)} = \vp^6$.
 \end{proposition}
 
 \begin{proof}
-From Theorem~\ref{P15:thm:virial}: $\Kfb=2\vp\Ja$.
-Thus $\lam_3 = \Kfb/\Jfour = 2\vp\Ja/\Jfour = 2\vp/r_3$.
-Setting $r_3 = 2/\vp^5$ gives $\lam_3 = 2\vp/(2/\vp^5)=\vp^6$.
+From Theorem~\ref{P15:thm:virial}: $\Kfb^{(3)}=2\vp\Ja^{(3)}$.
+Thus $\lam_3 = \Kfb^{(3)}/\Jfour^{(3)} = 2\vp/r_3 = 2\vp/(2/\vp^5) = \vp^6$.
 \qed
 \end{proof}
 
 \noindent
-The open question therefore reduces to a single geometric statement:
+The algebraic target is therefore
 \begin{equation}
-  \frac{\Jfour^{(3)}}{\Ja^{(3)}}\bigg|_{\mathrm{EL\;saddle}} = \frac{2}{\vp^5}.
+  r_3^* \;=\; \frac{2}{\vp^5} \;\approx\; 0.18034,
   \label{P15:eq:r3_conjecture}
 \end{equation}
-This is the $\QH=3$ analogue of Paper~III's Linking Scale Conjecture,
-whose proof occupied Theorems~4.3, 4.4, and~10.1 of that paper.
+the $\QH=3$ counterpart of the elementary torus target
+$r_2^* = 2^{4/3}/\vp^5 \approx 0.22721$ (Paper~I~\cite{Paper1},
+Paper~II~\cite{Paper2}, Paper~III~\cite{Paper3}).
 
-\subsection{The condensate-universality argument}
-
-The proof of the $\QH=2$ Linking Scale Conjecture (Paper~III,
-Theorems~4.3--4.4 and~10.1) had three steps:
-\begin{enumerate}[noitemsep,label=(\alph*)]
-\item \emph{$V^*=\vp$ (IVT):} proved sector-independently.
-  For $\QH=3$: \textbf{done} (Theorem~\ref{P15:thm:virial}).
-\item \emph{$\Kfb=2\vp\Ja$ (algebra):} follows from $\vp^2=\vp+1$.
-  For $\QH=3$: \textbf{done} (Theorem~\ref{P15:thm:virial}).
-\item \emph{$r_2=J_4^{(2)}/J_{2a}^{(2)}=2^{4/3}/\vp^5$ at the 2D EL saddle:}
-  proved in Paper~III by showing that the additional Hopf curvature
-  components $F_{12},F_{23}$ (contributing $\approx30\%$ of $J_4$
-  in the converged torus profile) cancel exactly in the ratio
-  $J_4/J_{2a}$, via the $\SU(2)_3$ $S$-matrix self-duality
-  $S_{\frac12,\frac12}=S_{0,0}$ at $k=3$
-  (Paper~II Proposition~7.1 and its proof).
-\end{enumerate}
-
-For $\QH=3$, steps~(a) and~(b) are done.
-Step~(c) requires the trefoil analogue: show that all
-crossing-region curvature contributions to $J_4^{(3)}$ cancel
-in the ratio $r_3$, enforced by the same $\SU(2)_3$ condensate
-$S$-matrix self-duality.
-
-\begin{remark}[Why the same self-duality applies]
-\label{P15:rem:why_same_self_duality}
-The condensate background is $\SU(2)_3$ for all sectors.
-The self-duality $S_{\frac12,\frac12}=S_{0,0}$
-(Paper~II Proposition~7.1) is a property of the condensate WZW model,
-not of the individual soliton sector.
-For $\QH=2$ it controlled the $F_{12},F_{23}$ components of the
-torus; for $\QH=3$ it should control the analogous crossing-region
-integrals of the trefoil.
-The Rellich--Kondrachov compactness argument that extends
-$V^*=\vp$ to finite $R_0$ (Paper~III Theorem~9.4) applies unchanged
-to the trefoil tube geometry: the tube is a compact
-manifold-with-boundary, and the $\QH=3$ charge constraint prevents
-mass escape at infinity exactly as for $\QH=2$.
-\end{remark}
-
-\begin{remark}[Relation to the thin-tube prediction]
-\label{P15:rem:thin_tube_relation}
-The leading-order formula~\eqref{P15:eq:r3formula} gives
-$r_3 = 3/(4C_3^{*2})+\langle\kappa^2\rangle/2$.
-Setting $r_3=2/\vp^5$ yields $C_3^*=2.497$
-(Corollary~\ref{P15:cor:lambda3} with $\lam_3=\vp^6$).
-By Theorem~\ref{P15:thm:torsion_cancels}, torsion makes zero
-contribution at this order (Remark~\ref{P15:rem:torsion_scope}).
-The $O(\langle\kappa^4\rangle)$ correction shifts $C_3^*$ to
-$2.5062$ ($0.392\%$ shift; Proposition~\ref{P15:prop:kappa4}) and
-leaves $\lam_3$ self-consistent.
-The statement~\eqref{P15:eq:r3_conjecture} is consistent with all
-analytical results established so far.
-\end{remark}
-
-\subsection{Status}
-
-Proposition~\ref{P15:prop:lambda3} reduces the problem
-to the geometric identity~\eqref{P15:eq:r3_conjecture}.
-Once proved (e.g.\ by identifying the crossing-region integrals
-with specific $\SU(2)_3$ $S$-matrix elements via the Paper~III
-methodology, and applying Rellich--Kondrachov to the trefoil tube),
-the proof closes $\lam_3=\vp^6$ and, as derived consequences
-(Corollary~\ref{P15:cor:V3} and Theorem~\ref{P15:thm:equivalence}),
-$V_3=9/(5\vp^{17})$ and $\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}}=3$
-simultaneously.
-
-\subsection{The geometric expansion and its WZW interpretation}
+\subsection{Model~II level-$k$ scaling and the fusion-count ratio}
 \label{P15:sec:geom_expansion}
 
-We now lay out the proof strategy for~\eqref{P15:eq:r3_conjecture}
-at the level of a structured argument, identifying each step
-that is proved versus each step that requires the Paper~III
-methodology applied to the trefoil.
-
-\subsubsection*{Structure of the exact $r_3$ formula}
-
-The Frenet--Serret volume element $(1-\rho\kappa\cos\chi)\rho\,d\rho\,d\chi\,ds$
-acts differently on $J_4^{(3)}$ and $J_{2a}^{(3)}$:
-
-\begin{proposition}[Exact structure of $r_3$ corrections]
-\label{P15:prop:r3_exact}
-Let $f_0(\rho)$ be any axially-symmetric profile.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item $J_{2a}^{(3)}$ receives \emph{no} curvature correction from the
-  Jacobian: $\delta J_{2a}^{\kappa} = 0$ exactly, since
-  $\int_0^{2\pi}\cos\chi\,d\chi=0$.
-\item The leading curvature correction to $J_4^{(3)}$ comes from
-  the $s$-derivative Hopf component $F_{s\chi}\sim \kappa\cos\chi \cdot \sin^2\!f_0$,
-  whose squared modulus chi-averages to
-  $\langle F_{s\chi}^2\rangle_\chi = \tfrac12\kappa^2 \cdot \sin^4\!f_0 \cdot (f_0')^2$.
-\item The ratio therefore has the exact expansion
-  \begin{equation}
-    r_3 = \frac{3}{4C_3^{*2}}
-    + \frac{\langle\kappa^2\rangle_s}{2}\cdot\Gamma(C_3^*)
-    + O(\langle\kappa^4\rangle_s),
-    \label{P15:eq:r3_exact_expansion}
-  \end{equation}
-  where $\Gamma(C)$ is a dimensionless profile-integral ratio
-  (explicitly computable via Beta functions for the BS profile family).
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-Part~(i): $J_{2a} = \int \sin^4\!f\,[{(f')}^2+\sin^2\!f/\rho^2]\cdot
-(1-\rho\kappa\cos\chi)\,\rho\,d\rho\,d\chi\,ds$.
-The integrand is independent of $\chi$; the $\cos\chi$ factor in the
-Jacobian integrates to zero over $[0,2\pi]$.
-
-Part~(ii): In the FS frame with $f=f_0(\rho)$, the non-zero
-$s$-derivative component arises from the rotation of the normal
-$\mathbf{n}$ at rate $\kappa(s)$:
-$F_{s\chi} = \kappa(s)\cos\chi \cdot \sin^2\!f_0 \cdot f_0'(\rho)$.
-Squaring and averaging: $\langle F_{s\chi}^2\rangle_\chi = \tfrac12\kappa^2\sin^4\!f_0(f_0')^2$.
-Since $\langle\cos^2\chi\rangle=\tfrac12$ and the integrand has no
-further $\chi$-dependence.
-
-Part~(iii) follows by combining (i) and (ii) in the ratio $J_4/J_{2a}$
-and expanding in powers of $\langle\kappa^{2n}\rangle_s$.
-\qed
-\end{proof}
-
-\subsubsection*{The algebraic target and the fusion-count identity}
-
-A key structural observation closes the argument at the level of
-the WZW self-consistency:
-
-\begin{lemma}[Fusion-count ratio of sector targets]
+\begin{lemma}[Fusion-count ratio of sector targets and exact Model~II level-$k$ scaling]
 \label{P15:lem:fusion_ratio}
-The target ratios for the two sectors satisfy
-\begin{equation}
-  \frac{r_3^*}{r_2^*}
-  = \frac{2/\vp^5}{2^{4/3}/\vp^5}
-  = \frac{1}{2^{1/3}}
-  = N_{\mathrm{fus}}^{-1/k},
-  \label{P15:eq:fusion_ratio}
-\end{equation}
-where $N_{\mathrm{fus}}=2$ (the fusion count; see Paper~II Proposition~9.2)
-and $k=3$ (the WZW level).
-Equivalently, $r_3^* = r_2^*/N_{\mathrm{fus}}^{1/k}$.
+For every level $k \ge 2$ of $\SU(2)_k$, let $V^*(k) = d_{1/2}(k) = 2\cos(\pi/(k+2))$
+and define the Model~II scale postulate $\lam_{\mathrm{FN}}(k) = V^*(k)^{2k}$
+(matching $\lam_{\mathrm{FN}}(3) = \vp^6$; cf.\ Paper~XIV~\cite{Paper14}).
+With sector fusion-count scaling $s_{\mathrm{opt}}(j;k)^{2k} = N_{\mathrm{fus}}(j\otimes j)$
+(Paper~II~\cite{Paper2}):
+\begin{enumerate}[label=\textup{(\roman*)},noitemsep]
+\item In the fundamental sector ($j = \tfrac{1}{2}$, $\tfrac{1}{2}\otimes\tfrac{1}{2} = 0\oplus 1$,
+  $N_{\mathrm{fus}} = 2$ for all $k \ge 2$):
+  \begin{equation}
+    s_{\mathrm{opt}}^{(2)}(k)^2 = 2^{1/k},
+    \qquad
+    r_2^*(k) = \frac{2 V^*(k)\,s_{\mathrm{opt}}^{(2)}(k)^2}{\lam_{\mathrm{FN}}(k)}
+             = \frac{2^{1+1/k}}{V^*(k)^{2k-1}},
+    \qquad
+    \lam_{\mathrm{eff}}^{(2)}(k) = \frac{V^*(k)^{2k}}{2}.
+  \end{equation}
+\item In the simple-current sector ($j = k/2$, $\tfrac{k}{2}\otimes\tfrac{k}{2} = 0$,
+  $N_{\mathrm{fus}} = 1$ for all $k \ge 1$):
+  \begin{equation}
+    s_{\mathrm{opt}}^{(3)}(k)^2 = 1,
+    \qquad
+    r_3^*(k) = \frac{2 V^*(k)}{\lam_{\mathrm{FN}}(k)}
+             = \frac{2}{V^*(k)^{2k-1}},
+    \qquad
+    \lam_3(k) = V^*(k)^{2k}.
+  \end{equation}
+\item For every $k \ge 2$, the sector target ratio is identically
+  \begin{equation}
+    \frac{r_3^*(k)}{r_2^*(k)}
+    \;=\; \frac{1}{2^{1/k}}
+    \;=\; N_{\mathrm{fus}}^{-1/k},
+    \label{P15:eq:fusion_ratio}
+  \end{equation}
+  which at $k = 3$ reduces to $r_3^*/r_2^* = (2/\vp^5)/(2^{4/3}/\vp^5) = 2^{-1/3}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Direct substitution: $r_2^* = 2^{4/3}/\vp^5$ (Paper~III) and
-$r_3^* = 2/\vp^5$ (from $\lam_3=\vp^6$ via Proposition~\ref{P15:prop:lambda3}).
-The ratio is $2/2^{4/3} = 2^{1-4/3} = 2^{-1/3} = N_{\mathrm{fus}}^{-1/k}$.
+For all $k \ge 2$, the $\SU(2)_k$ truncated fusion rules give
+$\tfrac{1}{2}\otimes\tfrac{1}{2} = 0\oplus 1$ ($N_{\mathrm{fus}} = 2$) and
+$\tfrac{k}{2}\otimes\tfrac{k}{2} = 0$ ($N_{\mathrm{fus}} = 1$).
+Substituting $s_{\mathrm{opt}}^2 = N_{\mathrm{fus}}^{1/k}$ into
+$r^*(k) = 2 V^*(k) s_{\mathrm{opt}}^2 / V^*(k)^{2k}$ gives (i)--(ii), and
+taking their ratio cancels $2/V^*(k)^{2k-1}$ identically, yielding~\eqref{P15:eq:fusion_ratio}.
 \qed
 \end{proof}
 
-\begin{remark}[Physical interpretation]
+\begin{remark}[Physical interpretation and compatibility with Paper~XIV]
 \label{P15:rem:fusion_ratio_interp}
-Lemma~\ref{P15:lem:fusion_ratio} says that $r_3^*/r_2^* = N_\mathrm{fus}^{-1/k}$ is the
-\emph{inverse} of the Linking Scale Conjecture ratio in Paper~II
-(equation~7.2 therein: $\lambda_{\mathrm{eff}}^*/\lambda = N_{\mathrm{fus}}^{-1/k}$).
-For $\QH=2$, the self-consistency \emph{lowers} $\lambda_{\mathrm{eff}}^*$ below $\lambda$
-by a factor $N_{\mathrm{fus}}^{-1/k}$.
-For $\QH=3$, the trefoil geometry \emph{lowers} $r_3^*$ below $r_2^*$
-by the same factor --- the two effects are related by the same
-fusion-count identity $N_{\mathrm{fus}}=2$, $k=3$.
-The condensate background (same $\mathrm{SU}(2)_3$ WZW for both sectors)
-enforces this via the $S$-matrix self-duality $S_{\frac12,\frac12}=S_{0,0}$.
+Lemma~\ref{P15:lem:fusion_ratio} shows that the fusion-count ratio
+$r_3^*/r_2^* = N_{\mathrm{fus}}^{-1/k}$ is not an accident of $k=3$: under the
+Model~II scale law $\lam_{\mathrm{FN}}(k) = V^*(k)^{2k}$, it holds identically
+for all $k \ge 2$ while keeping the Higgs quartic continuation
+$\lam_H^{(\mathrm{II})}(k) = \frac{k+2}{2} r_2^*(k)^2$ exponentially suppressed
+as $k\to\infty$ (Paper~XIV~\cite{Paper14}).
+(An earlier draft attempted to derive $r_3$ analytically via a weighted-$\sin^4\!f$
+thin-tube expansion and premature $\chi$-averaging; that geometric step is
+retired in Section~\ref{P15:sec:norm} in favour of direct 3D unweighted-$\Jfour$
+continuum evaluation.)
 \end{remark}
-
-\subsubsection*{Completion of the argument}
-
-The geometric expansion~\eqref{P15:eq:r3_exact_expansion} combined with
-Lemma~\ref{P15:lem:fusion_ratio} gives the following structured proof:
-
-\begin{enumerate}[label=\textup{(\Roman*)}]
-\item \textbf{Thin-tube limit.}
-  Set $\kappa\to 0$: then $r_3 \to 3/(4C_3^{*2})$ and
-  $r_2 \to 3/(4C_2^{*2})$ (both from Paper~II Theorem~5.4).
-  These are equal when $C_3^* = C_2^*$, i.e.\ in the thin limit
-  both sectors have the same profile.
-  The self-consistency then gives $\lam_3=\lam_2=\vp^6$ trivially.
-
-\item \textbf{Curvature correction.}
-  At finite $\kappa$, the trefoil has $\langle\kappa^2\rangle_s=0.120$
-  while the torus has $1/R_0^2=0.111$.
-  The correction $\Delta r_n = \langle\kappa_n^2\rangle\,\Gamma(C_n^*)$
-  enters $r_3$ (trefoil) but not $r_2$ (torus, where it was already
-  included in Paper~XIV's exact azimuthal averaging).
-
-\item \textbf{The consistency condition.}
-  Demanding $\lam_3=\vp^6$ (i.e.\ $r_3=2/\vp^5=r_2/2^{1/3}$)
-  and using~\eqref{P15:eq:r3_exact_expansion} gives:
-  \begin{equation}
-    \frac{3}{4C_3^{*2}} + \langle\kappa^2\rangle_s\,\Gamma(C_3^*)
-    = \frac{2}{\vp^5}.
-    \label{P15:eq:C3_self_consistency}
-  \end{equation}
-  This determines $C_3^*$ once $\Gamma(C_3^*)$ is known.
-
-\end{enumerate}
-
-Steps~(I)--(III) are proved.
-Step~(IV) is the analogue of Paper~III's hard PDE step,
-now precisely formulated as a Ward identity for the crossing-region
-integrals of the trefoil.
-The Rellich--Kondrachov compactness extends to the trefoil tube
-geometry without modification, as noted in the remark above.
 
 \subsection{The simple-current sector assignment}
 \label{P15:sec:simple_current}
@@ -1878,18 +1800,20 @@ Consequently:
 
 \subsubsection*{The sector assignment}
 
-\begin{theorem}[Simple-current sector assignment]
+\begin{proposition}[Simple-current sector assignment --- conditional selection principle]
 \label{P15:conj:sector}
-The $\QH=3$ trefoil Hopfion belongs to the $j=k/2=3/2$ simple-current
-sector of the $\mathrm{SU}(2)_3$ condensate WZW model.
-\end{theorem}
+Under the $\SU(2)_3$ WZW sector dictionary of Section~\ref{P15:sec:sector_proof},
+the $\QH=3$ trefoil Hopfion is selected to occupy the $j=k/2=3/2$
+simple-current sector of the $\mathrm{SU}(2)_3$ condensate WZW model.
+\end{proposition}
 \begin{proof}
-Three independent proofs are given in Section~\ref{P15:sec:sector_proof}:
-Theorem~\ref{P15:thm:sector_assignment} (triple-fusion multiplicity plus
-$\pi_3(S^2)=\mathbb{Z}$ topological uniqueness),
-Proposition~\ref{P15:prop:verlinde_unique} (Verlinde uniqueness via the
-generalised Cardy formula), and the $\mathbb{Z}_2$ parity filter of
-Section~\ref{P15:sec:z2_parity}. See Remark~\ref{P15:rem:three_arguments}.
+Three converging arguments are presented in Section~\ref{P15:sec:sector_proof}:
+Proposition~\ref{P15:prop:verlinde_unique} (Verlinde uniqueness $|S_{j,1/2}/S_{j,0}|=\vp$
+combined with the elementary torus assignment $j=0$),
+the $\mathbb{Z}_2$ charge-parity filter of Section~\ref{P15:sec:z2_parity}
+($j\in\{\tfrac{1}{2},\tfrac{3}{2}\}$),
+and the multiplicity-1 selection postulate on $j_{1/2}^{\otimes 3}$
+(Theorem~\ref{P15:thm:sector_assignment}). See Remark~\ref{P15:rem:three_arguments}.
 \qed
 \end{proof}
 
@@ -1906,7 +1830,7 @@ not the basis for it.
   The Paper~III proof chain (Verlinde $\to$ $V^*{=}\vp$
   $\to$ $\Kfb{=}2\vp\Ja$ $\to$ LSC) requires this ratio to
   equal~$\vp$; only $j=0$ and $j=3/2$ satisfy this.
-  Since $j=0$ is already assigned to $\QH=2$,
+  Since $j=0$ is already assigned to the elementary torus ($\QDFH=2$, $\QH=1$),
   the $\QH=3$ sector must be $j=3/2$.
 
 \item \emph{Quantum dimension $=1$ (string tension minimum).}
@@ -1941,7 +1865,7 @@ not the basis for it.
   Since $N_{\mathrm{fus}}$ and $V^*$ depend on $|S|^2$, those signs
   cancel, and the $j=3/2$ bootstrap determines the $\QH=3$ LSC by
   the same Paper~III argument as the $j=0$ bootstrap determines
-  the $\QH=2$ LSC.
+  the elementary-torus LSC.
 
 \item \emph{Framing phase $\theta_{3/2}^3=i$ (minimal order).}
   The trefoil $T_{2,3}$ has writhe $w=3$.
@@ -1970,7 +1894,7 @@ not the basis for it.
   simple-current assignment.
 
 \item \emph{Knot versus link ($\mathbb{Z}_2$ centre).}
-  The $\QH=2$ torus is a \emph{link} (two circles linked
+  The elementary torus ($\QDFH=2$, $\QH=1$) is a \emph{link} (two circles linked
   by the Hopf map); the $\QH=3$ trefoil is a \emph{knot}
   (a single knotted curve).
   In the $\mathrm{SU}(2)_k$ WZW, the simple current $j=k/2$ generates
@@ -1996,88 +1920,94 @@ not the basis for it.
   limit, which is physically inapplicable to the confined quark sector.
 \end{enumerate}
 
-\subsubsection*{The three-line proof}
+\subsubsection*{The three-line consequence}
 
-\begin{theorem}[$\lam_3=\vp^6$]
+\begin{theorem}[$\lam_3=\vp^6$ from the simple-current assignment]
 \label{P15:thm:lambda3_sc}
-The $\QH=3$ trefoil is in the $j=3/2$ sector of $\mathrm{SU}(2)_3$
-(Theorem~\ref{P15:conj:sector}), so $\lam_3 = \vp^6$.
+Conditional on the simple-current sector assignment
+$\QH=3 \leftrightarrow j=\tfrac{3}{2}$ (Proposition~\ref{P15:conj:sector}) and
+the fusion-count scaling law $s_{\mathrm{opt}}^{2k} = N_{\mathrm{fus}}$
+(Lemma~\ref{P15:lem:fusion_ratio}), $\lam_3 = \vp^6$ and $r_3^* = 2/\vp^5$.
 \end{theorem}
 
 \begin{proof}
-By Theorem~\ref{P15:conj:sector}, $\QH=3$ occupies the $j=3/2$ sector.
+By Proposition~\ref{P15:conj:sector}, $\QH=3$ occupies the $j=3/2$ sector.
 By~\eqref{P15:eq:sc_selffusion}, the simple-current self-fusion gives
 $N_{\mathrm{fus}}(\tfrac{3}{2}\otimes\tfrac{3}{2})=1$.
-The Linking Scale formula (Paper~II equation~7.2) gives
-$s_{\mathrm{opt}}^{2k} = N_{\mathrm{fus}} = 1$, hence $s_{\mathrm{opt}}=1$.
-Therefore
+Lemma~\ref{P15:lem:fusion_ratio} (Paper~II~\cite{Paper2}) then gives
+$s_{\mathrm{opt}}^{2k} = N_{\mathrm{fus}} = 1$, hence $s_{\mathrm{opt}}=1$ and
 \begin{equation}
-  \boxed{\lam_3 = \frac{\lam}{s_{\mathrm{opt}}^{2k}} = \frac{\vp^6}{1} = \vp^6.}
+  \boxed{\lam_3 = \frac{\lam}{s_{\mathrm{opt}}^{2k}} = \frac{\vp^6}{1} = \vp^6,
+  \qquad r_3^* = \frac{2\vp}{\lam_3} = \frac{2}{\vp^5}.}
   \label{P15:eq:lambda3_proved}
 \end{equation}
 \vspace{-1em}\qed
 \end{proof}
 
-\begin{corollary}[All results now unconditional]
+\begin{corollary}[Algebraic consequences of $\lam_3=\vp^6$]
 \label{P15:cor:sc_consequences}
-\begin{enumerate}[noitemsep,label=\textup{(\roman*)}]
-\item $r_3 = 2/\vp^5$ (Proposition~\ref{P15:prop:lambda3}).
-\item $\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}}=3$ (Theorem~\ref{P15:thm:norm3}).
-\item $V_3 = 9/(5\vp^{17})$ (Corollary~\ref{P15:cor:V3}).
-\item $C_3^* = 2.5062$ (Corollary~\ref{P15:cor:lambda3}).
-\end{enumerate}
-All four follow from $\lam_3=\vp^6$ via the algebraic chain already
-established in Sections~\ref{P15:sec:virial}--\ref{P15:sec:discussion}.
+Under Theorem~\ref{P15:thm:lambda3_sc}, $r_3^* = 2/\vp^5$
+(Proposition~\ref{P15:prop:lambda3}) and $r_3^*/r_2^* = 2^{-1/3}$
+(Lemma~\ref{P15:lem:fusion_ratio}), generalising under Model~II scaling
+$\lam_{\mathrm{FN}}(k) = V^*(k)^{2k}$ to $\lam_3(k) = V^*(k)^{2k}$ and
+$r_3^*(k)/r_2^*(k) = 2^{-1/k}$ for all $k \ge 2$.
+(Earlier items citing Paper~XII's $\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}}=3$,
+$V_3=9/(5\vp^{17})$, and weighted-$\Jfour$ $C_3^* = 2.5062$ are retracted in
+Section~\ref{P15:sec:norm}.)
 \end{corollary}
 
 \subsection{Status}
 \label{P15:sec:lam_status}
 
-Proving $\lam_3=\vp^6$ is now resolved.
-Three independent proofs (Section~\ref{P15:sec:sector_proof}) establish
-the sector assignment $\QH=3\leftrightarrow j=3/2$, from which
-$\lam_3=\vp^6$ follows in three lines (Theorem~\ref{P15:thm:lambda3_sc}).
-The assignment is supported by seven of eight independent criteria
+Within the $\SU(2)_3$ WZW sector dictionary, three converging arguments
+(Section~\ref{P15:sec:sector_proof}) select $\QH=3\leftrightarrow j=3/2$,
+from which $\lam_3=\vp^6$ and $r_3^*=2/\vp^5$ follow in three lines
+(Theorem~\ref{P15:thm:lambda3_sc}).
+The assignment is supported by seven of eight algebraic criteria
 in Table~\ref{P15:tab:sector_evidence}; the sole dissenting criterion
-(lower conformal weight, item~(h)) does not apply to confined states.
-The WRT results of Section~\ref{P15:sec:wrt} provide additional
-topological-field-theory corroboration.
+(lower conformal weight, item~(h)) applies to unconfined states.
+Verifying $r_3 = 2/\vp^5$ directly on the 3D unweighted-$\Jfour$ continuum
+trefoil transition state (Paper~XXIII~\cite{Paper23}) remains open.
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{WRT invariants and the simple-current sector}
+\section{Framing-Twist and Quantum-Dimension Properties of $j=3/2$}
 \label{P15:sec:wrt}
 %══════════════════════════════════════════════════════════════════════════════
 
-We examine three exact results from the
-Witten--Reshetikhin--Turaev (WRT) theory~\cite{Witten1989}
-applied to $T_{2,3}$ in $\mathrm{SU}(2)_3$ Chern--Simons theory at
-$q=e^{2\pi i/5}$, each of which provides independent corroboration
-of Theorem~\ref{P15:conj:sector}.
+We examine three exact $\mathrm{SU}(2)_3$ Chern--Simons / WRT
+channel properties~\cite{Witten1989} at primitive 10th root of unity
+$q = e^{i\pi/(k+2)} = e^{i\pi/5}$ (matching Paper~I~\cite{Paper1} and
+Paper~XIV~\cite{Paper14}), each providing independent algebraic
+corroboration of Proposition~\ref{P15:conj:sector}.
 
-\subsection{Setup: WRT invariant of $T_{2,3}$ at level $k=3$}
+\subsection{Setup: single-channel writhe-$3$ framing weights at level $k=3$}
 \label{P15:sec:wrt_setup}
 
-The WRT invariant of a knot $K$ with writhe $w$ in $\mathrm{SU}(2)_k$
-Chern--Simons theory is
+In $\mathrm{SU}(2)_k$ Chern--Simons theory at $q = e^{i\pi/(k+2)}$
+($K = k+2 = 5$ for $k = 3$), each primary $j$ carries conformal weight
+$h_j = j(j+1)/(k+2)$, topological spin (framing twist) $\theta_j = e^{2\pi i h_j}$,
+and quantum dimension $\dim_q(j) = [2j+1]_q = S_{0,j}/S_{0,0}
+= \sin((2j+1)\pi/K)/\sin(\pi/K)$.
+For a knot of writhe $w$ (the trefoil $T_{2,3}$ has $w = 3$), the
+single-channel framing-weighted surgery factor is
 \begin{equation}
-  \tau_k(K) = \frac{1}{S_{0,0}}\sum_{j=0}^{k/2}
-    S_{0,j}\,\theta_j^{\,w},
+  w_j^{(w)} \;\equiv\; \frac{S_{0,j}}{S_{0,0}}\,\theta_j^{\,w}
+  \;=\; \dim_q(j)\,\theta_j^{\,w}.
   \label{P15:eq:wrt}
 \end{equation}
-where $\theta_j = e^{2\pi i h_j}$ is the topological spin,
-$h_j = j(j+1)/(k+2)$, and $S_{0,j}$ is the modular S-matrix entry.
-The trefoil $T_{2,3}$ has writhe $w=3$ and $k=3$ ($K=k+2=5$).
-The quantum integer $[n]_q = \sin(n\pi/K)/\sin(\pi/K)$
-gives quantum dimensions
-$\dim_q(j) = [2j+1]_q$,
-computed in Table~\ref{P15:tab:wrt_data}.
+(Note: summing~\eqref{P15:eq:wrt} directly over $j$ gives the framing surgery
+sum of a $w$-framed unknot; the full Witten--Reshetikhin--Turaev invariant
+$\tau_k(T_{2,3})$ additionally multiplies each channel by the coloured Jones
+polynomial $J_j(T_{2,3};q)$.  Propositions~\ref{P15:prop:wrt_phase}--\ref{P15:prop:wrt_pure}
+below concern the exact single-channel quantities $\theta_j^3$, $\dim_q(j)$,
+and $w_j^{(3)}$ listed in Table~\ref{P15:tab:wrt_data}.)
 
 \begin{table}[h!]
 \centering
 \renewcommand{\arraystretch}{1.35}
 \begin{tabular}{ccccc}
 \toprule
-$j$ & $h_j$ & $\dim_q(j)$ & $\theta_j^3$ & $|\tau_j|/S_{0,0}$ \\
+$j$ & $h_j$ & $\dim_q(j)$ & $\theta_j^3$ & $|w_j^{(3)}|$ \\
 \midrule
 $0$   & $0$        & $1$    & $1$  & $1$ \\
 $1/2$ & $3/20$     & $\vp$  & $e^{9\pi i/10}$ & $\vp$ \\
@@ -2085,11 +2015,9 @@ $1$   & $2/5$      & $\vp$  & $e^{6\pi i/5}$  & $\vp$ \\
 $3/2$ & $3/4$      & $1$    & $i$  & $1$ \\
 \bottomrule
 \end{tabular}
-\caption{WRT data for $\mathrm{SU}(2)_3$ at $q=e^{2\pi i/5}$.
-$\dim_q$ and $h_j$ are exact;
-$\theta_{3/2}^3 = i$ and $\dim_q(3/2)=1$ are the two key exact results.
-All entries verified numerically to machine precision
-(companion script \texttt{paper15\_simple\_current.py}, Sections~2--4).}
+\caption{Exact $\mathrm{SU}(2)_3$ single-channel framing data at
+$q=e^{i\pi/5}$ ($K=k+2=5$, writhe $w=3$).
+$\theta_{3/2}^3 = i$ and $\dim_q(3/2)=1$ are exact.}
 \label{P15:tab:wrt_data}
 \end{table}
 
@@ -2170,22 +2098,22 @@ The trefoil $T_{2,3}$ is confined by its topology, so the string-tension
 ordering applies, uniquely selecting $j=3/2$ among non-vacuum sectors.
 \end{remark}
 
-\subsection{Result 3: pure-unit-modulus WRT contribution}
+\subsection{Result 3: pure-unit-modulus framing weight}
 \label{P15:sec:wrt_pure}
 
-\begin{proposition}[Pure-phase WRT contribution of $j=3/2$]
+\begin{proposition}[Pure-phase framing weight of $j=3/2$]
 \label{P15:prop:wrt_pure}
-The $j=3/2$ sector's contribution to $\tau_3(T_{2,3})$ is
+The $j=3/2$ single-channel writhe-$3$ framing weight~\eqref{P15:eq:wrt} is
 \begin{equation}
-  \frac{S_{0,\,3/2}}{S_{0,0}}\,\theta_{3/2}^3
+  w_{3/2}^{(3)} \;=\; \frac{S_{0,\,3/2}}{S_{0,0}}\,\theta_{3/2}^3
   \;=\; 1\cdot i \;=\; i,
   \label{P15:eq:wrt_pure}
 \end{equation}
 which has unit modulus.
-Every other sector contributes with modulus $\neq 1$:
-$|S_{0,0}\theta_0^3|/S_{0,0}=1$ (also unit, but trivial),
-$|S_{0,1/2}\theta_{1/2}^3|/S_{0,0}=\vp>1$,
-$|S_{0,1}\theta_1^3|/S_{0,0}=\vp>1$.
+Every other non-vacuum sector has modulus $\vp > 1$:
+$|w_0^{(3)}|=1$ (trivial vacuum),
+$|w_{1/2}^{(3)}|=\vp>1$, and
+$|w_1^{(3)}|=\vp>1$.
 \end{proposition}
 
 \begin{proof}
@@ -2242,17 +2170,13 @@ All numerical entries verified to machine precision
 \end{table}
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{Proof of the sector assignment: $\QH=3\leftrightarrow j=3/2$}
+\section{Sector Selection: $\QH=3\leftrightarrow j=3/2$}
 \label{P15:sec:sector_proof}
 %══════════════════════════════════════════════════════════════════════════════
 
-The seven pieces of evidence in Table~\ref{P15:tab:sector_evidence}
-are now assembled into a proof.
-The key new ingredient is the observation that
-$\pi_3(S^2)=\mathbb{Z}$ gives each topological sector a
-\emph{unique} label with no internal degeneracy,
-which singles out $j=3/2$ as the only consistent
-fusion channel for $\QH=3$.
+We now assemble the three converging arguments for assigning $\QH = 3$ to the
+simple-current sector $j = 3/2$, stating explicitly what is proved algebraically
+versus what enters as a physical selection postulate.
 
 \begin{lemma}[Triple-fusion decomposition at $k=3$]
 \label{P15:lem:triple_fusion}
@@ -2271,8 +2195,8 @@ has multiplicity $1$.
 
 \begin{proof}
 Step~1: $j_{1/2}\otimes j_{1/2} = j_0\oplus j_1$ at $k=3$
-(by the truncated Verlinde formula; $j_{3/2}$ is excluded since
-$\min(1,k-1) = 2 < 3/2 \cdot 2$, confirming $j_1$ is the maximum).
+(by the truncated Verlinde formula: $j \in \{0, \ldots, \min(1, k-1)\} = \{0, 1\}$,
+since $\min(1, 3-1) = 1$).
 
 Step~2: $j_0\otimes j_{1/2} = j_{1/2}$ (trivially).
 
@@ -2289,131 +2213,87 @@ $(j_0\oplus j_1)\otimes j_{1/2}
 \qed
 \end{proof}
 
-\begin{theorem}[Sector assignment: $\QH=3\leftrightarrow j=3/2$]
+\begin{theorem}[Conditional sector selection: $\QH=3\leftrightarrow j=3/2$]
 \label{P15:thm:sector_assignment}
-Under the Witten bosonization dictionary of Paper~III,
-the $\QH=3$ Hopfion occupies the $j=3/2$ sector of the
-$\mathrm{SU}(2)_3$ condensate WZW model.
+Assume that (a)~each $\QH = 1$ constituent maps to the fundamental $j = \tfrac{1}{2}$
+of $\mathrm{SU}(2)_3$, and (b)~the ground state of the $\QH = 3$ sector occupies
+a unique (multiplicity-$1$) fusion channel in $j_{1/2}^{\otimes 3}$.
+Then the $\QH = 3$ Hopfion uniquely occupies the $j = \tfrac{3}{2}$ simple-current
+sector of $\mathrm{SU}(2)_3$.
 \end{theorem}
 
 \begin{proof}
-\textbf{Step 1 (Fundamental quanta).}
-By Paper~III Proposition~10.6, each $\QH=1$ Hopfion carries
-the fundamental representation $j=1/2$ of $\mathrm{SU}(2)_3$
-under the Witten bosonization.
-The $\QH=3$ state is composed of three $\QH=1$ quanta, so it
-lies in the triple fusion $j_{1/2}\otimes j_{1/2}\otimes j_{1/2}$.
-
-\textbf{Step 2 (Fusion decomposition).}
-By Lemma~\ref{P15:lem:triple_fusion},
+By assumption~(a), the three-quantum $\QH = 3$ state lies in the triple fusion
+$j_{1/2}\otimes j_{1/2}\otimes j_{1/2}$, which by Lemma~\ref{P15:lem:triple_fusion}
+decomposes as
 \begin{equation}
   j_{1/2}\otimes j_{1/2}\otimes j_{1/2}
   \;=\; j_{1/2}^{(\times 2)} \oplus j_{3/2}^{(\times 1)}.
   \label{P15:eq:triple_dec}
 \end{equation}
-The possible output sectors are $j=1/2$ (multiplicity~$2$)
-and $j=3/2$ (multiplicity~$1$).
-
-\textbf{Step 3 (Topological uniqueness).}
-The Hopf invariant is classified by $\pi_3(S^2)=\mathbb{Z}$.
-Each integer $\QH$ labels a \emph{distinct} homotopy class,
-and within a fixed class all field configurations are homotopic
-to one another.
-There is therefore \emph{no} additional discrete quantum number
-labelling $\QH=3$ configurations beyond $\QH$ itself: the
-$\QH=3$ topological sector is non-degenerate.
-
-\textbf{Step 4 (Multiplicity-1 selection).}
-In the WZW fusion category, distinct fusion channels are
-orthogonal.
-The two $j=1/2$ channels in~\eqref{P15:eq:triple_dec} correspond
-to two independent fusion trees:
-\begin{align*}
-  \text{channel } j_{1/2}^{(1)}&:\;
-    (j_{1/2}\otimes j_{1/2}\to j_0)\otimes j_{1/2}\to j_{1/2},\\
-  \text{channel } j_{1/2}^{(2)}&:\;
-    (j_{1/2}\otimes j_{1/2}\to j_1)\otimes j_{1/2}\to j_{1/2}.
-\end{align*}
-These are genuinely distinct intermediate states; a physical
-system occupying both would require an additional discrete
-label (specifying the linear combination), contradicting
-Step~3.
-The $j=1/2$ sector is therefore \emph{excluded}: its
-multiplicity~$2$ is inconsistent with the topological
-non-degeneracy of $\QH=3$.
-
-The $j=3/2$ sector has multiplicity~$1$; it corresponds to a
-unique state with no internal label, consistent with Step~3.
-
-\textbf{Conclusion.}
-The $\QH=3$ Hopfion is in the $j=3/2$ sector of $\mathrm{SU}(2)_3$.
+The two $j = 1/2$ channels correspond to distinct orthogonal fusion trees
+$(j_{1/2}\otimes j_{1/2}\to j_0)\otimes j_{1/2}$ and
+$(j_{1/2}\otimes j_{1/2}\to j_1)\otimes j_{1/2}$ (multiplicity~$2$), whereas
+$j = 3/2$ is the unique multiplicity-$1$ channel.  By assumption~(b),
+the sector is uniquely $j = 3/2$.
 \qed
 \end{proof}
 
-\begin{corollary}[$\lam_3=\vp^6$: is closed]
+\begin{remark}[Epistemic scope of assumption~(b)]
+\label{P15:rem:mult1_scope}
+An earlier draft asserted that $\pi_3(S^2) = \mathbb{Z}$ alone forces
+assumption~(b) unconditionally.  Strictly speaking, $\pi_3(S^2) = \mathbb{Z}$
+classifies topological homotopy classes, not the internal quantum degeneracy
+within a given homotopy class (a fixed topological sector can host multiple
+internal spin or fusion states).  Assumption~(b) is therefore a \emph{physical
+selection postulate}, strongly corroborated by the independent Verlinde
+uniqueness ($|S_{j,1/2}/S_{j,0}| = \vp \iff j\in\{0,\tfrac{3}{2}\}$,
+Proposition~\ref{P15:prop:verlinde_unique}), $\mathbb{Z}_2$ parity
+(Section~\ref{P15:sec:z2_parity}), and minimal string tension
+$\dim_q(3/2) = 1$ (Proposition~\ref{P15:prop:wrt_dim}).
+\end{remark}
+
+\begin{corollary}[$\lam_3=\vp^6$ under the simple-current assignment]
 \label{P15:cor:lambda3_proved}
-The Bogomolny parameter of the $\QH=3$ sector is $\lam_3=\vp^6$.
+Under Theorem~\ref{P15:thm:sector_assignment} and Lemma~\ref{P15:lem:fusion_ratio},
+the $\QH=3$ Bogomolny parameter is $\lam_3 = \vp^6$ and the virial target is
+$r_3^* = 2/\vp^5$.
 \end{corollary}
 
 \begin{proof}
-By Theorem~\ref{P15:thm:sector_assignment}, $\QH=3$ is in the
-$j=3/2$ sector.
-By equation~\eqref{P15:eq:sc_selffusion}, the simple-current
-self-fusion gives $N_{\mathrm{fus}}(\tfrac32\otimes\tfrac32)=1$.
-The Linking Scale formula (Paper~II equation~7.2) then gives
-$s_{\mathrm{opt}}^{2k}=N_{\mathrm{fus}}=1$, hence $s_{\mathrm{opt}}=1$.
-Therefore $\lam_3 = \lam/s_{\mathrm{opt}}^{2k} = \vp^6/1 = \vp^6$.
+Immediate from Theorem~\ref{P15:thm:lambda3_sc}: $N_{\mathrm{fus}}(\tfrac32\otimes\tfrac32)=1$
+gives $s_{\mathrm{opt}} = 1$, hence $\lam_3 = \vp^6/1 = \vp^6$ and
+$r_3^* = 2\vp/\lam_3 = 2/\vp^5$.
 \qed
 \end{proof}
 
 \begin{remark}
 \label{P15:rem:three_conditions_summary}
-By Theorem~\ref{P15:thm:equivalence}, all three equivalent
-conditions (I)--(III) now follow simultaneously:
-\begin{enumerate}[noitemsep,label=\textup{(\Roman*)}]
-\item $\lam_3=\vp^6$ (Corollary~\ref{P15:cor:lambda3_proved}).
-\item $\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}}=3$ (Theorem~\ref{P15:thm:norm3}).
-\item $r_3=J_4^{(3)}/J_{2a}^{(3)}=2/\vp^5$ at the EL saddle
-  (Proposition~\ref{P15:prop:lambda3}).
-\end{enumerate}
-The derived consequences $V_3=9/(5\vp^{17})$ and $C_3^*=2.5062$
-follow from Corollaries~\ref{P15:cor:V3} and~\ref{P15:cor:lambda3}
-(Proposition~\ref{P15:prop:kappa4} for the $O(\langle\kappa^4\rangle)$ value).
-
-Item~(iii) of Section~\ref{P15:sec:open} is reframed by
-Paper~XXIII~\cite{Paper23}: the $\QH=3$ stationary configuration is
-located as the pion-emission transition state (the trefoil being
-transient, there is no static saddle to find), leaving only its energy
-in \emph{physical units} open.
+By Corollary~\ref{P15:cor:lambda3_proved} and Proposition~\ref{P15:prop:lambda3},
+the conditional simple-current assignment fixes $\lam_3 = \vp^6$ and
+$r_3^* = 2/\vp^5$ (with Model~II level-$k$ generalisation
+$r_3^*(k)/r_2^*(k) = 2^{-1/k}$).  As noted in Section~\ref{P15:sec:norm},
+the earlier Paper~XII normalisation/volume formulas and weighted-$\Jfour$
+parameter $C_3^* = 2.5062$ are retracted; direct continuum evaluation of the
+$\QH=3$ pion-emission transition state (Paper~XXIII~\cite{Paper23}) remains open.
 \end{remark}
 
-\begin{remark}[The $\QH=2$ parallel]
+\begin{remark}[The elementary-torus parallel]
 \label{P15:rem:qh2_parallel}
-The same argument for $\QH=2$ gives:
-$j_{1/2}\otimes j_{1/2} = j_0^{(\times 1)}\oplus j_1^{(\times 1)}$.
-Both output channels have multiplicity~$1$, so the multiplicity
-argument alone does not select between them.
-The lower-energy selection ($h_0=0 < h_1=2/5$) gives $j=0$,
-consistent with Paper~III.
-For $\QH=3$, both energy and multiplicity arguments agree: the
-lower-energy candidate $j=1/2$ is ruled out by multiplicity~$2$,
-leaving $j=3/2$ as the unique consistent choice.
+The same fusion decomposition for two $\QDFH = 1$ fundamental quanta (forming
+the $\QDFH = 2$, $\QH = 1$ elementary torus) gives
+$j_{1/2}\otimes j_{1/2} = j_0^{(\times 1)}\oplus j_1^{(\times 1)}$, where both
+channels have multiplicity~$1$ and lower conformal weight ($h_0=0 < h_1=2/5$)
+selects $j=0$.
 \end{remark}
 
-\begin{remark}[Logical status of Step~1]
+\begin{remark}[Logical status of assumption~(a)]
 \label{P15:rem:step1_status}
-The identification ``each $\QH=1$ quantum carries $j=\frac12$''
-is not an additional postulate of this paper.
-It is the explicit content of Paper~III
-Proposition~10.6 (proof, line~1):
-\emph{``Each $Q=1$ Hopfion carries topological charge $Q=1$,
-corresponding to the fundamental representation $j=\frac12$
-of $\mathrm{SU}(2)$.''}
-This statement is made in the course of establishing the
-$\QH=2$ sector assignment, and applies to each constituent
-$\QH=1$ quantum regardless of how many are present.
-Steps~2--4 of Theorem~\ref{P15:thm:sector_assignment} are
-independent of this identification.
+Assumption~(a) (identifying each $\QH=1$ constituent with $j=\tfrac{1}{2}$ of
+$\mathrm{SU}(2)_3$) is an algebraic dictionary input shared with Paper~III~\cite{Paper3};
+note that deriving the 1+1D $\mathrm{SU}(2)_3$ WZW effective theory dynamically
+from the 3D classical density-feedback PDE remains an open problem (Paper~III
+and Paper~XIV).
 \end{remark}
 
 \subsection{Corroborating argument: $\mathbb{Z}_2$ charge parity}
@@ -2431,7 +2311,7 @@ with eigenvalue $(-1)^{2j}$ on primary $j$:
 On the field-theory side, the antipodal map $\mathbf{n}\to-\mathbf{n}$
 on $S^2$ sends $\QH\to-\QH$, so $\QH\bmod 2$ is a
 $\mathbb{Z}_2$ topological invariant.
-Under the bosonization dictionary, this Hopf parity is identified
+Under the worldsheet WZW identification (Paper~III~\cite{Paper3}), this Hopf parity is identified
 with the WZW $\mathbb{Z}_2$ centre charge, giving
 \begin{equation}
   \QH\text{ odd}\;\longrightarrow\;\mathbb{Z}_2\text{-odd sector},
@@ -2461,7 +2341,7 @@ Strategy~2 provides a logically independent route to
 $j=\frac32$ that uses the Cardy/Verlinde formula and
 $V^*=\vp$ without invoking the fusion multiplicity.
 
-The key input is the Verlinde/Cardy formula of Paper~III~\cite{Paper3} Theorem~10.7:
+The key input is the Verlinde/Cardy formula of Paper~III~\cite{Paper3} Theorem~10.10:
 for a state in sector $j$ of $\mathrm{SU}(2)_3$, the
 vacuum expectation value of the $j=\frac12$ primary is
 \begin{equation}
@@ -2472,14 +2352,14 @@ vacuum expectation value of the $j=\frac12$ primary is
 \end{equation}
 This is the generalisation of Paper~III equation~50
 to arbitrary sector $j$; for $j=0$ it reduces to the
-$\QH=2$ result $V^*(0)=\vp$.
+elementary-torus result $V^*(0)=\vp$.
 
 \begin{proposition}[Verlinde ratio uniquely selects $j=3/2$]
 \label{P15:prop:verlinde_unique}
 Among all primaries of $\mathrm{SU}(2)_3$,
 $\bigl|S_{j,\,1/2}/S_{j,\,0}\bigr|=\vp$ if and only if
 $j\in\{0,\,\frac32\}$.
-Since $j=0$ is assigned to $\QH=2$, and since
+Since $j=0$ is assigned to the elementary torus ($\QDFH=2$, $\QH=1$), and since
 $|V^*(j)|=\vp$ for the $\QH=3$ sector is required by the
 sector-independent IVT (Theorem~\ref{P15:thm:virial}),
 the $\QH=3$ sector must be $j=\frac32$.
@@ -2505,7 +2385,7 @@ sector-independently as a positive ratio $J_{\mathrm{fb}}/J_{2a}>0$.
 By equation~\eqref{P15:eq:verlinde_ratio_general},
 $|V^*(j)|=|S_{j,1/2}/S_{j,0}|$ must equal $\vp$.
 This restricts $j$ to $\{0,\frac32\}$.
-Since $j=0$ is $\QH=2$, the $\QH=3$ sector is $j=\frac32$.
+Since $j=0$ is the elementary torus, the $\QH=3$ sector is $j=\frac32$.
 \qed
 \end{proof}
 
@@ -2521,31 +2401,26 @@ The physical condition is $|V^*|=\vp$, which both
 $j=0$ ($V^*=+\vp$) and $j=\frac32$ ($V^*=-\vp$) satisfy.
 \end{remark}
 
-\begin{remark}[Three independent arguments]
+\begin{remark}[Three converging arguments]
 \label{P15:rem:three_arguments}
-The sector assignment $\QH=3\leftrightarrow j=\frac32$
-is now supported by three independent proofs:
+The conditional sector assignment $\QH=3\leftrightarrow j=\frac32$
+(Proposition~\ref{P15:conj:sector}) is supported by three converging arguments:
 \begin{enumerate}[noitemsep,label=\textup{(\roman*)}]
-\item \emph{Multiplicity + topological uniqueness}
+\item \emph{Multiplicity-1 selection postulate}
   (Theorem~\ref{P15:thm:sector_assignment}):
-  uses $\pi_3(S^2)=\mathbb{Z}$ and fusion-category orthogonality;
-  no modular data required beyond Lemma~\ref{P15:lem:triple_fusion}.
+  selects the unique multiplicity-1 channel $j = \tfrac{3}{2}$ in
+  $j_{1/2}^{\otimes 3} = j_{1/2}^{(\times 2)} \oplus j_{3/2}^{(\times 1)}$.
 \item \emph{Verlinde uniqueness}
   (Proposition~\ref{P15:prop:verlinde_unique}):
-  uses the Cardy formula~\eqref{P15:eq:verlinde_ratio_general}
-  and the sector-independent value $|V^*|=\vp$;
-  no multiplicity counting required.
+  uses $|S_{j,1/2}/S_{j,0}| = \vp \iff j \in \{0, \tfrac{3}{2}\}$ together with
+  the elementary-torus assignment $j = 0$.
 \item \emph{$\mathbb{Z}_2$ parity filter} (Section~\ref{P15:sec:z2_parity}):
-  uses the antipodal map on $S^2$ and the simple-current
-  identity; independently restricts $j$ to $\{\frac12,\frac32\}$
-  before any further selection.
+  uses Hopf parity and the simple-current $\mathbb{Z}_2$ centre $(-1)^{2j}$
+  to restrict odd $\QH$ to $j\in\{\tfrac{1}{2},\tfrac{3}{2}\}$.
 \end{enumerate}
-None of the three arguments is circular with respect to the others.
-Their convergence on $j=\frac32$ constitutes a robust proof of
-Theorem~\ref{P15:conj:sector}.
-Corollary~\ref{P15:cor:lambda3_proved} and all its downstream
-consequences ($r_3=2/\vp^5$, normalisation identity, $V_3$, $C_3^*$)
-therefore hold unconditionally.
+Under this assignment and Lemma~\ref{P15:lem:fusion_ratio},
+Corollary~\ref{P15:cor:lambda3_proved} yields $\lam_3 = \vp^6$ and
+$r_3^* = 2/\vp^5$ (with exact Model~II level-$k$ scaling $r_3^*(k)/r_2^*(k) = 2^{-1/k}$).
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -2553,152 +2428,58 @@ therefore hold unconditionally.
 \label{P15:sec:summary}
 %══════════════════════════════════════════════════════════════════════════════
 
-The $\QH=3$ density-feedback Hopfion is identified with a trefoil
-knot whose WZW model is $\SU(3)_1$, via the McKay chain
-$\twoT\leftrightarrow E_6\leftrightarrow\SU(3)_1$.
-The minimum T-matrix closing integer $Q_{\mathrm{group}}^{(3)}=3$
-is proved by exact arithmetic, and the conformal weight
-$h_{(1,0)}=\tfrac{1}{3}$ reproduces the down-quark charge exactly.
-
-The virial fixed point $V^*=\vp$ extends to all sectors by the
-Paper~III IVT; the energy $\Efb=2N^2/\vp^{17}$ is
-sector-independent in form, with the integer $N$ encoding the geometry.
-
-The Frenet--Serret transformation maps the $\QH=2$ profile
-computation exactly onto each trefoil tube; torsion cancels
-\emph{at leading order} by azimuthal averaging for any axially-symmetric
-profile (Theorem~\ref{P15:thm:torsion_cancels}; see
-Remark~\ref{P15:rem:torsion_scope} for the small $O(\rho^2\kappa^2\tau^2)$
-correction at next order); and the leading-order
-virial formula involves $\langle\kappa^2\rangle=0.120\approx 1/R_0^2$
-in place of the torus curvature.
-Combining the virial identity $\Kfb=2\vp\Ja$ with the
-leading-order trefoil formula gives the derived Bogomolny formula
-(Corollary~\ref{P15:cor:lambda3}):
-\begin{equation*}
-  \lam_3 = \frac{2\vp}{3/(4C_3^{*2})+\langle\kappa^2\rangle/2},
-  \qquad
-  C_3^* = \sqrt{\frac{3}{4(2\vp/\lam_3-\langle\kappa^2\rangle/2)}}.
-\end{equation*}
-Since $\lam_3=\vp^6$ is now proved (Theorem~\ref{P15:thm:sector_assignment}),
-this gives $C_3^*=2.5062$ at $O(\langle\kappa^4\rangle)$
-(Proposition~\ref{P15:prop:kappa4}), and the trefoil tube is
-$C_2^*/C_3^*\approx1.37\times$ wider than the torus tube.
-
-The three crossing regions of the trefoil are identified as the
-condensate inner wall: they carry enhanced density by the same
-curvature-driven Shafranov mechanism as the $3.6\times$ inner/outer
-ratio of $\QH=2$, but with $\mathbb{Z}_3$ symmetry.
-The energy concentration count is \emph{exactly} three: the isometry
-$t\mapsto t+\pi$, $z\mapsto -z$ forces $\kappa_{\mathrm{over}}=
-\kappa_{\mathrm{under}}$ at every crossing (Remark~\ref{P15:rem:3or6}),
-ruling out six or higher multiples.
-The three crossing midpoints form an equilateral triangle at distance
-$R_0=3$ from the origin; the origin is the Fermat--Steiner Y-junction
-of the baryon string network, with equal arms of length $R_0$ and total
-string length $3R_0=N_3^2=9$ (Proposition~\ref{P15:prop:yjunction}).
-This Y-junction geometry explains the numerical non-convergence of
-the saddle finder (open problem~(iii) of Section~\ref{P15:sec:open}):
-the solver minimised $\Kfb\times J_4$ but missed the string-tension
-term $\sigma\times 3R_0$ which is $C^*$-independent
-(Remark~\ref{P15:rem:yjunction_energy}).
-Each crossing region corresponds to one quark colour.
-Colour confinement follows from the profile boundary conditions
-already in Paper~I.
-
-By Theorem~\ref{P15:thm:equivalence}, the two conditions
-$\lam_3=\vp^6$ and $\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}}=3$ are logically
-equivalent (four-line proof, verified numerically to eight significant figures).
-The condensate volume $V_3=9/(5\vp^{17})$ and the saddle value $C_3^*=2.5062$
-follow as derived consequences (Corollary~\ref{P15:cor:V3}), not independent
-assumptions.
-
-$\lam_3=\vp^6$ is proved in Section~\ref{P15:sec:sector_proof}
-(Theorem~\ref{P15:thm:sector_assignment}, Corollary~\ref{P15:cor:lambda3_proved}).
-The argument proceeds via the $j=3/2$ simple-current sector of
-$\mathrm{SU}(2)_3$: the triple-fusion decomposition
-$j_{1/2}^{\otimes 3}=j_{1/2}^{(\times 2)}\oplus j_{3/2}^{(\times 1)}$
-at $k=3$ has a unique multiplicity-1 channel $j=3/2$; the topological
-non-degeneracy $\pi_3(S^2)=\mathbb{Z}$ excludes the multiplicity-2 channel
-$j=1/2$; and the simple-current self-fusion
-$N_{\mathrm{fus}}(\tfrac32\otimes\tfrac32)=1$ gives $\lam_3=\vp^6$ in
-three lines.
-The sector assignment is independently supported by seven of eight criteria
-in Table~\ref{P15:tab:sector_evidence}; the sole dissenting criterion (lower
-conformal weight, item~(h)) does not apply to confined states.
+The $\QH=3$ density-feedback Hopfion is identified with a trefoil-knotted flux
+tube whose colour WZW model is $\SU(3)_1$, via the McKay chain~\cite{McKay1980}
+and exact conformal embedding $\twoT\leftrightarrow (E_6)_1\supset\SU(3)_1^{\times 3}$.
+All exact algebraic and geometric results established in this paper are:
 
 \begin{enumerate}[noitemsep,label=(\arabic*)]
-\item $Q_{\mathrm{group}}^{(3)}=3$ (T-matrix closure, exact arithmetic).
-\item $h_{(1,0)}=\tfrac{1}{3}$ (quark charge from conformal weight, exact).
-\item $V^{*\,(3)}=\vp$, $\Kfb^{(3)}=2\vp\Ja^{(3)}$, $\Efb^{(3)}=2N_3^2/\vp^{17}$
-  (Paper~III IVT + exact algebra, sector-independent).
-\item Torsion cancels \emph{at leading order} for any axially-symmetric
-  profile (Theorem~\ref{P15:thm:torsion_cancels}): for $f=f_0(\rho)$ alone,
-  the torsion-induced $\chi$-shift is invisible under azimuthal
-  averaging at every order in $\rho\tau$. A small $O(\rho^2\kappa^2\tau^2)$
-  correction appears once the curvature-sourced $f_1(\rho)\cos\chi$ term
-  is included (Remark~\ref{P15:rem:torsion_scope}; $\approx 4\%$ of
-  $\langle\kappa^2\rangle$, developed fully in Paper~XVI~\cite{Paper16}).
-  Leading-order formula:
-  $J_4^{(3)}/J_{2a}^{(3)}=3/(4C_3^{*2})+\langle\kappa^2\rangle/2$ (exact to
-  $O(\langle\kappa^2\rangle)$; the $O(\langle\kappa^4\rangle)$ correction is
-  computed in closed form in Proposition~\ref{P15:prop:kappa4}).
-\item Derived Bogomolny formula: $\lam_3=2\vp/r_3$;
-  $C_3^*$ from $\lam_3$ via~\eqref{P15:eq:C3star} (exact, from §5+§6).
-  Since $\lam_3=\vp^6$: $C_3^*=2.5062$ at $O(\langle\kappa^4\rangle)$
-  (Proposition~\ref{P15:prop:kappa4}).
-\item Trefoil crossing regions are the inner-wall analogue;
-  $\mathbb{Z}_3$ colour imprint (geometry, exact).
-\item Colour confinement from profile boundary conditions
-  (topology, exact).
-\item $\twoT\subset\twoI$ (group theory, exact);
-  three quark colours as the three $\omega$-twisted 2-dimensional
-  fermionic irreps $\Gamma_2,\Gamma_{2\omega},\Gamma_{2\omega^2}$
-  of $\twoT$.
-\item Leading-order $m_u=m_d$ from T-matrix degeneracy
-  $T_{(1,0)}=T_{(0,1)}$; consistent with $m_u/m_d\approx0.46$.
-\item Three energy concentration count is exactly $3$: the isometry
-  $t\mapsto t+\pi$ combined with $z\mapsto -z$ forces
-  $\kappa_{\mathrm{over}}=\kappa_{\mathrm{under}}=0.3991$ at all crossings
-  (Remark~\ref{P15:rem:3or6}), so each crossing is a single symmetric
-  concentration; higher multiples (6, 9, 12, \ldots) are ruled out.
-\item Y-junction / Fermat--Steiner geometry (Proposition~\ref{P15:prop:yjunction}):
-  the three crossing midpoints lie at distance exactly $R_0=3$ from the
-  origin, forming a regular equilateral triangle.
-  The origin is the Fermat--Steiner point with three equal arms of length
-  $R_0$; total Y-junction string length $3R_0 = N_3^2 = 9$.
-  The missing string-tension term $\sigma\cdot 3R_0$ in the baryon energy
-  explains why gradient flows failed to converge (Remark~\ref{P15:rem:yjunction_energy});
-  crucially, this term is $C^*$-independent, so the profile saddle
-  (determining $C_3^*$ and $\lam_3$) is unchanged.
-\item $\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}}=3$, equivalent to $\lam_3=\vp^6$
-  (Theorems~\ref{P15:thm:norm3}--\ref{P15:thm:equivalence}).
-  The condensate volume $V_3=9/(5\vp^{17})$ and saddle value $C_3^*=2.5062$
-  are derived consequences (Corollary~\ref{P15:cor:V3}), not independent assumptions.
-\item $\lam_3=\vp^6$ from the triple-fusion multiplicity argument
-  (Theorem~\ref{P15:thm:sector_assignment}, Corollary~\ref{P15:cor:lambda3_proved}):
-  the triple fusion $j_{1/2}^{\otimes 3}=j_{1/2}^{(\times 2)}\oplus j_{3/2}^{(\times 1)}$
-  at $k=3$ has a unique multiplicity-1 channel $j=3/2$;
-  the topological non-degeneracy of $\pi_3(S^2)=\mathbb{Z}$
-  forces $\QH=3$ into this channel;
-  the simple-current self-fusion $N_{\mathrm{fus}}=1$ then gives
-  $\lam_3=\vp^6$ (three lines).
-  All four previously conditional results now follow as proved
-  consequences (Corollary~\ref{P15:cor:lambda3_proved}).
-\item The $O(\langle\kappa^4\rangle)$ curvature correction is computed
-  exactly via Beta-function integration of the BS profile
-  (Proposition~\ref{P15:prop:kappa4}): $\delta r_3^{(\kappa^4)}=
-  9\langle\kappa^4\rangle/(4 C_3^{*4})=0.000938$, giving
-  $C_3^*=2.5062$ (a $0.392\%$ shift from the $O(\langle\kappa^2\rangle)$
-  value).
-\item The $2I\to 2T$ branching rules are proved by character theory
-  (Proposition~\ref{P15:prop:branching}): $j=\tfrac32\to\Gamma_{2\omega}
-  \oplus\Gamma_{2\omega^2}$ shows the simple-current sector spans only
-  two of the three quark colours, the branching-rule counterpart of
-  the sector-assignment proof. The 24-cell geometry of $\twoT$
-  (edge-to-circumradius ratio~$1$, vs.\ $1/\vp$ for the 600-cell of
-  $\twoI$) explains the integer normalisation
-  $\vp^9\sqrt{\Ja^{(3)}\Jfour^{(3)}}=3$ (Remark~\ref{P15:rem:F4}).
+\item \textbf{T-matrix closure:} $\Qgrp^{(3)}=3$ is the exact minimum closing
+  integer at both $(E_6)_1$ and $\SU(3)_1$ levels
+  (Theorems~\ref{P15:thm:QgroupE6}--\ref{P15:thm:Qgroup3}).
+\item \textbf{Quark fractional electric charges:} $|Q_d| = h_{(1,0)} = \tfrac{1}{3}$
+  and $|Q_u| = h_{\mathbf{27}} = \tfrac{2}{3}$ from the unique trinification
+  generator $\Qem = T_{3L} + T_{8L}/\sqrt{3}$, with $h_{\mathrm{fund}} = 1/N$
+  unique to $N=3$ (Theorems~\ref{P15:thm:charge}--\ref{P15:thm:charge_generator},
+  Corollary~\ref{P15:cor:charge_eq_weight}, Remark~\ref{P15:rem:N3_unique}).
+\item \textbf{Virial identity:} $V^{*\,(3)}=\vp$ and $\Kfb^{(3)}=2\vp\Ja^{(3)}$
+  by the Paper~III IVT and $\vp^2=\vp+1$ (Theorem~\ref{P15:thm:virial});
+  $\lam_3 = 2\vp/r_3$ (Corollary~\ref{P15:cor:lambda3}).
+\item \textbf{Trefoil Frenet--Serret geometry:} $L_3=41.264$,
+  $\langle\kappa\rangle=0.3354$, $\langle\kappa^2\rangle=0.1200$,
+  $\langle\kappa^4\rangle=0.01624$, $\langle\kappa^2\tau^2\rangle=0.00530$,
+  exact constant inter-strand separation $|\Gamma(t)-\Gamma(t+\pi)|=2r_0$,
+  leading-order torsion cancellation for any $\chi$-independent $f_0(\rho)$
+  (Theorem~\ref{P15:thm:torsion_cancels}), and next-order $O(\rho^2\kappa^2\tau^2)$
+  correction (Remark~\ref{P15:rem:torsion_scope}).
+\item \textbf{Three crossing concentrations and Y-junction:} The over/under
+  isometry $t\mapsto t+\pi$, $z\mapsto -z$ forces $\kappa_{\mathrm{over}} =
+  \kappa_{\mathrm{under}} = 0.3991$ at all three crossings (exact count~$3$,
+  Proposition~\ref{P15:prop:crossings} and Remark~\ref{P15:rem:3or6});
+  the three crossing midpoints form an equilateral triangle of radius $R_0$
+  whose Fermat--Steiner Y-junction is the origin (Proposition~\ref{P15:prop:yjunction});
+  and profile boundary conditions enforce topological colour confinement
+  (Proposition~\ref{P15:prop:confinement}).
+\item \textbf{$\twoT\subset\twoI$, 24-cell, and branching rules:} Index
+  $[\twoI:\twoT]=5=k+2$, $h(F_4)/h(E_8) = 2/5 = h_{\mathrm{adj}}(\SU(2)_3)$,
+  orthogonal character table (Table~\ref{P15:tab:2T_chars}), exact $\twoI\to\twoT$
+  branching rules (Proposition~\ref{P15:prop:branching}), three quark colours as
+  $\Gamma_2,\Gamma_{2\omega},\Gamma_{2\omega^2}$ (Proposition~\ref{P15:prop:colours}),
+  and leading-order $m_u = m_d$ (Theorem~\ref{P15:thm:massdegen}).
+\item \textbf{Simple-current assignment and Model~II level-$k$ scaling:}
+  Under the conditional simple-current selection $\QH=3\leftrightarrow j=\tfrac{3}{2}$
+  (Proposition~\ref{P15:conj:sector}, Theorem~\ref{P15:thm:sector_assignment},
+  Proposition~\ref{P15:prop:verlinde_unique}, and exact framing/quantum-dimension
+  Propositions~\ref{P15:prop:wrt_phase}--\ref{P15:prop:wrt_pure}),
+  $N_{\mathrm{fus}}(\tfrac32\otimes\tfrac32)=1$ gives $s_{\mathrm{opt}}=1$,
+  $\lam_3 = \vp^6$, $r_3^* = 2/\vp^5$, and exact Model~II scaling
+  $r_3^*(k)/r_2^*(k) = 2^{-1/k}$ for all $k\ge 2$ (Lemma~\ref{P15:lem:fusion_ratio}).
+\item \textbf{Formal retractions:} Superseded Paper~XII claims
+  ($\Efb = \Kfb\cdot\Jfour = 2N_n^2/\vp^{17}$, $\vp^9\sqrt{\Ja\Jfour}=N_n$,
+  $V_3 = 9/(5\vp^{17})$), retracted Paper~XIV stages ($3.6\times$ inner/outer
+  ratio, $f_2\cos 2\chi$), and weighted-$\sin^4\!f$ thin-tube formulas
+  ($3/(4C_3^{*2})$, $C_3^* = 2.5062$, $C_2^* = 3.4318$) are explicitly withdrawn
+  (Section~\ref{P15:sec:norm}).
 \end{enumerate}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -2707,115 +2488,46 @@ conformal weight, item~(h)) does not apply to confined states.
 %══════════════════════════════════════════════════════════════════════════════
 
 \begin{enumerate}[noitemsep,label=(\roman*)]
-\item \textbf{[Resolved] Completing the proof of $\lam_3=\vp^6$.}
-  Theorem~\ref{P15:thm:sector_assignment} and
-  Corollary~\ref{P15:cor:lambda3_proved} close this problem.
-  The triple-fusion decomposition
-  $j_{1/2}^{\otimes 3}=j_{1/2}^{(\times 2)}\oplus j_{3/2}^{(\times 1)}$
-  at $k=3$ (Lemma~\ref{P15:lem:triple_fusion}), combined with
-  the topological non-degeneracy $\pi_3(S^2)=\mathbb{Z}$
-  (which forbids the multiplicity-2 channel $j=1/2$),
-  uniquely assigns $\QH=3$ to the simple-current sector $j=3/2$.
-  The self-fusion $N_{\mathrm{fus}}(\tfrac32\otimes\tfrac32)=1$
-  then gives $\lam_3=\vp^6$ in three lines
-  (Theorem~\ref{P15:thm:lambda3_sc}).
-  The normalisation identity, condensate volume, and saddle value
-  follow as derived consequences
-  (Corollary~\ref{P15:cor:lambda3_proved},
-  Theorems~\ref{P15:thm:norm3}--\ref{P15:thm:equivalence},
-  Corollary~\ref{P15:cor:V3}).
+\item \textbf{First-principles derivation of the $\QH=3\leftrightarrow j=\tfrac{3}{2}$
+  WZW sector dictionary.}
+  Within the $\SU(2)_3$ WZW dictionary, Verlinde uniqueness, $\mathbb{Z}_2$
+  parity, minimal string tension $\dim_q(3/2)=1$, and multiplicity-1 selection
+  converge on $j=\tfrac{3}{2}$ (yielding $\lam_3=\vp^6$ and $r_3^*=2/\vp^5$).
+  Deriving the 1+1D $\SU(2)_3$ WZW dictionary itself dynamically from the 3D
+  classical density-feedback PDE remains open (cf.\ Paper~III~\cite{Paper3}).
 
-\item \textbf{[Resolved at leading order] Higher-order curvature
-  corrections.}
-  Torsion is proved to cancel at leading order, for the
-  $\chi$-independent profile $f_0(\rho)$ alone
-  (Theorem~\ref{P15:thm:torsion_cancels}).
-  The $O(\langle\kappa^4\rangle)$ correction is now computed in closed form
-  via Beta-function integration (Proposition~\ref{P15:prop:kappa4}),
-  giving $C_3^* = 2.5062$ (shift of $0.392\%$ from the
-  $O(\langle\kappa^2\rangle)$ value $2.497$).
-  A torsion-coupled correction, structurally analogous to Paper~XIV's
-  $f_2(\rho)\cos(2\chi)$ but sourced by $\kappa^2\tau^2$ rather than
-  $1/R_0^2$ alone, enters at $O(\rho^2\kappa^2\tau^2)$
-  (Remark~\ref{P15:rem:torsion_scope}); numerically
-  $\langle\kappa^2\tau^2\rangle\approx 0.0053$, about $4\%$ of
-  $\langle\kappa^2\rangle$. This is smaller than but not obviously
-  negligible relative to the $O(\langle\kappa^4\rangle)$ term above,
-  and its precise coefficient --- together with a structural finding
-  that the governing boundary-value problem has complex indicial
-  exponents near $\rho=0$, unlike Paper~XIV's torus case --- is
-  developed in Paper~XVI~\cite{Paper16}. It does not affect
-  $\lam_3=2\vp/r_3$, which is fixed independently of the curvature
-  and torsion corrections
-  (Theorem~\ref{P15:thm:sector_assignment}).
+\item \textbf{Unaveraged curved-tube profile and torsion coupling.}
+  Torsion cancels at leading order for a $\chi$-independent profile $f_0(\rho)$
+  (Theorem~\ref{P15:thm:torsion_cancels}), while an $O(\rho^2\kappa^2\tau^2)$
+  correction enters once $f_1(\rho)\cos\chi$ is included
+  (Remark~\ref{P15:rem:torsion_scope}; $\langle\kappa^2\tau^2\rangle = 0.00530$,
+  developed in Paper~XVI~\cite{Paper16}).  Consistent with Paper~XIV~\cite{Paper14}
+  (Proposition~2.1), any precision trefoil profile must retain the full
+  unaveraged poloidal harmonics (and polarized-vacuum anisotropy) using the
+  physical unweighted Skyrme term $\Jfour$, rather than a $\chi$-averaged
+  weighted-$\Jfour$ thin-tube ansatz.
 
-\item \textbf{[Reframed --- Paper~XXIII] Topology-preserving saddle finder.}
-  All gradient flows tried on $80^3$ grids --- direct $\Kfb$
-  minimisation, fixed-$\lam$ flows at $\lam\in\{\vp^5,\vp^6\}$,
-  and projected-gradient flow at fixed $J_4$ --- show $J_4\to 0$
-  (topology collapse) without converging to a saddle.
-  The collapse is accelerated by the three-lobed energy landscape
-  from the crossing-region self-interaction
-  (Remark~\ref{P15:rem:no_lambda3}): at the initialisation value
-  $C^*=1.5$, the tube radius equals only $2.6$ times the minimum
-  inter-tube distance, causing significant inter-tube field overlap.
-  Under $\Kfb$ minimisation, $\Kfb/J_4$ forms a $V$-shape (minimum
-  $\approx 3.55$, crossing $\vp^6$ twice); under fixed-$\lam$ flows
-  it forms an inverted-$U$ (peak $\approx 21\vp^6$ for $\lam=\vp^6$).
-  This gradient-flow collapse is \emph{expected}, not a solver
-  deficiency: the $\QH=3$ condensate is a transient collective field
-  state, not a stable isolated soliton (Remark~\ref{P15:rem:no_lambda3}),
-  so a minimising flow drives $J_4\to0$, and there is no isolated static
-  configuration for a topology-preserving saddle-\emph{finder} to
-  converge to. Paper~XXIII~\cite{Paper23} instead \emph{locates} the
-  sector's stationary configuration as the index-1 transition state of
-  the pion-emission reaction $T_{2,2}\!\to\!T_{2,3}$ (an interior
-  feedback-energy barrier with $\QH\!\to\!2\!\to\!3$), establishing
-  existence through the formation process rather than by static
-  minimisation. Since $\lam_3=\vp^6$ and $C_3^*=2.5062$ are proved
-  analytically, what remains is only that transition state's energy in
-  \emph{physical units} --- a formation-energy evaluation gated by the
-  tube resolution, not a static saddle-finding step (which, for a
-  transient object, cannot exist).
+\item \textbf{High-resolution 3D continuum unweighted-$\Jfour$ $\QH=3$
+  equilibrium and trefoil dynamics.}
+  In the physical unweighted-$\Jfour$ additive + $\twoI$ vacuum functional,
+  $N=64$ 3D relaxation (Paper~XVI~\cite{Paper16}, Section~12.4) shows that
+  the $\QH=3$ unknot ring reaches a strongly bound plateau
+  ($E\approx 6599\approx 2.25\,E(\QH=1)$), whereas the $\QH=3$ trefoil
+  sits $1.86\times$ higher and is unstable against pinching/unknotting
+  (note that Paper~XXIII~\cite{Paper23}'s earlier $s^*\approx 0.40$
+  mountain-pass transition-state claim on the retired product energy was
+  formally retracted due to an exact singularity at spatial infinity at
+  $s_c=1/4$).  Converging the $\QH=3$ continuum equilibrium at
+  $N\ge 128\text{--}192$ and evaluating its unweighted-$\Jfour$ virial
+  ratio $r_3$ remain open.
 
 \item \textbf{Quark masses from $\twoI\to\twoT$ branching.}
-  The generation assignment and T-matrix phases (parts~(a)--(b) below)
-  are determined by the branching rules; the absolute mass scale
-  (part~(c)) additionally requires the quark Yukawa formula.
-
-  \textbf{(a) Generation-to-irrep assignment.}
-  The $\mathrm{SU}(2)$ spin-$j$ representations restrict to $\twoT$ as
-  $j=0\to\Gamma_1$, $j=\tfrac12\to\Gamma_2$, $j=1\to\Gamma_3$
-  (Proposition~\ref{P15:prop:branching}).
-  Each quark generation $g$ carries a combined $(\mathrm{SU}(2)_3$
-  level $j_g$, colour $\Gamma_{2\omega^c})$ label, with the
-  $\mathbb{Z}_3$ automorphism cycling the colour index independently of
-  the generation index. This is the unique assignment consistent with
-  three generations, three colours, $\mathbb{Z}_3$ symmetry,
-  and $\twoT\subset\twoI$.
-
-  \textbf{(b) T-matrix phases per generation.}
-  The $\omega$-twisting of the $\twoT$ fermionic irrep does not change
-  the $\mathrm{SU}(2)_3$ modular T-matrix eigenvalue.
-  The effective T-phase for generation $g$ is therefore
-  $T_g^{\mathrm{quark}} = T_{j_g}^{\mathrm{SU}(2)_3}
-  \in\{-\tfrac{3}{40},\,\tfrac{3}{40},\,\tfrac{13}{40}\}$,
-  the same values used for leptons in Paper~IV~\cite{Paper4}.
-  The inter-generation T-phase ratio
-  $m_{g'}/m_g|_T = e^{-2\pi Q_3(T_{g'}-T_g)}$ with $Q_3=3$
-  gives $O(1)$ corrections only
-  ($m_2/m_1|_T \approx 0.06$ from T-phases alone).
-  The large observed hierarchy ($m_c/m_u\approx580$)
-  is therefore carried by the $\vp$-tower levels, not the T-phases.
-
-  \textbf{(c) Tower level and absolute mass scale.}
-  $C_3^*=2.5062$ (Proposition~\ref{P15:prop:kappa4}) is now known analytically.
-  The quark tower level $n_q$ and Yukawa coupling $y_q$ are not
-  obtainable by direct substitution into the lepton formula
-  ($y_e=e^{-25\pi/6}$ of Paper~IV), because the $\QH=3$ sector
-  has a different condensate coupling structure.
-  Determining $n_q$ requires identifying how the density-feedback
-  functional couples to the trefoil saddle, which is deferred to further work.
+  The generation assignment ($j = 0,\tfrac{1}{2},1 \to \Gamma_1,\Gamma_2,\Gamma_3$,
+  Proposition~\ref{P15:prop:branching}) and T-matrix phases
+  $T_g^{\mathrm{quark}} = T_{j_g}^{\mathrm{SU}(2)_3} \in \{-\tfrac{3}{40}, \tfrac{3}{40}, \tfrac{13}{40}\}$
+  give only $O(1)$ corrections ($m_2/m_1|_T \approx 0.06$); the large quark
+  mass hierarchy ($m_c/m_u \approx 580$, $m_t/m_u \sim 10^5$) and absolute
+  quark Yukawa scale remain open (surveyed in Paper~XVI~\cite{Paper16}).
 \end{enumerate}
 
 \begin{thebibliography}{99}
@@ -2848,16 +2560,10 @@ F.~Manfredi,
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19504729}{doi:10.5281/zenodo.19504729}
 
-\bibitem{Paper12}
-F.~Manfredi,
-\textit{The Profile Normalisation Conjecture ---
-  Proof via CMB Energy Identity and Two-Route Equivalence},
-Zenodo (2026).
-\href{https://doi.org/10.5281/zenodo.20210460}{doi:10.5281/zenodo.20210460}
-
 \bibitem{Paper14}
 F.~Manfredi,
-\textit{The Thick-Torus Profile Correction to the Density-Feedback Hopfion},
+\textit{Exact Toroidal Geometry, Unaveraged Polarized-Vacuum Expansion,
+  and the $\mathrm{SU}(2)_3$ WZW Scalar Sector of the Density-Feedback Hopfion},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.20479790}{doi:10.5281/zenodo.20479790}
 
@@ -2869,7 +2575,7 @@ Preprint (2026).
 \href{https://doi.org/10.5281/zenodo.21012650}{doi:10.5281/zenodo.21012650}
 
 \bibitem{Paper18} F.~Manfredi,
-\textit{Preimage Topology and Confinement: Preimage Topology and Confinement: The $Q_H=3$ Sector of the Density-Feedback Hopfion},
+\textit{Preimage Topology and Confinement: The $Q_H=3$ Sector of the Density-Feedback Hopfion},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.21047750}{doi:10.5281/zenodo.21047750}
 
@@ -2914,6 +2620,12 @@ Commun.\ Math.\ Phys.\ \textbf{121}, 351 (1989).
 Y.~Aharonov and D.~Bohm,
 \textit{Significance of Electromagnetic Potentials in the Quantum Theory},
 Phys.\ Rev.\ \textbf{115}, 485 (1959).
+
+\bibitem{Brieskorn1966}
+E.~Brieskorn,
+\textit{Beispiele zur Differentialtopologie von Singularit\"aten},
+Invent.\ Math.\ \textbf{2}, 1--14 (1966).
+\href{https://doi.org/10.1007/BF01403388}{doi:10.1007/BF01403388}
 
 \end{thebibliography}
 \end{document}

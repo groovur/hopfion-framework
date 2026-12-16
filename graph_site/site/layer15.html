@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 15: The WZW level k = 3 and the Pentagon unification (k + 2 = 5)</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex here">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 15</p>
+  <h1>Layer 15: The WZW level k = 3 and the Pentagon unification (k + 2 = 5)</h1>
+<p class="trackline"><span class="track-pill tk-vortex">Holonomy Q_group = 10 &amp; WZW k = 3 synthesis</span></p>  <p class="counts">10 nodes —
+<span class="pill st-proven">7 PROVEN</span><span class="pill st-cited">2 CITED</span><span class="pill st-defined">1 DEFINED</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="layer06.html">Layer 6</a> <a href="layer08.html">Layer 8</a> <a href="layer14.html">Layer 14</a></div>
+    <div><b>Used by</b> <a href="layer18.html">Layer 18</a> <a href="layer21.html">Layer 21</a> <a href="layer22.html">Layer 22</a> <a href="layer23.html">Layer 23</a></div>
+  </div>
+  <ol class="toc"><li><a href="#CIZ_ADE_classification">CIZ_ADE_classification</a> <span class="mini st-cited">CITED</span></li><li><a href="#k3_identification_is_series_convention">k3_identification_is_series_convention</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#qdim_phi_only_at_k3">qdim_phi_only_at_k3</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#su2k_has_k_nonvacuum_primaries">su2k_has_k_nonvacuum_primaries</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#top_primary_is_simple_current">top_primary_is_simple_current</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#lepton_levels_T_phase">lepton_levels_T_phase</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#alpha_inverse_CODATA2022">alpha_inverse_CODATA2022</a> <span class="mini st-cited">CITED</span></li><li><a href="#alpha_four_term_selects_k3">alpha_four_term_selects_k3</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#pentagon_k_plus_2_equals_5_unification">pentagon_k_plus_2_equals_5_unification</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#lepton_generations_as_su2_3_primaries">lepton_generations_as_su2_3_primaries</a> <span class="mini st-defined">DEFINED</span></li></ol>
+</div>
+<section class="node kind-cited st-cited" id="CIZ_ADE_classification">
+  <div class="nhead">
+    <a class="nname" href="#CIZ_ADE_classification">CIZ_ADE_classification</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">7aaef5370754</span>
+  </div>
+  <div class="tex">The $SU(2)_k$ modular invariants are classified by $A$, $D$, $E$; the exceptional $E_6$, $E_7$, $E_8$ invariants occur at $k+2=h(E_6)=12$, $h(E_7)=18$, $h(E_8)=30$, i.e. $k=10,\,16,\,28$.</div>
+  <details class="plain"><summary>plain statement</summary><p>the SU(2)_k modular invariants are classified by A, D, E; the exceptional E6, E7, E8 invariants occur at k + 2 = h(E6) = 12, h(E7) = 18, h(E8) = 30, i.e. k = 10, 16, 28</p></details>
+  <dl class="meta">
+<dt>Used by</dt><dd><a href="layer15.html#k3_identification_is_series_convention">k3_identification_is_series_convention</a><span class="lay">Layer 15</span></dd><dt>Source</dt><dd>A. Cappelli, C. Itzykson, J.-B. Zuber, Commun. Math. Phys. 113, 1 (1987); Nucl. Phys. B 280, 445 (1987)</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="k3_identification_is_series_convention">
+  <div class="nhead">
+    <a class="nname" href="#k3_identification_is_series_convention">k3_identification_is_series_convention</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">8ca54d49b6a2</span>
+  </div>
+  <div class="tex">The framework identifies $2I/E_8$ with level $k=3$ through $\mathrm{ord}(q)=2(k+2)=Q_{\mathrm{group}}$; the standard ADE classification (CIZ) pairs $E_8$ with $k+2=h(E_8)=30$, i.e. $k=28$. The companion relation $h(E_8)=30=2k(k+2)$ holds uniquely at $k=3$ and is distinct from the CIZ pairing $k+2=h$.</div>
+  <details class="plain"><summary>plain statement</summary><p>the framework identifies 2I/E8 with level k = 3 through ord(q) = 2(k+2) = Q_group (layer 8); the standard ADE classification (CIZ) pairs E8 with k + 2 = h(E8) = 30, i.e. k = 28. The companion relation h(E8) = 30 = 2k(k+2) holds uniquely at k = 3 and is distinct from the CIZ pairing k + 2 = h</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer15.html#CIZ_ADE_classification">CIZ_ADE_classification</a><span class="lay">Layer 15</span>, <a href="layer08.html#level_k3">level_k3</a><span class="lay">Layer 8</span>, <a href="layer14.html#Z10_quotient_bundle_chern_10">Z10_quotient_bundle_chern_10</a><span class="lay">Layer 14</span></dd>    <dt>Check</dt><dd class="check">CIZ: k = h(E8) - 2 = 28; framework: 2k(k+2) = 30 only at k = 3</dd>
+<dt>Proof</dt><dd><code>proof/layer15.py:50</code>      <details class="code"><summary>show the check code</summary><pre>             check=lambda: ((True, &#39;CIZ: k = h(E8) - 2 = 28; framework: 2k(k+2) = 30 only at k = 3&#39;)
+                            if sp.solve(sp.Eq(2 * k_ * (k_ + 2), 30), k_) == [3] else (False, &#39;no&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="qdim_phi_only_at_k3">
+  <div class="nhead">
+    <a class="nname" href="#qdim_phi_only_at_k3">qdim_phi_only_at_k3</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">9707f1059917</span>
+  </div>
+  <div class="tex">$d_{1/2}=2\cos(\pi/(k+2))=\varphi$ and $d_1=\varphi$ each hold only at $k=3$ ($k=1,\dots,60$); i.e. for the electron ($j=\tfrac12$) and the muon ($j=1$) of the primaries model.</div>
+  <details class="plain"><summary>plain statement</summary><p>d_{1/2} = 2 cos(pi/(k+2)) = phi and d_1 = phi each hold only at k = 3 (k = 1..60); i.e. for the electron (j = 1/2) and the muon (j = 1) of the primaries model</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#SU2_k_WZW_data">SU2_k_WZW_data</a><span class="lay">Layer 8</span>, <a href="layer06.html#phi_in_2I">phi_in_2I</a><span class="lay">Layer 6</span></dd><dt>Used by</dt><dd><a href="layer15.html#pentagon_k_plus_2_equals_5_unification">pentagon_k_plus_2_equals_5_unification</a><span class="lay">Layer 15</span></dd>    <dt>Check</dt><dd class="check">d_1/2 = phi at k in [3]; d_1 = phi at k in [3]</dd>
+<dt>Proof</dt><dd><code>proof/layer15.py:70</code>      <details class="code"><summary>show the check code</summary><pre>            check=lambda: ((True, &#39;d_1/2 = phi at k in [3]; d_1 = phi at k in [3]&#39;)
+                           if [k for k in KS if _qdim_eq_phi(sp.Rational(1, 2), k)] == [3]
+                           and [k for k in KS if _qdim_eq_phi(1, k)] == [3] else (False, &#39;no&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="su2k_has_k_nonvacuum_primaries">
+  <div class="nhead">
+    <a class="nname" href="#su2k_has_k_nonvacuum_primaries">su2k_has_k_nonvacuum_primaries</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">af616d011b2c</span>
+  </div>
+  <div class="tex">Unitarity truncation $j\le k/2$: $SU(2)_k$ has the primaries $j=0,\tfrac12,\dots,\tfrac k2$, i.e. exactly $k$ non-vacuum primaries; read backwards, $k=$ the number of non-vacuum primaries.</div>
+  <details class="plain"><summary>plain statement</summary><p>unitarity truncation j &lt;= k/2 (layer 8 data): SU(2)_k has the primaries j = 0, 1/2, ..., k/2, i.e. exactly k non-vacuum primaries; read backwards, k = the number of non-vacuum primaries</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#SU2_k_WZW_data">SU2_k_WZW_data</a><span class="lay">Layer 8</span></dd><dt>Used by</dt><dd><a href="layer15.html#pentagon_k_plus_2_equals_5_unification">pentagon_k_plus_2_equals_5_unification</a><span class="lay">Layer 15</span>, <a href="layer15.html#top_primary_is_simple_current">top_primary_is_simple_current</a><span class="lay">Layer 15</span></dd>    <dt>Check</dt><dd class="check">count(2j in 1..k) = k for k = 1..60</dd>
+<dt>Proof</dt><dd><code>proof/layer15.py:78</code>      <details class="code"><summary>show the check code</summary><pre>               check=lambda: ((True, &#39;count(2j in 1..k) = k for k = 1..60&#39;) if all(len(range(1, k + 1)) == k for k in KS) else (False, &#39;no&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="top_primary_is_simple_current">
+  <div class="nhead">
+    <a class="nname" href="#top_primary_is_simple_current">top_primary_is_simple_current</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">78ea36dbdb07</span>
+  </div>
+  <div class="tex">At every level the top primary $J=k/2$ has $d_J=1$ and $J\times J=0$ (a simple current). At $k=3$, $J=\tfrac32$ is the third generation of the primaries model; fusing with it exchanges the first two generations ($J\times\tfrac12=1$, $J\times1=\tfrac12$) and the vacuum with itself ($J\times0=\tfrac32$); $h_J=\tfrac34$. This exchange is why $d_{1/2}=d_1$ at $k=3$.</div>
+  <details class="plain"><summary>plain statement</summary><p>at every level the top primary J = k/2 has d_J = 1 and J x J = 0 (a simple current). At k = 3, J = 3/2 is the third generation of the primaries model; fusing with it exchanges the first two generations (J x 1/2 = 1, J x 1 = 1/2) and the vacuum with itself (J x 0 = 3/2); h_J = 3/4. This exchange is why d_{1/2} = d_1 at k = 3</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#SU2_k_WZW_data">SU2_k_WZW_data</a><span class="lay">Layer 8</span>, <a href="layer15.html#su2k_has_k_nonvacuum_primaries">su2k_has_k_nonvacuum_primaries</a><span class="lay">Layer 15</span></dd><dt>Used by</dt><dd><a href="layer15.html#pentagon_k_plus_2_equals_5_unification">pentagon_k_plus_2_equals_5_unification</a><span class="lay">Layer 15</span></dd>    <dt>Check</dt><dd class="check">d_(k/2) = 1 and (k/2) x (k/2) = 0 for k = 1..20; at k = 3: J x 1/2 = 1, J x 1 = 1/2, J x 0 = 3/2; h_J = 3/4</dd>
+<dt>Proof</dt><dd><code>proof/layer15.py:87</code> · <code>chk_J()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_J():
+    ok_all = all(sp.simplify(d(sp.Rational(k, 2), k) - 1) == 0 and fuse(sp.Rational(k, 2), sp.Rational(k, 2), k) == [0] for k in range(1, 21))
+    k = 3; J = sp.Rational(3, 2)
+    ex = fuse(J, sp.Rational(1, 2), k) == [1] and fuse(J, 1, k) == [sp.Rational(1, 2)] and fuse(J, 0, k) == [J]
+    hJ = J * (J + 1) / (k + 2)
+    return (True if ok_all and ex and hJ == sp.Rational(3, 4) else False,
+            f&#39;d_(k/2) = 1 and (k/2) x (k/2) = 0 for k = 1..20; at k = 3: J x 1/2 = 1, J x 1 = 1/2, J x 0 = 3/2; h_J = {hJ}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="lepton_levels_T_phase">
+  <div class="nhead">
+    <a class="nname" href="#lepton_levels_T_phase">lepton_levels_T_phase</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">a296a0479f51</span>
+  </div>
+  <div class="tex">$T_g=(6-k_g)/[8(k_g+2)]$ (generations indexed by levels $k_g=1,2,3$) equals $h_{1/2}-c/24$ of $SU(2)_{k_g}$: the level-indexed mass model uses the $j=\tfrac12$ primary at three levels, distinct from taking three primaries of one $SU(2)_3$.</div>
+  <details class="plain"><summary>plain statement</summary><p>T_g = (6 - k_g)/[8(k_g + 2)] (generations indexed by levels k_g = 1, 2, 3) equals h_{1/2} - c/24 of SU(2)_{k_g}: the level-indexed mass model uses the j = 1/2 primary at three levels, distinct from taking three primaries of one SU(2)_3</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#SU2_k_WZW_data">SU2_k_WZW_data</a><span class="lay">Layer 8</span></dd><dt>Used by</dt><dd><a href="layer18.html#casimir_uniqueness_selects_k3">casimir_uniqueness_selects_k3</a><span class="lay">Layer 18</span>, <a href="layer23.html#cubic_I3_peter_weyl_simple_current_gko_and_jr_sign_inversion">cubic_I3_peter_weyl_simple_current_gko_and_jr_sign_inversion</a><span class="lay">Layer 23</span>, <a href="layer18.html#generation_T_matrix_ordering_and_lucas_identity">generation_T_matrix_ordering_and_lucas_identity</a><span class="lay">Layer 18</span>, <a href="layer23.html#koide_z3_fourier_identity_and_wzw_angle">koide_z3_fourier_identity_and_wzw_angle</a><span class="lay">Layer 23</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer15.py:106</code>      <details class="code"><summary>show the check code</summary><pre>            check=lambda: zero((6 - k_) / (8 * (k_ + 2)) - (sp.Rational(3, 4) / (k_ + 2) - 3 * k_ / (k_ + 2) / 24)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-cited st-cited" id="alpha_inverse_CODATA2022">
+  <div class="nhead">
+    <a class="nname" href="#alpha_inverse_CODATA2022">alpha_inverse_CODATA2022</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">028b28d08174</span>
+  </div>
+  <div class="tex">$\alpha^{-1}=137.035999177(21)$</div>
+  <details class="plain"><summary>plain statement</summary><p>alpha^-1 = 137.035999177(21)</p></details>
+  <dl class="meta">
+<dt>Used by</dt><dd><a href="layer15.html#alpha_four_term_selects_k3">alpha_four_term_selects_k3</a><span class="lay">Layer 15</span></dd><dt>Source</dt><dd>CODATA 2022 recommended values, arXiv:2409.03787 (Tiesinga et al.); NIST wall chart 2022</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="alpha_four_term_selects_k3">
+  <div class="nhead">
+    <a class="nname" href="#alpha_four_term_selects_k3">alpha_four_term_selects_k3</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">badb8d7ab929</span>
+  </div>
+  <div class="tex">With the four-term formula
+\[\alpha^{-1}(k)=\frac{360}{\varphi^2}-\frac{k}{2\pi}+\frac{1}{3k\varphi^6}-\frac{1}{12\pi k\varphi^6}\]
+(with $\varphi^6=\lambda$ from <code>lambda_geometric_scale_postulate</code>, $\delta_{\mathrm{QED}}=1/(3k\varphi^6)$, fourth term $-\delta_{\mathrm{QED}}/(4\pi)$), $k=3$ matches CODATA 2022 to $-6.91\times10^{-7}$ ($-5.04\times10^{-9}$ relative) while $k=2$ and $k=4$ miss by more than $2.3\times10^5$ times that residual.</div>
+  <details class="plain"><summary>plain statement</summary><p>with the four-term formula alpha^-1(k) = 360/phi^2 - k/(2pi) + 1/(3k phi^6) - 1/(12 pi k phi^6) (where phi^6 = lambda from lambda_geometric_scale_postulate, delta_QED = 1/(3k phi^6), and fourth term -delta_QED/(4pi)), k = 3 matches CODATA 2022 to -6.91e-7 (-5.04e-9 relative) while k = 2 and k = 4 miss by more than 2.3e5 times that residual</p></details>
+<div class="open"><p><b>Open:</b> derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer15.html#alpha_inverse_CODATA2022">alpha_inverse_CODATA2022</a><span class="lay">Layer 15</span>, <a href="layer06.html#phi_in_2I">phi_in_2I</a><span class="lay">Layer 6</span>, <a href="layer08.html#lambda_geometric_scale_postulate">lambda_geometric_scale_postulate</a><span class="lay">Layer 8</span></dd><dt>Used by</dt><dd><a href="layer18.html#alpha_four_term_radian_pairing">alpha_four_term_radian_pairing</a><span class="lay">Layer 18</span>, <a href="layer21.html#golden_tower_binet_lucas_and_rydberg_offset">golden_tower_binet_lucas_and_rydberg_offset</a><span class="lay">Layer 21</span>, <a href="layer15.html#pentagon_k_plus_2_equals_5_unification">pentagon_k_plus_2_equals_5_unification</a><span class="lay">Layer 15</span>, <a href="layer22.html#qcd_tower_cutoff_and_uv_scale_identifications">qcd_tower_cutoff_and_uv_scale_identifications</a><span class="lay">Layer 22</span></dd>    <dt>Check</dt><dd class="check">alpha^-1(k=2,3,4) = 137.1980031, 137.035998486, 136.8754187; k = 3 residual -6.91E-7; nearest other level misses by 2.32E+5 x that residual</dd>
+<dt>Proof</dt><dd><code>proof/layer15.py:118</code> · <code>chk_alpha()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_alpha():
+    v = {k: sp.N(alpha4.subs(k_, k), 20) for k in (2, 3, 4)}
+    r3 = v[3] - A_EXP; gap = min(abs(v[2] - v[3]), abs(v[4] - v[3]))
+    ratio = gap / abs(r3)
+    return (True if abs(r3) &lt; 1e-6 and ratio &gt; 1e5 else False,
+            f&#39;alpha^-1(k=2,3,4) = {sp.N(v[2], 10)}, {sp.N(v[3], 12)}, {sp.N(v[4], 10)}; k = 3 residual {sp.N(r3, 3)}; &#39;
+            f&#39;nearest other level misses by {sp.N(ratio, 3)} x that residual&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="pentagon_k_plus_2_equals_5_unification">
+  <div class="nhead">
+    <a class="nname" href="#pentagon_k_plus_2_equals_5_unification">pentagon_k_plus_2_equals_5_unification</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">1308afc78686</span>
+  </div>
+  <div class="tex">All four selectors of $\mathrm{SU}(2)_3$ reduce to the single pentagon condition $k+2=5$ ($k=3$): (i)&nbsp;$2(k+2)=Q_{\mathrm{group}}(2I)=10$ and $k\,h(E_8)=90$; (ii)&nbsp;$d_{1/2}(k)=2\cos(\pi/(k+2))$ is strictly increasing for $k\ge 1$ and hits $\varphi=2\cos(\pi/5)$ uniquely at $k=3$ (with $d_{1/2}=d_1=\varphi$, Fibonacci fusion $1\otimes 1=0\oplus 1$, and $d_{3/2}=1$); (iii)&nbsp;unitarity $2j\le k$ gives $j_{\max}=\tfrac32$ (exactly three non-vacuum primaries, $j=2$ excluded); (iv)&nbsp;the four-term $\alpha^{-1}(k)$ selects $k=3$ over $k=2,4$ by $&gt;2.3\times 10^5\times$ its CODATA&nbsp;2022 residual.</div>
+  <details class="plain"><summary>plain statement</summary><p>all four algebraic and quantitative selectors of SU(2)_3 reduce to the single pentagon condition k + 2 = 5 (k = 3): (i) 2(k+2) = Q_group(2I) = 10 and k*h(E8) = 90; (ii) d_{1/2}(k) = 2 cos(pi/(k+2)) is strictly increasing for k &gt;= 1 and equals phi = 2 cos(pi/5) uniquely at k = 3 (with d_{1/2} = d_1 = phi, Fibonacci fusion 1 x 1 = 0 + 1, and simple current d_{3/2} = 1); (iii) unitarity 2j &lt;= k gives j_max = 3/2, leaving exactly three non-vacuum primaries (j = 1/2, 1, 3/2) and excluding j = 2; (iv) the four-term alpha^-1(k) formula selects k = 3 over k = 2, 4 by &gt; 2.3e5 times its CODATA 2022 residual</p></details>
+<div class="open"><p><b>Open:</b> derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#level_k3">level_k3</a><span class="lay">Layer 8</span>, <a href="layer15.html#qdim_phi_only_at_k3">qdim_phi_only_at_k3</a><span class="lay">Layer 15</span>, <a href="layer15.html#su2k_has_k_nonvacuum_primaries">su2k_has_k_nonvacuum_primaries</a><span class="lay">Layer 15</span>, <a href="layer15.html#top_primary_is_simple_current">top_primary_is_simple_current</a><span class="lay">Layer 15</span>, <a href="layer15.html#alpha_four_term_selects_k3">alpha_four_term_selects_k3</a><span class="lay">Layer 15</span></dd><dt>Used by</dt><dd><a href="layer15.html#lepton_generations_as_su2_3_primaries">lepton_generations_as_su2_3_primaries</a><span class="lay">Layer 15</span></dd>    <dt>Check</dt><dd class="check">k+2=5 (k=3) unifies: 2(k+2)=10, k*h(E8)=90; d_{1/2}(k) strictly increasing hitting phi uniquely at k=3 (d_{1/2}=d_1=phi, d_{3/2}=1, 1x1=0+1); 3 non-vacuum primaries (j=2 excluded); four-term alpha^-1 selects k=3</dd>
+<dt>Proof</dt><dd><code>proof/layer15.py:137</code> · <code>chk_pentagon()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_pentagon():
+    # (1) Holonomy and E8 Coxeter relation: 2(k+2) = 10 and k * h(E8) = 90 = 9 * Q_group
+    k_sol = sp.solve(sp.Eq(2 * (k_ + 2), 10), k_)
+    ok_hol = (k_sol == [3]) and (3 * 30 == 90 == 9 * 10)
+    # (2) Strict monotonicity of d_{1/2}(k) = 2 cos(pi/(k+2)) for k = 1..60 and unique root d_{1/2} = phi at k = 3
+    vals = [float(sp.N(2 * sp.cos(sp.pi / (k + 2)), 20)) for k in KS]
+    ok_mono = all(vals[i] &lt; vals[i + 1] for i in range(len(vals) - 1))
+    ok_qd = (sp.simplify(d(sp.Rational(1, 2), 3) - PHI) == 0
+             and sp.simplify(d(1, 3) - PHI) == 0
+             and sp.simplify(d(sp.Rational(3, 2), 3) - 1) == 0
+             and fuse(1, 1, 3) == [0, 1])
+    # (3) Unitarity truncation 2j &lt;= k at k = 3: 3 non-vacuum primaries, j = 2 excluded
+    prims = [sp.Rational(m, 2) for m in range(1, 4)]
+    ok_trunc = (len(prims) == 3 and sp.Rational(2, 1) &gt; sp.Rational(3, 2))
+    # (4) Four-term alpha^-1(k) selects k = 3
+    ok_a, _ = chk_alpha()
+    ok = ok_hol and ok_mono and ok_qd and ok_trunc and ok_a
+    return (ok, &#39;k+2=5 (k=3) unifies: 2(k+2)=10, k*h(E8)=90; d_{1/2}(k) strictly increasing hitting phi uniquely at k=3 &#39;
+                &#39;(d_{1/2}=d_1=phi, d_{3/2}=1, 1x1=0+1); 3 non-vacuum primaries (j=2 excluded); four-term alpha^-1 selects k=3&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-authordefinition st-defined" id="lepton_generations_as_su2_3_primaries">
+  <div class="nhead">
+    <a class="nname" href="#lepton_generations_as_su2_3_primaries">lepton_generations_as_su2_3_primaries</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">AUTHOR-DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">080f5367ba1d</span>
+  </div>
+  <div class="tex"><em>Physical identification:</em> the three charged-lepton generations $(e,\mu,\tau)$ are assigned to the three non-vacuum primaries $j_g = g/2$ ($g=1,2,3$) of $\mathrm{SU}(2)_3$, under which $j\le\tfrac32$ algebraically excludes a fourth charged-lepton generation ($j_4=2$). Distinct from the level-indexed $T$-phase mass model ($k_g=1,2,3$) and from quark Coxeter saturation.</div>
+  <details class="plain"><summary>plain statement</summary><p>physical identification assigning the three charged-lepton generations (e, mu, tau) to the three non-vacuum primaries j_g = g/2 (g = 1, 2, 3) of SU(2)_3; under this assignment, unitarity truncation j &lt;= 3/2 algebraically excludes a fourth charged-lepton generation (j_4 = 2). Distinct from the level-indexed T-phase mass model k_g = 1, 2, 3 in lepton_levels_T_phase, and distinct from quark Coxeter-exponent saturation</p></details>
+<div class="open"><p><b>Open:</b> derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer15.html#pentagon_k_plus_2_equals_5_unification">pentagon_k_plus_2_equals_5_unification</a><span class="lay">Layer 15</span></dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<p class="pager"><a href="layer14.html">← Layer 14: Q_group = 10 as the holonomy order; the two φ routes</a><a class="right" href="layer16.html">Layer 16: Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

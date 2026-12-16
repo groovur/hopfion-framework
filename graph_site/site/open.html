@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open questions</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<p class="crumbs"><a href="index.html">Index</a> · Open</p>
+<h1>Open questions and exploratory nodes</h1>
+<p class="lead">6 distinct root open questions (propagating to 45 total nodes in the graph).</p>
+<h2>Distinct root open questions (6)</h2>
+<table class="layers-table">
+  <thead><tr><th>Originating node</th><th>Layer</th><th>Nodes affected</th><th>Open question</th></tr></thead>
+  <tbody>
+  <tr><td><a href="layer08.html#lambda_geometric_scale_postulate">lambda_geometric_scale_postulate</a></td><td>Layer 8</td>
+      <td>40</td><td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer16.html#icosahedral_A5_potential_uniqueness_and_LSC_lock">icosahedral_A5_potential_uniqueness_and_LSC_lock</a></td><td>Layer 16</td>
+      <td>5</td><td>derive the dimensionless icosahedral potential coupling tilde{eps}* = eps* lambda = 2.55e-3 from first principles (currently fitted to close the -0.70% LSC gap)</td></tr>
+  <tr><td><a href="layer17.html#abanov_wiegmann_worldsheet_wzw_and_no_go">abanov_wiegmann_worldsheet_wzw_and_no_go</a></td><td>Layer 17</td>
+      <td>13</td><td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)</td></tr>
+  <tr><td><a href="layer18.html#alpha_cascade_delta1_and_anyonic_monodromy">alpha_cascade_delta1_and_anyonic_monodromy</a></td><td>Layer 18</td>
+      <td>2</td><td>explain the orbifold normalisation 360 = k |2I| in theta_G = k |2I| Tr[rho U_mono] (note that alpha_geo^{-1} = 16 phi^8/5 = 1/S(pi/5), and hence Delta_1 = alpha_geo^{-1} - theta_G, never enters the four-term alpha^{-1} formula)</td></tr>
+  <tr><td><a href="layer20.html#hopf_spinor_2I_k3_flavour_filter">hopf_spinor_2I_k3_flavour_filter</a></td><td>Layer 20</td>
+      <td>1</td><td>identify the physical second SU(2)_chiral factor h(t,z) on S^2_Hopf x SU(2)_chiral (eliminating q_L - q_R = 1 and core melting via the massive 3+1D pure-vector q=1 Goldstone-Wilczek anomaly) and derive dynamically why the 3D soliton fixes V* = phi</td></tr>
+  <tr><td><a href="layer21.html#screened_bell_visibility_ansatz">screened_bell_visibility_ansatz</a></td><td>Layer 21</td>
+      <td>2</td><td>determine the single dimensionless O(1) Franck-Condon overlap normalization constant c_0 in V_phys = exp(-c_0 &lt;S_eff&gt;_G) from the microscopic linked-singlet reconfiguration action</td></tr>
+  </tbody>
+</table>
+<h2>All dependent nodes (45)</h2>
+<table class="layers-table">
+  <thead><tr><th>Node</th><th>Layer</th><th>Open</th></tr></thead>
+  <tbody>
+  <tr><td><a href="layer08.html#lambda_geometric_scale_postulate">lambda_geometric_scale_postulate</a></td><td>Layer 8</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer08.html#parent_coupling_is_lambda">parent_coupling_is_lambda</a></td><td>Layer 8</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer15.html#alpha_four_term_selects_k3">alpha_four_term_selects_k3</a></td><td>Layer 15</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer15.html#pentagon_k_plus_2_equals_5_unification">pentagon_k_plus_2_equals_5_unification</a></td><td>Layer 15</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer15.html#lepton_generations_as_su2_3_primaries">lepton_generations_as_su2_3_primaries</a></td><td>Layer 15</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer16.html#unweighted_J4_continuum_equilibrium_and_3D_stability">unweighted_J4_continuum_equilibrium_and_3D_stability</a></td><td>Layer 16</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer16.html#icosahedral_A5_potential_uniqueness_and_LSC_lock">icosahedral_A5_potential_uniqueness_and_LSC_lock</a></td><td>Layer 16</td>
+      <td>derive the dimensionless icosahedral potential coupling tilde{eps}* = eps* lambda = 2.55e-3 from first principles (currently fitted to close the -0.70% LSC gap)<br>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer17.html#lsc_two_of_three_equivalence_and_gap_cancellation">lsc_two_of_three_equivalence_and_gap_cancellation</a></td><td>Layer 17</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer17.html#abanov_wiegmann_worldsheet_wzw_and_no_go">abanov_wiegmann_worldsheet_wzw_and_no_go</a></td><td>Layer 17</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)</td></tr>
+  <tr><td><a href="layer17.html#vstar_unification_and_multi_mu_k3_selection">vstar_unification_and_multi_mu_k3_selection</a></td><td>Layer 17</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer18.html#alpha_cascade_delta1_and_anyonic_monodromy">alpha_cascade_delta1_and_anyonic_monodromy</a></td><td>Layer 18</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action<br>explain the orbifold normalisation 360 = k |2I| in theta_G = k |2I| Tr[rho U_mono] (note that alpha_geo^{-1} = 16 phi^8/5 = 1/S(pi/5), and hence Delta_1 = alpha_geo^{-1} - theta_G, never enters the four-term alpha^{-1} formula)</td></tr>
+  <tr><td><a href="layer18.html#alpha_four_term_radian_pairing">alpha_four_term_radian_pairing</a></td><td>Layer 18</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action<br>explain the orbifold normalisation 360 = k |2I| in theta_G = k |2I| Tr[rho U_mono] (note that alpha_geo^{-1} = 16 phi^8/5 = 1/S(pi/5), and hence Delta_1 = alpha_geo^{-1} - theta_G, never enters the four-term alpha^{-1} formula)</td></tr>
+  <tr><td><a href="layer18.html#golden_tower_spectral_closure_and_baker_transcendence">golden_tower_spectral_closure_and_baker_transcendence</a></td><td>Layer 18</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer19.html#hadj_parseval_and_model2_higgs">hadj_parseval_and_model2_higgs</a></td><td>Layer 19</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer20.html#hopf_spinor_jr_chiral_zero_mode_and_dynkin_uniqueness">hopf_spinor_jr_chiral_zero_mode_and_dynkin_uniqueness</a></td><td>Layer 20</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)</td></tr>
+  <tr><td><a href="layer20.html#route_d_anomaly_and_2I_flavour_identification">route_d_anomaly_and_2I_flavour_identification</a></td><td>Layer 20</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer20.html#hopf_spinor_2I_k3_flavour_filter">hopf_spinor_2I_k3_flavour_filter</a></td><td>Layer 20</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)<br>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action<br>identify the physical second SU(2)_chiral factor h(t,z) on S^2_Hopf x SU(2)_chiral (eliminating q_L - q_R = 1 and core melting via the massive 3+1D pure-vector q=1 Goldstone-Wilczek anomaly) and derive dynamically why the 3D soliton fixes V* = phi</td></tr>
+  <tr><td><a href="layer21.html#spectral_zeta_fibonacci_qoscillator_and_three_tier_thermal">spectral_zeta_fibonacci_qoscillator_and_three_tier_thermal</a></td><td>Layer 21</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer21.html#golden_tower_binet_lucas_and_rydberg_offset">golden_tower_binet_lucas_and_rydberg_offset</a></td><td>Layer 21</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer21.html#icosahedral_2I_sin6_sin8_molien_identities">icosahedral_2I_sin6_sin8_molien_identities</a></td><td>Layer 21</td>
+      <td>derive the dimensionless icosahedral potential coupling tilde{eps}* = eps* lambda = 2.55e-3 from first principles (currently fitted to close the -0.70% LSC gap)<br>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer21.html#screened_bell_visibility_ansatz">screened_bell_visibility_ansatz</a></td><td>Layer 21</td>
+      <td>derive the dimensionless icosahedral potential coupling tilde{eps}* = eps* lambda = 2.55e-3 from first principles (currently fitted to close the -0.70% LSC gap)<br>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action<br>determine the single dimensionless O(1) Franck-Condon overlap normalization constant c_0 in V_phys = exp(-c_0 &lt;S_eff&gt;_G) from the microscopic linked-singlet reconfiguration action</td></tr>
+  <tr><td><a href="layer21.html#screened_bell_cptp_decoherence_cmb_floor_and_no_dir_denom">screened_bell_cptp_decoherence_cmb_floor_and_no_dir_denom</a></td><td>Layer 21</td>
+      <td>derive the dimensionless icosahedral potential coupling tilde{eps}* = eps* lambda = 2.55e-3 from first principles (currently fitted to close the -0.70% LSC gap)<br>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action<br>determine the single dimensionless O(1) Franck-Condon overlap normalization constant c_0 in V_phys = exp(-c_0 &lt;S_eff&gt;_G) from the microscopic linked-singlet reconfiguration action</td></tr>
+  <tr><td><a href="layer21.html#hopfion_skyrmion_isomorphism_and_weyl_phase_softening">hopfion_skyrmion_isomorphism_and_weyl_phase_softening</a></td><td>Layer 21</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)</td></tr>
+  <tr><td><a href="layer21.html#hopf_flux_lll_goldstone_wilczek_wzw_theorem">hopf_flux_lll_goldstone_wilczek_wzw_theorem</a></td><td>Layer 21</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)</td></tr>
+  <tr><td><a href="layer21.html#canonical_kessence_momentum_symplectic_and_wald_entropy">canonical_kessence_momentum_symplectic_and_wald_entropy</a></td><td>Layer 21</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer21.html#golden_q_oscillator_algebra_coherent_states_and_knot_thermo">golden_q_oscillator_algebra_coherent_states_and_knot_thermo</a></td><td>Layer 21</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer22.html#qcd_tower_cutoff_and_uv_scale_identifications">qcd_tower_cutoff_and_uv_scale_identifications</a></td><td>Layer 22</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer22.html#semidirac_deff_43_14_and_wzw_qcd_matching">semidirac_deff_43_14_and_wzw_qcd_matching</a></td><td>Layer 22</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer22.html#kessence_sound_speed_scalar_tensor_einstein_and_bianchi">kessence_sound_speed_scalar_tensor_einstein_and_bianchi</a></td><td>Layer 22</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer22.html#vainshtein_chameleon_screening_halo_geff_and_scale_modulus">vainshtein_chameleon_screening_halo_geff_and_scale_modulus</a></td><td>Layer 22</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer22.html#cosmology_audits_thawing_slope_and_harmonic_kerr_potential">cosmology_audits_thawing_slope_and_harmonic_kerr_potential</a></td><td>Layer 22</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer22.html#atomic_chameleon_screening_bo_separation_and_pauli_spin">atomic_chameleon_screening_bo_separation_and_pauli_spin</a></td><td>Layer 22</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer22.html#hopf_fibre_curvature_wound_vacuum_and_conformal_photon_optics">hopf_fibre_curvature_wound_vacuum_and_conformal_photon_optics</a></td><td>Layer 22</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer23.html#c2_radial_modulus_legendre_eft_hedron_and_gl_type2">c2_radial_modulus_legendre_eft_hedron_and_gl_type2</a></td><td>Layer 23</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer23.html#goldstone_wilczek_su2R_independent_gauge_5form">goldstone_wilczek_su2R_independent_gauge_5form</a></td><td>Layer 23</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)</td></tr>
+  <tr><td><a href="layer23.html#gauged_c2_abelian_higgs_collapse_vs_proca_survival_and_rg">gauged_c2_abelian_higgs_collapse_vs_proca_survival_and_rg</a></td><td>Layer 23</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer23.html#two_condensate_su2R_goldstones_and_smooth_hopf_connection">two_condensate_su2R_goldstones_and_smooth_hopf_connection</a></td><td>Layer 23</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)<br>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer23.html#isospinning_hopfion_null_orthogonality_poynting_and_derrick">isospinning_hopfion_null_orthogonality_poynting_and_derrick</a></td><td>Layer 23</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer23.html#vstar_entanglement_6th_face_maxent_and_spectral_action_frontier">vstar_entanglement_6th_face_maxent_and_spectral_action_frontier</a></td><td>Layer 23</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)<br>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer23.html#e8_two_600cell_galois_chirality_and_2T_fixed_subgroup">e8_two_600cell_galois_chirality_and_2T_fixed_subgroup</a></td><td>Layer 23</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)<br>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer23.html#hopf_fibre_polariton_quantization_helicity_and_ranada_null">hopf_fibre_polariton_quantization_helicity_and_ranada_null</a></td><td>Layer 23</td>
+      <td>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer23.html#e8_dual_condensate_cubic_I3_4simplex_and_wrt_decoupling">e8_dual_condensate_cubic_I3_4simplex_and_wrt_decoupling</a></td><td>Layer 23</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)<br>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer23.html#cubic_I3_peter_weyl_simple_current_gko_and_jr_sign_inversion">cubic_I3_peter_weyl_simple_current_gko_and_jr_sign_inversion</a></td><td>Layer 23</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)<br>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer23.html#cubic_I3_hopf_projection_and_su2_1_cubed_selection_rule">cubic_I3_hopf_projection_and_su2_1_cubed_selection_rule</a></td><td>Layer 23</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)<br>derive the dimensionless icosahedral potential coupling tilde{eps}* = eps* lambda = 2.55e-3 from first principles (currently fitted to close the -0.70% LSC gap)<br>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  <tr><td><a href="layer23.html#density_feedback_fermion_backreaction_and_born_infeld_null_sign_theorems">density_feedback_fermion_backreaction_and_born_infeld_null_sign_theorems</a></td><td>Layer 23</td>
+      <td>derive microscopically the physical origin of the chiral SU(2) factor h(t,z) on S^2_Hopf x SU(2)_chiral (bypassing Omega^5(S^3)=0; realized explicitly with zero B_mu mixing by the two-condensate relative mode H_rel = h_A h_B^{-1} in Layer 23, leaving open whether a second C^2 condensate is dynamically present or single-condensate decoupling occurs)<br>derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</td></tr>
+  </tbody>
+</table>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

@@ -61,6 +61,15 @@ phi^20 to r_V -- the earlier "chameleon could rescue it" caveat is CLOSED (it ca
   Recommend: add a frame caveat to the corollary (its golden-ratio scaling is a Jordan-frame
   quantity), or demote it from "topological invariant". Author call; NOT yet edited.
 
+## OPEN -- is beta=0.1 derived or fitted? (the leftover of the deleted paper7_audit DECISION)
+P7 uses beta=0.1 in the Vainshtein/Cassini sector (l.271, 955, 1018, 1039, 1380) -- NOT beta_*=0.452. The old
+audit DECISION flagged that beta_*=0.452 FAILS Cassini on the VAINSHTEIN route (r_V=5.6e6 AU, |gamma_PPN-1|=2.9e-5
+> the 2.3e-5 bound), which is why the paper drops to 0.1 there. That tension is now MOOT for Cassini: the
+CHAMELEON (density/rho-dependent coupling) secures Cassini ROBUSTLY at beta_*=0.452 directly, and the Vainshtein
+r_V ~ phi^-8/3 is a Jordan-frame artifact anyway (above). What REMAINS open is whether the beta=0.1 used on the
+Vainshtein route is DERIVABLE (candidate: SU(2)_3 quantum dimension ~0.22) or merely FITTED to pass Cassini --
+Paper VII does not say. Physics-inert for Cassini (chameleon carries it), so NOT a P7 edit; parked here. [O]
+
 ## PAPER EDITS DONE
 - Added Remark P7:rem:rV_frame after the corollary proof: the phi^-8/3 exponent carries the
   Jordan-frame m_xi^2=phi^20; physical Einstein mass is phi-power-free (m_xi~H0), so r_V ~ phi^4

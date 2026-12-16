@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 10: Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group here">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 10</p>
+  <h1>Layer 10: Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I</h1>
+<p class="trackline"><span class="track-pill tk-group">Double cover, 2I group theory &amp; particle embeddings</span></p>  <p class="counts">7 nodes —
+<span class="pill st-proven">4 PROVEN</span><span class="pill st-cited">2 CITED</span><span class="pill st-defined">1 DEFINED</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="layer04.html">Layer 4</a> <a href="layer05.html">Layer 5</a> <a href="layer06.html">Layer 6</a> <a href="layer09.html">Layer 9</a></div>
+    <div><b>Used by</b> —</div>
+  </div>
+  <ol class="toc"><li><a href="#feruglio_finite_modular_groups">feruglio_finite_modular_groups</a> <span class="mini st-cited">CITED</span></li><li><a href="#Gamma5_constructed">Gamma5_constructed</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#Gamma5_is_icosahedral_group">Gamma5_is_icosahedral_group</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#double_cover_SL25_is_2I">double_cover_SL25_is_2I</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#everett_stuart_golden_mixing">everett_stuart_golden_mixing</a> <span class="mini st-cited">CITED</span></li><li><a href="#golden_angle_from_axes">golden_angle_from_axes</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#flavour_group_is_hopfion_I">flavour_group_is_hopfion_I</a> <span class="mini st-defined">DEFINED</span></li></ol>
+</div>
+<section class="node kind-cited st-cited" id="feruglio_finite_modular_groups">
+  <div class="nhead">
+    <a class="nname" href="#feruglio_finite_modular_groups">feruglio_finite_modular_groups</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">fb0aed5f4b58</span>
+  </div>
+  <div class="tex">$\Gamma=SL(2,\mathbb Z)$; $\Gamma(N)=\{\gamma\in SL(2,\mathbb Z):\gamma\equiv1\bmod N\}$; $\bar\Gamma=\Gamma/\{\pm1\}$ is generated by $S,T$ with $S^2=(ST)^3=1$, $S=\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}$, $T=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}$; the finite modular groups are $\Gamma_N=\bar\Gamma/\bar\Gamma(N)$; $\Gamma_5$ has order 60 and is $A_5$.</div>
+  <details class="plain"><summary>plain statement</summary><p>Gamma = SL(2,Z); Gamma(N) = {gamma in SL(2,Z) : gamma = 1 mod N}; Gammabar = Gamma/{+-1} is generated by S, T with S^2 = (ST)^3 = 1, S = ((0,1),(-1,0)), T = ((1,1),(0,1)); the finite modular groups are Gamma_N = Gammabar/Gammabar(N); Gamma_5 has order 60 and is A_5</p></details>
+  <dl class="meta">
+<dt>Used by</dt><dd><a href="layer10.html#Gamma5_constructed">Gamma5_constructed</a><span class="lay">Layer 10</span></dd><dt>Source</dt><dd>F. Feruglio, Are neutrino masses modular forms?, arXiv:1706.08749, modularforms.tex l.243-262, 285, 313 [proof/sources/sources_layer9.txt]</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="Gamma5_constructed">
+  <div class="nhead">
+    <a class="nname" href="#Gamma5_constructed">Gamma5_constructed</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">12f370c18673</span>
+  </div>
+  <div class="tex">Reducing Feruglio&#39;s $S,T$ mod 5: they generate all of $SL(2,\mathbb Z/5)$ (120 matrices), so $\Gamma_5=PSL(2,\mathbb Z/5)=SL(2,\mathbb Z/5)/\{\pm1\}$, of order 60, with $S^2=(ST)^3=T^5=1$.</div>
+  <details class="plain"><summary>plain statement</summary><p>reducing Feruglio&#39;s S, T mod 5: they generate all of SL(2, Z/5) (120 matrices), so Gamma_5 = PSL(2, Z/5) = SL(2, Z/5)/{+-1}, of order 60, with S^2 = (ST)^3 = T^5 = 1</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer10.html#feruglio_finite_modular_groups">feruglio_finite_modular_groups</a><span class="lay">Layer 10</span></dd><dt>Used by</dt><dd><a href="layer10.html#Gamma5_is_icosahedral_group">Gamma5_is_icosahedral_group</a><span class="lay">Layer 10</span>, <a href="layer10.html#double_cover_SL25_is_2I">double_cover_SL25_is_2I</a><span class="lay">Layer 10</span></dd>    <dt>Check</dt><dd class="check">S, T mod 5 generate all 120 = |SL(2,Z/5)| matrices; image in PSL: 60 elements; in Gamma_5: S^2 = (ST)^3 = T^5 = 1: True</dd>
+<dt>Proof</dt><dd><code>proof/layer10.py:73</code> · <code>chk_G5()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_G5():
+    allSL = sum(1 for a in range(P) for b in range(P) for c in range(P) for d in range(P) if (a * d - b * c) % P == 1)
+    rel = (gorder(canon(Sm), pmul, canon(ID2)) == 2 and gorder(pmul(canon(Sm), canon(Tm)), pmul, canon(ID2)) == 3
+           and gorder(canon(Tm), pmul, canon(ID2)) == 5)
+    return (True if len(SL25) == allSL == 120 and len(G5) == 60 and rel else False,
+            f&#39;S, T mod 5 generate all {len(SL25)} = |SL(2,Z/5)| matrices; image in PSL: {len(G5)} elements; in Gamma_5: S^2 = (ST)^3 = &#39;
+            f&#39;T^5 = 1: {rel}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="Gamma5_is_icosahedral_group">
+  <div class="nhead">
+    <a class="nname" href="#Gamma5_is_icosahedral_group">Gamma5_is_icosahedral_group</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">a1a3f0eb74b7</span>
+  </div>
+  <div class="tex">An explicit isomorphism $\Gamma_5\to I$ (the icosahedral rotation group of $2I$): $\Gamma_5=A_5$ IS the group the Hopfion&#39;s $2I$ covers.</div>
+  <details class="plain"><summary>plain statement</summary><p>an explicit isomorphism Gamma_5 -&gt; I (the icosahedral rotation group of 2I, layer 5): Gamma_5 = A_5 IS the group the Hopfion&#39;s 2I covers</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer10.html#Gamma5_constructed">Gamma5_constructed</a><span class="lay">Layer 10</span>, <a href="layer05.html#2I_covers_icosahedral_group">2I_covers_icosahedral_group</a><span class="lay">Layer 5</span>, <a href="layer05.html#icosahedral_group_simple">icosahedral_group_simple</a><span class="lay">Layer 5</span></dd><dt>Used by</dt><dd><a href="layer10.html#flavour_group_is_hopfion_I">flavour_group_is_hopfion_I</a><span class="lay">Layer 10</span></dd>    <dt>Check</dt><dd class="check">S -&gt; order-2 rotation, T -&gt; order-5 rotation, ST -&gt; order-3; bijection onto the 60 rotations; phi(ab) = phi(a) phi(b) on all 3600 pairs: True</dd>
+<dt>Proof</dt><dd><code>proof/layer10.py:119</code> · <code>chk_iso5()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_iso5():
+    ords5 = [gorder(canon(Sm), pmul, canon(ID2)), gorder(canon(Tm), pmul, canon(ID2)), gorder(pmul(canon(Sm), canon(Tm)), pmul, canon(ID2))]
+    iso5, _ = find_iso(G5, [canon(Sm), canon(Tm)], pmul, canon(ID2), I_rot, rmul, ID3, ords5)
+    if iso5 is None:
+        return False, &#39;no isomorphism found&#39;
+    hom = all(iso5[pmul(a, b)] == rmul(iso5[a], iso5[b]) for a in G5 for b in G5)
+    return (True if hom else False, f&#39;S -&gt; order-2 rotation, T -&gt; order-5 rotation, ST -&gt; order-3; bijection onto the 60 rotations; &#39;
+                                    f&#39;phi(ab) = phi(a) phi(b) on all {len(G5) ** 2} pairs: {hom}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="double_cover_SL25_is_2I">
+  <div class="nhead">
+    <a class="nname" href="#double_cover_SL25_is_2I">double_cover_SL25_is_2I</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">cee2b057292e</span>
+  </div>
+  <div class="tex">An explicit isomorphism $SL(2,\mathbb Z/5)\to2I$ sending $-1$ to $-1$: the double cover of $\Gamma_5$ (the matrix group before the quotient by $\pm1$) is exactly $2I$, so the modular double cover and the Hopf double cover are the same group.</div>
+  <details class="plain"><summary>plain statement</summary><p>an explicit isomorphism SL(2, Z/5) -&gt; 2I sending -1 to -1: the double cover of Gamma_5 (the matrix group before the quotient by +-1) is exactly 2I, so the modular double cover and the Hopf double cover (layer 4) are the same group</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer10.html#Gamma5_constructed">Gamma5_constructed</a><span class="lay">Layer 10</span>, <a href="layer05.html#group_2I">group_2I</a><span class="lay">Layer 5</span>, <a href="layer04.html#double_cover">double_cover</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer10.html#flavour_group_is_hopfion_I">flavour_group_is_hopfion_I</a><span class="lay">Layer 10</span></dd>    <dt>Check</dt><dd class="check">orders of S, T, ST in SL(2,Z/5): [4, 5, 3]; bijection onto the 120 elements of 2I; homomorphism on all 14400 pairs: True; -1 -&gt; -1: True; A and -A give the same rotation: True</dd>
+<dt>Proof</dt><dd><code>proof/layer10.py:135</code> · <code>chk_iso2()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_iso2():
+    ords_sl = [gorder(Sm, mm, ID2), gorder(Tm, mm, ID2), gorder(mm(Sm, Tm), mm, ID2)]
+    iso2, _ = find_iso(SL25, [Sm, Tm], mm, ID2, L5.G, L5.qmul, L5.IDQ, ords_sl)
+    if iso2 is None:
+        return False, &#39;no isomorphism found&#39;
+    hom = all(iso2[mm(a, b)] == L5.qmul(iso2[a], iso2[b]) for a in SL25 for b in SL25)
+    centre = iso2[NEG] == L5.neg(L5.IDQ)
+    proj = all(L5.rotation(iso2[a]) == L5.rotation(iso2[mm(a, NEG)]) for a in SL25)
+    return (True if hom and centre and proj else False,
+            f&#39;orders of S, T, ST in SL(2,Z/5): {ords_sl}; bijection onto the 120 elements of 2I; homomorphism on all {len(SL25) ** 2} &#39;
+            f&#39;pairs: {hom}; -1 -&gt; -1: {centre}; A and -A give the same rotation: {proj}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-cited st-cited" id="everett_stuart_golden_mixing">
+  <div class="nhead">
+    <a class="nname" href="#everett_stuart_golden_mixing">everett_stuart_golden_mixing</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">8b2a4de8d81e</span>
+  </div>
+  <div class="tex">Icosahedral ($A_5$) family symmetry gives at leading order the golden-ratio solar angle $\theta_{12}=\tan^{-1}(1/\varphi)=31.72^\circ$ (stated there as $2\sigma$ below the then best fit, shiftable by small perturbations).</div>
+  <details class="plain"><summary>plain statement</summary><p>icosahedral (A_5) family symmetry gives at leading order the golden-ratio solar angle theta_12 = tan^-1(1/phi) = 31.72 deg (stated there as 2 sigma below the then best fit, shiftable by small perturbations)</p></details>
+  <dl class="meta">
+<dt>Used by</dt><dd><a href="layer10.html#golden_angle_from_axes">golden_angle_from_axes</a><span class="lay">Layer 10</span></dd><dt>Source</dt><dd>L. L. Everett and A. J. Stuart, arXiv:0812.1057, main.tex l.98-103 [proof/sources/sources_layer9.txt]</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="golden_angle_from_axes">
+  <div class="nhead">
+    <a class="nname" href="#golden_angle_from_axes">golden_angle_from_axes</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">fe8fcf9e4af5</span>
+  </div>
+  <div class="tex">Two distinct 5-fold axes of $2I$&#39;s icosahedron meet at $\cos^2=1/5$ ($\tan=2$); half that angle has $\tan=1/\varphi$: $\arctan(1/\varphi)=31.7175^\circ$ is half the angle between adjacent 5-fold axes — the geometric content of the golden-ratio solar angle.</div>
+  <details class="plain"><summary>plain statement</summary><p>two distinct 5-fold axes of 2I&#39;s icosahedron meet at cos^2 = 1/5 (tan = 2); half that angle has tan = 1/phi: arctan(1/phi) = 31.7175 deg is half the angle between adjacent 5-fold axes -- the geometric content of the golden-ratio solar angle</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer05.html#2I_covers_icosahedral_group">2I_covers_icosahedral_group</a><span class="lay">Layer 5</span>, <a href="layer06.html#phi_in_2I">phi_in_2I</a><span class="lay">Layer 6</span>, <a href="layer10.html#everett_stuart_golden_mixing">everett_stuart_golden_mixing</a><span class="lay">Layer 10</span></dd><dt>Used by</dt><dd><a href="layer10.html#flavour_group_is_hopfion_I">flavour_group_is_hopfion_I</a><span class="lay">Layer 10</span></dd>    <dt>Check</dt><dd class="check">cos^2 of the angle between two 5-fold axes takes the values [&#39;1&#39;, &#39;1/5&#39;]; tan(half the angle with cos = 1/sqrt5) = 1/phi: True; arctan(1/phi) = 31.7175 deg</dd>
+<dt>Proof</dt><dd><code>proof/layer10.py:162</code> · <code>chk_angle()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_angle():
+    five = [q_ for q_ in L5.G if L5.order(q_) == 10]
+    ax = [q_[1:] for q_ in five]
+    dotv = lambda u, v: sum((a * b for a, b in zip(u, v)), Q5(0))
+    cos2 = {(dotv(u, v) * dotv(u, v)) / (dotv(u, u) * dotv(v, v)) for u in ax for v in ax}
+    c_ = 1 / sp.sqrt(5)
+    half_tan = sp.simplify(sp.sqrt(1 - c_ ** 2) / (1 + c_))
+    ok_set = cos2 == {Q5(1), Q5(Fr(1, 5))}
+    ok_tan = sp.simplify(half_tan - 2 / (1 + sp.sqrt(5))) == 0
+    deg = sp.N(sp.atan(2 / (1 + sp.sqrt(5))) * 180 / sp.pi, 6)
+    return (True if ok_set and ok_tan else False,
+            f&#39;cos^2 of the angle between two 5-fold axes takes the values {sorted(str(v_) for v_ in cos2)}; tan(half the angle with &#39;
+            f&#39;cos = 1/sqrt5) = 1/phi: {ok_tan}; arctan(1/phi) = {deg} deg&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-authordefinition st-defined" id="flavour_group_is_hopfion_I">
+  <div class="nhead">
+    <a class="nname" href="#flavour_group_is_hopfion_I">flavour_group_is_hopfion_I</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">AUTHOR-DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">14588346475d</span>
+  </div>
+  <div class="tex">The modular flavour group $\Gamma_5=A_5$ of the lepton sector is the icosahedral group $I=2I/\{\pm1\}$ of the density-feedback Hopfion (founding principle: the three established pillars derive from one topological origin).</div>
+  <details class="plain"><summary>plain statement</summary><p>the modular flavour group Gamma_5 = A_5 of the lepton sector is the icosahedral group I = 2I/{+-1} of the density-feedback Hopfion (founding principle: the three established pillars derive from one topological origin)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer10.html#Gamma5_is_icosahedral_group">Gamma5_is_icosahedral_group</a><span class="lay">Layer 10</span>, <a href="layer10.html#double_cover_SL25_is_2I">double_cover_SL25_is_2I</a><span class="lay">Layer 10</span>, <a href="layer10.html#golden_angle_from_axes">golden_angle_from_axes</a><span class="lay">Layer 10</span>, <a href="layer09.html#chain_is_physical">chain_is_physical</a><span class="lay">Layer 9</span></dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<p class="pager"><a href="layer09.html">← Layer 9: E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification</a><a class="right" href="layer11.html">Layer 11: The functional (one profile, two tubes) →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

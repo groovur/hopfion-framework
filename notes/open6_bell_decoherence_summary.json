@@ -1,0 +1,80 @@
+{
+  "gate_1_lindblad": {
+    "V_deph_exact": 0.5066169924,
+    "err_deph_corr": 2.3314683517128287e-14,
+    "err_deph_chsh": 6.59472476627343e-14,
+    "ns_err_deph": 1.1102230246251565e-16,
+    "V_depol_exact": 0.6355062629,
+    "err_depol_3d": 8.326672684688674e-16,
+    "ns_err_depol": 0.0,
+    "passed": true
+  },
+  "gate_2_2I_and_envs": {
+    "molien_l6_exact_fraction": "512/10125",
+    "strict_2I_isotropy_of_V_coh": true,
+    "strict_jensen_V_mix_gt_V_coh": true,
+    "cmb_void_molien_rel_err": 0.004292924902678279,
+    "environments": {
+      "unphysical_rho_0": {
+        "rho": 0.0,
+        "1_plus_beta_rho": 1.0,
+        "S_eff_2I": 0.029721648000448634,
+        "V_coh": 0.9707156966016958,
+        "CHSH_coh": 2.7455986066851295,
+        "1_minus_V_coh": 0.029284303398304234,
+        "dV_l6_mix_exact": 0.00015177050896419964,
+        "dV_l6_mix_lead_molien": 0.00015704468619779068
+      },
+      "physical_cmb_void_rho_10": {
+        "rho": 10.0,
+        "1_plus_beta_rho": 7.944249999999999,
+        "S_eff_2I": 0.0037412780313369593,
+        "V_coh": 0.9962657118295954,
+        "CHSH_coh": 2.8178649627933994,
+        "1_minus_V_coh": 0.003734288170404554,
+        "dV_l6_mix_exact": 2.477701785852382e-06,
+        "dV_l6_mix_lead_molien": 2.4883842324914766e-06
+      },
+      "micius_leo_solar_irrad": {
+        "rho": 1090000000.0,
+        "1_plus_beta_rho": 756923251.0,
+        "S_eff_2I": 3.926639584816854e-11,
+        "V_coh": 0.9999999999607336,
+        "CHSH_coh": 2.828427124635128,
+        "1_minus_V_coh": 3.9266367934942537e-11,
+        "dV_l6_mix_exact": 0.0,
+        "dV_l6_mix_lead_molien": 2.7410663873867875e-22
+      },
+      "lab_300K_blackbody_floor": {
+        "rho": 1467912853.8732266,
+        "1_plus_beta_rho": 1019355384.5509154,
+        "S_eff_2I": 2.915729729876566e-11,
+        "V_coh": 0.9999999999708427,
+        "CHSH_coh": 2.8284271246637207,
+        "1_minus_V_coh": 2.9157343206520636e-11,
+        "dV_l6_mix_exact": 2.220446049250313e-16,
+        "dV_l6_mix_lead_molien": 1.5113741969219688e-22
+      },
+      "hydrogen_bohr_radius": {
+        "rho": 4.0326983226490816e+26,
+        "1_plus_beta_rho": 2.8004065327055883e+26,
+        "S_eff_2I": 1.0613333333333331e-28,
+        "V_coh": 1.0,
+        "CHSH_coh": 2.8284271247461903,
+        "1_minus_V_coh": 0.0,
+        "dV_l6_mix_exact": 0.0,
+        "dV_l6_mix_lead_molien": 2.0025394567901227e-57
+      }
+    },
+    "passed": true
+  },
+  "gate_3_directional_denominator": {
+    "screen_ratio_P8_at_small_theta_high_rho": 0.9999999999961302,
+    "screen_ratio_micro_at_small_theta_high_rho": 1.4400382474158514e-06,
+    "single_photon_rho0_cm2_x_1m_beam": 0.9596170543842835,
+    "single_photon_rho0_sat_3m3_packet": 3.198723514614278e-05,
+    "dV_l6_self_feedback_peak_at_CMB_void": 0.00017057880246129642,
+    "passed": true
+  },
+  "all_passed": true
+}

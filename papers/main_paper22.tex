@@ -7,18 +7,27 @@
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{physid}[theorem]{Physical Identification}
+\theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
 
 \newcommand{\vp}{\varphi}
 \newcommand{\Lcond}{\Lambda_{\mathrm{cond}}}
+\newcommand{\LQCD}{\Lambda_{\mathrm{QCD}}}
 \newcommand{\SU}{\mathrm{SU}}
 \newcommand{\twoT}{2T}
 \newcommand{\twoD}{2D}
 \newcommand{\twoI}{2I}
 \newcommand{\QH}{Q_H}
+\newcommand{\QDFH}{Q_{\mathrm{DFH}}}
+\newcommand{\Qgr}{Q_{\mathrm{group}}}
+\newcommand{\rhoc}{\rho_{\mathrm{cond}}}
+\newcommand{\rperp}{\rho_{\perp}}
 \newcommand{\Ztwo}{\mathbb{Z}_2}
 \newcommand{\Zthree}{\mathbb{Z}_3}
+\newcommand{\Zfour}{\mathbb{Z}_4}
 \newcommand{\Odm}{\Omega_{\mathrm{DM}}}
 \newcommand{\Ob}{\Omega_{b}}
 
@@ -31,34 +40,32 @@ at the First-Order Confinement Transition of the Density-Feedback Hopfion}}
 \maketitle
 
 \begin{abstract}
-Paper~XXI identifies the beyond--Standard-Model D-type sector as a sterile, Dirac
-dark-matter candidate. This companion develops the \emph{genesis
-dynamics}: how baryons and the dark sector are produced together in the early universe.
-The thread: (i)~the confinement transition is \emph{first-order}, derived from the condensate thermal free
-energy of the QCD epoch: the trefoil's three colours supply the $\Zthree$ cubic of a
-Polyakov-loop potential whose coefficients follow from the semi-Dirac excitation gas, and the
-full free energy $F(T,L)$ shows the order parameter jump discontinuously from the confined
-branch to the deconfined value at $T_c\sim\Lcond(\mathrm{QCD})$; (ii)~a chiral, CP-violating
-reconnection at the bubble walls realises all three Sakharov conditions (baryon-number violation
-= sector-changing reconnection, CP = the derived Wess--Zumino--Witten phase
-$\delta_{\rm CP}=65.0^\circ$, departure from equilibrium = the first-order transition), with
-confinement itself removing the free strands that reconnection requires, so baryon-number
-violation shuts off in the broken phase automatically; (iii)~because the CP phase is a property
-of the shared $\twoI$ vacuum, the same event seeds \emph{correlated} baryon and dark
-asymmetries (co-genesis), and the Dirac D-type sector carries its asymmetry, giving an
-asymmetric-dark-matter abundance $\Odm/\Ob\approx5$ for $m_{\mathrm{dark}}\approx5$--$6$~GeV. All
-three Sakharov conditions are thus derived. The one quantity not derived is the baryon
-asymmetry's \emph{magnitude}: the maximal efficiency overproduces, and the suppression that
-matches $\eta\approx6\times10^{-10}$ is supplied by the heavy-band anisotropy
-$S_{\rm eff}\propto\sin^4\theta/\vp^6$ of the baryon channel, controlled by the same
-density-feedback combination $\beta_*\rho$ that drives the first-order transition; a
-self-consistent value exists inside the first-order window but is not forced, leaving the
-window's location in physical units and the heavy-band power as the genuine openings. The
-co-genesis number-asymmetry ratio $r=n_{\rm dark}/n_b\sim O(1)$ is independent of all this
-(the shared transport efficiency cancels), so with the canonical asymmetric-dark-matter scale
-$m_{\mathrm{dark}}\sim5$~GeV it gives $\Odm/\Ob\approx5$ --- a conditional consistency that
-fixes $m_{\mathrm{dark}}$, not a parameter-free prediction. We state precisely what is derived
-and what remains.
+Paper~XXI identifies the beyond--Standard-Model D-type sector ($\twoD_3,\twoD_5$) as a
+sterile, Dirac dark-matter candidate. This companion develops the \emph{genesis
+dynamics}: how baryons and the dark sector are produced together in the early universe,
+explicitly separating unconditional thermal/algebraic results from Math$\to$Physical
+identifications. The thread: (i)~the $\Zthree$-invariant \emph{adjoint-trace} semi-Dirac
+Polyakov potential ($\mathrm{Cl}_3$ trilogarithm, $c_n\propto T^3/n^3$) combined with the
+$\SU(3)$ Haar measure exhibits an exact \emph{first-order} deconfinement jump directly
+from the $\Zthree$-symmetric confined vacuum $L=0$ to $L_{\mathrm{jump}}=0.3657$ at
+$\alpha_c=0.5495$, with the transition temperature $T_c$ set by the QCD gap scale
+$\Delta_0\sim\LQCD$; (ii)~a chiral, CP-violating reconnection at the bubble walls
+realises all three Sakharov conditions (baryon-number violation = sector-changing
+reconnection, CP = an $\mathcal{O}(1)$ CP-violating phase benchmarked to the
+observed CKM value $\delta_{\mathrm{CP}}=65.4^\circ\pm3.3^\circ$,
+departure from equilibrium = the first-order transition), with confinement shutting off
+free-strand reconnection in the broken phase automatically; (iii)~because $\delta_{\mathrm{CP}}$
+belongs to the shared $\twoI$ vacuum, the same event seeds \emph{correlated} baryon and dark
+asymmetries (co-genesis), giving $\Odm/\Ob\approx5$ for $m_{\mathrm{dark}}\approx5$--$6$~GeV.
+The one quantity not derived is the baryon asymmetry's \emph{magnitude} $\eta$: maximal
+efficiency overproduces, and the suppression to $\eta\approx6\times10^{-10}$ is modelled via
+the heavy-band anisotropy $S_{\mathrm{eff}}^p\propto(\sin^4\theta/\vp^6)^p$ controlled by the
+QCD-epoch environment feedback $\beta_*\rhoc$ inside the first-order window (leaving the
+window's physical location and the heuristic power $p=2$ open). Conditional on the dark
+channel sharing the same heavy-band suppression, the number-asymmetry ratio
+$r=n_{\mathrm{dark}}/n_b\sim O(1)$ is independent of $\eta$, so matching $\Odm/\Ob\approx5.4$
+\emph{fixes} $m_{\mathrm{dark}}\sim5$--$6$~GeV---a conditional consistency, not a
+parameter-free prediction.
 \end{abstract}
 
 \tableofcontents
@@ -66,359 +73,373 @@ and what remains.
 \section{Scope}
 Paper~XXI~\cite{Paper21} is the \emph{structural} sector paper (the sterile Dirac D-type
 dark state, the no-$E_7$ theorem). The present paper is the \emph{dynamical} companion: the
-production mechanism. Sections~\ref{P22:sec:fo}--\ref{P22:sec:abund} derive the mechanism --- the
-first-order transition from the epoch's thermal free energy, the three Sakharov conditions, and
-the co-genesis ratio. Section~\ref{P22:sec:twoepoch} then places the resulting relic in its
-cosmological role --- cold dark matter at recombination and in clusters, alongside the
-baryon-sourced director strain that governs galaxies --- and Section~\ref{P22:sec:open} states
-the one quantity that remains open: the \emph{magnitude} of $\eta$, which reduces to the
-density-feedback strength $\beta_*\rho$ at the QCD epoch, co-constrained by the requirement of a
-first-order transition.
+production mechanism. We separate exact mathematical/thermal results (Theorem~\ref{P22:thm:fo})
+from physical identifications (Physical Identification~\ref{P22:physid:genesis}) and open
+dynamical estimates (Section~\ref{P22:sec:open}).
+
+\begin{physid}[Thermal confinement, topological reconnection, and co-genesis]
+\label{P22:physid:genesis}
+Throughout this paper we separate three physical identifications from the
+underlying thermal mathematics:
+\begin{enumerate}[noitemsep,label=(\arabic*)]
+  \item \emph{QCD-epoch thermal bath:} Excitations near the confinement
+    transition carry the semi-Dirac dispersion~\eqref{P22:eq:semidirac} and
+    couple to the $\SU(3)$ Polyakov loop in the $\Zthree$-invariant adjoint
+    representation, while light dynamical current-quark excitations are
+    assumed suppressed relative to string breaking ($E_{\mathrm{sb}}\sim 600$~MeV).
+  \item \emph{Composite topological reconnection:} Baryon assembly is modelled
+    as the composite true-Hopf-charge reconnection $T_{2,2}+T_{2,2}\to T_{2,3}+U$
+    ($\QH=2+2\to 3+1$, where $T_{2,2}$ is the composite two-component Hopf link
+    of true $\QH=2$, distinct from Papers~I--XIV's single $\QH=1,\QDFH=2$
+    charged lepton; Paper~XXI~\cite{Paper21}).
+  \item \emph{Shared CP bias and heavy-band suppression:} An $\mathcal{O}(1)$
+    vacuum CP-violating phase (benchmarked to the observed CKM value
+    $\delta_{\mathrm{CP}}\approx 65.4^\circ$, $\sin\delta_{\mathrm{CP}}\approx 0.91$,
+    pending a first-principles $2T$/trefoil derivation after the retirement of
+    Paper~V's Section~8 ansatz) biases both $\twoT$ (baryon) and
+    $\twoD_3$ (dark) freeze-outs, and the dark channel is assumed to carry the
+    same heavy-band suppression factor $S_{\mathrm{eff}}^p$ so that common
+    transport factors cancel in $r=n_{\mathrm{dark}}/n_b$.
+\end{enumerate}
+\end{physid}
 
 \section{The confinement transition is first-order}
 \label{P22:sec:fo}
 The deconfinement free energy is a Polyakov-loop Landau--Ginzburg potential for the order
-parameter $L$, constrained by a $\Zthree$ center symmetry~\cite{Pisarski2000}:
+parameter $L=\tfrac13\mathrm{Tr}_{\mathbf{3}}\Omega=(1+2\cos\chi)/3\in[-\tfrac13,1]$
+(with $\Omega=\mathrm{diag}(e^{i\chi},e^{-i\chi},1)$), constrained by a $\Zthree$ centre
+symmetry~\cite{Pisarski2000}:
 \begin{equation}
   V(L)=\tfrac{b_2(T)}{2}|L|^2-\tfrac{b_3}{3}(L^3+L^{*3})+\tfrac{b_4}{4}|L|^4-h(L+L^*).
   \label{P22:eq:polyakov}
 \end{equation}
-The cubic $b_3$ (allowed only by $\Zthree$) drives a first-order transition; the explicit
-breaking $h$ weakens it, and above a critical $h_c$ the transition becomes a crossover
-(the physical light-quark point of real QCD).
+The cubic $b_3$ (allowed by $\Zthree$) drives a first-order transition; explicit $\Zthree$
+breaking $h$ weakens it, and above a critical $h_c$ the transition becomes a crossover.
 
-\begin{proposition}[Framework first-order]
+\begin{proposition}[Framework first-order condition]
 \label{P22:prop:fo}
-In the density-feedback Hopfion the $\Zthree$ is the colour symmetry of the trefoil
-$T_{2,3}$ (the $\Zthree$ outer automorphism of $\twoT$, Paper~XV~\cite{Paper15}), so the
-cubic $b_3\neq0$ is present by construction (the colour-singlet baryon is the $\Zthree$
-invariant $3\times3\times3\to1$). The explicit breaking is small, $h\sim e^{-E_{\rm sb}/T}$
-with $E_{\rm sb}\sim2m_{\rm const}\sim600$~MeV the string-breaking energy and
-$T\sim150$~MeV, giving $h\sim0.02$--$0.14$, below the critical endpoint $h_c\approx0.21$.
-The transition is therefore first-order --- the framework differs from real QCD (crossover)
-precisely in having no free light quarks: $\Zthree$ is broken only by string-breaking, not by
-light dynamical quarks.
+Under Physical Identification~\ref{P22:physid:genesis}(1), the $\Zthree$ colour symmetry of
+the trefoil $T_{2,3}$ acts via the abelianisation character group
+$\operatorname{Hom}(\twoT,U(1))\cong\Zthree$ and the affine $\widehat{E}_6$ graph symmetry
+(Paper~XV~\cite{Paper15}; note $\operatorname{Out}(\twoT)\cong\Ztwo$), so the $\Zthree$
+cubic $b_3\neq0$ is present by symmetry. If light dynamical current-quark excitations are
+suppressed in the Hopfion thermal bath near $T_c$ so that explicit $\Zthree$ breaking enters
+only via string breaking ($E_{\mathrm{sb}}\sim 2m_{\mathrm{const}}\sim 600$~MeV at
+$T\sim 150$~MeV), then $h\sim e^{-E_{\mathrm{sb}}/T}\sim 0.02$--$0.14$, below the critical
+endpoint $h_c\approx 0.21$, keeping the transition first-order. (In standard QCD, chiral
+symmetry restoration near $T_c$ renders dynamical $u,d$ current quarks light, $m_{u,d}\ll T_c$,
+producing a crossover; explaining why light current-quark excitations are suppressed in the
+Hopfion thermal bath at $T_c$ remains an open dynamical assumption.)
 \end{proposition}
-\noindent A density-feedback contribution (the $(1+\beta_*\rho)$ softening) adds to the
-coefficients and provides a second, independent first-order driver (\path{firstorder_transition.py};
-the first-order region is an intermediate window in $\beta_*\rho$, Section~\ref{P22:sec:open}).
+\noindent A density-feedback contribution (the $(1+\beta_*\rhoc)$ softening) adds to the
+coefficients and provides a second driver of the transition window (Section~\ref{P22:sec:open}).
 
-\subsection{The coefficients from the geometry of the epoch}
+\subsection{The coefficients from the semi-Dirac excitation gas}
 \label{P22:subsec:coeffs}
-The coefficients of Eq.~\eqref{P22:eq:polyakov} are not free: they are the holonomy expansion of
-the thermal free energy of the condensate excitations, and those excitations carry the
-\emph{semi-Dirac} dispersion of the medium (Paper~VII~\cite{Paper7}),
+The thermal holonomy coefficients follow from the \emph{semi-Dirac} dispersion of the medium
+(Paper~VII~\cite{Paper7}),
 \begin{equation}
   E(k,\theta)^2=A^2k^4\sin^4\theta+v^2k^2\cos^2\theta ,
   \label{P22:eq:semidirac}
 \end{equation}
-linear along the easy (radial) axis and quadratic along the hard (perpendicular) axis. The
-anisotropic phase space changes the temperature power: $\int\!d^3k\,e^{-nE/T}\propto(T/n)^{2}$
-rather than $(T/n)^3$, so the single-phase holonomy potential is
+linear along one axis and quadratic along two transverse axes. The anisotropic phase space
+gives $\int\!d^3k\,e^{-nE/T}\propto (T/n)^2$ rather than $(T/n)^3$, so the single-phase
+holonomy potential is the even \emph{Clausen / trilogarithm} function $\mathrm{Cl}_3(\chi)$,
 \begin{equation}
-  f(T,\chi)=-\sum_{n\ge1}c_n\cos n\chi,\qquad c_n\propto\frac{T^3}{n^{3}} ,
+  f(T,\chi)=-\sum_{n\ge1}c_n\cos n\chi,\qquad c_n\propto\frac{T^3}{n^3},\qquad
+  \sum_{n\ge1}\frac{\cos n\chi}{n^3}=\mathrm{Cl}_3(\chi)=\mathrm{Re}\,\mathrm{Li}_3(e^{i\chi}),
   \label{P22:eq:weiss}
 \end{equation}
-a cubic-Bernoulli ($B_3$) Weiss potential, in contrast to the relativistic quartic ($B_4$,
-$c_n\propto T^4/n^4$). Summing the three $\SU(3)$ colour (holonomy) phases $(\chi,0,-\chi)$ along
-the real axis, with $L=(1+2\cos\chi)/3$ and $\cos n\chi=T_n\!\big(\tfrac{3L-1}{2}\big)$ (Chebyshev), and
-expanding in $L$ gives
+in contrast to the relativistic four-dimensional Weiss potential ($B_4$, $c_n\propto T^4/n^4$).
+(Note that $\mathrm{Cl}_3(\chi)$ is even and analytic around the confined point $L=0$,
+$\chi=2\pi/3$, with a $\chi^2\ln|\chi|$ non-analyticity only at the deconfined endpoint
+$L\to 1$, $\chi\to 0$; odd Bernoulli polynomials $B_3$ are sine series and do not appear.)
+
+Because the gauge/condensate thermal bath transforms in the $\Zthree$-invariant
+\emph{adjoint} representation of $\SU(3)$, the holonomy weight at harmonic $n$ is the adjoint
+character
 \begin{equation}
-  \frac{b_3}{b_4}\approx0.17 \quad(\text{semi-Dirac }B_3),\qquad\text{vs}\quad 0.16\ (B_4),
+  \mathrm{Tr}_{\mathbf{8}}(\Omega^n)
+  \;=\; |\mathrm{Tr}_{\mathbf{3}}(\Omega^n)|^2 - 1
+  \;=\; (1 + 2\cos n\chi)^2 - 1
+  \;=\; 4\cos n\chi + 2\cos 2n\chi + 2.
+  \label{P22:eq:adj_char}
+\end{equation}
+Substituting $\cos\chi = (3L-1)/2$ and expanding the pure adjoint thermal sum
+$f_{\mathrm{adj}}(L) \equiv -\sum_{n\ge 1} n^{-3}\mathrm{Tr}_{\mathbf{8}}(\Omega^n)$
+around $L=0$ gives exact $\Zthree$ invariance ($a_1\equiv 0$) and Landau coefficients
+\begin{equation}
+  f_{\mathrm{adj}}(L) - f_{\mathrm{adj}}(0)
+  \;=\; -9.8875\,L^2 + 6.8875\,L^3 - 13.2469\,L^4 + O(L^5)
+  \qquad \Bigl(\frac{a_3}{a_4} = -0.5199\Bigr),
   \label{P22:eq:b3b4}
 \end{equation}
-so the epoch's geometry modestly \emph{enhances} the cubic (strengthens first-order) relative
-to a relativistic gas. Confinement gaps the excitations through a $\Zthree$-even coupling to
-the order parameter, $\Delta(L)^2=\Delta_0^2(1-L^2)$ with $\Delta_0\sim\Lcond(\mathrm{QCD})$;
-this contributes a thermal mass $b_2(T)$ whose sign changes at $T_c\sim2\Lcond\sim T_{\rm QCD}$,
-matching the framework's near-critical condition $T/\Lcond\approx2$ (Paper~VII~\cite{Paper7}).
-(The three steps are computed in \path{semidirac_thermal.py} (the $T^3$/$B_3$ Weiss potential),
-\path{su3_colorsum_coeffs.py} (the colour-sum $b_3/b_4$), and \path{gap_b2T.py} (the thermal
-mass).)
+matching the exact sign pattern of the four-dimensional relativistic adjoint Weiss potential
+($a_2=-\pi^2=-9.8696$, $a_3=+4.4282$, $a_4=-7.2945$, $a_3/a_4=-0.6071$). Combining the
+adjoint thermal sum with the $\SU(3)$ Haar measure (Vandermonde potential)
+$V_{\mathrm{Haar}}(L) = -\ln\bigl[(1-L)^3(1+3L)\bigr] = 6L^2 - 8L^3 + 21L^4 + O(L^5)$
+yields a net negative cubic and positive quartic, forcing a first-order jump directly from
+$L=0$.
 
-\begin{theorem}[Derived first-order transition]
+\begin{theorem}[Exact $\Zthree$-invariant adjoint-trace first-order transition]
 \label{P22:thm:fo}
-The full thermal free energy combining the holonomy and the gap in one normalisation,
+Let $L\in(-\tfrac13,1)$ with $\cos\chi=(3L-1)/2$, and define the $\Zthree$-invariant
+semi-Dirac adjoint-trace plus $\SU(3)$ Haar-measure effective potential
 \begin{equation}
-  F(T,L)=-T\sum_{n\ge1}\frac1n\,I_n\!\big(T,\Delta(L)\big)\,[\,2\cos n\chi+1\,]+a_{\rm vac}L^2,
-  \qquad I_n=\int\!\frac{d^3k}{(2\pi)^3}\,e^{-nE/T},
+  F_{\mathrm{eff}}(L;\alpha)
+  \;=\; -\ln\bigl[(1-L)^3(1+3L)\bigr]
+        - \alpha\sum_{n=1}^{\infty}\frac{4\cos n\chi + 2\cos 2n\chi + 2}{n^3}
+        - F_{\mathrm{th}}(0),
   \label{P22:eq:FTL}
 \end{equation}
-has, below $T_c$, its global minimum on the confined branch ($L\!\approx\!0.35$--$0.45$) and,
-above $T_c$, at the deconfined value $L\!\to\!1$, with the two degenerate at
-$T_c\sim(0.9$--$1.5)\,\Delta_0\sim O(\Lcond)$. The order parameter therefore jumps
-\emph{discontinuously} by $\Delta L\approx0.55$--$0.65$ across a finite barrier: the transition
-is first-order, driven by the $\Zthree$ cubic (the $n=3k$ holonomy harmonics, i.e.\ the trefoil's
-three-fold colour structure). (Computed in \path{unified_FTL.py}.)
+where $\alpha>0$ is the dimensionless thermal-to-Haar coupling ($\propto T^2 V_{\mathrm{cell}}$
+for the semi-Dirac gas). Then:
+\begin{enumerate}[noitemsep,label=(\roman*)]
+  \item $L=0$ is an exact stationary point ($F_{\mathrm{eff}}'(0;\alpha)\equiv 0$) for all
+    $\alpha>0$, locally stable for $\alpha < \alpha_{\mathrm{sp}} = 6/9.88751 = 0.60683$.
+  \item A genuine first-order deconfinement transition occurs strictly below the spinodal, at
+    $\alpha_c = 0.54947$, where $F_{\mathrm{eff}}$ has degenerate global minima at exact $L=0$
+    and $L_{\mathrm{jump}} = 0.3657$ separated by a finite barrier $V_{\mathrm{bar}} = 0.00370$
+    at $L_{\mathrm{bar}} = 0.1752$. At $\alpha_c$, the effective Landau coefficients around
+    $L=0$ are $b_2 = +0.5671$, $b_3 = -4.2155$, $b_4 = +13.7212$ ($|b_3|/b_4 = 0.3072$),
+    closely paralleling the four-dimensional Weiss ($B_4$) plus Haar benchmark
+    ($\alpha_c^{(4\mathrm{D})} = 0.52371$, $L_{\mathrm{jump}}^{(4\mathrm{D})} = 0.3955$,
+    $|b_3|/b_4 = 0.3307$).
+\end{enumerate}
 \end{theorem}
-\noindent The jump in the order parameter is large (strongly first-order in order-parameter
-space), while the latent heat is a modest fraction of the radiation bath,
-$\alpha=L_{\rm heat}/\rho_{\rm rad}\approx0.03$--$0.06$ (the barrier scale sits well below
-$g_*T^4$), giving bubble-wall speeds $v_w\sim0.15$--$0.2$ (deflagration). What matters for
-baryogenesis is not $\alpha$ but the departure from equilibrium at the wall and the shutoff of
-baryon-number violation behind it; the latter is automatic here (Section~\ref{P22:sec:baryo}).
+
+\begin{remark}[Adjoint vs.\ fundamental trace and the $\Lcond(T)$ scale]
+\label{P22:rem:adj_fix}
+Using the fundamental trace $[2\cos n\chi + 1] = \mathrm{Re}\,\mathrm{Tr}_{\mathbf{3}}(\Omega^n)$
+in~\eqref{P22:eq:FTL} would break $\Zthree$ explicitly with an $O(1)$ linear slope
+$c_1 = -2.3439$ at $L=0$ (conflicting with Proposition~\ref{P22:prop:fo}'s small-$h$ regime
+and pushing the confined minimum to $L\approx 0.35$--$0.45$); the exact $\Zthree$-invariant
+adjoint character~\eqref{P22:eq:adj_char} preserves $L=0$ confinement and yields a clean
+first-order jump (with the even trilogarithm $\mathrm{Cl}_3(\chi)$ rather than an odd
+Bernoulli polynomial $B_3$). Note also on the temperature scale:
+because the condensate scale $\Lcond(T)=(\pi^2/150)^{1/4}T\approx 0.5065\,T$ tracks $T$
+(MeV-scale at the QCD epoch, $118.95\,\mu\mathrm{eV}$ today at $T_{\mathrm{CMB}}$), the
+ratio $T/\Lcond=(150/\pi^2)^{1/4}\approx 1.974\approx 2$ holds identically at \emph{every}
+radiation-dominated epoch and therefore cannot by itself locate $T_c$; the transition
+temperature $T_c$ is set instead by the physical QCD gap scale $\Delta_0\sim\LQCD$.
+\end{remark}
+
+\noindent The order-parameter jump $\Delta L = 0.3657$ (growing further when a gap
+$\Delta(L)^2=\Delta_0^2(1-L^2)$ is included) is cleanly first-order, while the latent heat
+remains a modest fraction of the radiation bath, $\alpha_{\mathrm{lat}}=L_{\mathrm{heat}}/\rho_{\mathrm{rad}}\approx0.03$--$0.06$,
+giving deflagration wall speeds $v_w\sim0.15$--$0.2$. What matters for baryogenesis is the
+departure from equilibrium at the wall and the automatic shutoff of baryon-number violation
+behind it (Section~\ref{P22:sec:baryo}).
 
 \section{Baryogenesis as chiral reconnection}
 \label{P22:sec:baryo}
-A baryon is a chiral wound state: the trefoil (writhe $+3$) differs from its mirror
-(Paper~XVIII~\cite{Paper18}). The three Sakharov conditions map onto knot dynamics:
-baryon-number violation is the reconnection $\QH{=}2+\QH{=}2\to\QH{=}3+\QH{=}1$ (baryons form
-from leptons by threading); C and CP violation are the derived Wess--Zumino--Witten phase
-$\delta_{\rm CP}=65.0^\circ$ (Paper~V~\cite{Paper5}) together with the chiral writhe; and the
-departure from equilibrium is the first-order transition of Section~\ref{P22:sec:fo}. Because the
-reconnection rate is a strong-interaction rate, $\Gamma/H\sim10^{19}$ at $T_{\rm QCD}$ (deep
-equilibrium); only a genuine first-order freeze-out escapes the resulting washout. Here that
-escape is structural: a reconnection needs free trefoil strands, which exist only in the
-deconfined phase, so once the bubble of confined phase forms the baryon-number-violating rate
-shuts off \emph{automatically} --- the analogue of the electroweak ``sphaleron shutoff in the
-broken phase'' is guaranteed by confinement itself, with no condition on the transition
-strength. Since $\sin\delta_{\rm CP}=0.91$ is of order unity, the CP bias is not the limiting
-factor.
+Under Physical Identification~\ref{P22:physid:genesis}(2)--(3), a baryon is a chiral wound
+state: the trefoil $T_{2,3}$ ($\QH=3$) differs from its mirror (Paper~XVIII~\cite{Paper18}).
+The three Sakharov conditions map onto knot dynamics: baryon-number violation is the composite
+reconnection $T_{2,2}+T_{2,2}\to T_{2,3}+U$ ($\QH=2+2\to 3+1$); C and CP violation are
+sourced by an $\mathcal{O}(1)$ CP-violating phase benchmarked to the PDG CKM angle
+$\delta_{\mathrm{CP}}=65.4^\circ\pm3.3^\circ$ (replacing Paper~V's retired Section~8
+ansatz; deriving $\delta_{\mathrm{CP}}$ from first principles in the $\twoT$/trefoil
+sector remains open, while the shared $\twoI/\twoT$ topological vacua natively carry
+$\mathcal{O}(1)$ Chern--Simons phases) together with the chiral writhe; and departure from
+equilibrium is the first-order transition
+of Theorem~\ref{P22:thm:fo}. Because the reconnection rate is a strong-interaction rate,
+$\Gamma/H\sim10^{19}$ at $T_{\mathrm{QCD}}$ (deep equilibrium), only a genuine first-order
+freeze-out escapes washout. Here that escape is structural: reconnection requires free
+strands, which exist only in the deconfined phase, so once the confined bubble forms the
+baryon-number-violating rate shuts off automatically. Since $\sin\delta_{\mathrm{CP}}=0.91$
+is of order unity, the CP bias is not the limiting factor.
 
 \section{Co-genesis and the asymmetric-dark-matter abundance}
 \label{P22:sec:abund}
-The phase $\delta_{\rm CP}$ is a property of the shared $\twoI$ vacuum, which contains both
-$\twoT$ (baryon) and the D-type $\twoD_n$ (dark) as subgroups. The same chiral, CP-violating
-reconnection at the bubble walls therefore biases \emph{both} freeze-outs, seeding correlated
-asymmetries. The D-type sector is Dirac (its odd-rank spinor is complex, Paper~XXI), so it
-carries a dark number and an asymmetry; its symmetric part self-annihilates (the sector is
-self-interacting through the shared director field), leaving the asymmetric residue. Its
-abundance follows the asymmetric-dark-matter arithmetic,
+The phase $\delta_{\mathrm{CP}}$ belongs to the shared $\twoI$ vacuum, which contains both
+$\twoT$ (baryon) and $\twoD_3,\twoD_5$ (dark) as subgroups (Paper~XXI~\cite{Paper21}). The
+same chiral, CP-violating reconnection at the bubble walls therefore biases \emph{both}
+freeze-outs, seeding correlated asymmetries. The D-type sector is Dirac (complex spinor
+$s^*=c$, $\Zfour$ fusion symmetry, Paper~XXI), so it carries a dark number and an asymmetry;
+its symmetric part self-annihilates through the shared director field, leaving the asymmetric
+residue:
 \begin{equation}
-  \frac{\Odm}{\Ob}=r\,\frac{m_{\rm dark}}{m_p},\qquad r=\frac{n_{\rm dark}}{n_b},
+  \frac{\Odm}{\Ob}=r\,\frac{m_{\mathrm{dark}}}{m_p},\qquad r=\frac{n_{\mathrm{dark}}}{n_b}.
   \label{P22:eq:adm}
 \end{equation}
-with $r$ the ratio of the dark and baryon number asymmetries.
 
-One feature of this is robust: $r$ is \emph{independent of the unpinned magnitude} of $\eta$
-(Section~\ref{P22:sec:open}), because both asymmetries are seeded by the same $\delta_{\rm CP}$ at the
-same transition, so the common transport efficiency cancels in the ratio. What remains \emph{not}
-derived is the value of either $r$ or $m_{\rm dark}$. The branching is set at the shared freeze-out
-by each sector's thermal degrees of freedom, which for a Wess--Zumino--Witten sector is its central
-charge $c$; with the common $\delta_{\rm CP}$ bias cancelling,
-$r\simeq c_{\rm dark}/c_{\rm baryon}=c(\mathrm{SO}(10)_1)/c((E_6)_1)=5/6\approx0.83$ for $\twoD_3$
-(and $7/6$ for $\twoD_5$), consistent with the cruder subgroup-order ($12/24$) and primary counts
-and so robustly $O(1)$. This is a thermal-DOF estimate, not yet a full reconnection-amplitude rate:
-the residual is the per-channel CP-asymmetry ratio, here taken as unity. Because the D-type carries
-no $Q_{\rm group}$ (Paper~XXI), its mass tower is undefined and the framework does \emph{not} pin
-$m_{\rm dark}$; with $r\simeq0.83$, matching the observed $\Odm/\Ob\approx5.4$ then \emph{fixes}
-$m_{\rm dark}\approx6$~GeV --- the canonical asymmetric-dark-matter scale, a sterile $\sim$few-GeV
-state that evades direct detection by construction. This is therefore a \emph{conditional
-consistency}, not a parameter-free prediction: it rests on the thermal-DOF weight $r\approx0.8$
-(its per-channel amplitude correction uncomputed), on efficient symmetric self-annihilation through the
-sector's SIDM channel, and on the dark relic \emph{existing} --- the open question of
-Paper~XXI~\cite{Paper21}; its \emph{stability}, once it exists, follows there from the
-spinor ($\mathrm{SO}(10)$ matter) parity.
+Under Physical Identification~\ref{P22:physid:genesis}(3)---specifically assuming that the
+$\twoD_3$ dark channel carries the \emph{same} heavy-band suppression factor
+$S_{\mathrm{eff}}^p$ as the $\QH=3$ baryon channel (if $p_{\mathrm{dark}}\neq p_{\mathrm{baryon}}$,
+$r$ would shift by $S_{\mathrm{eff}}^{\Delta p}$)---the common transport efficiency cancels
+in $r$, leaving $r$ independent of the unpinned magnitude of $\eta$
+(Section~\ref{P22:sec:open}). Weighting each sector at the shared freeze-out by its WZW
+central charge $c$ gives $r\simeq c_{\mathrm{dark}}/c_{\mathrm{baryon}}
+= c(\mathrm{SO}(10)_1)/c((E_6)_1)=5/6\approx0.83$ for $\twoD_3$ (and $7/6$ for $\twoD_5$),
+a thermal-DOF estimate taking the uncomputed per-channel reconnection-amplitude ratio to be
+unity. Because the D-type carries no $\Qgr$ (Paper~XXI), the framework does \emph{not} pin
+$m_{\mathrm{dark}}$; with $r\simeq0.83$, matching the observed $\Odm/\Ob\approx5.4$ then
+\emph{fixes} $m_{\mathrm{dark}}\approx6$~GeV---a \emph{conditional consistency}, not a
+parameter-free prediction. It rests on the shared heavy-band suppression assumption, on
+efficient symmetric self-annihilation, and on the dark soliton's \emph{existence} (still open
+for both $\QH=3$ and the D-type sector; Paper~XXI~\cite{Paper21}, Paper~XXIII~\cite{Paper23}).
 
 \section{The D-type sector as two-epoch dark matter}
 \label{P22:sec:twoepoch}
-The D-type relic and the baryon-sourced director \emph{strain} of
-Paper~VII~\cite{Paper7} are two configurations of the one condensate, and they
-dominate the dark-matter phenomenology at two different epochs --- a single fabric
-in two modes, not two dark species.
+The D-type relic and the baryon-sourced director \emph{strain} of Paper~VII~\cite{Paper7}
+are two configurations of one condensate dominating at two epochs.
 
 \paragraph{Recombination and clusters: the relic as cold dark matter.}
-Paper~VII identifies the \emph{galactic} dark matter as the director strain, but that
-component is late and isocurvature: its ultralight scale $m_\xi\sim H_0$ keeps it
-Hubble-frozen until $z\sim0$, so it cannot supply the cold matter the acoustic peaks
-require at recombination. The D-type relic is precisely the missing ingredient ---
-non-baryonic, electromagnetically and weakly sterile (Paper~XXI~\cite{Paper21}),
-non-ultralight ($m_{\rm dark}\sim5$~GeV$\,\gg H(z_{\rm rec})$), cold, and, being seeded
-by the co-genesis of Section~\ref{P22:sec:abund} correlated with the baryon asymmetry,
-\emph{adiabatic} rather than isocurvature. It therefore clusters as standard cold dark
-matter at recombination, and at the cosmic ratio $\Odm/\Ob\approx5$ supplies the cluster
-lensing mass (collisionless, as in $\Lambda$CDM) where the baryon-tracking strain alone
-falls short. This collisionless relic is the merger-\emph{independent} bulk of that mass;
-the baryon-independent disclination network of Paper~VII~\cite{Paper7} is then not a
-competing account of the same deficit but the merger-\emph{dependent} modulation riding on
-top of it --- denser, and so a larger excess, in recently-disturbed clusters --- which is
-where the sector's distinctive non-$\Lambda$CDM, non-MOND signature lies.
+Paper~VII identifies galactic dark matter with baryon-sourced director strain, whose
+ultralight scale $m_\xi\sim H_0$ keeps it Hubble-frozen until $z\sim 0$ so it cannot supply
+the recombination acoustic-peak cold dark matter. The D-type relic supplies that component:
+non-baryonic, sterile (Paper~XXI~\cite{Paper21}), heavy ($m_{\mathrm{dark}}\sim5$~GeV$\,\gg H(z_{\mathrm{rec}})$),
+cold, and adiabatic (seeded by co-genesis correlated with baryons). It clusters as cold dark
+matter at recombination and supplies the merger-independent bulk of cluster lensing mass,
+while the disclination network of Paper~VII rides on top as a merger-dependent modulation.
 
 \paragraph{Galaxies: the strain, and why the relic does not spoil the RAR.}
 At $z\sim0$ the strain unfreezes and yields the tight radial-acceleration relation (RAR)
-because it is sourced by and tracks the baryons (Paper~VII~\cite{Paper7}). A cosmic-ratio
-relic, were it collisionless here too, would build halos that do not track baryons and
-would spoil that tightness. It does not, because the relic self-interacts through the
-\emph{shared} director field --- the single $\hat n$ that carries the Bell correlations of
-Papers~VIII--IX~\cite{Paper8,Paper9} --- and that interaction inherits the field's
-anisotropy. The mediator is the semi-Dirac director mode $E^2=v^2k_\parallel^2+A^2k_\perp^4$,
-and the suppression $S_{\rm eff}=\sin^4\theta/[\vp^6(1+\beta_*\rho)]$ is the \emph{same}
-kernel that fixes those correlations; its density factor $(1+\beta_*\rho)$ is negligible at
-every diffuse dark-matter density, screening only inside stars and the knot cores. The
-decisive feature is the geometry-dependence this kernel enforces, established for the Bell
-observable in Papers~VIII--IX: $\sin^4\theta$ is \emph{resolved} in a coherent geometry but
-\emph{washes out} under isotropic averaging (planar Bell tests reach
-CHSH$\,\approx2.6$--$2\sqrt2$, a fully isotropic $3$D geometry falls to the classical range).
-The relic interaction inherits this exactly. Where the baryon-sourced strain makes $\hat n$
-\emph{coherent}, inside a galaxy, the interaction is resolved and active: it relaxes the
-relic, which thermalises to the baryon-dominated potential, tracks the baryons, and
-preserves the RAR --- plasma-like, $t_{\rm relax}\sim v^3/(nC^2)$, with a weak coupling
-$C\sim10$--$10^3$~eV. Where $\hat n$ is \emph{isotropic} --- the smooth recombination
-medium, and the inter-galactic field --- the interaction washes out and is inert, so the
-relic is collisionless cold dark matter there, with no long-range force and no cosmological
-over-closure. The galaxy/cluster split and the recombination safety are thus the same
-geometry-gating the Bell sector already exhibits, not an added assumption; the resulting
-dark sound speed in the coherent regime, $c_s^2=C/m_{\rm dark}\sim10^{-8}$, keeps the Jeans
-scale far below the acoustic-peak scales. This same separation of speeds --- the lensing
-potential tracks the fast-settled geometry while the director strain settles only at
-$c_{\rm dir}\to0$ --- is why a galaxy's weak-lensing mass and its kinematic (dynamical) mass
-need not coincide: the lens reads the settled geometry, the dynamics lag, and the two differ
-at $O((c_{\rm dir}/v)^2)$ (Paper~VII~\cite{Paper7}).
+(Paper~VII~\cite{Paper7}). The relic does not spoil this because it self-interacts through the
+shared director field $\hat n$ carrying the semi-Dirac kernel
+$S_{\mathrm{eff}}=\sin^4\theta/[\vp^6(1+\beta_*\rhoc)]$: $\sin^4\theta$ is resolved in a
+coherent galactic geometry (as in planar Bell tests, Papers~VIII--IX~\cite{Paper8,Paper9})
+but washes out under isotropic averaging (recombination and inter-galactic space). Inside a
+coherent halo, a logarithmic director potential $V(r)=C\ln(r/r_0)$ (with energy coupling $C$
+and screening cutoff $b_{\max}\sim\lambda_D$) gives momentum-transfer cross section
+$\sigma_{\mathrm{tr}}\sim C^2 b_{\max}^2/(m_{\mathrm{dark}}^2 v^4)$ and dimensionally
+consistent relaxation time
+\begin{equation}
+  t_{\mathrm{relax}} \;\sim\; (n\,\sigma_{\mathrm{tr}}\,v)^{-1}
+  \;\sim\; \frac{m_{\mathrm{dark}}^2\,v^3}{n\,C^2\,b_{\max}^2}
+  \qquad ([t_{\mathrm{relax}}] = \mathrm{eV}^{-1}),
+  \label{P22:eq:trelax}
+\end{equation}
+thermalising the relic to track the baryon-dominated potential and preserve the RAR, while
+washing out to collisionless cold dark matter in isotropic cosmological environments. Even
+as a conservative upper bound evaluated in the coherent regime, the dark sound speed
+$c_s^2=C/m_{\mathrm{dark}}\sim10^{-8}$ (for $C\sim 10$--$10^2$~eV, $m_{\mathrm{dark}}\sim 5$~GeV)
+keeps the Jeans scale far below the acoustic-peak scales. In galaxies, the separation between
+the settled gravitational lensing potential and the lagging director-strain response
+(controlled by the small director signal speed $c_{\mathrm{dir}}$ of Paper~VII~\cite{Paper7})
+implies that weak-lensing and kinematic masses need not coincide in dynamically unrelaxed
+systems (the exact fractional offset depends on the halo's relaxation ratio $c_{\mathrm{dir}} t_{\mathrm{dyn}}/R$).
 
-\paragraph{Status.} This reproduces the observed division --- $\Lambda$CDM-like at the
-microwave background and in clusters, a MOND-like RAR in galaxies --- from two modes of one
-condensate, distinct from either pure theory, and it ties the dark-matter self-interaction
-to the \emph{same} geometry-dependent $\sin^4\theta$ structure as the Bell correlations
-(Papers~VIII--IX~\cite{Paper8,Paper9}): one anisotropy, two arenas. It is conditional on the
-relic's existence and abundance (Section~\ref{P22:sec:abund}; Paper~XXI~\cite{Paper21}). The
-cosmological over-closure a long-range logarithmic force would otherwise carry is removed by
-the isotropic washing-out above. Within a coherent halo the interaction is active but does
-\emph{not} over-close: the mean distortion is a single topological disclination (energy
-$\propto R$ --- the halo mass itself --- not $\propto N^2$), the relic--relic fluctuations
-Debye-screen in the thermalised plasma (the screening length falls far below the halo radius
-for the coupling window above, making the correlation energy extensive, $\propto N$), and the
-marginally-confining logarithm virialises rather than runs away; no further nonlinear ($S^2$)
-saturation is required. The residual assumption is the quasi-neutrality of those fluctuations
-about the mean texture, and the coupling $C$ (hence the screening length) is cutoff-set. Shared, cross-domain
-falsifiable signatures: the planar-versus-spherical Bell geometry-dependence (testable with
-$3$D or satellite entanglement protocols, Papers~VIII--IX) probes the same kernel that gates
-the dark sector; a sterile $\sim$few-GeV self-interacting relic; a mild suppression of
-sub-megaparsec power; and weak lensing exceeding the kinematic mass in galaxies by
-$O((c_{\rm dir}/v)^2)$.
+\paragraph{Status.} This reproduces the $\Lambda$CDM (CMB/clusters) versus MOND-like RAR
+(galaxies) division from two modes of one condensate, conditional on the relic's existence
+and abundance (Section~\ref{P22:sec:abund}; Paper~XXI~\cite{Paper21}). Within a coherent
+halo, the mean distortion is a single topological disclination (energy $\propto R$), while
+relic--relic fluctuations Debye-screen on scale $\lambda_D\ll R_{\mathrm{halo}}$ (conditional
+on quasi-neutrality and cutoff-set coupling $C$). Falsifiable signatures: planar-vs-spherical
+Bell geometry dependence (Papers~VIII--IX); a sterile $\sim$few-GeV self-interacting relic;
+mild suppression of sub-megaparsec power; and lensing-vs-kinematic offsets in dynamically
+disturbed galaxies.
 
 \section{Open problem: the magnitude of $\eta$}
 \label{P22:sec:open}
-All three Sakharov conditions are derived (Sections~\ref{P22:sec:fo}--\ref{P22:sec:baryo}): the
-first-order transition from the epoch's thermal free energy (Theorem~\ref{P22:thm:fo}), the
-order-unity CP phase $\delta_{\rm CP}=65.0^\circ$, and the automatic shutoff of baryon-number
-violation in the confined phase. What is \emph{not} derived is the \emph{magnitude} of the
-baryon asymmetry $\eta=7.04\,n_B/s$. We write
+All three Sakharov conditions are in place (Sections~\ref{P22:sec:fo}--\ref{P22:sec:baryo}),
+conditional on Physical Identification~\ref{P22:physid:genesis}. What is \emph{not} derived is
+the \emph{magnitude} of the baryon asymmetry $\eta=7.04\,n_B/s$:
 \begin{equation}
-  \frac{n_B}{s}\sim A_{\rm pref}\,\varepsilon_{\rm CP}\,\delta_{\rm neq}\,b_{\rm ch},\qquad
-  A_{\rm pref}=\frac{15}{4\pi^2 g_*}\sim2\times10^{-2},\qquad
-  \varepsilon_{\rm CP}=\sin\delta_{\rm CP}\,c_{\rm int},
+  \frac{n_B}{s}\sim A_{\mathrm{pref}}\,\varepsilon_{\mathrm{CP}}\,\delta_{\mathrm{neq}}\,b_{\mathrm{ch}},\qquad
+  A_{\mathrm{pref}}=\frac{15}{4\pi^2 g_*}\sim2\times10^{-2},\qquad
+  \varepsilon_{\mathrm{CP}}=\sin\delta_{\mathrm{CP}}\,c_{\mathrm{int}}.
   \label{P22:eq:eta}
 \end{equation}
-and examine each factor. Two are \emph{not} small. By CPT the asymmetry vanishes in exact
-equilibrium, and the reconnection rate is a strong-interaction rate ($\Gamma/H\sim10^{19}$), so
-the survivor is the departure from equilibrium at the wall, $\delta_{\rm neq}=v_w/(\Gamma L_w)
-\sim10^{-2}$ (set by the derived $v_w\sim0.2$). The CP interference is likewise $O(1)$: the
-phase of Section~\ref{P22:sec:baryo} is the argument of a \emph{two-amplitude} sum (Paper~V%
-~\cite{Paper5}) whose contributions are comparable, giving an interference visibility
-$c_{\rm int}\sim0.6$. With a naive isotropic channel fraction $b_{\rm ch}\sim0.2$, these factors
-\emph{overproduce} $\eta$ by $\sim10^{4}$--$10^{5}$: in this framework reconnection baryogenesis
-is efficient, so $\eta$'s problem is a \emph{suppression}, not a smallness. (The factor anatomy
-is \path{transport_eta.py} and \path{branching_eta.py}; the CP visibility uses the two-amplitude
-structure of Paper~V.)
+With $\delta_{\mathrm{neq}}=v_w/(\Gamma L_w)\sim10^{-2}$, $c_{\mathrm{int}}\sim0.6$
+(Paper~V~\cite{Paper5}), and an isotropic channel fraction $b_{\mathrm{ch}}\sim0.2$,
+reconnection baryogenesis \emph{overproduces} $\eta$ by $\sim10^4$--$10^5$.
 
-The suppression is supplied by the \emph{anisotropy}, and only appears once the directional
-structure of the medium is resolved rather than angle-averaged. The baryon ($(E_6)_1$, $Q_H{=}3$)
-is the \emph{heavy band} of the semi-Dirac dispersion, and the heavy band carries the directional
-suppression of the condensate (Paper~VII~\cite{Paper7}, Axiom~A2),
+In the anisotropic medium, the baryon ($(E_6)_1$, $\QH=3$) sits in the heavy band of the
+semi-Dirac dispersion, carrying the suppression (Paper~VII~\cite{Paper7})
 \begin{equation}
-  S_{\rm eff}=\frac{\sin^4\theta}{\vp^6\,(1+\beta_*\rho)},
+  S_{\mathrm{eff}}=\frac{\sin^4\theta}{\vp^6\,(1+\beta_*\rhoc)},
   \label{P22:eq:seff}
 \end{equation}
-whereas the competing light-band channels (the elastic channel, the $Q_H{=}1$ neutrino byproduct)
-do not. The baryon-forming reconnection therefore picks up $b_{\rm ch}\to b_{\rm ch}\,S_{\rm eff}^{\,p}$.
-The power is fixed by the final state: the reconnection $2+2\to3+1$ produces exactly one heavy-band
-object (the $Q_H{=}3$ baryon; the $Q_H{=}1$ neutrino is light-band), so the amplitude carries one
-factor of $S_{\rm eff}$, and $\eta$, a rate $\propto|\mathrm{amplitude}|^2$, carries $S_{\rm eff}^2$:
-$p=2$ (Paper~XXI~\cite{Paper21}). The factor $\vp^6$ (the golden
-ratio) is the Wess--Zumino--Witten / Bogomolny power (a \emph{physical}, not frame-dependent,
-power), so this is a real suppression of $\sim\vp^{-6}\approx0.056$ per power.
+giving $b_{\mathrm{ch}}\to b_{\mathrm{ch}}\,S_{\mathrm{eff}}^{\,p}$. Counting one heavy-band
+$\QH=3$ baryon in the final state of $2+2\to 3+1$ motivates the heuristic rate power $p=2$
+($\propto|\mathrm{amplitude}|^2$), though $p=2$ is an ansatz rather than a derived theorem.
+With $p=2$, $\vp^{12}\approx322$ supplies part of the suppression and the remaining factor
+$\sim2.5\times10^2$ requires environment feedback $(1+\beta_*\rhoc)^2$ with
+$\beta_*\rhoc\sim15$ at $T_c$, inside the intermediate first-order window of $\beta_*\rhoc$
+(since deep saturation softens the $\Zthree$ barrier into a crossover).
 
-Crucially, the strength $\beta_*\rho$ in Eq.~\eqref{P22:eq:seff} is the \emph{same}
-density-feedback combination that drives the first-order transition
-(Section~\ref{P22:sec:fo}, the $(1+\beta_*\rho)$ softening): one variable doing two jobs. Most
-of the suppression is already \emph{fixed}: the per-power factor $1/[\vp^6(1+\beta_*\rho)]$
-carries the physical (Bogomolny) $\vp^6$, so for $p=2$ the $\vp^{12}\approx322$ supplies all but
-a residual factor $\sim2.5\times10^2$ --- the feedback term $(1+\beta_*\rho)^2$ with
-$\beta_*\rho\sim15$.
+The trefoil's \emph{intrinsic} core gradient feedback $\beta_*|\nabla\mathbf{n}|^2$ in
+isolation is by contrast only $O(0.5\text{--}1)$ and must not be confused with the
+QCD-epoch environment value $\beta_*\rhoc\sim15$: on the 1D Battye--Sutcliffe profile
+(which is independent of the flexible profile sharpness $C^*$; Paper~XIV), the core kernel
+at $\rperp=0$ is $|\nabla\mathbf{n}|^2_{\mathrm{core}} = 8/C^{*2}$ and $V=\vp$ gives a
+$C^*$-independent 1D benchmark $8b^*\approx 0.54$ (Paper~IV~\cite{Paper4}), while on the
+physical additive, unweighted-$J_4$ 3D continuum soliton of Paper~I ($\beta^*=0.6944$) the
+core argument remains $O(1)$ (earlier references to the retired weighted-$J_4$ root
+$C_3^*=2.5062$ and product energy $E_{\mathrm{fb}}=K_{\mathrm{fb}}J_4$,
+Paper~XX~\cite{Paper20}, are retired here).
 
-The strength $\beta_*\rho$ is an \emph{environment} quantity. The density-feedback coupling is a
-chameleon (Paper~VII~\cite{Paper7}): $\beta_{\rm eff}(\rho)=\beta/(1+\beta_*\rho)$ runs from the
-vacuum value $\beta_*\rho_\infty=\vp$ up to $\beta_*\rho\sim10^{6}$ at Solar-System density, so
-in the dense QCD-epoch condensate $\beta_*\rho$ is naturally large (saturated). It cannot be
-arbitrarily large: deep saturation softens the $\Zthree$ barrier away and returns a crossover, so
-a first-order transition exists only in an \emph{intermediate window} of $\beta_*\rho$.
-
-Two features then fix the relevant value, with no appeal to the trefoil's intrinsic sharpness.
-\emph{First}, baryogenesis \emph{is} the confinement transition: the reconnection $2+2\to3+1$
-assembles the colour-singlet $\QH=3$ baryon, and such a knot exists only in the \emph{confined}
-phase. The asymmetry is imprinted as the knots crystallise out of the deconfined soup --- at the
-transition --- so $\eta$ carries $\beta_*\rho$ evaluated at $T_c$, the first-order point, not the
-hotter pre-transition value. This is a freeze-out: the large pre-transition $\beta_*\rho$ of the
-soup carries no baryon number (there are no baryons there), and the value $\eta$ remembers is
-necessarily the transition value, which by construction lies in the window. \emph{Second}, at the
-pinned $p=2$ the window brackets the observed asymmetry --- $\eta$ overproduced at small
-$\beta_*\rho$, underproduced at large --- with $\eta\approx6\times10^{-10}$ at $\beta_*\rho\sim15$,
-inside the window. A self-consistent $\beta_*\rho(T_c)$ reproducing $\eta$ therefore exists and is
-dynamically selected, not tuned. (The anisotropy-resolved branching is
-\path{branching_anisotropic.py}; the overlay of the first-order window and the $\eta$ constraint
-on the single axis $\beta_*\rho$ is \path{beta_rho_window.py}.)
-
-The trefoil's \emph{intrinsic} gradient feedback --- the knot's own
-$\beta_*\,|\nabla\mathbf{n}|^2$ in isolation --- is by contrast only $O(0.5)$ and must not be
-confused with it. With the Battye--Sutcliffe profile the core kernel is bounded,
-$(f_0')^2+\sin^2\!f_0/\rho^2=8/C^{\ast2}$ ($C_3^\ast=2.5062$, Paper~XV~\cite{Paper15}), and
-self-consistency $J_{fb}/J_a=\vp$ fixes the dimensionless coupling at
-$b^\ast=\beta_*/C^{\ast2}=0.0672$ (Paper~IV~\cite{Paper4}), giving a scale- and medium-independent
-core feedback $8b^\ast\approx0.54$; the product form $E_{\rm fb}=K_{\rm fb}J_4$ makes this
-self-consistent configuration a saddle rather than a minimum (Paper~XX~\cite{Paper20}). This
-intrinsic piece is \emph{subdominant} and is \emph{not} the quantity that sets $\eta$; the baryon
-channel's $\beta_*\rho\sim15$ is the \emph{environment} feedback of the dense QCD-epoch condensate
-in which the trefoil forms, bracketed by the first-order window and freeze-out-selected at $T_c$.
-
-What remains genuinely open is the window's \emph{physical location}: whether the QCD-epoch
-environment feedback at $T_c$ in fact lands at $\beta_*\rho\sim15$ requires the Landau--Ginzburg
-coefficients in physical units, i.e.\ the self-consistent density-feedback energy of the forming
-trefoil, whose extraction is gated by the trefoil resolution wall (Paper~XXIII~\cite{Paper23}). The
-power $p=2$ follows from the single heavy-band object in the $2+2\to3+1$ final state but is not
-independently forced. So $\beta_*\rho\sim15$ is the value the transition selects and the window
-brackets, consistent with $\eta\approx6\times10^{-10}$; a direct evaluation of the self-consistent
-environment feedback at $T_c$ remains open.
+What remains genuinely open is both the physical value of the environment feedback
+$\beta_*\rhoc(T_c)$ (requiring a first-principles thermal calculation on
+the additive unweighted-$J_4$ functional; Paper~XXIII~\cite{Paper23}) and a derivation of the
+heavy-band power $p$.  As an initial 3D continuum check using the dynamical $\mathbb{C}^2$
+radial-modulus completion (Paper~I~\cite{Paper1}) and the 3D $\QH=3$ trefoil/QGP benchmarks
+(Paper~XVI~\cite{Paper16}, Proposition~12.6; see also Paper~XVIII~\cite{Paper18}, Remark~5.10),
+imposing an ambient thermal density in the $\beta_*\rhoc\sim 15$ window
+($u_\infty = 1/(1+\beta_*\rhoc)$) lowers the $\QH=3$ trefoil's formation energy by $-46.3\%$
+and swells its equilibrium radius by $+82\%$ ($\sim 6\times$ volume), enhancing attractive
+opposite-phase lobe-to-lobe contact between neighboring trefoils ($-4.6\%$ to $-5.3\%$ binding,
+$-24\%$ narrower trefoil-to-ring gap) while leaving $E_{\mathrm{trefoil}}/(3E_1)\approx 1.31\text{--}1.37$
+above three isolated leptons (a static single-$S^2$ ratio distinct from the $\vp$-tower baryon/lepton
+mass hierarchy); fixing $\beta_*\rhoc(T_c)$ dynamically and deriving $p$ remain open.
 
 \begin{remark}[The cosmological transition is at $\mu_B\approx0$]
 \label{P22:rem:muB}
-The density that drives the transition and sets $\beta_*\rho$ is the \emph{thermal} (nearly
-baryon-symmetric) condensate density, a function of $T$ alone. The net baryon density is tiny at
-every cosmological epoch: $\mu_B/T\sim\eta\sim10^{-10}$ (the number density $n_B\propto a^{-3}$
-dilutes by $\sim10^{26}$ from the QCD epoch to recombination, but the fixed asymmetry keeps
-$\mu_B/T$ at $\sim\eta$). The feedback is therefore complete as $\beta_*\rho(T)$, with no $\mu_B$
-dependence. The laboratory first-order line and critical point at high baryon density
-($\mu_B/T\sim1$--$5$; the RHIC beam-energy scan, FAIR, NICA) are a distinct corner of the phase
-diagram that the cosmological transition does not reach.
+The density that drives the transition and sets $\beta_*\rhoc$ is the \emph{thermal}
+(nearly baryon-symmetric) condensate density, a function of $T$ alone, since
+$\mu_B/T\sim\eta\sim10^{-10}$ at every cosmological epoch. The high-$\mu_B$ critical point
+probed by heavy-ion experiments (RHIC, FAIR, NICA) is a distinct corner of the phase diagram.
 \end{remark}
 
 \begin{remark}[A first-order QCD transition seeds gravitational waves]
 \label{P22:rem:gw}
-Being first-order rather than the Standard-Model crossover, the transition carries a
-model-distinguishing signature independent of $\eta$: the bubble dynamics of a transition with
-latent-heat fraction $\alpha\approx0.03$--$0.06$ and wall speed $v_w\sim0.15$--$0.2$
-(Section~\ref{P22:sec:fo}) seed a stochastic gravitational-wave background. Its existence is a sharp
-yes/no discriminator against a crossover, and is the sector's cleanest falsifiable prediction that
-does not depend on the unpinned magnitude of $\eta$.
+A first-order QCD-epoch transition with latent-heat fraction
+$\alpha_{\mathrm{lat}}\approx0.03$--$0.06$ and wall speed $v_w\sim0.15$--$0.2$
+(Section~\ref{P22:sec:fo}) seeds a stochastic gravitational-wave background---a clean
+discriminator against a smooth crossover that does not depend on the unpinned magnitude of
+$\eta$.
 \end{remark}
 
-The magnitude of $\eta$ has therefore reduced from a transport unknown spanning many orders to a
-single density-feedback quantity, $\beta_*\rho$ at the QCD epoch, co-constrained by the requirement
-of a first-order transition, freeze-out-selected at $T_c$, and shared with the density screening of
-the dark sector.
-The co-genesis ratio $\Odm/\Ob\sim O(5)$ (Section~\ref{P22:sec:abund}) is
-independent of all of this and stands as the sector's falsifiable prediction.
+\begin{remark}[Invariance under the Regime~I $E_8$ dual-condensate UV completion]
+\label{P22:rem:dual_condensate_cogenesis}
+In the Regime~I $E_8$ two-600-cell UV completion (Paper~III~\cite{Paper3}),
+the central-charge co-genesis ratio $r\simeq 5/6$ is strictly invariant, heavy
+second-condensate $Q_B=1$ relics have self-interaction cross-section suppressed
+as $\sigma/m\propto\alpha_B^{-3/2}$ ($\sim 5800\times$ at
+$\alpha_B=\varphi^{12}$), and cosmological safety against domain walls among
+the $5$ degenerate regular-$4$-simplex minima of the cubic locking potential
+$I_3(H_{\mathrm{rel}})$ requires $2I$ orbifold identification, pre-inflationary
+symmetry breaking, or a tiny vacuum bias.
+\end{remark}
+
+The magnitude of $\eta$ thus reduces to two open quantities: the QCD-epoch environment
+feedback $\beta_*\rhoc(T_c)$ and the heavy-band power $p$. Conditional on equal heavy-band
+suppression in the dark and baryon channels, the co-genesis ratio $r\simeq 5/6$ is
+independent of $\eta$, fixing the dark-matter mass scale at $m_{\mathrm{dark}}\sim 5$--$6$~GeV
+as a conditional consistency (Section~\ref{P22:sec:abund}) alongside the gravitational-wave
+signature of Remark~\ref{P22:rem:gw}.
 
 \begin{thebibliography}{99}
+\bibitem{Paper1} F.~Manfredi, \textit{The Density-Feedback Faddeev--Niemi Hopfion: Exact Algebraic
+Predictions for Standard-Model Parameters}, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.19342027}{doi:10.5281/zenodo.19342027}
+
+\bibitem{Paper3} F.~Manfredi, \textit{Two Constants from One Knot: The Fine Structure Constant and
+the Linking Scale as Exact Predictions of the Icosahedral WZW Condensate}, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.19478629}{doi:10.5281/zenodo.19478629}
+
 \bibitem{Paper4} F.~Manfredi, \textit{The Hopf Spoke, WZW Fermion Mass Renormalization,
 and Three- and Four-Term Formulas for the Fine Structure Constant}, Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19504729}{doi:10.5281/zenodo.19504729}
 
-\bibitem{Paper5} F.~Manfredi, \textit{Colour Confinement, the QCD Scale, and Hadronic Structure
-from the Density-Feedback Hopfion}, Zenodo (2026).
+\bibitem{Paper5} F.~Manfredi, \textit{Colour Confinement, the QCD Scale, Strong CP, and the $2I$ Orbifold Spectrum
+  from the Hopfion Condensate}, Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19638857}{doi:10.5281/zenodo.19638857}
 
-\bibitem{Paper7} F.~Manfredi, \textit{Emergent Gravity, Inflation, Dark Energy, and the Weak
-Equivalence Principle from the Density-Feedback Hopfion Condensate}, Zenodo (2026).
+\bibitem{Paper7} F.~Manfredi, \textit{Emergent Gravity, Director-Strain Dark Matter, and
+Cosmological Constraints from the Density-Feedback Hopfion Condensate}, Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19646953}{doi:10.5281/zenodo.19646953}
 
 \bibitem{Paper8} F.~Manfredi, \textit{Geometry-Dependent Bell Violations from the
@@ -432,6 +453,10 @@ Bound from the Density-Feedback Hopfion}, Zenodo (2026).
 \bibitem{Paper15} F.~Manfredi, \textit{The $Q_H=3$ Sector of the Density-Feedback Hopfion},
 Zenodo (2026). \href{https://doi.org/10.5281/zenodo.20691001}{doi:10.5281/zenodo.20691001}
 
+\bibitem{Paper16} F.~Manfredi, \textit{Quark Generation Masses in the Density-Feedback Hopfion:
+A Survey of Ruled-Out Mechanisms and the $Q_H=3$ Gradient-Flow Landscape},
+Zenodo (2026). \href{https://doi.org/10.5281/zenodo.21012650}{doi:10.5281/zenodo.21012650}
+
 \bibitem{Paper18} F.~Manfredi, \textit{Preimage Topology and Confinement: The $Q_H=3$ Sector
 of the Density-Feedback Hopfion}, Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.21047750}{doi:10.5281/zenodo.21047750}
@@ -444,9 +469,9 @@ Generations, the Isospin Mass-Scale, and Static Residuals as Strong Dynamics}, Z
 Density-Feedback Hopfion: A Sterile, Dirac Dark-Matter Candidate}, Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.23319530}{doi:10.5281/zenodo.23319530}
 
-\bibitem{Paper23} F.~Manfredi, \textit{The Pion-Emission Barrier of the $Q_H=3$ Trefoil:
-Writhe--Twist Bookkeeping, Torsion Energetics, and the Density-Feedback Saturation of the
-Density-Feedback Hopfion}, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.23427691}{doi:10.5281/zenodo.23427691}
+\bibitem{Paper23} F.~Manfredi, \textit{Writhe--Twist Bookkeeping, Torsion Energetics, and
+Field-Level Diagnostics of the $Q_H=3$ Trefoil}, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.23427691}{doi:10.5281/zenodo.23427691}
 
 \bibitem{Pisarski2000} R.~D.~Pisarski, \textit{Quark-gluon plasma as a condensate of
 $\SU(3)$ Wilson lines}, Phys.\ Rev.\ D \textbf{62}, 111501 (2000).

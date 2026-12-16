@@ -1,66 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T(2,2) → T(2,3) Transition</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>T(2,2) → T(2,3) Transition — Q_H=2 → Q_H=3</title>
+<link rel="stylesheet" href="css/style.css">
 <style>
-  :root{
-    --bg:#070810; --panel:rgba(14,18,30,.82); --border:#2a3148; --border2:#394264;
-    --text:#eef1f8; --muted:#9aa3ba; --faint:#6a7389;
-    --amber:#ffb24d; --amber-d:#f0871f;
-    --r:#ff5a5a; --g:#39d353; --b:#4dabf7; --nu:#c58bff;
-    --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
-    --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,sans-serif;
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%;margin:0}
-  body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden}
-  #stage{position:fixed;inset:0}
-  canvas{display:block}
-  .hud{position:fixed;pointer-events:none;font-family:var(--mono)}
-  .title{top:16px;left:18px;max-width:min(52ch,70vw)}
-  .title h1{font-family:var(--sans);font-weight:600;font-size:clamp(16px,2.6vw,22px);margin:0;letter-spacing:-.01em}
-  .title h1 b{color:var(--amber)}
-  .title p{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5;font-family:var(--sans)}
-  .panel{top:16px;right:16px;background:var(--panel);border:1px solid var(--border);border-radius:12px;
-    padding:14px 15px;min-width:238px;backdrop-filter:blur(8px);pointer-events:auto}
-  .panel .lbl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 9px}
-  .row{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
-  .row:last-child{border-bottom:0}
-  .row .k{color:var(--muted)} .row .v{color:var(--text);text-align:right} .row .v b{color:var(--amber)}
-  .ledger{margin-top:11px;padding:10px;border:1px solid var(--border2);border-radius:9px;background:rgba(255,178,77,.05);
-    font-size:13.5px;text-align:center;letter-spacing:.02em}
-  .ledger .ch{font-size:10px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
-  .ledger .q2{color:var(--b)} .ledger .q3{color:var(--amber)} .ledger .q1{color:var(--nu)}
-  .ctrl{bottom:18px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;align-items:center;
-    background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:13px 16px;backdrop-filter:blur(8px);
-    pointer-events:auto;width:min(620px,94vw)}
-  .ctrl .track{display:flex;align-items:center;gap:12px;width:100%}
-  input[type=range]{-webkit-appearance:none;appearance:none;height:5px;border-radius:4px;flex:1;
-    background:linear-gradient(90deg,var(--b),var(--amber));outline:none}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
-    background:#fff;border:2px solid var(--amber);cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.5)}
-  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--amber);cursor:pointer}
-  .btns{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
-  button{font-family:var(--mono);font-size:11.5px;color:var(--text);background:rgba(255,255,255,.04);
-    border:1px solid var(--border2);border-radius:8px;padding:7px 12px;cursor:pointer;letter-spacing:.02em}
-  button:hover{border-color:var(--amber);color:var(--amber)}
-  button.on{background:var(--amber);color:#12131a;border-color:var(--amber);font-weight:600}
-  .taul{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:118px}
-  .taul b{color:var(--amber)}
-  .hint{position:fixed;bottom:16px;right:18px;font-family:var(--mono);font-size:10px;color:var(--faint);pointer-events:none}
-  @media (max-width:600px){ .panel{min-width:0;left:16px;right:16px;top:auto;bottom:150px} .title{max-width:62vw} }
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;background:#000;font-family:'Georgia',serif}
+canvas{display:block}
+#panel{position:absolute;top:64px;left:14px;color:#e0e0f0;font-size:11.5px;
+  line-height:1.8;background:rgba(4,4,18,0.90);padding:13px 17px;
+  border-radius:9px;border:1px solid #ffffff1a;max-width:272px;
+  max-height:calc(100vh - 100px);overflow-y:auto;
+  pointer-events:all;user-select:none;z-index:10;
+  scrollbar-width:thin;scrollbar-color:#ffffff22 transparent}
+#panel::-webkit-scrollbar{width:4px}
+#panel::-webkit-scrollbar-track{background:transparent}
+#panel::-webkit-scrollbar-thumb{background:#ffffff28;border-radius:2px}
+#panel h1{font-size:17px;font-weight:normal;color:#F5E642;margin-bottom:2px}
+#panel h2{font-size:11px;font-weight:normal;color:#F5E642;opacity:.72;margin-bottom:6px;line-height:1.5}
+#panel .sub{color:#8888aa;font-size:10px;margin-bottom:9px}
+#panel .note{color:#8888aa;font-size:10px;margin-bottom:9px;line-height:1.55}
+#panel .note b{color:#c8c8e0;font-weight:normal}
+#panel .divider{border-top:1px solid #ffffff16;margin:8px 0}
+.lbl{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#F5E642;opacity:.8;margin:2px 0 6px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:3px 0;
+  border-bottom:1px dashed rgba(255,255,255,.07)}
+.row:last-child{border-bottom:0}
+.row .k{color:#8888aa} .row .v{color:#e0e0f0;text-align:right} .row .v b{color:#F5E642;font-weight:bold}
+.ledger{margin-top:10px;padding:9px 10px;border:1px solid #ffffff22;border-radius:8px;
+  background:rgba(245,230,66,.05);font-size:13px;text-align:center;letter-spacing:.02em}
+.ledger .ch{font-size:9px;color:#777;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.ledger .q2{color:#4dabf7} .ledger .q3{color:#F5E642} .ledger .q1{color:#c58bff}
+#spark{margin-top:5px}
+#spark svg{display:block;width:100%;height:auto}
+.scap{color:#8888aa;font-size:9px;line-height:1.5;margin-top:4px}
+.scap i{color:#ff8833}
+
+#controls{position:absolute;top:80px;right:14px;display:flex;flex-direction:column;gap:7px;
+  pointer-events:all;z-index:10}
+.cbox{background:rgba(4,4,18,0.90);border:1px solid #ffffff1a;border-radius:9px;
+  padding:11px 15px;color:#e0e0f0;font-size:11.5px;min-width:234px}
+.cbox label{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cbox .lb{color:#aaaacc;font-size:11px}
+.cbox .vl{color:#F5E642;font-size:12px;font-weight:bold;min-width:70px;text-align:right}
+.sl{width:100%;height:3px;cursor:pointer;accent-color:#F5E642;
+  background:linear-gradient(to right,#F5E642 var(--pct,0%),#333355 var(--pct,0%));
+  border-radius:2px;outline:none;appearance:none;-webkit-appearance:none}
+.sl::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;
+  background:#F5E642;cursor:pointer;box-shadow:0 0 5px #F5E64288}
+.sl::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#F5E642;border:0;cursor:pointer}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btn{background:rgba(4,4,18,0.82);border:1px solid #ffffff22;color:#c8c8e0;
+  font-size:11px;padding:6px 10px;border-radius:6px;cursor:pointer;
+  font-family:'Georgia',serif;transition:background .15s;width:100%}
+.btn:hover{background:rgba(255,255,255,0.09)}
+.btn.on{background:#F5E642;color:#12131a;border-color:#F5E642;font-weight:bold}
+.btn.wide{grid-column:1 / -1}
+
+#cb{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:9px;background:rgba(4,4,18,0.85);
+  border:1px solid #ffffff14;border-radius:7px;padding:6px 14px;
+  pointer-events:none;z-index:10;font-size:10px;white-space:nowrap}
+#cb .cl{color:#777}
+.gr{width:120px;height:8px;border-radius:3px;
+  background:linear-gradient(to right,#08082e,#4422bb,#F5E642,#ff5500,#440000)}
+#cb .tag{color:#666;font-style:italic;font-size:9px}
+
+#loading{position:fixed;inset:0;background:#03030e;display:flex;align-items:center;
+  justify-content:center;color:#F5E642;font-size:16px;z-index:999;letter-spacing:.05em}
+.hint{position:fixed;bottom:16px;right:18px;font-family:'Georgia',serif;font-size:10px;color:#6a7389;
+  pointer-events:none;z-index:10}
+
+/* slide-out tabs (mobile) */
+.panel-tab,.controls-tab{display:none;position:absolute;background:rgba(4,4,18,0.88);
+  border:1px solid #ffffff2a;color:#F5E642;font-size:18px;line-height:1;padding:10px 7px;
+  cursor:pointer;z-index:20;user-select:none}
+.panel-tab{border-radius:0 7px 7px 0}
+.controls-tab{border-radius:7px 0 0 7px}
+#panel,#controls{transition:transform .28s cubic-bezier(.4,0,.2,1), opacity .2s}
+@media (max-width:700px),(pointer:coarse){
+  #panel{top:56px;left:0;border-radius:0 9px 9px 0;max-width:min(260px,76vw)}
+  #panel.collapsed{transform:translateX(-100%);opacity:0;pointer-events:none}
+  .panel-tab{display:flex;align-items:center;justify-content:center;top:50%;transform:translateY(-50%);left:0;width:22px;min-height:48px}
+  .panel-tab.shifted{left:min(260px,76vw)}
+  #controls{top:auto;bottom:0;right:0;border-radius:9px 0 0 0}
+  #controls.collapsed{transform:translateX(110%);opacity:0;pointer-events:none}
+  .controls-tab{display:flex;align-items:center;justify-content:center;top:50%;transform:translateY(-50%);right:0;width:22px;min-height:48px}
+  .controls-tab.shifted{right:min(260px,66vw)}
+  #cb{bottom:10px}
+  .sl::-webkit-slider-thumb{width:20px;height:20px}
+}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 </head>
 <body>
-<div id="stage"></div>
-<div class="hud title">
-  <h1><b>T(2,2) → T(2,3)</b> &nbsp;·&nbsp; the Q<sub>H</sub>=2 → Q<sub>H</sub>=3 transition</h1>
-  <p>The Hopf-link ring (q=2) <b>folds</b> into the single-tube trefoil (q=3) as its centerline poloidal winding q : 2 → 3 — the geometric path of <span style="font-family:var(--mono)">hopf_link_construction</span>. Hopf-charge conservation forces a Q<sub>H</sub>=1 unknot (pion) to merge in or peel off.</p>
-</div>
-<div class="hud panel">
+<div id="loading">Folding the Hopf link…</div>
+
+<div id="panel">
+  <h1>T(2,2) → T(2,3)</h1>
+  <h2>The Q<sub>H</sub>=2 → Q<sub>H</sub>=3 transition · R<sub>0</sub>=3, r<sub>0</sub>=0.874</h2>
+  <div class="sub">Drag to rotate · scroll to zoom</div>
+  <div class="note">The composite Hopf-link ring T(2,2) (Q<sub>H</sub>=2) <b>folds</b> into the single-tube trefoil T(2,3) (Q<sub>H</sub>=3) as poloidal winding q : 2 → 3. Hopf-charge conservation pairs the reconnection with a Q<sub>H</sub>=1 unknot U (the ℤ<sub>2</sub>/SU(2)<sub>1</sub> twist soliton — distinct from the spin-0 Q<sub>H</sub>=0 pion). The reconnection pinch is drawn at τ≈0.30, followed by an illustrative flash at τ=0.40.</div>
+  <div class="divider"></div>
   <p class="lbl">Invariants along the path</p>
   <div class="row"><span class="k">parameter τ</span><span class="v"><b id="r_tau">0.00</b></span></div>
   <div class="row"><span class="k">poloidal winding q</span><span class="v" id="r_q">2.00</span></div>
@@ -72,22 +114,45 @@
     <div class="ch" id="l_ch">Channel 2 · absorption</div>
     <div id="l_eq"><span class="q2">T(2,2)</span> + <span class="q1">U</span> → <span class="q3">T(2,3)</span></div>
   </div>
+  <div class="divider"></div>
+  <p class="lbl">Archived Brieskorn morph · Paper XXIII</p>
+  <div id="spark"></div>
+  <div class="scap">Archived finite-box Brieskorn morph λ (<code>existence_saddle.py</code>, N=96; peak at λ≈0.40). Note: the continuum mountain-pass proof (<i>P23:prop:existence</i>) is retired due to the s<sub>c</sub>=1/4 spatial-infinity singularity (Paper XXIII); continuum additive unweighted-J<sub>4</sub> coupling is β*=0.6944.</div>
 </div>
-<div class="hud ctrl">
-  <div class="track">
-    <button id="play" class="on">▶ play</button>
-    <input id="scrub" type="range" min="0" max="1000" value="0">
-    <span class="taul">τ = <b id="t_tau">0.00</b> &nbsp;q=<span id="t_q">2.00</span></span>
+
+<div id="controls">
+  <div class="cbox">
+    <label><span class="lb">reaction coordinate</span><span class="vl">τ = <span id="t_tau">0.00</span></span></label>
+    <input id="scrub" class="sl" type="range" min="0" max="1000" value="0">
+    <label style="margin-top:8px;margin-bottom:0"><span class="lb">poloidal winding</span><span class="vl">q = <span id="t_q">2.00</span></span></label>
   </div>
-  <div class="btns">
-    <button id="rev">⇄ reverse</button>
-    <button id="dir">pion: absorb (2+1→3)</button>
-    <button id="fiber" class="on">fiber winding</button>
-    <button id="colour">quark colours</button>
-    <button id="spin">auto-rotate</button>
+  <div class="cbox">
+    <p class="lbl" style="margin-top:0">colour mode</p>
+    <div class="bgrid">
+      <button id="energy" class="btn wide on">energy density — S<sub>eff</sub></button>
+      <button id="fiber" class="btn">fiber winding</button>
+      <button id="colour" class="btn">quark colours</button>
+    </div>
+  </div>
+  <div class="cbox">
+    <div class="bgrid">
+      <button id="play" class="btn on">▶ play</button>
+      <button id="rev" class="btn">⇄ reverse</button>
+      <button id="dir" class="btn wide">unknot U: absorb (2+1→3)</button>
+      <button id="spin" class="btn wide">auto-rotate</button>
+    </div>
   </div>
 </div>
-<div class="hud hint">drag to orbit · scroll to zoom</div>
+
+<div id="cb">
+  <span class="cl">low</span>
+  <div class="gr"></div>
+  <span class="cl">high</span>
+  <span class="tag">S<sub>eff</sub>=sin⁴θ<sub>T</sub>/φ⁶ · illustrative, thin-tube, arb. units</span>
+</div>
+
+<div class="panel-tab" id="panelTab" title="info panel">&#8250;</div>
+<div class="controls-tab" id="controlsTab" title="controls">&#8249;</div>
 
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.168.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.168.0/examples/jsm/"}}
@@ -98,6 +163,13 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 // ── constants ────────────────────────────────────────────────────────────────
 const R0=3.0, r0=0.874, TWO_PI=Math.PI*2, PHI=(1+Math.sqrt(5))/2, TUBE=0.42;
+const PHI6=Math.pow(PHI,6);
+const TE=0.40;   // ENERGY throat (barrier top) on τ -- Paper XXIII λ*=0.40 (the energy flash)
+const TC=0.30;   // CHARGE reconnection on τ -- steepest dQ_H (Q_H crosses 2.5): Q_H=1 unknot U exchange + tube pinch
+// Archived Paper XXIII finite-box morph (existence_saddle.py --reaction, N=96; retired as continuum saddle proof)
+const P23_LAM=[0,0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40,0.45,0.50,0.55,0.60,0.65,0.70,0.75,0.80,0.85,0.90,0.95,1.00];
+const P23_EFB=[0.7525,0.8026,0.8680,0.9368,0.9916,1.155,1.597,1.839,1.874,1.830,1.769,1.713,1.667,1.630,1.600,1.575,1.555,1.538,1.524,1.512,1.501];
+const P23_LAMSTAR=0.40;
 const CROSS=[Math.PI/6, Math.PI/6+TWO_PI/3, Math.PI/6+2*TWO_PI/3]; // crossing params on the trefoil
 const CIDX3=2;                                                     // the committing crossing
 const COL=[new THREE.Color(0xff5a5a),new THREE.Color(0x39d353),new THREE.Color(0x4dabf7)];
@@ -120,18 +192,37 @@ function center(t,s){
 function angDist(a,b){let d=Math.abs(a-b)%TWO_PI;return d>Math.PI?TWO_PI-d:d;}
 function hsl(h,s,l){const c=new THREE.Color();c.setHSL(((h%1)+1)%1,s,l);return c;}
 
+// energy-density colour ramp (matches the #cb gradient): low → high
+const ERAMP=[[0x08,0x08,0x2e],[0x44,0x22,0xbb],[0xf5,0xe6,0x42],[0xff,0x55,0x00],[0x44,0x00,0x00]];
+function energyRamp(x){
+  x=Math.max(0,Math.min(1,x)); const seg=x*4; const i=Math.min(3,Math.floor(seg)), f=seg-i;
+  const a=ERAMP[i], b=ERAMP[i+1];
+  return new THREE.Color((a[0]+(b[0]-a[0])*f)/255,(a[1]+(b[1]-a[1])*f)/255,(a[2]+(b[2]-a[2])*f)/255);
+}
+
 const NS=260, NCHI=16;
-let CP=[], CN=[], CB=[];
+let CP=[], CN=[], CB=[], CT=[];
+const SEFF=new Float32Array(NS);
 function buildFrame(s){
-  CP=[]; const TG=[];
+  CP=[]; CT=[];
   for(let i=0;i<NS;i++) CP.push(center(i/NS*TWO_PI, s));
-  for(let i=0;i<NS;i++) TG.push(norm(sub(CP[(i+1)%NS], CP[(i-1+NS)%NS])));
+  for(let i=0;i<NS;i++) CT.push(norm(sub(CP[(i+1)%NS], CP[(i-1+NS)%NS])));
   // parallel-transport (projection) frame — stable on the closed morphing curve
   CN=[]; CB=[];
-  let ref = Math.abs(TG[0][2])<0.9 ? [0,0,1] : [1,0,0];
-  CN.push(norm(sub(ref, mul(TG[0], dot(ref,TG[0])))));
-  for(let i=1;i<NS;i++){ CN.push(norm(sub(CN[i-1], mul(TG[i], dot(CN[i-1],TG[i]))))); }
-  for(let i=0;i<NS;i++) CB.push(cross(TG[i],CN[i]));
+  let ref = Math.abs(CT[0][2])<0.9 ? [0,0,1] : [1,0,0];
+  CN.push(norm(sub(ref, mul(CT[0], dot(ref,CT[0])))));
+  for(let i=1;i<NS;i++){ CN.push(norm(sub(CN[i-1], mul(CT[i], dot(CN[i-1],CT[i]))))); }
+  for(let i=0;i<NS;i++) CB.push(cross(CT[i],CN[i]));
+}
+
+// S_eff = sin⁴θ_T / φ⁶ from the local tangent angle to the z-axis (the trefoil's
+// directional-suppression diagnostic). Purely geometric — not the hand-set pinch.
+let SEFF_MIN=0, SEFF_SPAN=1;
+function computeSeff(){
+  SEFF_MIN=1e9; let mx=-1e9;
+  for(let i=0;i<NS;i++){ const tz=CT[i][2]; const s2=Math.max(0,1-tz*tz); const v=s2*s2/PHI6;
+    SEFF[i]=v; if(v<SEFF_MIN)SEFF_MIN=v; if(v>mx)mx=v; }
+  SEFF_SPAN=(mx-SEFF_MIN)||1;
 }
 
 // ── tube mesh (rebuilt each morph step) ──────────────────────────────────────
@@ -142,30 +233,41 @@ const geo=new THREE.BufferGeometry();
 geo.setAttribute('position',new THREE.BufferAttribute(posArr,3));
 geo.setAttribute('color',new THREE.BufferAttribute(colArr,3));
 geo.setIndex(idx);
-const mat=new THREE.MeshStandardMaterial({vertexColors:true,metalness:0.3,roughness:0.42,side:THREE.DoubleSide});
+const mat=new THREE.MeshStandardMaterial({vertexColors:true,metalness:0.0,roughness:0.5,side:THREE.DoubleSide});
+// self-illuminate the tube from its own vertex colour so it stays bright in every
+// colour mode and at every orientation (not reliant on the point lights / facing).
+mat.onBeforeCompile=(sh)=>{
+  sh.fragmentShader=sh.fragmentShader.replace(
+    '#include <emissivemap_fragment>',
+    '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance += vColor.rgb * 0.75;'
+  );
+};
 const tube=new THREE.Mesh(geo,mat);
 
 function crossColour(t){
   let best=0,bd=TWO_PI;for(let k=0;k<3;k++){const d=angDist(t,CROSS[k]);if(d<bd){bd=d;best=k;}}
-  const prox=Math.exp(-5*((bd/Math.PI)**2)), bri=0.2+1.0*Math.pow(prox,0.7);
+  const prox=Math.exp(-5*((bd/Math.PI)**2)), bri=0.42+0.95*Math.pow(prox,0.7);
   return COL[best].clone().multiplyScalar(bri);
 }
 const FLASH=new THREE.Color(0xfff4e0);
-function rebuild(tau,fiberMode){
-  buildFrame(tau);
-  const q=2+tau, pinchTau=Math.exp(-(((tau-0.5)/0.12)**2));   // peaks at τ=0.5 (Q_H≈2.5)
+function rebuild(tau,cmode){
+  buildFrame(tau); computeSeff();
+  const q=2+tau, pinchTau=Math.exp(-(((tau-TC)/0.12)**2));   // tube necking at the charge reconnection τ=TC=0.30
   for(let i=0;i<=NS;i++){
     const ii=i%NS, t=ii/NS*TWO_PI, P=CP[ii], N=CN[ii], B=CB[ii];
     const pw=Math.exp(-((angDist(t,CROSS[CIDX3])/0.5)**2));    // localised at the committing crossing
     const rho=TUBE*(1-0.82*pw*pinchTau);                       // the reconnection pinch (tube necks down)
     const flashC=Math.min(0.85,pw*pinchTau);                   // white-hot at the pinch
-    let base; if(!fiberMode) base=crossColour(t);
+    let base; if(cmode==='colour') base=crossColour(t);
+    const en = cmode==='energy' ? energyRamp((SEFF[ii]-SEFF_MIN)/SEFF_SPAN) : null;
     for(let j=0;j<=NCHI;j++){
       const chi=j/NCHI*TWO_PI, c=Math.cos(chi), s=Math.sin(chi), o=(i*(NCHI+1)+j)*3;
       posArr[o]  =P[0]+rho*(c*N[0]+s*B[0]);
       posArr[o+1]=P[1]+rho*(c*N[1]+s*B[1]);
       posArr[o+2]=P[2]+rho*(c*N[2]+s*B[2]);
-      let cc = fiberMode ? hsl((chi+q*t)/TWO_PI,0.72,0.56) : base.clone();
+      let cc = cmode==='fiber' ? hsl((chi+q*t)/TWO_PI,0.75,0.62)
+             : cmode==='energy' ? en.clone()
+             : base.clone();
       if(flashC>0.01) cc.lerp(FLASH,flashC);
       colArr[o]=cc.r; colArr[o+1]=cc.g; colArr[o+2]=cc.b;
     }
@@ -179,7 +281,7 @@ function rebuild(tau,fiberMode){
 const nodes=CROSS.map((tc,k)=>new THREE.Mesh(new THREE.SphereGeometry(0.4,24,24),
   new THREE.MeshStandardMaterial({color:COL[k],emissive:COL[k],emissiveIntensity:1.0,roughness:0.4})));
 
-// ── pion: Q_H=1 unknot ───────────────────────────────────────────────────────
+// ── Q_H=1 unknot U (Z_2 / SU(2)_1 twist soliton, distinct from Q_H=0 pion) ──
 const pion=new THREE.Mesh(new THREE.TorusGeometry(0.85,0.2,16,40),
   new THREE.MeshStandardMaterial({color:0xc58bff,emissive:0x8b5cff,emissiveIntensity:0.9,roughness:0.5,transparent:true,opacity:1}));
 // reconnection flash (the topological event) + persistent field tether (the medium-level connection)
@@ -190,63 +292,85 @@ const tether=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,8,1,true),
   new THREE.MeshBasicMaterial({color:0xcaa6ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
 
 // ── scene ─────────────────────────────────────────────────────────────────────
-const stage=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setSize(innerWidth,innerHeight); stage.appendChild(renderer.domElement);
-const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x070810,0.028);
+renderer.setSize(innerWidth,innerHeight); document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x000000,0.013);
 const cam=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,200); cam.position.set(0,5,17);
 const controls=new OrbitControls(cam,renderer.domElement);
 controls.enableDamping=true; controls.autoRotate=false; controls.autoRotateSpeed=0.9;
 const grp=new THREE.Group(); grp.add(tube); nodes.forEach(n=>grp.add(n)); grp.add(pion); grp.add(flash); grp.add(flashLight); grp.add(tether); scene.add(grp);
 grp.scale.setScalar(1.7);
-scene.add(new THREE.AmbientLight(0x3a4260,0.7));
+scene.add(new THREE.AmbientLight(0x4a5478,1.0));
 const kL=new THREE.PointLight(0xffd9a0,1.3,160); kL.position.set(16,20,22); scene.add(kL);
 const fL=new THREE.PointLight(0xff9a3c,0.6,160); fL.position.set(-18,-6,10); scene.add(fL);
 const bL=new THREE.PointLight(0x5a7cff,0.5,160); bL.position.set(0,-14,-16); scene.add(bL);
 
 // ── state + controls ─────────────────────────────────────────────────────────
-let tau=0, playing=true, tdir=1, pdir='absorb', fiberMode=true, dirty=true;
+let tau=0, playing=true, tdir=1, pdir='absorb', cmode='energy', dirty=true;
 const $=id=>document.getElementById(id), scrub=$('scrub');
 function syncReadout(){
   const q=(2+tau);
   $('r_tau').textContent=tau.toFixed(2); $('t_tau').textContent=tau.toFixed(2);
   $('r_q').textContent=q.toFixed(2);     $('t_q').textContent=q.toFixed(2);
+  scrub.style.setProperty('--pct',(tau*100).toFixed(1)+'%');
   if(pdir==='absorb'){ $('l_ch').textContent='Channel 2 · absorption';
     $('l_eq').innerHTML='<span class="q2">T(2,2)</span> + <span class="q1">U</span> → <span class="q3">T(2,3)</span>';
-    $('dir').textContent='pion: absorb (2+1→3)';
+    $('dir').textContent='unknot U: absorb (2+1→3)';
   }else{ $('l_ch').textContent='Channel 1 · emission';
     $('l_eq').innerHTML='<span class="q2">T(2,2)</span> + <span class="q2">T(2,2)</span> → <span class="q3">T(2,3)</span> + <span class="q1">U</span>';
-    $('dir').textContent='pion: emit (2+2→3+1)';
+    $('dir').textContent='unknot U: emit (2+2→3+1)';
   }
 }
 function setTau(v){ tau=Math.max(0,Math.min(1,v)); scrub.value=Math.round(tau*1000); dirty=true; syncReadout(); }
+function setMode(m){ cmode=m; dirty=true;
+  $('fiber').classList.toggle('on',m==='fiber');
+  $('colour').classList.toggle('on',m==='colour');
+  $('energy').classList.toggle('on',m==='energy');
+  $('cb').style.opacity = m==='energy' ? '1':'0.35';
+}
 $('play').onclick=function(){ playing=!playing; this.classList.toggle('on',playing); this.textContent=playing?'▶ play':'⏸ pause'; };
 $('rev').onclick=function(){ tdir*=-1; this.classList.toggle('on',tdir<0); this.textContent=tdir<0?'⇄ reversed':'⇄ reverse'; };
 $('dir').onclick=function(){ pdir=pdir==='absorb'?'emit':'absorb'; dirty=true; syncReadout(); };
-$('fiber').onclick=function(){ fiberMode=true; this.classList.add('on'); $('colour').classList.remove('on'); dirty=true; };
-$('colour').onclick=function(){ fiberMode=false; this.classList.add('on'); $('fiber').classList.remove('on'); dirty=true; };
+$('fiber').onclick=()=>setMode('fiber');
+$('colour').onclick=()=>setMode('colour');
+$('energy').onclick=()=>setMode('energy');
 $('spin').onclick=function(){ controls.autoRotate=!controls.autoRotate; this.classList.toggle('on',controls.autoRotate); };
 scrub.oninput=function(){ playing=false; $('play').classList.remove('on'); $('play').textContent='▶ play'; setTau(this.value/1000); };
 addEventListener('resize',()=>{ cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
 
+// mobile slide-out tabs + auto-collapse (chevrons ‹ › restore the panels)
+const isMobile=()=>innerWidth<=700||matchMedia('(pointer:coarse)').matches;
+let panelCollapsed=false, controlsCollapsed=false, collapseTimer=null;
+function setPanelCollapsed(v){ panelCollapsed=v; const p=$('panel'),tab=$('panelTab'); if(!p||!tab)return;
+  p.classList.toggle('collapsed',v); tab.classList.toggle('shifted',!v); tab.innerHTML=v?'&#8250;':'&#8249;'; }
+function setControlsCollapsed(v){ controlsCollapsed=v; const c=$('controls'),tab=$('controlsTab'); if(!c||!tab)return;
+  c.classList.toggle('collapsed',v); tab.classList.toggle('shifted',!v); tab.innerHTML=v?'&#8249;':'&#8250;'; }
+function resetCollapseTimer(){ if(!isMobile())return; clearTimeout(collapseTimer);
+  collapseTimer=setTimeout(()=>{ setPanelCollapsed(true); setControlsCollapsed(true); },4000); }
+$('panelTab').onclick=()=>{ setPanelCollapsed(!panelCollapsed); resetCollapseTimer(); };
+$('controlsTab').onclick=()=>{ setControlsCollapsed(!controlsCollapsed); resetCollapseTimer(); };
+addEventListener('load',()=>{ if(isMobile()) setTimeout(()=>{ setPanelCollapsed(true); setControlsCollapsed(true); },2000); });
+['panel','controls'].forEach(id=>{ const el=$(id); if(el) el.addEventListener('touchstart',()=>resetCollapseTimer(),{passive:true}); });
+
 function loop(){
   if(playing){ tau+=tdir*0.0042; if(tau>1){tau=1;tdir=-1;} if(tau<0){tau=0;tdir=1;} scrub.value=Math.round(tau*1000); dirty=true; syncReadout(); }
-  if(dirty){ rebuild(tau,fiberMode); dirty=false; }
+  if(dirty){ rebuild(tau,cmode); dirty=false; }
   // nodes ride the morphing curve (local coords; group applies the scale)
   for(let k=0;k<3;k++){ const P=center(CROSS[k],tau); nodes[k].position.set(P[0],P[1],P[2]); }
   nodes[CIDX3].scale.setScalar(0.3+0.7*tau); nodes[CIDX3].material.emissiveIntensity=0.3+0.9*tau;
-  // pion detaches AT the reconnection (τ=0.5): merged until the pinch, then peels (emit) / reverse (absorb)
+  // Q_H=1 unknot U exchanges AT the charge reconnection (τ=TC=0.30, where Q_H crosses 2.5): merged until the
+  // pinch, then peels (emit) / reverse (absorb) -- distinct from the energy flash at the TE=0.40 throat
   const P3=center(CROSS[CIDX3],tau), out=norm([P3[0],P3[1],0]);
-  const a = pdir==='emit' ? Math.max(0,Math.min(1,(tau-0.5)/0.5)) : Math.max(0,Math.min(1,(0.5-tau)/0.5));
+  const a = pdir==='emit' ? Math.max(0,Math.min(1,(tau-TC)/(1-TC))) : Math.max(0,Math.min(1,(TC-tau)/TC));
   const D=4.6;
   const pp=[P3[0]+out[0]*a*D*0.5, P3[1]+out[1]*a*D*0.5, P3[2]+a*D*0.95];   // ~perpendicular to the ring plane
   pion.position.set(pp[0],pp[1],pp[2]);
   pion.scale.setScalar(0.35+a*0.9);
   pion.material.opacity=Math.min(1,0.1+a*1.4);
   pion.lookAt(0,0,0); pion.rotation.z+=0.01;
-  // reconnection flash (the real, localised topology-changing event)
-  const fp=Math.exp(-(((tau-0.5)/0.1)**2));
+  // energy flash: marks the E_fb barrier TOP at the throat τ=TE=0.40 (just after the charge reconnection at TC)
+  const fp=Math.exp(-(((tau-TE)/0.1)**2));
   flash.position.set(P3[0],P3[1],P3[2]); flash.scale.setScalar(0.4+1.9*fp); flash.material.opacity=0.95*fp;
   flashLight.position.set(P3[0],P3[1],P3[2]); flashLight.intensity=4.2*fp;
   // persistent field tether: thins with separation but never fully severs (one continuous condensate)
@@ -260,7 +384,29 @@ function loop(){
   controls.update(); renderer.render(scene,cam);
   requestAnimationFrame(loop);
 }
-syncReadout(); rebuild(0,true); loop();
+// ── Paper XXIII E_fb(λ) barrier sparkline (real solver data; separate from the τ morph) ──
+(function buildSpark(){
+  const W=200,H=70,x0=9,x1=191,yb=50,yt=7;
+  const mn=Math.min(...P23_EFB), mx=Math.max(...P23_EFB), span=(mx-mn)||1;
+  const X=l=>x0+(x1-x0)*l, Y=e=>yb+(yt-yb)*((e-mn)/span);
+  const pts=P23_LAM.map((l,i)=>X(l).toFixed(1)+','+Y(P23_EFB[i]).toFixed(1)).join(' ');
+  const xs=X(P23_LAMSTAR), ys=Y(mx);
+  const svg=
+    '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet">'
+    +'<line x1="'+x0+'" y1="'+yb+'" x2="'+x1+'" y2="'+yb+'" stroke="#ffffff20" stroke-width="0.8"/>'
+    +'<line x1="'+xs.toFixed(1)+'" y1="'+yt+'" x2="'+xs.toFixed(1)+'" y2="'+(yb+3)+'" stroke="#ff7a1f" stroke-width="1" stroke-dasharray="2 2"/>'
+    +'<polyline points="'+pts+'" fill="none" stroke="#F5E642" stroke-width="1.7" stroke-linejoin="round"/>'
+    +'<circle cx="'+xs.toFixed(1)+'" cy="'+ys.toFixed(1)+'" r="2.7" fill="#fff4e0" stroke="#ff7a1f" stroke-width="0.8"/>'
+    +'<text x="'+x0+'" y="64" fill="#777" font-size="7" font-family="Georgia,serif">λ=0</text>'
+    +'<text x="'+xs.toFixed(1)+'" y="64" fill="#ff8833" font-size="7" font-family="Georgia,serif" text-anchor="middle">λ*=0.40</text>'
+    +'<text x="'+x1+'" y="64" fill="#777" font-size="7" font-family="Georgia,serif" text-anchor="end">1</text>'
+    +'</svg>';
+  $('spark').innerHTML=svg;
+})();
+
+setMode('energy'); syncReadout(); rebuild(0,cmode);
+$('loading').style.display='none';
+loop();
 </script>
 </body>
 </html>

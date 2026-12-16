@@ -12,6 +12,8 @@
 \usepackage{graphicx}
 \usepackage{float}
 \geometry{top=2.5cm,bottom=2.8cm,left=2.5cm,right=2.5cm}
+\hypersetup{colorlinks=true,linkcolor={blue!60!black},
+  citecolor={blue!60!black},urlcolor={blue!60!black}}
 
 %─── Theorem environments ─────────────────────────────────────────────────────
 \newtheorem{theorem}{Theorem}[section]
@@ -43,6 +45,11 @@
 \newcommand{\Heff}{H_{\mathrm{eff}}}
 \newcommand{\rhoa}{\rho_{\mathrm{atom}}}
 \newcommand{\rhoinf}{\rho_{\infty}}
+\newcommand{\nhat}{\hat{\mathbf{n}}}
+\newcommand{\QDFH}{Q_{\mathrm{DFH}}}
+\newcommand{\QH}{Q_H}
+\newcommand{\Qgrp}{Q_{\mathrm{group}}}
+\newcommand{\oBD}{\omega_{\mathrm{BD}}}
 \newcommand{\Seff}{S_{\mathrm{eff}}}
 \newcommand{\epsr}{\varepsilon(r)}
 
@@ -58,16 +65,17 @@
 {\large Companion Paper XIII to the Density-Feedback
 Faddeev--Niemi Hopfion Series}
 \\[0.6em]
-\large Preprint --- June 2026}
+\large Preprint --- June 2026 (Revised)}
 \author{Frederick Manfredi}
-\date{}
+\date{Updated --- December 2026}
 %══════════════════════════════════════════════════════════════════════════════
 
 \begin{document}
 \maketitle
 
 \paragraph*{Units and conventions.}
-Natural units $\hbar = c = k_B = 1$ throughout.
+Natural units $\hbar = c = k_B = 1$ throughout (with $\hbar$ restored
+explicitly where standard atomic expressions are displayed).
 Energies in eV unless stated otherwise.
 $\MPl = 1.22\times10^{19}\,\mathrm{GeV}$ (unreduced Planck mass).
 The condensate scale is
@@ -75,77 +83,101 @@ $\Lcond = \TCMB(\pi^2/150)^{1/4} = 1.1895\times10^{-4}\,\mathrm{eV}$.
 The fine-structure constant and electron mass are framework outputs:
 $\aem^{-1} = 137.035\,998\,486$ (Paper~IV~\cite{Paper4}, four-term,
 $5\times10^{-7}\%$) and
-$m_e = 0.51100\,\mathrm{MeV}$
-(Paper~IV~\cite{Paper4}, Paper~XII~\cite{Paper12}).
-The condensate feedback coupling is $\bst\approx0.452$
-(Paper~I~\cite{Paper1}, self-consistent saddle point).
+$m_e = 0.51100\,\mathrm{MeV}$ (Paper~IV~\cite{Paper4}).
+Throughout the series, topological charges are distinguished as
+$\QDFH = 2$ (density-feedback Hopfion vacuum / electron knot, with elementary
+Hopf linking number $\QH = 1$) and $\Qgrp = 10$ (icosahedral WZW group-manifold
+level, Paper~I~\cite{Paper1}); the continuum density-feedback coupling is
+$\bst = 0.6944 \pm 0.0005$ ($\tilde\beta^* = \bst/\vp^6 = 0.03870$;
+Papers~I and~VII~\cite{Paper1,Paper7}).
+Throughout Sections~\ref{P13:sec:setup}--\ref{P13:sec:anisotropy},
+$\rho_E$ denotes ambient electromagnetic/gradient energy density
+($\bst\rho_E \sim u_{\mathrm{EM}}/\Lcond^4$), distinct from the dynamical
+scalar condensate field $\rho(x,t)$ of Section~\ref{P13:sec:schrodinger}
+whose gradient-squared invariant $X = -\dot\rho^2 + |\nabla\rho|^2$ enters
+the $k$-essence action (cf.\ Paper~X~\cite{Paper10}, Remark~2.4).
 
 %─── Abstract ─────────────────────────────────────────────────────────────────
 \begin{abstract}
 We derive the condensate-modified Schr\"odinger equation for an electron
-gradient-knot in the density-feedback Faddeev--Niemi Hopfion background
-in the presence of a nuclear Coulomb source.
-The suppression law $\Seff(\theta,\rho)=\sin^4\!\theta/[\vp^6(1+\bst\rho)]$
-of Paper~I adds a single correction to the standard hydrogen Hamiltonian:
+gradient-knot in the semi-Dirac, density-feedback Faddeev--Niemi Hopfion
+background in the presence of a nuclear Coulomb source.
+The semi-Dirac anisotropic suppression law
+$\Seff(\theta,\rho_E)=\sin^4\!\theta/[\vp^6(1+\bst\rho_E)]$
+of Paper~I~\cite{Paper1} (reflecting the semi-Dirac dispersion
+$E^2 = v^2 k_\parallel^2 + A^2 k_\perp^4$, zero resistance along the easy
+radial axis $\theta = 0$ and quartic transverse stiffness $\sin^4\theta$) adds
+a single correction to the standard hydrogen Hamiltonian:
 \[
   \Heff \;=\; -\frac{\hbar^2}{2m_e}\nabla^2 - \frac{e^2}{r}
-  \;-\; \frac{\hbar^2}{2m_e}\,\frac{\epsr}{r^2}\,L^2,
+  \;-\; \frac{\epsr}{2m_e r^2}\,L^2,
   \qquad
-  \epsr = \frac{1}{\vp^6(1+\bst\rho(r))},
+  \epsr = \frac{1}{\vp^6(1+\bst\rho_E(r))},
 \]
-where the condensate correction applies only to angular kinetic energy
-(the radial correction is identically zero by $\Seff(0,\rho)=0$).
+where $L^2 = -\hbar^2 r^2 \nabla_\perp^2$ is the orbital angular momentum
+squared; the radial correction is identically zero by $\Seff(0,\rho_E)=0$,
+while the minus sign corresponds to heavier tangential propagation mass
+$m_{\mathrm{eff}}(\theta) = m_e/(1 - \varepsilon\sin^4\theta) > m_e$.
 
 Two regimes determine the physics.
-\textbf{Inside atoms}: the atom's own electromagnetic field drives
-$\bst\rho_{\mathrm{atom}}(a_0)\sim\aem^6 m_e^4/(2\Lcond^4)\approx2.6\times10^{25}$,
-chameleon-screening the condensate correction to
-$\eps(a_0)\approx2.2\times10^{-27}$.
+\textbf{Inside atoms}: the atom's own Coulomb field energy density
+$u_{\mathrm{EM}}(r) = \aem/(8\pi r^4)$ drives
+$\bst\rho_{E,\mathrm{atom}}(a_0) = \aem^5 m_e^4/(8\pi\Lcond^4)\approx 2.80\times10^{26}$,
+chameleon-screening the semi-Dirac anisotropy to
+$\eps(a_0)\approx 1.99\times10^{-28}$.
 The orbital shapes are standard spherical harmonics
 $|Y_\ell^m(\theta,\varphi)|^2$ to any measurable precision, and the
-condensate correction to hydrogen energy levels is $\sim10^{-24}\,\mathrm{eV}$
-(suppressed $\sim10^{20}$ below the fine structure).
-The spherical harmonics of atomic physics are thus \emph{derived} within
-the condensate framework, not assumed: they emerge from the chameleon
-mechanism that also resolves the cosmological constant hierarchy.
-
-\textbf{Free electrons in the cosmic background}: with $\bst\rho_\infty = \vp$
-(exact at the condensate attractor), $(1+\bst\rho_\infty) = \vp^2$
-(exact, from $\vp^2=\vp+1$), and $\eps = 1/\vp^8$.
-The condensate is anisotropic at the $1/\vp^8\approx2.13\%$ level.
-The effective mass for tangential propagation is
-$m_t = m_e(1+1/\vp^8) = m_e(\vp^8+1)/\vp^8$
-while radial propagation has $m_r = m_e$ exactly.
-This $2.13\%$ mass anisotropy is a falsifiable prediction for
-free-electron propagation in low-density environments
-(e.g.\ precision Penning-trap measurements oriented relative to the
-local condensate gradient or the CMB dipole).
-
-The same $(1+\bst\rho)$ denominator screens both effects: it drives
-the cosmological constant below the observed bound at cosmic density
-and forces orbital shapes to be spherical harmonics at atomic density.
+condensate correction to the hydrogen $2p$ level is
+$\Delta E_{2p} \approx -1.62\times10^{-25}\,\mathrm{eV}$
+(suppressed $\sim 2\times 10^{-21}$ below fine structure).
 The chameleon screening extends universally to all $Z$-electron atoms:
-the condensate correction is bounded by $\sim10^{-24}\,\mathrm{eV}$
-for all atoms, scaling as $Z^{-4}$ for inner electrons
-and leaving the Hartree--Fock equations exact.
+$\Delta E_{n\ell}^{(Z)}$ scales as $Z^{-4}$ for inner electrons and is bounded
+by $\sim 10^{-25}\,\mathrm{eV}$ for valence electrons, leaving Hartree--Fock
+exact.
 
-Finally, the fermionic nature of the electron is derived from the
-condensate topology.
-The binary icosahedral group $2I$, the symmetry group of the condensate
-(Paper~I), is a double cover of the icosahedral group $I$.
-The $Q=2$ gradient-knot transforms in the fundamental spinor representation
-of $2I$: the central element $z$ (the $2\pi$ rotation) acts as $-1$,
-giving spin $J=\tfrac{1}{2}$ (Theorem~\ref{P13:thm:spin_half}),
-Fermi statistics (Corollary~\ref{P13:cor:fermi_stats}), and
-Pauli exclusion (Corollary~\ref{P13:cor:pauli_exclusion}).
-This is the same $\mathbb{Z}_2$ structure that underlies the
-colour level shift $\delta n^{(C)}=\tfrac{1}{2}$ of Paper~V.\end{abstract}
+\textbf{Free electrons in unscreened domains and the cosmic-void constraint}:
+at the field-free condensate attractor $\bst\rho_{E,\infty} = \vp$,
+$(1+\bst\rho_{E,\infty}) = \vp^2$ (from $\vp^2=\vp+1$), and the local
+single-axis anisotropy parameter reaches $\eps(\rho_{E,\infty}) = 1/\vp^8 \approx 2.13\%$,
+yielding $m_{\mathrm{radial}} = m_e$ (exact) and
+$m_{\mathrm{tangential}} = m_e/(1 - 1/\vp^8) = m_e\vp^8/(\vp^8-1)
+\approx 1.02175\,m_e$ ($+2.13\%$ at linear order, $+2.17\%$ exact) within a
+single oriented domain.
+A laboratory Penning trap's own magnetic field ($B = 1\text{--}5\,\mathrm{T}$)
+drives $\bst\rho_E \sim 10^{20}\text{--}2.4\times 10^{21}$ and screens the
+anisotropy to $\sim 5.8\times 10^{-22}\text{--}2.3\times 10^{-23}$ (and in the
+$3\,\mu\mathrm{G}$ galactic disc to $0.50\%$), predicting null results in
+laboratory trapped-ion and optical-clock Lorentz-symmetry searches.
+Crucially, however, a \emph{macroscopically coherent} single-axis $1/\vp^8$
+electron dispersion across cosmological voids induces one-loop $e^+e^-$ photon
+birefringence $\Delta c/c \sim 1.6\times 10^{-5}$, which is \emph{excluded}
+by gamma-ray-burst and CMB polarimetry ($10^{-16}\text{--}10^{-32}$);
+cosmological isotropy therefore requires either icosahedral/multi-domain
+orientational averaging or wall-localized anisotropy
+(Remark~\ref{P13:rem:void_birefringence}).
+
+We derive the one-particle Schr\"odinger equation from Paper~X's rigorous
+collective-coordinate phase space $T^*(\mathbb{R}^3\times S^1)$ (after
+Dirac-bracket elimination of the Derrick scale mode), establish spin-$\tfrac{1}{2}$,
+Fermi statistics, Pauli exclusion, and $g=2$ from the binary icosahedral double
+cover $2I\subset SU(2)$ (while separating the conjectural $J=Q/4$ spin-tower
+ansatz cleanly from proved parity results), and prove exact properties of the
+photon as a linear ripple of the wound Hopf fibre (two polarizations from a
+3D texture, impedance matching $\epsilon_{\rm F}=\mu_{\rm F}=a/N$, conformal
+blindness to the density scalar, GR gravitational lensing inside Vainshtein
+screening radii, gauge-invariant Hopf-fibre polaritons and dark-state slow
+light consistent with GRB Lorentz-invariance bounds, and transverse-gauge
+canonical quantisation giving optical helicity $\mathcal{H}_{\rm opt}=\pm\hbar$,
+single-photon anti-bunching $G^{(2)}_{+-}=0$, and geometric Hopf integral
+$Q_H^{\rm geom}=\pm\alpha/\pi$).
+\end{abstract}
 
 \footnotesize
 \noindent\textbf{Keywords:} condensate-modified Schr\"odinger equation;
 chameleon screening; spherical harmonics; hydrogen atom; multi-electron atoms;
 Hartree--Fock; free-electron mass anisotropy; density-feedback Hopfion;
-effective Hamiltonian; orbital shapes; Penning trap;
+effective Hamiltonian; orbital shapes; Penning trap; Lorentz-symmetry tests;
+gyromagnetic ratio; emergent photon; Hopf fibre; gravitational lensing;
 spin-$\tfrac{1}{2}$; Fermi statistics; Pauli exclusion principle;
 binary icosahedral group $2I$; Hopf charge; spin tower $J=Q/4$;
 Born--Oppenheimer approximation; non-adiabatic coupling;
@@ -161,77 +193,99 @@ translation fibration; WZW model; Standard Model spin assignments.
 \label{P13:sec:intro}
 %══════════════════════════════════════════════════════════════════════════════
 
-Papers~I--XIV of this series establish that a single topological object
---- the density-feedback Faddeev--Niemi Hopfion condensate --- derives
-approximately 45 Standard Model, gravitational, and cosmological
-observables from a single experimental input $\TCMB$
-(Paper~XII~\cite{Paper12}, one-parameter chain).
-The suppression law
+Papers~I--X of this series establish the density-feedback Faddeev--Niemi
+Hopfion condensate~\cite{Paper1,Paper4,Paper5,Paper7,Paper10}, whose low-energy
+substrate carries a \textbf{semi-Dirac} anisotropic dispersion
+$E^2(\mathbf{k}) = v^2 k_\parallel^2 + A^2 k_\perp^4$ (linear along the local
+easy axis $\hat{e}_r$, quartic in $E^2$ across the two transverse directions;
+Papers~I, V, VII, and~X~\cite{Paper1,Paper5,Paper7,Paper10}).
+Its angular suppression law
 \begin{equation}
-  \Seff(\theta,\rho)
-  \;=\; \frac{\sin^4\!\theta}{\vp^6(1+\bst\rho)},
+  \Seff(\theta,\rho_E)
+  \;=\; \frac{\sin^4\!\theta}{\vp^6(1+\bst\rho_E)},
   \label{P13:eq:suppression}
 \end{equation}
-governs how field-gradient energy propagates at angle $\theta$ to
-the local preferred direction in a medium of condensate density $\rho$.
-The Bogomolny parameter $\vp^6$ is fixed by the icosahedral topology
-($Q_{\rm num}=Q_{\rm group}=10$, Paper~I~\cite{Paper1});
-the feedback coupling $\bst\approx0.452$ is the unique
-self-consistent saddle-point value.
+governs how field-gradient energy is suppressed when deflected by angle
+$\theta \in [0,\pi/2]$ from the local easy axis $\hat{e}_r$ in a medium of
+ambient electromagnetic/gradient energy density $\rho_E$.
+Here $\lam = \vp^6$ is the geometric length-scale postulate of Paper~I
+($\Qgrp = \mathrm{ord}(q_{2I}) = 10$), and $\bst = 0.6944 \pm 0.0005$
+($\tilde\beta^* = \bst/\vp^6 = 0.03870$) is the continuum self-consistent
+saddle-point coupling~\cite{Paper1,Paper7}.
 
-The same $(1+\bst\rho)$ denominator appears throughout:
-it screens the condensate's vacuum energy below the observed
-cosmological constant bound (Paper~VII~\cite{Paper7}, chameleon mechanism)
-and it suppresses the condensate's coupling to high-energy processes
-in QCD and electroweak environments (Papers~IV--V~\cite{Paper4,Paper5}).
-In each case the physical result is protected from condensate
-corrections by the fact that the local density far exceeds the
-cosmic attractor $\rho_\infty=\vp/\bst$.
+The same chameleon-like $(1+\bst\rho_E)$ denominator appears across the
+series: it screens the condensate scalar in dense solar-system environments
+(Paper~VII~\cite{Paper7}, securing the Cassini bound) and suppresses
+condensate anisotropy inside atoms and laboratory traps, where the local
+energy density far exceeds the cosmic attractor $\bst\rho_{E,\infty} = \vp$.
 
-This paper asks: what does the condensate do to atomic physics?
-The electron is a gradient-knot whose mass is fixed by the condensate
-(Papers~I, IV).
-When orbiting a proton, the condensate is chameleon-screened to
-$\eps_{\rm cond}\sim10^{-27}$, leaving standard quantum mechanics exact.
-Far from matter, in the cosmic condensate background at $\bst\rho_\infty=\vp$,
-the suppression lifts and the condensate is anisotropic at the 2.13\% level.
+This paper asks: what does the semi-Dirac condensate do to atomic physics?
+The electron is a $\QDFH = 2$ ($\QH = 1$) gradient-knot whose mass is fixed by
+the condensate (Papers~I and~IV~\cite{Paper1,Paper4}).
+When orbiting a proton, the Coulomb field chameleon-screens the semi-Dirac
+anisotropy to $\eps_{\rm cond} \approx 2.0\times 10^{-28}$, leaving standard
+isotropic quantum mechanics exact.
+Far from matter, at the field-free attractor $\bst\rho_{E,\infty}=\vp$,
+the local single-axis semi-Dirac parameter reaches the $2.13\%$ ($1/\vp^8$)
+level, though a \emph{macroscopically coherent} void axis is excluded by
+cosmological photon birefringence (Remark~\ref{P13:rem:void_birefringence}).
+In a laboratory trap the trap's own magnetic field restores the screening.
 
-The paper establishes ten results, all without additional postulates:
+The paper establishes eleven main results (clearly distinguishing proved
+results from the conjectural $J=Q/4$ spin-tower ansatz):
 \begin{enumerate}[noitemsep]
-\item The condensate-modified Hamiltonian (Theorem~\ref{P13:thm:modified_H}).
+\item The condensate-modified Hamiltonian with sign-consistent angular
+  inertia (Theorem~\ref{P13:thm:modified_H}).
 \item Spherical harmonics as exact orbital shapes from chameleon screening
-  (Theorem~\ref{P13:thm:chameleon_screening}).
-\item Condensate energy corrections $\Delta E\lesssim10^{-24}\,\mathrm{eV}$
+  of the semi-Dirac anisotropy (Theorem~\ref{P13:thm:chameleon_screening}).
+\item Condensate energy corrections $\Delta E_{2p}\approx -1.62\times10^{-25}\,\mathrm{eV}$
   (Proposition~\ref{P13:prop:energy_correction}).
-\item Free-electron mass anisotropy $\Delta m/m_e=1/\vp^8\approx2.13\%$,
-  a falsifiable Penning-trap prediction (Proposition~\ref{P13:prop:mass_anisotropy}).
+\item Local single-axis free-electron semi-Dirac mass anisotropy
+  $\Delta m/m_e = 1/(\vp^8 - 1) \approx 2.175\%$ exact
+  ($1/\vp^8 \approx 2.129\%$ at linear order) at $\bst\rho_{E,\infty}=\vp$
+  (Proposition~\ref{P13:prop:mass_anisotropy}), screened to
+  $\sim 2.3\times 10^{-23}$ inside a $5\,\mathrm{T}$ Penning trap
+  (Proposition~\ref{P13:prop:trap_screening}), while its macroscopically
+  coherent cosmic-void realization is excluded by photon birefringence
+  (Remark~\ref{P13:rem:void_birefringence}).
 \item Universality for all $Z$-electron atoms: spherical harmonics hold,
-  $\Delta E$ bounded by $\sim10^{-24}\,\mathrm{eV}$, Hartree--Fock exact
-  (Propositions~\ref{P13:prop:multi_electron_screening},
+  $\Delta E$ scales as $Z^{-4}$ for inner shells and is bounded by
+  $\sim 10^{-25}\,\mathrm{eV}$ for valence electrons, leaving Hartree--Fock
+  exact (Propositions~\ref{P13:prop:multi_electron_screening},
   \ref{P13:prop:multi_electron_energy}).
-\item The Schr\"odinger equation from condensate quantisation, exact to
-  $O(\eps_{\rm cond})\sim10^{-27}$ (Theorem~\ref{P13:thm:schrodinger}).
-\item Exact vanishing of Born--Oppenheimer non-adiabatic coupling
-  ($d_{0k}=0$ for all $k$, by the translation fibration), tightening
-  the error bound by $\sim10^{17}$
-  (Theorem~\ref{P13:thm:NA_vanishing}, Corollary~\ref{P13:cor:improved_BO}).
+\item The one-particle Schr\"odinger equation from Paper~X's finite-dimensional
+  collective-coordinate phase space $T^*(\mathbb{R}^3\times S^1)$
+  (Theorem~\ref{P13:thm:schrodinger}), with exact vanishing of free-knot
+  Born--Oppenheimer derivative coupling $d_{0k} = 0$
+  (Theorem~\ref{P13:thm:NA_vanishing}) and tidal/external-field caveats
+  (Corollary~\ref{P13:cor:improved_BO}).
 \item Spin-$\tfrac{1}{2}$, Fermi statistics, and Pauli exclusion from
-  $Q=2$ topology and the binary icosahedral group $2I$
-  (Theorems~\ref{P13:thm:spin_half}--\ref{P13:cor:pauli_exclusion}).
-\item Complete spin assignment $J=Q/4$ for all Standard Model particles
-  from the $Q$-tower and WZW energy minimisation
-  (Theorem~\ref{P13:thm:spin_tower}, Table~\ref{P13:tab:spin_assignments}).
-\item A complete derivation of atomic and molecular quantum mechanics ---
-  orbital shapes, the Schr\"odinger equation, Pauli exclusion, Hartree--Fock,
-  quantum chemistry --- from the condensate framework
-  (Theorem~\ref{P13:thm:atomic_foundation}).
+  $\QDFH=2$ topology and the binary icosahedral double cover $2I\subset SU(2)$
+  (Theorem~\ref{P13:thm:spin_half}, Corollaries~\ref{P13:cor:fermi_stats}--\ref{P13:cor:pauli_exclusion}).
+\item The electron gyromagnetic ratio $g=2$ from the $2I$ Pauli spinor kinetic
+  operator $(\boldsymbol{\sigma}\cdot\mathbf{p})^2/(2m_e)$
+  (Proposition~\ref{P13:prop:gyromagnetic}).
+\item A clean separation of the proved bosonic/fermionic parity rule
+  ($e^{i\pi\QDFH/2}$) from the conjectural $J = \QDFH/4$ spin-tower ansatz
+  (Conjecture~\ref{P13:conj:spin_tower}, Table~\ref{P13:tab:spin_assignments}).
+\item Exact properties of the photon as a linear ripple of the wound Hopf
+  fibre: two polarizations from a 3D texture, impedance-matched medium
+  $\epsilon_{\rm F}=\mu_{\rm F}=a/N$ (no birefringence, no reflection off
+  density gradients), conformal blindness to the density scalar, and GR
+  gravitational lensing inside Paper~VII's Vainshtein radii
+  (Section~\ref{P13:sec:photon}).
+\item A consolidated foundation for atomic and molecular quantum mechanics
+  within the condensate framework (Theorem~\ref{P13:thm:atomic_foundation}).
 \end{enumerate}
 
 \paragraph{Position in the series.}
-This paper depends on Papers~I--IV and~XII for the condensate parameters
-and the electron mass; Paper~X for the condensate Hilbert space and
-quantisation; Paper~V for the $2I$ character table, WZW level $k=3$,
-and the colour level shift $\delta n^{(C)}=\tfrac{1}{2}$.
+This paper depends on Papers~I and~IV~\cite{Paper1,Paper4} for the condensate
+parameters and electron mass, Paper~VII~\cite{Paper7} for chameleon/Vainshtein
+screening and scalar-tensor gravity, Paper~X~\cite{Paper10} for the
+sign-consistent $k$-essence canonical structure and collective-coordinate
+quantisation, and Paper~V~\cite{Paper5} for the $2I$ character table and
+semi-Dirac dispersion context.  (It does \emph{not} rely on the retired
+profile-normalisation conjecture.)
 
 \paragraph{Organisation.}
 Section~\ref{P13:sec:setup} sets up the electron gradient-knot in the
@@ -245,7 +299,8 @@ Section~\ref{P13:sec:schrodinger} derives the Schr\"odinger equation and
 proves the exact vanishing of non-adiabatic corrections.
 Section~\ref{P13:sec:fermi} derives spin-$\tfrac{1}{2}$, Fermi statistics,
 Pauli exclusion, and the spin assignment $J=Q/4$.
-Section~\ref{P13:sec:open} states the remaining open problem.
+Section~\ref{P13:sec:photon} treats the photon as a ripple of the Hopf fibre.
+Section~\ref{P13:sec:open} states the open problems.
 Section~\ref{P13:sec:summary} summarises.
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -255,65 +310,75 @@ Section~\ref{P13:sec:summary} summarises.
 
 \subsection{The electron as a gradient-knot}
 
-In the condensate framework (Paper~VII~\cite{Paper7}, Axiom~A3),
-stable localised field configurations --- gradient-knots --- exist at
-the discrete mass scales $m_n = m_0\vp^{-2n}$ of the $\vp$-tower.
-The electron is the gradient-knot at level $n = 20$ (Papers~I and~IV):
-$m_e = \Lcond\,\vp^{20}\,e^{4\pi-3/400-\aem/\pi}$
-(Paper~IV~\cite{Paper4}, Theorem~8.11, $0.013\%$).
+In the condensate framework (Paper~I~\cite{Paper1}, Paper~IV~\cite{Paper4},
+Paper~VII~\cite{Paper7}), stable localised topological solitons ---
+gradient-knots --- form the massive particle spectrum along the golden-ratio
+scale hierarchy (Paper~VI), with the electron ($\QDFH = 2$, $\QH = 1$)
+carrying mass
+$m_e = \Lcond\,\vp^{20}\,e^{4\pi-3/400}$
+(Paper~IV~\cite{Paper4}, $+0.22\%$ open residual; in Paper~VI's continuous
+$\vp^{2n}$ index, $n_e \approx 23.049 < n_\mu \approx 28.490 < n_\tau \approx 31.754$).
 
 When the electron gradient-knot is localised near a proton, its
 quantum state is described by a wavefunction $\psi(r,\theta,\varphi)$
 giving the probability amplitude for the centre of the knot to be at
 position $\mathbf{r}$.
-The preferred direction at position $\mathbf{r}$ is
+The preferred easy axis of the semi-Dirac condensate at position $\mathbf{r}$ is
 $\hat{r} = \mathbf{r}/|\mathbf{r}|$ (radially outward from the proton),
 because the proton's Coulomb field --- and through it the condensate
 density gradient --- is spherically symmetric and radially directed.
 
-\subsection{The condensate density profile near the proton}
+\subsection{The ambient energy-density profile near the proton}
 
-The condensate density $\rho(r)$ near the proton is determined by
-local equilibrium between the condensate's self-interaction and the
-electromagnetic field of the proton.
-At distance $r$ from the proton, the electromagnetic energy density is
+In the chameleon suppression factor $1/(1 + \bst\rho_E)$, the quantity
+$\rho_E(r)$ denotes the local ambient electromagnetic/gradient energy density
+(distinct from the shift-invariant dynamical scalar field $\rho(x,t)$ of
+Section~\ref{P13:sec:schrodinger}, whose gradient-squared invariant
+$X = -\dot\rho^2 + |\nabla\rho|^2$ multiplies $\bst$ in the parent $k$-essence
+action; cf.\ Paper~X~\cite{Paper10}, Remark~2.4).
+At distance $r$ from the proton, the Coulomb electric field has magnitude
+$E(r) = e/r^2$ in Gaussian units (with $e^2 = \aem$ in natural units
+$\hbar = c = 1$), so the electromagnetic energy density is
 \begin{equation}
   u_{\rm EM}(r)
-  \;=\; \frac{\aem^2}{2r^4}
-  \;=\; \frac{\aem^6 m_e^4}{2}\cdot\left(\frac{a_0}{r}\right)^4,
+  \;=\; \frac{E(r)^2}{8\pi}
+  \;=\; \frac{\aem}{8\pi r^4}
+  \;=\; \frac{\aem^5 m_e^4}{8\pi}\cdot\left(\frac{a_0}{r}\right)^4,
   \label{P13:eq:uEM}
 \end{equation}
-in natural units ($\hbar=c=1$), where $a_0 = 1/(\aem m_e)$ is the
-Bohr radius.
-The condensate density is driven to equilibrium with this field
-at the scale where the condensate and EM energy densities are comparable:
+where $a_0 = 1/(\aem m_e)$ is the Bohr radius.
+(Equivalently in Heaviside--Lorentz units, $E = e_{\rm HL}/(4\pi r^2)$ and
+$u_{\rm EM} = \tfrac{1}{2}E^2 = \aem/(8\pi r^4)$ identically.)
+Comparing this local field energy density against the condensate scale
+$\Lcond^4$ gives the dimensionless chameleon screening parameter
 \begin{equation}
   \bst\rho_{\rm atom}(r)
   \;\sim\;
   \frac{u_{\rm EM}(r)}{\Lcond^4}
-  \;=\; \frac{\aem^6 m_e^4}{2\Lcond^4}
-        \left(\frac{a_0}{r}\right)^4.
+  \;=\; \frac{\aem^5 m_e^4}{8\pi\Lcond^4}
+        \left(\frac{a_0}{r}\right)^4,
   \label{P13:eq:rho_atom}
 \end{equation}
+where we abbreviate $\rho_{\rm atom} \equiv \rho_{E,{\rm atom}}$.
 At the Bohr radius ($r = a_0$):
 \begin{equation}
   \bst\rho_{\rm atom}(a_0)
-  \;\approx\; \frac{\aem^6 m_e^4}{2\Lcond^4}
-  \;\approx\; 2.57\times10^{25},
+  \;\approx\; \frac{\aem^5 m_e^4}{8\pi\Lcond^4}
+  \;\approx\; 2.80\times10^{26},
   \label{P13:eq:rho_atom_a0}
 \end{equation}
-which far exceeds the cosmic attractor value
-$\bst\rhoinf = \vp \approx 1.618$.
-The atomic interior is in the \emph{chameleon high-density regime}
-$\bst\rho\gg1$, the same regime that controls the cosmological
-constant screening (Paper~VII~\cite{Paper7}).
+which exceeds the field-free cosmic attractor value
+$\bst\rhoinf = \vp \approx 1.618$ by more than $26$ orders of magnitude.
+The atomic interior therefore sits deep in the \emph{chameleon high-density
+regime} $\bst\rho_E \gg 1$, the same screening regime that protects solar-system
+gravity in Paper~VII~\cite{Paper7}.
 
 \begin{remark}[Radial dependence]
 \label{P13:rem:radial_dep}
 Equation~\eqref{P13:eq:rho_atom} gives $\bst\rho_{\rm atom}(r)\propto r^{-4}$:
-the condensate density grows rapidly toward the nucleus.
+the ambient energy density grows rapidly toward the nucleus.
 At $r = 5a_0$ (outer edge of the $n=2$ shell):
-$\bst\rho_{\rm atom}\approx4.1\times10^{22}$, still $\gg1$.
+$\bst\rho_{\rm atom}\approx 4.49\times10^{23}$, still $\gg1$.
 The chameleon limit is an excellent approximation throughout the atom.
 \end{remark}
 
@@ -322,85 +387,80 @@ The chameleon limit is an excellent approximation throughout the atom.
 \label{P13:sec:modified_H}
 %══════════════════════════════════════════════════════════════════════════════
 
-\subsection{Derivation of the correction term}
+\subsection{Derivation of the semi-Dirac correction term}
 
-The condensate's contribution to the kinetic energy of the electron
-gradient-knot is determined by the suppression law~\eqref{P13:eq:suppression}.
-For an electron wavefunction $\psi(\mathbf{r})$ with gradient
-$\nabla\psi$, decompose the gradient into radial and angular components:
+The semi-Dirac anisotropic suppression law~\eqref{P13:eq:suppression} modifies
+the kinetic inertia of the electron gradient-knot according to the deflection
+angle $\theta_{\rm local} \in [0,\pi/2]$ of its momentum relative to the local
+easy axis $\hat{r}$.
+For an electron wavefunction $\psi(\mathbf{r})$, decompose the standard kinetic
+energy operator into radial and angular parts:
 \begin{equation}
-  |\nabla\psi|^2
-  \;=\; \underbrace{\left|\frac{\partial\psi}{\partial r}\right|^2}_{\text{radial}}
-  \;+\; \underbrace{\frac{1}{r^2}|L\psi|^2}_{\text{angular}},
+  -\frac{\hbar^2}{2m_e}\nabla^2
+  \;=\; -\frac{\hbar^2}{2m_e}\left(\frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r}\right)
+  \;+\; \frac{L^2}{2m_e r^2},
   \label{P13:eq:gradient_decomp}
 \end{equation}
-where $L^2 = -r^2\nabla_\perp^2$ is the angular momentum operator
-(eigenvalue $\ell(\ell+1)\hbar^2$ on $Y_\ell^m$).
+where $L^2 = -\hbar^2 r^2\nabla_\perp^2$ is the positive-definite orbital
+angular momentum squared (eigenvalue $\ell(\ell+1)\hbar^2$ on $Y_\ell^m$).
 
-The condensate energy for each component depends on the angle
-$\theta_{\rm local}$ between the gradient and the preferred direction $\hat{r}$:
+Along the two orthogonal propagation directions relative to $\hat{r}$:
 \begin{itemize}[noitemsep]
-  \item \emph{Radial gradient}: $\theta_{\rm local}=0$,
-    $\Seff(0,\rho) = \sin^4\!0/[\vp^6(1+\bst\rho)] = 0$ exactly.
-  \item \emph{Angular gradient}: $\theta_{\rm local}=\pi/2$,
-    $\Seff(\pi/2,\rho) = 1/[\vp^6(1+\bst\rho)] \equiv \epsr$.
+  \item \emph{Radial propagation} ($\theta_{\rm local}=0$):
+    $\Seff(0,\rho_E) = \sin^4\!0/[\vp^6(1+\bst\rho_E)] = 0$ identically, so
+    the radial effective mass is $m_{\rm radial} = m_e$ (unmodified).
+  \item \emph{Tangential/angular propagation} ($\theta_{\rm local}=\pi/2$):
+    the semi-Dirac transverse stiffness resists angular motion, increasing the
+    tangential effective mass to
+    \begin{equation}
+      m_{\rm eff}(\pi/2, r) \;=\; \frac{m_e}{1 - \epsr},
+      \qquad
+      \epsr \;\equiv\; \frac{1}{\vp^6\bigl(1 + \bst\rho_E(r)\bigr)} \;\in\; (0,1).
+      \label{P13:eq:epsilon_def}
+    \end{equation}
 \end{itemize}
-The condensate correction to the kinetic energy of the electron
-wavefunction is therefore
+Replacing $1/(2m_e)$ by $1/(2m_{\rm eff}(\pi/2,r)) = (1 - \epsr)/(2m_e)$ in the
+angular kinetic term of~\eqref{P13:eq:gradient_decomp} immediately yields the
+condensate perturbation
 \begin{equation}
   \Hcond
-  \;=\; -\frac{\hbar^2}{2m_e}
-        \,\frac{\epsr}{r^2}\,L^2,
+  \;=\; -\frac{\epsr}{2m_e r^2}\,L^2.
   \label{P13:eq:H_cond}
 \end{equation}
-where
-\begin{equation}
-  \boxed{\epsr
-  \;\equiv\; \frac{1}{\vp^6(1+\bst\rho(r))}}
-  \label{P13:eq:epsilon_def}
-\end{equation}
-is the local condensate suppression function.
-Equation~\eqref{P13:eq:H_cond} is exact: the only approximation is the
-identification of $\theta_{\rm local}$ with the spherical polar angle
-relative to $\hat{r}$, which holds for a spherically symmetric source.
+Notice the physically consistent sign: because the semi-Dirac condensate
+\emph{increases} tangential inertia ($m_{\rm eff} > m_e$), the kinetic energy
+$L^2/(2 m_{\rm eff} r^2)$ at \emph{fixed} angular momentum $L^2$ is slightly
+\emph{lowered} (while at fixed velocity $v = p/m_{\rm eff}$ the kinetic energy
+$\tfrac{1}{2}m_{\rm eff}v^2$ is raised).  (This corrects an earlier sign and
+$\hbar^2$-factor slip in the proof of~\eqref{P13:eq:H_cond}.)
 
 \begin{theorem}[Condensate-modified hydrogen Hamiltonian]
 \label{P13:thm:modified_H}
-The effective Hamiltonian for the electron gradient-knot in the
+The effective Hamiltonian for the electron gradient-knot in the semi-Dirac
 condensate background near a proton is
 \begin{equation}
   \boxed{
   \Heff
   \;=\; -\frac{\hbar^2}{2m_e}\nabla^2 - \frac{e^2}{r}
-  \;-\; \frac{\hbar^2}{2m_e}\,\frac{\epsr}{r^2}\,L^2,
+  \;-\; \frac{\epsr}{2m_e r^2}\,L^2,
   }
   \label{P13:eq:H_eff}
 \end{equation}
-where $\epsr = 1/[\vp^6(1+\bst\rho(r))]$ and $\rho(r)$ is the
-condensate density at radius $r$.
+where $\epsr = 1/[\vp^6(1+\bst\rho_E(r))]$ and $L^2 = -\hbar^2 r^2\nabla_\perp^2$.
 The condensate correction vanishes identically for radial motion
-($\Seff(0,\rho)=0$ by $\sin^4\!0=0$) and acts only on angular
-kinetic energy.
+($\Seff(0,\rho_E)=0$ by $\sin^4\!0=0$) and enters solely through the angular
+kinetic energy with heavier tangential mass $m_{\rm eff} = m_e/(1 - \epsr)$.
 \end{theorem}
 
 \begin{proof}
-The condensate energy functional for the gradient-knot wavefunction is
-\[
-  E_{\rm cond}[\psi]
-  \;=\; \int \Seff(\theta_{\rm local},\rho)\,|\nabla\psi|^2\,d^3x.
-\]
-Decomposing via~\eqref{P13:eq:gradient_decomp} and inserting
-$\Seff(0,\rho)=0$ (radial) and $\Seff(\pi/2,\rho)=\epsr$ (angular):
-\[
-  E_{\rm cond}[\psi]
-  \;=\; \int \frac{\epsr}{r^2}\,|L\psi|^2\,d^3x
-  \;=\; \left\langle\psi\left|
-    -\frac{\hbar^2}{2m_e}\cdot\frac{\epsr}{r^2}\,L^2
-    \right|\psi\right\rangle,
-\]
-where the sign is chosen so that $\Hcond$ contributes positively
-to the energy (the condensate resists angular propagation).
-Adding to the standard Coulomb Hamiltonian gives~\eqref{P13:eq:H_eff}.
+Splitting the kinetic energy into radial and angular parts
+via~\eqref{P13:eq:gradient_decomp} and substituting the directional effective
+mass $m_{\rm eff}(\theta_{\rm local},r) = m_e/[1 - \epsr\sin^4\theta_{\rm local}]$
+gives $m_{\rm eff}(0,r) = m_e$ (radial) and
+$1/(2m_{\rm eff}(\pi/2,r)) = (1 - \epsr)/(2m_e)$ (angular).
+Hence the total angular kinetic term is
+$(1 - \epsr)L^2/(2m_e r^2) = L^2/(2m_e r^2) - \epsr L^2/(2m_e r^2)$.
+Adding the Coulomb potential $-e^2/r$ yields~\eqref{P13:eq:H_eff}.
 \qed
 \end{proof}
 
@@ -427,7 +487,7 @@ The condensate suppression function becomes
 \begin{equation}
   \epsr
   \;\approx\; \frac{1}{\vp^6\,\bst\rho_{\rm atom}(r)}
-  \;\approx\; \frac{2\Lcond^4}{\vp^6\,\aem^6 m_e^4}
+  \;\approx\; \frac{8\pi\Lcond^4}{\vp^6\,\aem^5 m_e^4}
         \left(\frac{r}{a_0}\right)^4,
   \label{P13:eq:eps_chameleon}
 \end{equation}
@@ -436,14 +496,14 @@ At the Bohr radius:
 \begin{equation}
   \boxed{\eps(a_0)
   \;=\; \frac{1}{\vp^6(1+\bst\rhoa(a_0))}
-  \;\approx\; 2.2\times10^{-27}.}
+  \;\approx\; 1.99\times10^{-28}.}
   \label{P13:eq:eps_a0_value}
 \end{equation}
 
 \begin{theorem}[Chameleon screening: spherical harmonics from first principles]
 \label{P13:thm:chameleon_screening}
 In the chameleon limit $\bst\rhoa\gg1$, the condensate correction
-$\Hcond = -(\hbar^2/2m_e)(\epsr/r^2)L^2$ vanishes uniformly
+$\Hcond = -(\epsr/(2m_e r^2))L^2$ vanishes uniformly
 in all directions:
 \begin{equation}
   \epsr \;\to\; 0
@@ -461,47 +521,42 @@ The eigenfunctions of~\eqref{P13:eq:H_standard} are
 $\psi_{n\ell m}(r,\theta,\varphi) = R_{n\ell}(r)\,Y_\ell^m(\theta,\varphi)$,
 where $Y_\ell^m$ are the standard spherical harmonics.
 Spherical harmonics are therefore the correct orbital shapes
-within the condensate framework, to all measurable precision.
+within the semi-Dirac condensate framework, to all measurable precision.
 \end{theorem}
 
 \begin{proof}
 The statement $\epsr\to0$ as $\bst\rhoa\to\infty$ follows
-from~\eqref{P13:eq:epsilon_def}: as $1+\bst\rho\to\infty$,
-$1/[\vp^6(1+\bst\rho)]\to0$.
-The convergence is uniform in $\theta$ (note that $\epsr$
-does not depend on $\theta$ --- the $\sin^4\!\theta$ anisotropy
-is already extracted in~\eqref{P13:eq:H_cond}).
+from~\eqref{P13:eq:epsilon_def}: as $1+\bst\rho_E\to\infty$,
+$1/[\vp^6(1+\bst\rho_E)]\to0$.
+The convergence is uniform in $\theta$ (the $\sin^4\!\theta$ semi-Dirac
+anisotropy is already factored out in~\eqref{P13:eq:H_cond}).
 As $\Hcond\to0$, $\Heff\to H_{\rm Coulomb}$, whose eigenfunctions
 are the standard spherical harmonic products.
 \qed
 \end{proof}
 
-\begin{remark}[The same mechanism as the cosmological constant]
+\begin{remark}[Common chameleon mechanism with solar-system gravity]
 \label{P13:rem:same_mechanism}
-The cosmological constant hierarchy is resolved in Paper~VII~\cite{Paper7}
-by the chameleon mechanism: the condensate vacuum energy is present in full
-but screened from gravitational coupling at cosmological density by
-the denominator $1/(1+\bst\rho_\infty)$.
-Theorem~\ref{P13:thm:chameleon_screening} uses the same denominator
-to derive spherical harmonics inside atoms.
-The two results --- the cosmological constant and orbital shapes ---
-share a single algebraic origin.
+In Paper~VII~\cite{Paper7}, the same density-dependent denominator
+$1/(1 + \bst\rho_E)$ chameleon-screens the condensate scalar in dense
+solar-system environments (securing the Cassini bound).
+Theorem~\ref{P13:thm:chameleon_screening} uses the identical denominator to
+suppress semi-Dirac anisotropy inside atoms and recover isotropic spherical
+harmonics.
 \end{remark}
 
 \begin{remark}[Quantitative screening ratio]
 \label{P13:rem:screening_ratio}
-The ratio of condensate density inside the atom to the cosmic attractor:
+The ratio of ambient energy density inside the atom to the cosmic attractor is
 \[
   \frac{\bst\rhoa(a_0)}{\bst\rhoinf}
-  \;=\; \frac{\aem^6 m_e^4}{2\Lcond^4\,\vp}
-  \;\approx\; \frac{2.57\times10^{25}}{1.618}
-  \;\approx\; 1.6\times10^{25}.
+  \;=\; \frac{\aem^5 m_e^4}{8\pi\Lcond^4\,\vp}
+  \;\approx\; \frac{2.80\times10^{26}}{1.618}
+  \;\approx\; 1.73\times10^{26}.
 \]
-The condensate is $1.6\times10^{25}$ times denser inside the atom
-than in the cosmic vacuum.
-The suppression of the condensate correction inside atoms relative
-to the cosmic background is the same factor:
-$\eps(a_0)/\eps_\infty \approx 10^{-27}/0.021 \approx 10^{-25}$.
+The suppression of the semi-Dirac condensate correction inside atoms relative
+to the field-free cosmic background is
+$\eps(a_0)/\eps_\infty \approx 1.99\times10^{-28}/0.0213 \approx 9.3\times10^{-27}$.
 \end{remark}
 
 \subsection{Extension to multi-electron atoms}
@@ -519,15 +574,15 @@ from $Z_{\rm eff}\to Z$ near the nucleus to $Z_{\rm eff}\to 1$ far from it
 The electromagnetic energy density is
 \begin{equation}
   u_{\rm EM}^{(Z)}(r)
-  \;=\; \frac{[Z_{\rm eff}(r)\,e]^2}{2r^4}
+  \;=\; \frac{[Z_{\rm eff}(r)\,e]^2}{8\pi r^4}
   \;=\; Z_{\rm eff}(r)^2\,u_{\rm EM}^{(1)}(r),
   \label{P13:eq:uEM_Z}
 \end{equation}
-and the condensate density is driven to
+and the ambient screening parameter is driven to
 \begin{equation}
   \bst\rho_{\rm atom}^{(Z)}(r)
   \;\approx\; Z_{\rm eff}(r)^2\,
-  \frac{\aem^6 m_e^4}{2\Lcond^4}\left(\frac{a_0}{r}\right)^4.
+  \frac{\aem^5 m_e^4}{8\pi\Lcond^4}\left(\frac{a_0}{r}\right)^4.
   \label{P13:eq:rho_Z}
 \end{equation}
 
@@ -608,10 +663,10 @@ In both cases, the universal upper bound is
 \begin{equation}
   \bigl|\Delta E_{n\ell}^{(Z)}\bigr|
   \;\lesssim\; \bigl|\Delta E_{n\ell}^{(Z=1)}\bigr|
-  \;\sim\; 10^{-24}\,\mathrm{eV}\times\ell(\ell+1),
+  \;\sim\; 10^{-25}\,\mathrm{eV}\times\ell(\ell+1),
   \label{P13:eq:delta_E_bound}
 \end{equation}
-suppressed $\sim10^{20}$ below the fine structure for all atoms.
+suppressed $\sim10^{21}$ below the fine structure for all atoms.
 \end{proposition}
 
 \begin{proof}
@@ -624,7 +679,7 @@ giving~\eqref{P13:eq:delta_E_inner}.
 For outer electrons, $Z_{\rm eff}\approx1$ restores the hydrogen formula,
 giving~\eqref{P13:eq:delta_E_outer}.
 The bound~\eqref{P13:eq:delta_E_bound} follows since
-$|\Delta E_{n\ell}^{(Z=1)}|\approx1.77\times10^{-24}\,\mathrm{eV}$
+$|\Delta E_{2p}^{(Z=1)}|\approx 1.62\times10^{-25}\,\mathrm{eV}$
 for the $2p$ state (Proposition~\ref{P13:prop:energy_correction}).
 \qed
 \end{proof}
@@ -633,9 +688,9 @@ for the $2p$ state (Proposition~\ref{P13:prop:energy_correction}).
 \label{P13:cor:HF_exact}
 Proposition~\ref{P13:prop:multi_electron_screening} establishes that the
 condensate correction to the Hartree--Fock Hamiltonian is
-$O(\eps^{(Z)})\lesssim O(10^{-27})$, negligible at any measured precision.
+$O(\eps^{(Z)})\lesssim O(10^{-28})$, negligible at any measured precision.
 Standard quantum chemistry methods --- Hartree--Fock, DFT, coupled cluster,
-configuration interaction --- are therefore all derivable within the
+configuration interaction --- are therefore all consistent with the
 condensate framework, with no condensate correction needed.
 In particular, the Aufbau filling order and the structure of the
 periodic table (addressed via the $\vp$-spiral in Paper~XI~\cite{Paper11})
@@ -644,27 +699,27 @@ are unaffected by the condensate.
 
 \begin{theorem}[Atomic physics from the condensate]
 \label{P13:thm:atomic_foundation}
-This paper, taken together, derives from the condensate framework:
+This paper, taken together, establishes within the semi-Dirac condensate
+framework:
 \begin{enumerate}[noitemsep]
-\item The modified Hamiltonian with a single condensate correction
-  (Theorem~\ref{P13:thm:modified_H}).
+\item The sign-consistent modified Hamiltonian with a single semi-Dirac
+  angular correction (Theorem~\ref{P13:thm:modified_H}).
 \item Spherical harmonics as exact orbital shapes for all atoms and all $Z$
   (Theorem~\ref{P13:thm:chameleon_screening} and
   Proposition~\ref{P13:prop:multi_electron_screening}).
-\item Condensate energy corrections bounded by $\sim10^{-24}\,\mathrm{eV}$,
+\item Condensate energy corrections bounded by $\sim10^{-25}\,\mathrm{eV}$,
   undetectable in any atom (Propositions~\ref{P13:prop:energy_correction}
   and~\ref{P13:prop:multi_electron_energy}).
-\item The Schr\"odinger equation from condensate quantisation,
-  exact to $O(\eps_{\rm cond})\approx10^{-27}$
+\item The one-particle Schr\"odinger equation from Paper~X's collective-coordinate
+  phase space $T^*(\mathbb{R}^3\times S^1)$
   (Theorem~\ref{P13:thm:schrodinger}, Corollary~\ref{P13:cor:improved_BO}).
-\item Pauli exclusion and spin-$\tfrac{1}{2}$ from $Q=2$ topology
-  (Theorems~\ref{P13:thm:spin_half}--\ref{P13:cor:pauli_exclusion}).
-\item The spin assignments $J=Q/4$ for all Standard Model particles
-  (Theorem~\ref{P13:thm:spin_tower}).
+\item Spin-$\tfrac{1}{2}$, Fermi statistics, Pauli exclusion, and $g=2$
+  from $\QDFH=2$ topology and the $2I\subset SU(2)$ double cover
+  (Theorem~\ref{P13:thm:spin_half}, Corollaries~\ref{P13:cor:fermi_stats}--\ref{P13:cor:pauli_exclusion},
+  Proposition~\ref{P13:prop:gyromagnetic}).
+\item Exact properties of the emergent Hopf-fibre photon in wound and
+  density-shaped media (Section~\ref{P13:sec:photon}).
 \end{enumerate}
-Standard atomic and molecular quantum mechanics --- wavefunctions,
-selection rules, the periodic table, all of quantum chemistry ---
-follows from the condensate framework without additional postulates.
 \end{theorem}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -674,7 +729,7 @@ follows from the condensate framework without additional postulates.
 
 \begin{proposition}[Condensate energy correction to hydrogen levels]
 \label{P13:prop:energy_correction}
-In first-order perturbation theory with $H' = \Hcond$,
+In first-order perturbation theory with $H' = \Hcond = -(\epsr/(2m_e r^2))L^2$,
 the condensate correction to the hydrogen energy level $|n,\ell\rangle$ is
 \begin{equation}
   \Delta E_{n\ell}
@@ -683,23 +738,24 @@ the condensate correction to the hydrogen energy level $|n,\ell\rangle$ is
         \left\langle\frac{\epsr}{r^2}\right\rangle_{n\ell}.
   \label{P13:eq:delta_E_general}
 \end{equation}
-In the chameleon limit $\bst\rhoa\gg1$, inserting~\eqref{P13:eq:eps_chameleon}:
+In the chameleon limit $\bst\rhoa\gg1$, inserting~\eqref{P13:eq:eps_chameleon}
+(and using $a_0 = 1/(\aem m_e)$ in natural units $\hbar=c=1$):
 \begin{equation}
   \Delta E_{n\ell}
-  \;\approx\; -\frac{\ell(\ell+1)\,\Lcond^4}{\vp^6\,\aem^4\,m_e^3}
-              \cdot\frac{\langle r^2\rangle_{n\ell}}{a_0^4},
+  \;\approx\; -\frac{4\pi\,\ell(\ell+1)\,\Lcond^4}{\vp^6\,\aem^3\,m_e^3}
+              \cdot\frac{\langle r^2\rangle_{n\ell}}{a_0^2},
   \label{P13:eq:delta_E_chameleon}
 \end{equation}
 where $\langle r^2\rangle_{n\ell} = (n^2/2)(5n^2+1-3\ell(\ell+1))\,a_0^2$
 is the exact hydrogen expectation value.
-For the $2p$ state ($n=2$, $\ell=1$):
+For the $2p$ state ($n=2$, $\ell=1$, $\langle r^2\rangle_{2p} = 30a_0^2$):
 \begin{equation}
   \boxed{\Delta E_{2p}
-  \;\approx\; -\frac{2\,\Lcond^4\cdot30}{\vp^6\,\aem^4\,m_e^3}
-  \;\approx\; -1.77\times10^{-24}\,\mathrm{eV}.}
+  \;\approx\; -\frac{4\pi\cdot 2\cdot 30\,\Lcond^4}{\vp^6\,\aem^3\,m_e^3}
+  \;\approx\; -1.62\times10^{-25}\,\mathrm{eV}.}
   \label{P13:eq:delta_E_2p}
 \end{equation}
-This is $\sim1.95\times10^{-20}$ times the fine-structure
+This is $\sim1.78\times10^{-21}$ times the fine-structure
 splitting of the $2p$ level
 ($\Delta E_{\rm fs}\sim\aem^2\ERy/n^3\approx9.1\times10^{-5}\,\mathrm{eV}$).
 \end{proposition}
@@ -708,14 +764,14 @@ splitting of the $2p$ level
 Equation~\eqref{P13:eq:delta_E_general} is immediate from first-order
 perturbation theory applied to $H'=\Hcond$,
 using $L^2|n,\ell,m\rangle = \ell(\ell+1)\hbar^2|n,\ell,m\rangle$.
-For~\eqref{P13:eq:delta_E_chameleon}: in the chameleon limit,
-$\epsr \approx 2\Lcond^4 r^4/[\vp^6\aem^6 m_e^4 a_0^4]$
-(from~\eqref{P13:eq:eps_chameleon}), so
-$\langle\epsr/r^2\rangle_{n\ell}
-= 2\Lcond^4/[\vp^6\aem^6 m_e^4 a_0^4]\cdot\langle r^2\rangle_{n\ell}$.
-Inserting the standard hydrogen result
-$\langle r^2\rangle_{2p} = 30a_0^2$ and simplifying
-using $\hbar^2/(2m_e a_0^2) = \aem^2 m_e/2 = \ERy$
+In the chameleon limit~\eqref{P13:eq:eps_chameleon},
+\[
+  \frac{\epsr}{r^2}
+  \;\approx\; \frac{8\pi\Lcond^4}{\vp^6\aem^5 m_e^4 a_0^2}\,\frac{r^2}{a_0^2}.
+\]
+Multiplying by $-\hbar^2\ell(\ell+1)/(2m_e)$ and substituting
+$\hbar^2/(2m_e a_0^2) = \aem^2 m_e/2$ gives~\eqref{P13:eq:delta_E_chameleon}.
+Inserting $\langle r^2\rangle_{2p}/a_0^2 = 30$ and $\ell(\ell+1) = 2$
 gives~\eqref{P13:eq:delta_E_2p}.
 \qed
 \end{proof}
@@ -756,56 +812,69 @@ where we used $\bst\rhoinf=\vp$ (attractor definition)
 and $1+\vp=\vp^2$ (exact pentagon identity).
 This is non-negligible.
 
-\begin{proposition}[Free-electron mass anisotropy]
+\begin{proposition}[Local single-axis free-electron semi-Dirac mass anisotropy]
 \label{P13:prop:mass_anisotropy}
-For a free electron propagating in the cosmic condensate background
-at the attractor density $\rhoinf$, the effective mass depends on
-the direction of propagation relative to the local condensate gradient:
+Within a single locally oriented, unscreened semi-Dirac condensate domain
+at the field-free attractor density $\bst\rhoinf = \vp$, the effective
+propagation mass of a free electron depends on the deflection angle
+$\theta \in [0,\pi/2]$ relative to the local easy axis $\hat{e}_r$:
+\begin{equation}
+  m_{\rm eff}(\theta)
+  \;=\; \frac{m_e}{1 - \eps(\rhoinf)\sin^4\!\theta},
+  \qquad
+  \eps(\rhoinf) \;=\; \frac{1}{\vp^8},
+  \label{P13:eq:m_eff_theta}
+\end{equation}
+yielding
 \begin{align}
   m_{\rm radial}
   &= m_e
-  &\text{(exactly, for propagation parallel to } \nabla\rho\text{)},
+  &\text{(parallel to } \hat{e}_r\text{)},
   \label{P13:eq:m_radial}
   \\
   m_{\rm tangential}
-  &= m_e\left(1 + \frac{1}{\vp^8}\right)
-   = m_e\,\frac{\vp^8+1}{\vp^8}
-  &\text{(perpendicular to } \nabla\rho\text{)}.
+  &= \frac{m_e}{1 - 1/\vp^8}
+   = m_e\,\frac{\vp^8}{\vp^8 - 1}
+   \approx m_e\!\left(1 + \frac{1}{\vp^8}\right)
+  &\text{(perpendicular to } \hat{e}_r\text{)}.
   \label{P13:eq:m_tangential}
 \end{align}
-The fractional mass anisotropy is
+The local fractional mass anisotropy is
 \begin{equation}
   \boxed{\frac{\Delta m}{m_e}
   \;=\; \frac{m_{\rm tangential} - m_{\rm radial}}{m_e}
-  \;=\; \frac{1}{\vp^8}
-  \;\approx\; 2.129\%.}
+  \;=\; \frac{1}{\vp^8 - 1} \;\approx\; 2.175\%
+  \quad\Bigl(\frac{1}{\vp^8} \approx 2.129\% \text{ at linear order}\Bigr).}
   \label{P13:eq:mass_anisotropy}
 \end{equation}
-The radial-to-tangential effective mass ratio is
+The exact radial-to-tangential effective mass ratio is
 \begin{equation}
   \frac{m_{\rm radial}}{m_{\rm tangential}}
-  \;=\; \frac{\vp^8}{\vp^8+1}
-  \;\approx\; 0.97916,
+  \;=\; 1 - \frac{1}{\vp^8}
+  \;=\; \frac{\vp^8 - 1}{\vp^8}
+  \;\approx\; 0.97871,
   \label{P13:eq:mass_ratio}
 \end{equation}
 exact in terms of $\vp$ with no free parameters.
+\emph{Observational scope:} Extending~\eqref{P13:eq:m_eff_theta} coherently
+across cosmological voids is \emph{excluded} by one-loop photon birefringence
+(Remark~\ref{P13:rem:void_birefringence}); equation~\eqref{P13:eq:m_eff_theta}
+therefore represents the unaveraged single-axis benchmark rather than a
+viable coherent intergalactic-void prediction.
 \end{proposition}
 
 \begin{proof}
-Equations~\eqref{P13:eq:m_radial}--\eqref{P13:eq:m_tangential} follow from
-Theorem~\ref{P13:thm:modified_H} applied to a free electron
-(no Coulomb potential) with the cosmic background density $\rhoinf$.
-The condensate correction to the kinetic energy for motion in
-direction $\hat{e}$ at angle $\theta$ to $\nabla\rho$ is
-$\eps(\rhoinf)\sin^4\!\theta\,p^2/(2m_e)$, giving effective mass
-$m_{\rm eff}(\theta) = m_e/(1+\eps(\rhoinf)\sin^4\!\theta)$.
-Evaluating at $\theta=0$ and $\theta=\pi/2$ with~\eqref{P13:eq:eps_attractor}
-gives~\eqref{P13:eq:m_radial} and~\eqref{P13:eq:m_tangential}
-(at linear order in $\eps\approx0.021\ll1$, the inverse is
-$1/(1+\eps\sin^4\!\theta)\approx1-\eps\sin^4\!\theta$,
-but the exact form is as stated).
-The numerical value $1/\vp^8 = 0.021286\ldots$ follows
-from $\vp^8 = 46.9787\ldots$\,.
+Applying Theorem~\ref{P13:thm:modified_H} to a free electron (zero Coulomb
+potential) at the cosmic attractor $\bst\rhoinf = \vp$, the kinetic Hamiltonian
+for momentum $\mathbf{p}$ at angle $\theta$ to $\hat{e}_r$ is
+$H = \bigl(1 - \eps(\rhoinf)\sin^4\!\theta\bigr)p^2/(2m_e)
+\equiv p^2/(2m_{\rm eff}(\theta))$.
+Solving for $m_{\rm eff}(\theta)$ gives
+$m_{\rm eff}(\theta) = m_e/[1 - \eps(\rhoinf)\sin^4\!\theta]$
+(correcting an earlier sign slip in the denominator).
+Evaluating at $\theta = 0$ and $\theta = \pi/2$ with
+$\eps(\rhoinf) = 1/\vp^8 \approx 0.021286$ ($\vp^8 \approx 46.9787$)
+establishes~\eqref{P13:eq:m_radial}--\eqref{P13:eq:mass_ratio}.
 \qed
 \end{proof}
 
@@ -815,102 +884,218 @@ The result~\eqref{P13:eq:mass_anisotropy} uses two exact golden-ratio
 identities: $\bst\rhoinf=\vp$ (the condensate self-consistency
 condition, Paper~I~\cite{Paper1}) and $1+\vp=\vp^2$
 (the pentagon identity).
-The mass ratio $\vp^8/(\vp^8+1)$ involves no free parameters.
-The $2.129\%$ anisotropy follows from these alone.
+The mass ratio $(\vp^8-1)/\vp^8$ involves no free parameters.
 \end{remark}
 
-\begin{remark}[Direction of the preferred axis and experimental access]
+\begin{remark}[Direction of the preferred axis and observational scope]
 \label{P13:rem:experimental_access}
-The condensate gradient $\nabla\rho$ near a gravitational source
-(Earth, Sun, Galaxy) is radially directed.
-In empty space far from any mass, the large-scale condensate
-gradient is determined by the local matter distribution and the
-CMB dipole.
-A free electron (or any lepton) propagating radially versus
-tangentially relative to the galactic centre, or relative to
-the CMB dipole direction, should show a $2.129\%$ difference
-in effective mass.
-The natural experimental probe is a precision Penning trap:
-the cyclotron frequency $\omega_c = eB/m_{\rm eff}$ would depend
-on the orientation of the trap relative to the local condensate
-gradient at the $2.129\%/\vp^8$ level.
-
-Current Penning-trap measurements of the electron $g$-factor
-(Hanneke et al.~\cite{Hanneke2008}) have fractional precision
-$\sim10^{-13}$, which could in principle detect a $2\%$ effect
-if the anisotropy is correctly modelled.
-A dedicated anisotropy search --- varying trap orientation
-over a year to scan the local condensate gradient direction ---
-would provide a clean test.
+Near a local gravitational source (Earth, Sun, Galaxy), the condensate
+gradient $\nabla\rho$ is radially directed, while the local ambient energy
+density screens~\eqref{P13:eq:mass_anisotropy} sharply
+(Proposition~\ref{P13:prop:trap_screening} shows that a laboratory trap
+screens $\eps$ to $\lesssim 6\times 10^{-22}$).
+An earlier version of this remark proposed testing the unscreened
+$2.13\%$--$2.17\%$ anisotropy coherently against the galactic centre or CMB
+dipole in intergalactic voids; Remark~\ref{P13:rem:void_birefringence} shows
+that any such \emph{cosmologically coherent} single-axis electron anisotropy
+is excluded by one-loop vacuum birefringence.
 \end{remark}
 
-\begin{remark}[Relation to the $\alpha$--$m_e$ tracking relation]
+\begin{proposition}[Screening of the anisotropy in a laboratory trap]
+\label{P13:prop:trap_screening}
+Let the electromagnetically driven ambient screening parameter track the local
+electromagnetic energy density $u$, consistent with equation~\eqref{P13:eq:rho_atom},
+adding to the field-free attractor value $\bst\rhoinf=\vp$:
+\begin{equation}
+  \bst\rho_E \;=\; \vp \;+\; \bst\rho_{\rm atom}(a_0)\,\frac{u}{u(a_0)},
+  \qquad
+  u(a_0) = \frac{1}{8\pi}\Bigl(\frac{e}{a_0^2}\Bigr)^{2}.
+  \label{P13:eq:rho_em}
+\end{equation}
+For a magnetic field $B$, $u=B^2/(8\pi)$, and
+\begin{equation}
+  \bst\rho_E \;=\; \vp \;+\; \bst\rho_{\rm atom}(a_0)
+  \left(\frac{B}{B_{\rm at}}\right)^{2},
+  \qquad
+  B_{\rm at} \equiv \frac{e}{a_0^2} = 1.715\times10^{7}\,\mathrm{G} = 1715\,\mathrm{T}.
+  \label{P13:eq:rho_B}
+\end{equation}
+With $\bst\rho_{\rm atom}(a_0) = 2.80\times10^{26}$
+(equation~\eqref{P13:eq:rho_atom_a0}) and
+$\eps = 1/[\vp^6(1+\bst\rho_E)]$ ($\Delta m/m_e = \eps/(1-\eps) \approx \eps$):
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Environment & $B$ & $\bst\rho_E$ & $\eps \approx \Delta m/m_e$ \\
+\midrule
+Intergalactic void & $1\,\mathrm{nG}$ & $\vp+9.5\times10^{-7}$ & $2.13\times10^{-2}$ \\
+Galactic disc & $3\,\mu\mathrm{G}$ & $10.20$ & $4.98\times10^{-3}$ \\
+Penning trap & $1\,\mathrm{T}$ & $9.53\times10^{19}$ & $5.85\times10^{-22}$ \\
+Penning trap & $5\,\mathrm{T}$ & $2.38\times10^{21}$ & $2.34\times10^{-23}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{P13:eq:rho_B} follows from~\eqref{P13:eq:rho_em} with
+$u/u(a_0)=B^2/(e/a_0^2)^2$, since in Gaussian units the electric field
+$e/a_0^2$ and the magnetic field $B$ carry the same units and energy density
+$(\,\cdot\,)^2/(8\pi)$.
+Equivalently, evaluating $u_B/\Lcond^4$ directly with
+$\Lcond^4 = 4.175\times10^{-14}\,\mathrm{erg\,cm}^{-3}$:
+for $B=5\,\mathrm{T}=5\times10^4\,\mathrm{G}$,
+$(B/B_{\rm at})^2 = 8.50\times10^{-6}$, so
+$\bst\rho_E = 2.804\times10^{26}\times 8.50\times10^{-6} = 2.38\times10^{21}$
+and $\eps = 1/(\vp^6\times 2.38\times10^{21}) = 2.34\times10^{-23}$.
+For $B=1\,\mathrm{T}$, $\bst\rho_E = 9.53\times10^{19}$ and
+$\eps = 5.85\times10^{-22}$.
+For $B=3\,\mu\mathrm{G}$, $(B/B_{\rm at})^2 = 3.06\times10^{-26}$, so
+$\bst\rho_E = \vp + 8.58 = 10.20$ and
+$\eps = 1/[\vp^6(11.20)] = 4.98\times10^{-3}$ ($0.50\%$).
+For $B=1\,\mathrm{nG}$ the magnetic term is $9.53\times10^{-7}$ and
+$\eps = 1/\vp^8 \approx 2.13\times10^{-2}$.
+\qed
+\end{proof}
+
+\begin{remark}[Consistency with laboratory Lorentz-symmetry tests]
+\label{P13:rem:lorentz_tests}
+Laboratory tests of electron Lorentz symmetry bound any orientation
+dependence of the electron dispersion at the $10^{-18}$ level with
+trapped Ca$^+$ ions~\cite{Pruttivarasin2015} and at the $10^{-21}$ level
+with Yb$^+$ optical clocks~\cite{Sanner2019}.
+Those electrons are bound in ions, where
+$\eps(a_0)\approx 1.99\times10^{-28}$
+(equation~\eqref{P13:eq:eps_a0_value}), and free electrons in a
+Penning trap are screened to $\lesssim 6\times10^{-22}$ by the trap field
+(Proposition~\ref{P13:prop:trap_screening}).
+Both lie well below the experimental limits, so the null laboratory results
+are the predicted outcome.
+On astrophysical scales, however, the unscreened single-axis benchmark
+$\eps(\rhoinf) = 1/\vp^8$ cannot be realized coherently across intergalactic
+voids (nor across the $3\,\mu\mathrm{G}$ galactic disc at $0.50\%$) without
+violating cosmological photon-birefringence bounds
+(Remark~\ref{P13:rem:void_birefringence}).
+\end{remark}
+
+\begin{remark}[Exclusion of coherent cosmic-void anisotropy and distinction between averaging regimes]
+\label{P13:rem:void_birefringence}
+Two one-loop QED constraints tightly restrict the physical realization of
+Proposition~\ref{P13:prop:mass_anisotropy}:
+\begin{enumerate}
+\item \emph{IR kinetic structure and density-feedback sign:} Because the
+  free-electron Hamiltonian~\eqref{P13:eq:m_eff_theta} adds a perturbative
+  $O(\eps)$ correction on top of an \emph{isotropic} kinetic term rather than
+  replacing the transverse kinetic term by a pure semi-Dirac $A k_\perp^2$
+  node, sending $\bst\rho_E\to\infty$ cleanly restores 3D isotropy and avoids
+  the large $E_*/m_e = v^2/(A m_e)$ static vacuum-polarization enhancement
+  of a pure 3D semi-Dirac fermion (Paper~VII~\cite{Paper7}, Section~5; in a
+  pure semi-Dirac Hamiltonian, shrinking $A_{\mathrm{eff}} = A_0/\sqrt{1+\bst\rho_E}$
+  would actually make $\delta\varepsilon_\parallel \propto 1/A_{\mathrm{eff}} \propto \sqrt{1+\bst\rho_E}$
+  \emph{grow} inside atoms rather than screen).
+\item \emph{Exclusion of coherent cosmic-void photon birefringence:}
+  If the preferred axis $\hat{e}_r$ remained coherent across intergalactic
+  voids, a $2.13\%$ ($1/\vp^8$) electron dispersion anisotropy would induce
+  a one-loop $e^+e^-$ vacuum birefringence of order
+  $\Delta c/c \sim O\bigl(\tfrac{\aem}{3\pi}\eps\bigr) \sim 1.6\times 10^{-5}$
+  in voids (and $\sim 4\times 10^{-6}$ in the galactic disc), together with
+  TeV-electron vacuum-Cherenkov kinematics.  Gamma-ray-burst and CMB
+  polarimetry bound coherent cosmological birefringence below
+  $10^{-16}\text{--}10^{-32}$: the \emph{coherent-void single-axis}
+  realization of Proposition~\ref{P13:prop:mass_anisotropy} is therefore
+  \emph{excluded} by $11$--$27$ orders of magnitude.
+  Three distinct isotropic-void mechanisms survive, and must not be conflated:
+  \begin{enumerate}[label=(\alph*),noitemsep]
+  \item \emph{Single fixed-$2I$-orientation averaging:} Averaging the local
+    axis over the $12$ fivefold vertices (equivalently the $60$ rotations)
+    of one fixed orientation of $I = 2I/\{\pm 1\}\subset\mathrm{SO}(3)$
+    eliminates all rank-2 and rank-4 anisotropy identically
+    ($\langle\sin^4\theta\rangle_{2I} = 8/15$, zero rank-2 vacuum
+    birefringence), leaving a residual directional harmonic first at
+    $\ell = 6$ (Paper~VII~\cite{Paper7}, Proposition~5.3).
+  \item \emph{Randomly oriented cosmological domains:} Averaging over
+    independent, randomly oriented domains ($\mathrm{SO}(3)$ Haar average)
+    along a cosmological line of sight washes out \emph{every} multipole
+    $\ell \ge 1$ identically (leaving no $\ell = 6$ residual either, only
+    random-walk $O(1/\sqrt{N_{\mathrm{dom}}})$ fluctuations).
+  \item \emph{Wall-localized Pauli-dipole Hopf-flux mechanism:} Under the
+    wall-localized mechanism of Paper~VII~\cite{Paper7} (Section~5),
+    semi-Dirac anisotropy turns on only inside soliton walls where
+    $F_{\mu\nu}^{\mathrm{Hopf}}\neq 0$ (and, if the effective Pauli coupling
+    carries density-feedback screening
+    $b_{\mathrm{fb}} = \mu_H B_z^{\mathrm{Hopf}}/(1+\bst\kappa+\bst\rho_E)$,
+    it saturates at $\mu_H/(2\bst)$ and vanishes in dense environments), while
+    empty cosmic voids have $F^{\mathrm{Hopf}} = 0$ and remain strictly
+    isotropic with zero birefringence.
+  \end{enumerate}
+  In all three viable cases, any coherent macroscale $1/\vp^8$ intergalactic
+  dipole in the free-electron mass is absent (averaged away in~(a)--(b) and
+  never present in cosmic voids in~(c)).
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Distinction between propagation effective mass and rest mass $m_e$]
 \label{P13:rem:tracking_relation}
-Paper~IV~\cite{Paper4} establishes the tracking relation
-$\delta m_e/m_e = -\delta\aem/(\pi\aem) \approx -43.6\,\delta\aem/\aem$:
-as $\aem$ is refined, $m_e$ tracks.
-The mass anisotropy~\eqref{P13:eq:mass_anisotropy} is a distinct
-effect: the anisotropy is in the EFFECTIVE MASS during propagation,
-not in the rest mass $m_e$.
-The rest mass is set by the tower level and WZW T-phase (Papers~I, IV)
-and is isotropic.
-The propagation effective mass acquires the $1/\vp^8$ anisotropy
-from the condensate medium.
+Paper~IV~\cite{Paper4} (Remark~8.11 therein) formally retracts an earlier
+$-\aem/\pi$ pole-mass sign-flip and the associated $-43.6\times$ $\aem$--$m_e$
+tracking relation, leaving the $+0.22\%$ residual in
+$m_e = \Lcond\,\vp^{20}e^{4\pi-3/400}$ open.
+Independently of that open rest-mass residual, the mass
+anisotropy~\eqref{P13:eq:mass_anisotropy} is a distinct propagation effect:
+the anisotropy enters the \emph{effective mass} during motion through the
+semi-Dirac condensate medium, whereas the rest mass $m_e$ itself is isotropic.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{The Schr\"odinger Equation from the Condensate Quantum Theory}
+\section{The Schr\"odinger Equation from the Collective-Coordinate Theory}
 \label{P13:sec:schrodinger}
 %══════════════════════════════════════════════════════════════════════════════
 
-Paper~X~\cite{Paper10} carries out the canonical quantisation of the
-condensate field, producing the Hilbert space
-$\mathcal{H}=L^2(\mathcal{C}_Q^{\rm red},d\mu)$, the Born rule,
-and the golden-ratio spectrum.
-Sections~\ref{P13:sec:modified_H}--\ref{P13:sec:anisotropy} of this paper
-used the Schr\"odinger equation as given.
-We now derive it from Paper~X's quantum theory,
-using no additional postulates beyond those already in the condensate framework.
+Paper~X~\cite{Paper10} (Proposition~2.4) establishes the sign-consistent
+canonical symplectic structure of the Lorentzian $k$-essence condensate and
+proves that restricting to the collective coordinates of a single soliton
+--- scale $a(t)$, centre-of-mass position $\mathbf{R}(t) \in \mathbb{R}^3$,
+and internal $\mathrm{U}(1)$ phase $\chi(t) \in S^1$ --- and eliminating the
+Derrick scale pair $(a - a_*, p_a)$ as second-class Dirac constraints yields
+the non-degenerate finite-dimensional canonical phase space
+$T^*(\mathbb{R}^3 \times S^1)$ (avoiding ill-defined infinite-dimensional
+Liouville measures).
+Sections~\ref{P13:sec:modified_H}--\ref{P13:sec:anisotropy} used the
+Schr\"odinger equation as given; we now derive it on the one-particle
+collective-coordinate sector.
 
 \subsection{The one-particle sector and the translation fibration}
 \label{P13:sec:translation_fibration}
 
-The condensate field configuration $\rho(x)$ describing a single
+The condensate field configuration $\rho(x,t)$ describing a single
 gradient-knot (electron) localised near position $\mathbf{R}\in\mathbb{R}^3$
-can be written as $\rho(x) = \rho_{\rm knot}(x-\mathbf{R})$,
-where $\rho_{\rm knot}$ is the profile of the knot centred at the origin.
+is written $\rho(x,t) = \rho_{\rm knot}(x-\mathbf{R}(t))$,
+where $\rho_{\rm knot}$ is the equilibrium profile centred at the origin.
 
-The group $\mathbb{R}^3$ acts on $\mathcal{C}_Q^{\rm red}$ by translations:
+The translation group $\mathbb{R}^3$ acts freely on the one-knot sector by
 \begin{equation}
   T_{\mathbf{a}}[\rho](x) = \rho(x-\mathbf{a}),
   \label{P13:eq:translation_action}
 \end{equation}
-and this action is free on the one-knot sector.
-The reduced configuration space therefore fibres over position space:
+so the one-knot configuration space splits over centre-of-mass position as
 \begin{equation}
-  \mathcal{C}_Q^{\rm red} \;=\; \mathbb{R}^3 \times \mathcal{C}_{\rm internal},
+  \mathcal{C}_{\rm 1\text{-}knot} \;=\; \mathbb{R}^3 \times \mathcal{C}_{\rm internal},
   \label{P13:eq:fibration}
 \end{equation}
-where $\mathcal{C}_{\rm internal} = \mathcal{C}_Q^{\rm red}/\mathbb{R}^3$
-is the space of internal shapes (profile functions
-$f(r,z)$ modulo translation).
-
-The Liouville measure $d\mu$ on $\mathcal{C}_Q^{\rm red}$
-(Paper~X~\cite{Paper10}, Corollary~8.4) factorises:
-$d\mu = d^3R\otimes d\mu_{\rm internal}$.
-The Hilbert space accordingly decomposes:
+where $\mathcal{C}_{\rm internal}$ parametrises internal degrees of freedom
+(the compact phase $S^1$ and shape modes modulo translation).
+On the reduced collective-coordinate phase space $T^*(\mathbb{R}^3\times S^1)$
+of Paper~X~\cite{Paper10} (Proposition~2.4), canonical quantisation directly
+gives the factorised one-particle Hilbert space
 \begin{equation}
-  \mathcal{H}
-  \;=\; L^2\!\left(\mathcal{C}_Q^{\rm red},d\mu\right)
-  \;\cong\;
-  L^2\!\left(\mathbb{R}^3,d^3R\right)\otimes\mathcal{H}_{\rm internal},
+  \mathcal{H}_{\rm 1\text{-}knot}
+  \;=\; L^2\!\left(\mathbb{R}^3,d^3R\right)\otimes\mathcal{H}_{\rm internal}.
   \label{P13:eq:Hilbert_factorisation}
 \end{equation}
-where $\mathcal{H}_{\rm internal} = L^2(\mathcal{C}_{\rm internal},d\mu_{\rm internal})$.
 
 \begin{definition}[One-particle states]
 \label{P13:def:one_particle}
-A one-particle state is a state of the form
+A one-particle state in the internal ground state is a product state
 \begin{equation}
   |\Psi_e\rangle \;=\; \psi(\mathbf{R})\otimes|0_{\rm internal}\rangle,
   \label{P13:eq:one_particle_state}
@@ -923,27 +1108,36 @@ is the ground state of the condensate knot's internal structure.
 \subsection{The momentum operator from the Noether current}
 \label{P13:sec:momentum_operator}
 
-The parent $k$-essence Lagrangian (Paper~I~\cite{Paper1})
+In signature $(-,+,+,+)$, the Lorentzian parent $k$-essence Lagrangian
+density (Paper~I~\cite{Paper1}; Paper~X~\cite{Paper10}, Section~2) is
 \begin{equation}
-  \mathcal{L} \;=\; \frac{|\nabla\rho|^2}{\vp^6(1+\bst|\nabla\rho|^2)}
+  \mathcal{L}[\rho]
+  \;=\; \frac{\dot\rho^2 - |\nabla\rho|^2}
+             {\vp^6\bigl(1 + \bst(|\nabla\rho|^2 - \dot\rho^2)\bigr)},
   \label{P13:eq:parent_L}
 \end{equation}
-is invariant under spatial translations~\eqref{P13:eq:translation_action}.
+which is invariant under spatial translations~\eqref{P13:eq:translation_action}.
 By Noether's theorem, the conserved momentum density is
 \begin{equation}
   \mathcal{P}_i(x)
-  \;=\; \pi(x)\,\partial_i\rho(x),
+  \;=\; -\pi(x)\,\partial_i\rho(x),
   \qquad
-  \pi(x) \;=\; \frac{\partial\mathcal{L}}{\partial(\partial_0\rho)},
+  \pi(x) \;=\; \frac{\partial\mathcal{L}}{\partial\dot\rho}
+         \;=\; \frac{2\dot\rho}{\vp^6\bigl(1 + \bst(|\nabla\rho|^2 - \dot\rho^2)\bigr)^2},
   \label{P13:eq:noether_momentum}
 \end{equation}
 and the total conserved spatial momentum is
 \begin{equation}
-  P_i \;=\; \int \pi(x)\,\partial_i\rho(x)\,d^3x.
+  P_i \;=\; -\int \pi(x)\,\partial_i\rho(x)\,d^3x,
   \label{P13:eq:total_momentum}
 \end{equation}
-This is the momentum of Paper~X~\cite{Paper10} (Lemma~lem:momentum),
-proved to generate the symplectic structure on $\mathcal{C}_Q^{\rm red}$.
+which coincides with the canonical momentum conjugate to $\mathbf{R}(t)$ on
+the collective phase space of Paper~X~\cite{Paper10} (Lemma~2.3 and
+Proposition~2.4).  (Note: as emphasised in Paper~X, Remark~2.4, $\bst$
+multiplies the gradient-squared invariant $|\nabla\rho|^2 - \dot\rho^2$, so a
+constant shift $\rho \to \rho + \rho_0$ leaves $\pi$ and $P_i$ strictly
+invariant, whereas a non-uniform ambient gradient $\nabla\rho_{\rm bg}\neq 0$
+modifies the local inertia weight $W(x)$.)
 
 \begin{lemma}[Momentum operator on the one-particle sector]
 \label{P13:lem:momentum_operator}
@@ -960,20 +1154,19 @@ acts as
 
 \begin{proof}
 On the one-particle sector, $T_{\mathbf{a}}$ acts as
-$\psi(\mathbf{R})\mapsto\psi(\mathbf{R}+\mathbf{a})$.
-By Stone's theorem, the generator of this unitary one-parameter group
-is $\hat{P}_i = -i\hbar\,\partial/\partial R_i$
-on $L^2(\mathbb{R}^3)$.
-The internal state $|0_{\rm internal}\rangle$ is translation-invariant
-(it is the ground state of the shape space), so $P_i$
-acts only on the $\psi$ factor.
+$\psi(\mathbf{R})\mapsto\psi(\mathbf{R}-\mathbf{a})$.
+By Stone's theorem, the self-adjoint generator of this unitary one-parameter
+translation group on $L^2(\mathbb{R}^3)$ is
+$\hat{P}_i = -i\hbar\,\partial/\partial R_i$.
+The internal state $|0_{\rm internal}\rangle$ is translation-invariant, so
+$\hat{P}_i$ acts only on the $\psi$ factor.
 \qed
 \end{proof}
 
 \subsection{The effective mass and the Born--Oppenheimer separation}
 \label{P13:sec:born_oppenheimer}
 
-The full condensate Hamiltonian on $\mathcal{H}$ decomposes as
+The one-knot Hamiltonian on $\mathcal{H}_{\rm 1\text{-}knot}$ decomposes as
 \begin{equation}
   \hat{H}_{\rm cond}
   \;=\; \hat{H}_{\rm cm}(\mathbf{R})
@@ -982,26 +1175,26 @@ The full condensate Hamiltonian on $\mathcal{H}$ decomposes as
   \label{P13:eq:H_decomp}
 \end{equation}
 where $\hat{H}_{\rm cm}$ is the centre-of-mass kinetic energy,
-$\hat{H}_{\rm internal}$ acts only on $\mathcal{H}_{\rm internal}$,
-and $\hat{V}$ is any external potential (e.g.\ the Coulomb potential
-of the proton).
+$\hat{H}_{\rm internal}$ acts on $\mathcal{H}_{\rm internal}$,
+and $\hat{V}(\mathbf{R})$ is an external potential (e.g.\ the nuclear Coulomb
+potential).
 
-The key scale separation is between:
+The scale separation compares:
 \begin{itemize}[noitemsep]
   \item \emph{Electron kinetic energy at the Bohr radius:}
     $\ERy = \aem^2 m_e/2 \approx 13.6\,\mathrm{eV}$.
   \item \emph{First internal excitation of the electron gradient-knot:}
-    The knot is at tower level $n=20$; its first excitation is at level $n=19$,
-    with energy gap
+    importing the golden-tower internal ladder $E_n = m_e\vp^{2n}$ above the
+    ground state $E_0 = m_e$ (Paper~VI; Paper~X~\cite{Paper10}, Section~3),
+    the spectral gap to the first internal mode is
     \begin{equation}
       \boxed{\Delta_{\rm internal}
-      \;=\; m_e(\vp^{-38}-\vp^{-40})\big/\vp^{-40}
-      \;=\; m_e(\vp^2-1)
+      \;=\; m_e(\vp^2 - 1)
       \;=\; \vp\, m_e
       \;\approx\; 827\,\mathrm{keV},}
       \label{P13:eq:internal_gap}
     \end{equation}
-    using $\vp^2-1=\vp$ (pentagon identity).
+    using $\vp^2-1=\vp$.
 \end{itemize}
 
 The Born--Oppenheimer adiabatic parameter is therefore
@@ -1009,7 +1202,7 @@ The Born--Oppenheimer adiabatic parameter is therefore
   \boxed{\eps_{\rm BO}
   \;=\; \frac{\ERy}{\vp\, m_e}
   \;=\; \frac{\aem^2}{2\vp}
-  \;\approx\; 1.6\times10^{-5}.}
+  \;\approx\; 1.65\times10^{-5}.}
   \label{P13:eq:eps_BO}
 \end{equation}
 
@@ -1025,257 +1218,186 @@ $|0_{\rm internal}\rangle$ in the ground state of $\hat{H}_{\rm internal}$ becom
   \;+\; O\!\left(\eps_{\rm BO}^2\right),
   \label{P13:eq:Heff_BO}
 \end{equation}
-where $m_e = \Lcond\,\vp^{20}\,e^{4\pi-3/400-\aem/\pi}$
-is the condensate-derived electron mass (Papers~I,~IV~\cite{Paper1,Paper4}).
+where $m_e = \Lcond\,\vp^{20}\,e^{4\pi-3/400}$
+is the condensate electron mass (Papers~I and~IV~\cite{Paper1,Paper4}, $+0.22\%$ open residual).
 \end{theorem}
 
 \begin{proof}
 \textbf{Step 1 (Effective mass).}
-For a knot translating with velocity $\mathbf{v}$,
-the centre-of-mass kinetic energy is
+For a knot translating uniformly with velocity $\mathbf{v}$, substituting
+$\rho(x,t) = \rho_{\rm knot}(x-\mathbf{v}t)$ into the Lorentzian
+Lagrangian~\eqref{P13:eq:parent_L} gives the non-relativistic kinetic energy
 \begin{equation}
   E_{\rm cm}
-  \;=\; \int\pi(x)\,\partial_0\rho(x)\,d^3x - \mathcal{L}
+  \;=\; \int \bigl(\pi(x)\dot\rho(x) - \mathcal{L}\bigr)\,d^3x - E_{\rm static}
   \;\approx\; \tfrac{1}{2}M_{\rm eff}\,\mathbf{v}^2,
   \label{P13:eq:E_cm}
 \end{equation}
-in the non-relativistic limit $|\mathbf{v}|\ll c$.
-The effective mass $M_{\rm eff}$ is the condensate's
-inertia to translation.
-For the $Q=10$ gradient-knot at tower level $n=20$,
-Paper~I~\cite{Paper1} fixes the static energy as
-$E_{\rm static} = \mathcal{K}_{\rm fb}\cdot\mathcal{J}_4 = m_e c^2$
-(equation~thm:yukawa of Paper~I).
-Lorentz covariance of the parent
-Lagrangian~\eqref{P13:eq:parent_L} then requires $M_{\rm eff}=E_{\rm static}/c^2=m_e$:
-the effective mass equals the condensate rest mass.
+for $|\mathbf{v}| \ll c$.  By Lorentz covariance of~\eqref{P13:eq:parent_L},
+the translational inertia of a stationary soliton equals its rest mass
+$M_{\rm eff} = E_{\rm static}/c^2 = m_e$ (Paper~I~\cite{Paper1};
+Paper~IV~\cite{Paper4}).
 
 \textbf{Step 2 (Adiabatic theorem).}
-The energy gap~\eqref{P13:eq:internal_gap} is $\Delta_{\rm internal}=\vp\,m_e$.
-For the electron moving at atomic energies $E_{\rm cm}\sim\ERy$,
-the condition $E_{\rm cm}\ll\Delta_{\rm internal}$ is satisfied to
-$\eps_{\rm BO} = \aem^2/(2\vp)\approx1.6\times10^{-5}$.
-By the quantum adiabatic theorem, the internal state $|0_{\rm internal}\rangle$
-is preserved during the knot's motion to $O(\eps_{\rm BO}^2)$.
+The internal excitation gap~\eqref{P13:eq:internal_gap} is
+$\Delta_{\rm internal} = \vp m_e \approx 827\,\mathrm{keV}$.
+At atomic energies $E_{\rm cm}\sim\ERy\approx 13.6\,\mathrm{eV}$,
+$\eps_{\rm BO} = \aem^2/(2\vp)\approx 1.65\times10^{-5} \ll 1$, so the
+internal ground state $|0_{\rm internal}\rangle$ is adiabatically preserved to
+$O(\eps_{\rm BO}^2)$.
 
 \textbf{Step 3 (Effective Hamiltonian).}
-With the internal state frozen, the effective Hamiltonian on
-$L^2(\mathbb{R}^3)$ is
-$\hat{H}_{\rm eff}
-= \langle 0_{\rm internal}|\hat{H}_{\rm cm}|0_{\rm internal}\rangle+\hat{V}
-= \hat{\mathbf{P}}^2/(2m_e)+\hat{V}$,
-where the last step uses $M_{\rm eff}=m_e$ from Step~1
-and Lemma~\ref{P13:lem:momentum_operator}.
-The correction is the non-adiabatic coupling
-$\langle 0_{\rm internal}|\nabla_\mathbf{R}|0_{\rm internal}\rangle=0$
-(vanishes by time-reversal symmetry of the ground state),
-so the leading correction is $O(\eps_{\rm BO}^2)$.
+Projecting onto $|0_{\rm internal}\rangle$ with $M_{\rm eff} = m_e$ and
+Lemma~\ref{P13:lem:momentum_operator} yields
+$\hat{H}_{\rm eff} = \hat{\mathbf{P}}^2/(2m_e) + \hat{V}(\mathbf{R}) + O(\eps_{\rm BO}^2)$.
 \qed
 \end{proof}
 
 \subsection{The Schr\"odinger equation}
 \label{P13:sec:schrodinger_eq}
 
-\begin{theorem}[Schr\"odinger equation from condensate quantisation]
+\begin{theorem}[One-particle Schr\"odinger equation from collective quantisation]
 \label{P13:thm:schrodinger}
-In the one-particle sector of the condensate Hilbert space,
-the time evolution of the electron's centre-of-mass wavefunction
-$\psi(\mathbf{R},t)\in L^2(\mathbb{R}^3)$ satisfies
+On the one-particle collective-coordinate Hilbert space
+$L^2(\mathbb{R}^3)\otimes\mathcal{H}_{\rm internal}$ of
+Paper~X~\cite{Paper10} (Proposition~2.4), the time evolution of the electron
+centre-of-mass wavefunction $\psi(\mathbf{R},t) \in L^2(\mathbb{R}^3)$ satisfies
 \begin{equation}
   i\hbar\,\frac{\partial\psi}{\partial t}
   \;=\;
-  \left[-\frac{\hbar^2}{2m_e}\nabla^2 + V(\mathbf{R})\right]\psi
-  \;+\; O\!\left(\eps_{\rm cond}\right),
+  \left[-\frac{\hbar^2}{2m_e}\nabla^2 + V(\mathbf{R})
+  - \frac{\eps(R)}{2m_e R^2}L^2\right]\psi
+  \;+\; O\!\left(\eps_{\rm tidal}\right),
   \label{P13:eq:schrodinger_derived}
 \end{equation}
-where $m_e$ is the condensate-derived electron mass,
-$V(\mathbf{R})$ is any external potential,
-and $\eps_{\rm cond}\sim(\Lcond/m_e\aem)^4\sim10^{-27}$ is the
-condensate correction from Theorem~\ref{P13:thm:modified_H}.
-The $O(\eps_{\rm BO}^2)$ Born--Oppenheimer remainder vanishes exactly
-by the translation fibration (Theorem~\ref{P13:thm:NA_vanishing}
-and Corollary~\ref{P13:cor:improved_BO}); the error bound
-$O(\eps_{\rm cond})\approx O(10^{-27})$ is a factor of
-$\sim10^{17}$ tighter than the formal BO bound.
+where $\eps(R) \approx 1.99\times 10^{-28}$ at $R = a_0$ is the
+chameleon-screened semi-Dirac anisotropy (Theorem~\ref{P13:thm:modified_H})
+and $\eps_{\rm tidal}$ denotes external-field polarization of the internal
+soliton profile (zero for a free knot; Theorem~\ref{P13:thm:NA_vanishing} and
+Corollary~\ref{P13:cor:improved_BO}).
 \end{theorem}
 
 \begin{proof}
-Paper~X~\cite{Paper10}, Theorem~thm:quantisation provides the time-evolution
-equation $i\hbar\,\partial|\Psi\rangle/\partial t = \hat{H}|\Psi\rangle$
-on the full condensate Hilbert space $\mathcal{H}$.
-Projecting onto the one-particle sector via Definition~\ref{P13:def:one_particle},
-applying Theorem~\ref{P13:thm:born_oppenheimer} to replace $\hat{H}$
-by $\hat{H}_{\rm eff} = \hat{\mathbf{P}}^2/(2m_e)+\hat{V}$,
-and using $\hat{P}_i = -i\hbar\partial/\partial R_i$
-(Lemma~\ref{P13:lem:momentum_operator}), gives
-\begin{equation*}
-  i\hbar\,\frac{\partial\psi}{\partial t}
-  = \left[-\frac{\hbar^2}{2m_e}\nabla_\mathbf{R}^2 + V(\mathbf{R})\right]\psi
-  + O(\eps_{\rm BO}^2).
-\end{equation*}
-Adding the condensate anisotropy correction $\Hcond$ from
-Theorem~\ref{P13:thm:modified_H}, suppressed to $O(\eps_{\rm cond})$
-by Theorem~\ref{P13:thm:chameleon_screening}, gives~\eqref{P13:eq:schrodinger_derived}.
+Canonical quantisation of the finite-dimensional collective phase space
+$T^*(\mathbb{R}^3\times S^1)$ (Paper~X~\cite{Paper10}, Proposition~2.4)
+yields standard unitary time evolution
+$i\hbar\,\partial|\Psi\rangle/\partial t = \hat{H}|\Psi\rangle$ on
+$L^2(\mathbb{R}^3)\otimes\mathcal{H}_{\rm internal}$.
+Projecting onto the one-particle ground sector via
+Definition~\ref{P13:def:one_particle}, applying
+Theorem~\ref{P13:thm:born_oppenheimer} and
+Lemma~\ref{P13:lem:momentum_operator}, and including the screened semi-Dirac
+angular correction $\Hcond$ from Theorem~\ref{P13:thm:modified_H} yields~\eqref{P13:eq:schrodinger_derived}.
 \qed
 \end{proof}
 
 \begin{remark}[What the derivation establishes]
 \label{P13:rem:what_derived}
-Theorem~\ref{P13:thm:schrodinger} shows that the Schr\"odinger equation
-is not an additional postulate of the condensate framework.
-It is a consequence of four structural results already present:
+Theorem~\ref{P13:thm:schrodinger} reduces one-particle atomic wave mechanics
+to four ingredients:
 \begin{enumerate}[noitemsep]
-  \item The Hilbert space $\mathcal{H}=L^2(\mathcal{C}_Q^{\rm red},d\mu)$
-    and time-evolution equation (Paper~X~\cite{Paper10}, Theorem~thm:quantisation).
-  \item The translation fibration $\mathcal{C}_Q^{\rm red}=\mathbb{R}^3\times
-    \mathcal{C}_{\rm internal}$ (this section, equation~\eqref{P13:eq:fibration}).
-  \item The Noether momentum $\hat{P}_i=-i\hbar\partial/\partial R_i$
-    on the one-particle sector (Lemma~\ref{P13:lem:momentum_operator}).
-  \item The Born--Oppenheimer adiabatic separation at
-    $\eps_{\rm BO}=\aem^2/(2\vp)\approx1.6\times10^{-5}$
-    (Theorem~\ref{P13:thm:born_oppenheimer}).
+  \item Collective-coordinate canonical quantisation on
+    $T^*(\mathbb{R}^3\times S^1)$ (Paper~X~\cite{Paper10}, Proposition~2.4).
+  \item The translation fibration~\eqref{P13:eq:fibration}.
+  \item The Noether momentum $\hat{P}_i = -i\hbar\partial/\partial R_i$
+    (Lemma~\ref{P13:lem:momentum_operator}).
+  \item Born--Oppenheimer separation across the internal knot gap
+    $\Delta_{\rm internal} = \vp m_e$ (Theorem~\ref{P13:thm:born_oppenheimer}).
 \end{enumerate}
-The electron mass $m_e$ appearing in~\eqref{P13:eq:schrodinger_derived}
-is not an input to this derivation: it is the condensate mass
-from Papers~I and~IV~\cite{Paper1,Paper4}, derived from $\TCMB$ alone.
 \end{remark}
 
-\begin{remark}[Adiabatic correction estimate — initial bound]
+\begin{remark}[Adiabatic correction estimate --- free vs.\ bound knot]
 \label{P13:rem:BO_correction}
-Theorem~\ref{P13:thm:born_oppenheimer} states the Born--Oppenheimer error as
-$O(\eps_{\rm BO}^2)$ where $\eps_{\rm BO}=\aem^2/(2\vp)\approx1.6\times10^{-5}$,
-giving a formal bound of $\eps_{\rm BO}^2\approx2.7\times10^{-10}$
-on the fractional energy correction.
-This bound is sharp for a generic BO problem (e.g.\ a diatomic molecule),
-where the derivative coupling $d_{0k}=\langle k|\partial/\partial R|0\rangle\neq0$.
-We now show that in the condensate framework this coupling vanishes
-\emph{identically}, improving the bound by a factor of $\sim10^{17}$.
+Theorem~\ref{P13:thm:born_oppenheimer} gives the formal adiabatic bound
+$\eps_{\rm BO}^2 \approx 2.7\times10^{-10}$.  Below we show that for a
+\emph{free} translation-invariant knot the derivative coupling vanishes
+identically ($d_{0k}=0$), while in an external spatially varying potential
+$V(\mathbf{R})$ any residual mixing enters only through tidal polarization of
+the soliton core.
 \end{remark}
 
-\begin{theorem}[Exact vanishing of non-adiabatic coupling]
+\begin{theorem}[Exact vanishing of free-knot non-adiabatic coupling]
 \label{P13:thm:NA_vanishing}
-The Born--Oppenheimer derivative coupling between any two internal states
-of the $Q=2$ gradient-knot vanishes identically:
+For a free translation-invariant $\QDFH=2$ gradient-knot ($V(\mathbf{R}) = 0$),
+the Born--Oppenheimer derivative coupling between any two internal eigenstates
+vanishes identically:
 \begin{equation}
   \boxed{d_{0k} \;\equiv\; \langle k_{\rm internal}|\,\partial/\partial R_i\,|0_{\rm internal}\rangle
   \;=\; 0
   \qquad \text{for all } k \text{ and all } i=1,2,3.}
   \label{P13:eq:d0k_zero}
 \end{equation}
-Consequently, the diagonal Born--Oppenheimer correction (DBOC) also vanishes:
+Consequently, the free-knot diagonal Born--Oppenheimer correction (DBOC)
+vanishes identically:
 \begin{equation}
-  \mathrm{DBOC}
+  \mathrm{DBOC}_{\rm free}
   \;\equiv\; -\frac{\hbar^2}{2m_e}\sum_{k\neq0}\frac{|d_{0k}|^2}{E_k-E_0}
-  \;=\; 0
+  \;=\; 0.
   \label{P13:eq:DBOC_zero}
 \end{equation}
-and the $O(\eps_{\rm BO}^2)$ term in Theorem~\ref{P13:thm:schrodinger}
-is exactly zero.
 \end{theorem}
 
 \begin{proof}
-In standard molecular Born--Oppenheimer theory, the derivative coupling
-$d_{0k}\neq0$ because the electronic wavefunction $\Phi_0(r;R)$
-depends explicitly on the nuclear coordinate $R$: as the nucleus moves,
-the electrons follow, generating a non-zero gradient $\partial\Phi_0/\partial R$.
-
-In the condensate framework, the situation is structurally different.
-From the translation fibration~\eqref{P13:eq:fibration}:
-\begin{equation}
-  \mathcal{C}_Q^{\rm red} \;=\; \mathbb{R}^3 \times \mathcal{C}_{\rm internal},
-  \label{P13:eq:fibration_recalled}
-\end{equation}
-the internal configuration space $\mathcal{C}_{\rm internal}=\mathcal{C}_Q^{\rm red}/\mathbb{R}^3$
-is defined by modding out ALL translations.
-The internal states
-$|k_{\rm internal}\rangle\in\mathcal{H}_{\rm internal}=L^2(\mathcal{C}_{\rm internal},d\mu_{\rm internal})$
-therefore have \emph{no $R$-dependence by construction}:
+In the translation fibration~\eqref{P13:eq:fibration} for a free soliton,
+$\hat{H}_{\rm internal}$ commutes with spatial translations $T_{\mathbf{a}}$,
+so its eigenstates $|k_{\rm internal}\rangle \in \mathcal{H}_{\rm internal}$
+are strictly independent of the centre-of-mass coordinate $\mathbf{R}$:
 \begin{equation}
   \frac{\partial}{\partial R_i}\,|k_{\rm internal}\rangle \;=\; 0
-  \qquad\text{for all } k \text{ and all } R.
+  \qquad\text{for all } k \text{ and all } \mathbf{R}.
   \label{P13:eq:internal_R_indep}
 \end{equation}
-This holds to all orders; it is not an approximation.
-Equation~\eqref{P13:eq:d0k_zero} follows immediately, and
-equation~\eqref{P13:eq:DBOC_zero} follows from~\eqref{P13:eq:d0k_zero}.
-
-In physical terms: the ``electrons'' in standard BO are tied to the nuclear position
-by the Coulomb potential, so they move when the nucleus moves.
-The condensate internal states are in the \emph{shape space} modulo translations;
-they are defined to be position-independent and cannot couple to the center-of-mass motion.
+Equations~\eqref{P13:eq:d0k_zero} and~\eqref{P13:eq:DBOC_zero} follow
+immediately.
 \qed
 \end{proof}
 
-\begin{corollary}[Improved error bound for the Schr\"odinger equation]
+\begin{corollary}[External-field tidal bound vs.\ chameleon-screened anisotropy]
 \label{P13:cor:improved_BO}
-The Schr\"odinger equation~\eqref{P13:eq:schrodinger_derived} of
-Theorem~\ref{P13:thm:schrodinger} holds with the improved error:
-\begin{equation}
-  \boxed{i\hbar\,\frac{\partial\psi}{\partial t}
-  \;=\;
-  \left[-\frac{\hbar^2}{2m_e}\nabla^2 + V(\mathbf{R})\right]\psi
-  \;+\; O(\eps_{\rm cond}),}
-  \label{P13:eq:schrodinger_improved}
-\end{equation}
-where $\eps_{\rm cond}\sim10^{-27}$ is the condensate anisotropy
-from Theorem~\ref{P13:thm:modified_H}.
-The formal $O(\eps_{\rm BO}^2)$ term vanishes exactly
-(Theorem~\ref{P13:thm:NA_vanishing}), improving the error bound by
-a factor of
-\begin{equation}
-  \boxed{\frac{\eps_{\rm BO}^2}{\eps_{\rm cond}}
-  \;=\; \frac{[\aem^2/(2\vp)]^2}{\eps_{\rm cond}}
-  \;\approx\; \frac{2.7\times10^{-10}}{2.2\times10^{-27}}
-  \;\approx\; 1.2\times10^{17}.}
-  \label{P13:eq:improvement_factor}
-\end{equation}
-The Schr\"odinger equation is therefore exact to one part in $10^{27}$,
-not merely one part in $10^{10}$.
+In an external nuclear Coulomb field $V(\mathbf{R}) = -e^2/R$, translation
+invariance is broken by the field gradient $\nabla V(\mathbf{R})$, which
+induces tidal polarization of an electron knot of core radius $r_{\rm knot}$
+at order $\eps_{\rm tidal} \sim (\ERy/\Delta_{\rm internal})(r_{\rm knot}/a_0)^2$.
+For a Compton-scale knot ($r_{\rm knot} \sim 1/m_e = \aem a_0$),
+$\eps_{\rm tidal} \sim \eps_{\rm BO}\,\aem^2 \sim 10^{-9}$ (or smaller if the
+electric polarisability vanishes at dipole order by parity), whereas the
+semi-Dirac condensate anisotropy is chameleon-screened to
+$\eps(a_0) \approx 1.99\times10^{-28}$ (Theorem~\ref{P13:thm:chameleon_screening}).
+For a free knot ($\nabla V = 0$), $d_{0k} = 0$ is exact to all orders.
 \end{corollary}
 
 \begin{proof}
-Theorem~\ref{P13:thm:NA_vanishing} shows $d_{0k}=0$ and DBOC$=0$,
-so the $O(\eps_{\rm BO}^2)$ remainder in Theorem~\ref{P13:thm:born_oppenheimer}
-is absent.
-The only remaining correction is the condensate anisotropy
-$\Hcond=O(\eps_{\rm cond})$ from Theorem~\ref{P13:thm:modified_H},
-which is already included in~\eqref{P13:eq:schrodinger_derived}.
+By Theorem~\ref{P13:thm:NA_vanishing}, the unperturbed basis satisfies
+$d_{0k} = 0$ identically.  A spatially varying potential $V(\mathbf{R}+\mathbf{y})
+= V(\mathbf{R}) + \mathbf{y}\cdot\nabla V(\mathbf{R}) + \tfrac{1}{2}y_i y_j\partial_i\partial_j V + \dots$
+couples centre-of-mass position $\mathbf{R}$ to internal coordinates
+$\mathbf{y}$ of size $|\mathbf{y}| \sim r_{\rm knot}$, shifting
+$|0_{\rm internal}(\mathbf{R})\rangle$ by at most
+$O((r_{\rm knot}/a_0)\,\ERy/\Delta_{\rm internal})$ in amplitude and
+$O(\eps_{\rm tidal})$ in energy.
 \qed
 \end{proof}
 
-\begin{remark}[Why the condensate BO is exact and molecular BO is not]
+\begin{remark}[Why free-knot BO is exact while molecular BO is not]
 \label{P13:rem:BO_comparison}
-The contrast between the condensate and molecular cases is sharp:
-\begin{enumerate}[noitemsep]
-\item \emph{Molecule} (e.g.\ H$_2$):
-  Electronic wavefunction $\Phi_0(r;R)$ depends on nuclear coordinate $R$.
-  Derivative coupling $d_{0k}\neq0$ ($\sim\sqrt{m_e/M}$ per matrix element).
-  Non-adiabatic correction $\sim\eps_{\rm BO}\sim m_e/M$.
-\item \emph{Condensate gradient-knot} (this paper):
-  Internal states in $\mathcal{H}_{\rm internal}$ are $R$-independent by the
-  translation fibration~\eqref{P13:eq:fibration}.
-  Derivative coupling $d_{0k}=0$ \emph{exactly} for all $k$.
-  Non-adiabatic correction $=0$; residual error $=O(\eps_{\rm cond})$.
-\end{enumerate}
-The condensate BO is \emph{exact} in a sense that ordinary molecular BO is not:
-the internal and external degrees of freedom are structurally decoupled
-by the configuration-space fibration, not merely approximately so by a large mass ratio.
+In a molecule, the electronic state depends on the nuclear separation $R$
+even in isolation ($d_{0k} \neq 0$).  For a free condensate soliton,
+internal shape modes are decoupled from $\mathbf{R}$ by exact translation
+symmetry ($d_{0k} = 0$); coupling arises only when an external inhomogeneous
+field tidally polarises the knot core.
 \end{remark}
 
-\begin{remark}[Condensate phonons and the electron]
+\begin{remark}[Semi-Dirac condensate excitations and the electron]
 \label{P13:rem:phonons}
-The condensate background has phonon excitations at
-$\Delta_{\rm phonon}\sim\vp^2\Lcond\approx3\times10^{-4}\,\mathrm{eV}$,
-which are \emph{below} the electron kinetic energy $\ERy\approx13.6\,\mathrm{eV}$.
-The electron can in principle excite condensate phonons as it orbits.
-However, the coupling of the electron gradient-knot to condensate
-phonons is suppressed by the same chameleon factor
-$\eps_{\rm cond}\sim10^{-27}$ (Section~\ref{P13:sec:chameleon}):
-the atom's EM field density overwhelms the condensate background density,
-screening all condensate interactions.
-Net phonon emission rate: $\Gamma_{\rm phonon}\sim\eps_{\rm cond}^2\times
-\text{(phase space)}\ll10^{-50}\,\mathrm{s}^{-1}$.
-The electron's quantum mechanics is entirely standard at atomic energies.
+The background condensate supports low-energy excitations obeying the
+anisotropic semi-Dirac dispersion $E_{\rm sD}^2 = v^2 k_\parallel^2 + A^2 k_\perp^4$
+(Papers~VII and~X~\cite{Paper7,Paper10}, Proposition~5.1), with characteristic
+scale $\sim \Lcond \approx 1.19\times 10^{-4}\,\mathrm{eV} \ll \ERy$.
+Inside atoms, however, the coupling of the electron gradient-knot to ambient
+condensate fluctuations is chameleon-screened by $\eps(a_0) \approx 1.99\times 10^{-28}$
+(Section~\ref{P13:sec:chameleon}), suppressing radiative emission of background
+modes by $\eps(a_0)^2 \sim 10^{-55}$ and leaving standard atomic quantum
+mechanics intact.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -1286,8 +1408,8 @@ The electron's quantum mechanics is entirely standard at atomic energies.
 The preceding sections referred to the electron as a fermionic object
 without deriving this property from the condensate framework.
 We show here that Fermi statistics and the Pauli exclusion principle
-are not additional postulates: they follow directly from the icosahedral
-symmetry and the Hopf charge $Q=2$ already established in Paper~I~\cite{Paper1}.
+follow directly from the binary icosahedral symmetry $2I\subset SU(2)$ and the
+$\QDFH = 2$ ($\QH = 1$) Hopfion topology established in Paper~I~\cite{Paper1}.
 
 \subsection{The binary icosahedral group as a double cover}
 \label{P13:sec:2I_double_cover}
@@ -1328,49 +1450,34 @@ Under the central element $z$ (i.e.\ a $2\pi$ rotation):
   \label{P13:eq:z_action}
 \end{equation}
 
-\begin{theorem}[Spin-$\tfrac{1}{2}$ of the Q=2 gradient-knot]
+\begin{theorem}[Spin-$\tfrac{1}{2}$ of the $\QDFH=2$ gradient-knot]
 \label{P13:thm:spin_half}
-The electron gradient-knot (Hopf charge $Q=2$, Paper~I) transforms
-in the fundamental spinor representation of $2I$ and carries spin $J=\tfrac{1}{2}$.
+The electron gradient-knot ($\QDFH = 2$, elementary Hopf linking number
+$\QH = 1$, Paper~I) transforms in the fundamental spinor representation of
+$2I \subset SU(2)$ and carries spin $J = \tfrac{1}{2}$.
 \end{theorem}
 
 \begin{proof}
-The condensate Hilbert space $\mathcal{H}=L^2(\mathcal{C}_Q^{\rm red},d\mu)$
-(Paper~X~\cite{Paper10}) carries a unitary representation of $2I$
-induced by the $2I$-action on the reduced configuration space $\mathcal{C}_Q^{\rm red}$.
-For $Q=2$, the configuration space $\mathcal{C}_{Q=2}^{\rm red}$ is the
-space of $Q=2$ Hopf field configurations modulo translations.
-
-The rotational degrees of freedom of the $Q=2$ gradient-knot
-are parametrised by $SO(3)\cong\mathbb{RP}^3$.
-The fundamental group $\pi_1(SO(3))=\mathbb{Z}_2$ implies
-that the quantum states split into two sectors:
-those with periodic boundary conditions around a $2\pi$ rotation loop
-(integer spin) and those with anti-periodic boundary conditions
-(half-integer spin).
-For the $Q=2$ Hopfion, the natural geometric quantisation selects the
-\emph{half-integer} sector because the Hopf fibration
-$S^3\to S^2$ with fibre $S^1$ is itself a non-trivial $\mathbb{Z}_2$ fibration:
-the parallel transport around a $2\pi$ rotation loop acquires holonomy $-1$
-from the Hopf fibre phase $e^{i\pi Q/2}\big|_{Q=2}=e^{i\pi}=-1$.
-
-Therefore the $Q=2$ gradient-knot transforms under the fundamental
-spinor representation of $2I$, with the central element $z$ acting as $-1$
-(equation~\eqref{P13:eq:z_action}).
-Since $e^{i\cdot 2\pi J}=-1$ implies $J=\tfrac{1}{2}$ (mod 1),
-the gradient-knot carries spin $J=\tfrac{1}{2}$.
+The rotational collective coordinates of a single $\QDFH = 2$ ($\QH = 1$)
+gradient-knot are parametrised by $SO(3) \cong \mathbb{RP}^3$.
+Because $\pi_1(SO(3)) = \mathbb{Z}_2$, quantisation splits into integer-spin
+(periodic under $2\pi$ rotation) and half-integer-spin (anti-periodic) sectors.
+By the Finkelstein--Rubinstein topological mechanism for $\QH = 1$ Hopfions in
+$3+1$ dimensions (equivalently the WZW / Hopf-fibre holonomy
+$e^{i\pi\QH} = e^{i\pi\QDFH/2}\big|_{\QDFH=2} = e^{i\pi} = -1$), a $2\pi$
+spatial rotation acts on the $\QDFH = 2$ soliton wavefunction by $-1$.
+Hence the electron knot transforms in the fundamental two-dimensional spinor
+representation of $2I \subset SU(2)$ with central element $z$ acting as $-1$
+(equation~\eqref{P13:eq:z_action}), giving minimal spin $J = \tfrac{1}{2}$.
 \qed
 \end{proof}
 
 \begin{remark}[Physical origin of the $-1$ phase]
 \label{P13:rem:hopf_phase}
-The Hopf fibre phase $e^{i\pi Q/2}$ arises from the Wess--Zumino--Witten
-term in the condensate effective action.
-For the $Q=2$ configuration, a $2\pi$ rotation translates to a shift
-of the WZW phase by $\pi Q/2 = \pi$, giving the holonomy $e^{i\pi}=-1$.
-This is the analogue of the Finkelstein--Rubinstein mechanism for Skyrmions:
-the quantisation of topological solitons in 3+1 dimensions selects
-integer or half-integer spin according to the parity of the Hopf charge.
+The Hopf fibre phase $e^{i\pi\QH} = e^{i\pi\QDFH/2}$ arises from the
+Finkelstein--Rubinstein / WZW holonomy of the Hopfion configuration: for
+$\QDFH = 2$ ($\QH = 1$), a $2\pi$ rotation shifts the phase by $\pi$, yielding
+$e^{i\pi} = -1$ and selecting half-integer spin.
 \end{remark}
 
 \subsection{Fermi statistics and the Pauli exclusion principle}
@@ -1378,7 +1485,7 @@ integer or half-integer spin according to the parity of the Hopf charge.
 
 \begin{corollary}[Fermi statistics]
 \label{P13:cor:fermi_stats}
-The two-particle wavefunction of two identical $Q=2$ gradient-knots is
+The two-particle wavefunction of two identical $\QDFH=2$ gradient-knots is
 antisymmetric under exchange:
 \begin{equation}
   \boxed{\Psi(\mathbf{x}_2,\mathbf{x}_1) \;=\; -\Psi(\mathbf{x}_1,\mathbf{x}_2).}
@@ -1392,14 +1499,14 @@ identical particles with spin $J$ is topologically equivalent to a
 $2\pi$ rotation of one particle, which introduces the phase $e^{i2\pi J}$.
 From Theorem~\ref{P13:thm:spin_half}, $J=\tfrac{1}{2}$ and
 $e^{i2\pi\cdot\frac{1}{2}}=e^{i\pi}=-1$.
-Therefore the exchange of two $Q=2$ gradient-knots introduces a phase $-1$,
+Therefore the exchange of two $\QDFH=2$ gradient-knots introduces a phase $-1$,
 giving the antisymmetry relation~\eqref{P13:eq:antisymmetry}.
 \qed
 \end{proof}
 
 \begin{corollary}[Pauli exclusion principle]
 \label{P13:cor:pauli_exclusion}
-No two identical $Q=2$ gradient-knots can occupy the same single-particle
+No two identical $\QDFH=2$ gradient-knots can occupy the same single-particle
 quantum state.
 \end{corollary}
 
@@ -1418,180 +1525,720 @@ are in the same state.
 \qed
 \end{proof}
 
-\begin{remark}[Common origin with the colour level shift $\delta n^{(C)}=\tfrac{1}{2}$]
-\label{P13:rem:delta_n_half_origin}
-Paper~V~\cite{Paper5}, Proposition~7.1 derives the
-universal colour level shift $\delta n^{(C)}=\tfrac{1}{2}$ from the
-$\mathrm{CP}^2$ fibre conformal weight $h=\tfrac{1}{2}$.
-The $\tfrac{1}{2}$ there and the spin $J=\tfrac{1}{2}$ here share a
-common algebraic origin: both arise because the central element
-$z\in Z(2I)$ acts as $-1$ on half-integer representations of $2I$.
-
-In the colour sector (Paper~V): the $\mathrm{CP}^2$ fibre of the Hopf
-fibration $S^1\to S^5\to\mathrm{CP}^2$ transforms under the fundamental
-spinor of $2I$, giving conformal weight shift
-$\delta h = \tfrac{1}{2}$.
-
-In the rotation sector (this section): the $Q=2$ gradient-knot transforms
-under the same fundamental spinor of $2I\subset SU(2)$, giving spin
-$J=\tfrac{1}{2}$ and hence Fermi statistics.
-
-The electron is fermionic and quarks carry colour because the same
-$\mathbb{Z}_2$ structure of $2I$ governs both sectors.
-Both the Pauli exclusion principle of atomic physics and the colour
-structure of hadronic physics have a single topological root in the
-binary icosahedral symmetry of the condensate.
-\end{remark}
-
-\subsection{Complete spin assignment from the Q-tower}
-\label{P13:sec:spin_tower}
-
-Theorem~\ref{P13:thm:spin_half} derives $J=\tfrac{1}{2}$ for $Q=2$ by
-minimising the conformal weight at the first non-trivial half-integer spin.
-The same argument extends to all Hopf charges.
-
-\begin{theorem}[Spin from Hopf charge: $J=Q/4$]
-\label{P13:thm:spin_tower}
-A gradient-knot with Hopf charge $Q$ in the condensate ground state
-carries spin
+\begin{proposition}[Gyromagnetic ratio from the $2I$ spinor]
+\label{P13:prop:gyromagnetic}
+The electron gradient-knot has gyromagnetic ratio
 \begin{equation}
-  \boxed{J \;=\; \frac{Q}{4},}
-  \label{P13:eq:J_Q4}
+  \boxed{g \;=\; 2,}
+  \label{P13:eq:g_two}
 \end{equation}
-transforming in the $(Q/2+1)$-dimensional irreducible representation
-of $2I\subset SU(2)$.
-\end{theorem}
+as a consequence of its transformation in the fundamental spinor
+representation of $2I$ (Theorem~\ref{P13:thm:spin_half}) together with the
+Pauli form of the spinor kinetic operator.
+The condensate correction of Theorem~\ref{P13:thm:modified_H} acts only on
+the orbital angular momentum $L^2$ and leaves the spin coupling unchanged.
+\end{proposition}
 
 \begin{proof}
-\textbf{Step 1 (Berry phase).}
-By the Hopf fibre holonomy (Theorem~\ref{P13:thm:spin_half}, extended to
-general $Q$), the Berry phase under a $2\pi$ rotation of the $Q$-grade
-gradient-knot is
+By Theorem~\ref{P13:thm:spin_half} the knot wavefunction is a two-component
+spinor $\psi$ transforming under $2I\subset SU(2)$, with the central element
+$z$ (the $2\pi$ rotation) acting as $-1$.
+For a two-component spinor the kinetic operator is taken in the Pauli
+form, the square of the first-order rotation-covariant operator
+$\boldsymbol{\sigma}\cdot\mathbf{p}$,
 \begin{equation}
-  \theta_{\rm Berry}(2\pi) \;=\; e^{i\pi Q/2}.
-  \label{P13:eq:berry_general}
+  H_{\rm kin} \;=\; \frac{(\boldsymbol{\sigma}\cdot\mathbf{p})^2}{2m_e},
+  \label{P13:eq:spinor_kinetic}
 \end{equation}
-Since $e^{i\cdot 2\pi J} = \theta_{\rm Berry}(2\pi)$,
-this constrains $J = Q/4$ modulo integers:
+with $\boldsymbol{\sigma}=(\sigma_x,\sigma_y,\sigma_z)$ the Pauli matrices
+and $\mathbf{p}=-i\hbar\nabla$.
+Both $\mathbf{p}^2/(2m_e)$ and~\eqref{P13:eq:spinor_kinetic} are
+rotation-covariant; the Pauli form is the one whose first-order structure
+the spinor representation admits, and the gyromagnetic ratio resides in
+this choice.
+In the absence of a field, $\sigma_i\sigma_j=\delta_{ij}+i\epsilon_{ijk}\sigma_k$
+and $[p_i,p_j]=0$ give $(\boldsymbol{\sigma}\cdot\mathbf{p})^2=\mathbf{p}^2$
+identically, so~\eqref{P13:eq:spinor_kinetic} reduces to
+$-\hbar^2\nabla^2/(2m_e)$ and the Hamiltonian of
+Theorem~\ref{P13:thm:modified_H} is unchanged.
+Under minimal coupling of the electron (charge $-e$) to a magnetic field,
+$\mathbf{p}\to\boldsymbol{\pi}=\mathbf{p}+(e/c)\mathbf{A}$ with
+$\mathbf{B}=\nabla\times\mathbf{A}$, the components of $\boldsymbol{\pi}$
+no longer commute:
 \begin{equation}
-  J \;\in\; \Bigl\{\tfrac{Q}{4},\;\tfrac{Q}{4}+1,\;\tfrac{Q}{4}+2,\;\ldots\Bigr\}.
-  \label{P13:eq:J_candidates}
+  [\pi_i,\pi_j]
+  \;=\; \frac{e}{c}\bigl([p_i,A_j]+[A_i,p_j]\bigr)
+  \;=\; -\frac{i\hbar e}{c}\bigl(\partial_iA_j-\partial_jA_i\bigr)
+  \;=\; -\frac{i\hbar e}{c}\,\epsilon_{ijk}B_k .
+  \label{P13:eq:pi_commutator}
 \end{equation}
-
-\textbf{Step 2 (Energy minimisation).}
-In the condensate's WZW boundary theory at level $k=3$ (Paper~I~\cite{Paper1}),
-the conformal weight of the spin-$J$ primary operator is
+Hence, using $\epsilon_{ijk}\pi_i\pi_j=\tfrac12\epsilon_{ijk}[\pi_i,\pi_j]$,
 \begin{equation}
-  h(J) \;=\; \frac{J(J+1)}{k+2} \;=\; \frac{J(J+1)}{5}.
-  \label{P13:eq:conformal_weight}
+  (\boldsymbol{\sigma}\cdot\boldsymbol{\pi})^2
+  \;=\; \boldsymbol{\pi}^2 + i\,\epsilon_{ijk}\sigma_k\pi_i\pi_j
+  \;=\; \boldsymbol{\pi}^2 + \frac{i}{2}\,\sigma_k\epsilon_{ijk}[\pi_i,\pi_j]
+  \;=\; \boldsymbol{\pi}^2 + \frac{e\hbar}{c}\,\boldsymbol{\sigma}\cdot\mathbf{B},
+  \label{P13:eq:pauli_identity}
 \end{equation}
-Since $h(J)$ is strictly increasing in $J$ for $J\ge0$, the ground state
-at fixed $Q$ minimises $h$ subject to the constraint~\eqref{P13:eq:J_candidates}.
-The minimum is achieved at the smallest allowed value:
-$J_{\min} = Q/4$.
-
-\textbf{Step 3 (Representation).}
-At $J = Q/4$, the representation of $2I\subset SU(2)$ has dimension
-$2J+1 = Q/2+1$.
-This dimension is an irreducible representation of $2I$
-for $Q = 0, 2, 4, 6, 8$, confirmed by the character table of $2I$
-(Paper~V~\cite{Paper5}; see also Table~\ref{P13:tab:spin_assignments}).
+and the kinetic operator~\eqref{P13:eq:spinor_kinetic} becomes
+\begin{equation}
+  H_{\rm kin}
+  \;=\; \frac{\boldsymbol{\pi}^2}{2m_e}
+      + \frac{e\hbar}{2m_e c}\,\boldsymbol{\sigma}\cdot\mathbf{B}
+  \;=\; \frac{\boldsymbol{\pi}^2}{2m_e} - \boldsymbol{\mu}_e\cdot\mathbf{B},
+  \qquad
+  \boldsymbol{\mu}_e \;=\; -\,g\,\frac{\mu_B}{\hbar}\,\mathbf{S},
+  \quad \mathbf{S}=\frac{\hbar}{2}\boldsymbol{\sigma},
+  \quad \mu_B=\frac{e\hbar}{2m_ec},
+  \label{P13:eq:pauli_hamiltonian}
+\end{equation}
+which identifies $g=2$ with the magnetic moment antiparallel to the spin.
+The value $g=2$ is fixed by the spinor form~\eqref{P13:eq:spinor_kinetic}:
+a scalar kinetic operator $\boldsymbol{\pi}^2/(2m_e)$ contains no
+$\boldsymbol{\sigma}\cdot\mathbf{B}$ term, and the factor~$2$ arises from the
+spinor identity~\eqref{P13:eq:pauli_identity}.
+The first-order spinor equation whose square is~\eqref{P13:eq:spinor_kinetic}
+is the structure admitted by the double cover; its derivation from the
+collective dynamics of the knot is not carried out here.
+The condensate correction $-(\epsr/(2m_e r^2))L^2$ of
+Theorem~\ref{P13:thm:modified_H} involves only the orbital operator $L^2$
+and contains no $\boldsymbol{\sigma}$, so the spin
+coupling~\eqref{P13:eq:pauli_hamiltonian} is unaffected by it; the
+condensate anisotropy enters the magnetic response only through the orbital
+(cyclotron) sector (Proposition~\ref{P13:prop:mass_anisotropy}).
 \qed
 \end{proof}
 
+\begin{remark}[Common origin with the $\mathbb{Z}_2$ double cover of $2I$]
+\label{P13:rem:delta_n_half_origin}
+The spin $J = \tfrac{1}{2}$ of the $\QDFH = 2$ gradient-knot (and the Pauli
+spinor coupling $g = 2$ of Proposition~\ref{P13:prop:gyromagnetic}) stem from
+the central element $z \in Z(2I) = \mathbb{Z}_2$ acting as $-1$ on the
+fundamental spinor representation of $2I \subset SU(2)$ (the same double-cover
+structure that enters the $2I$ character table of Paper~V~\cite{Paper5}).
+\end{remark}
+
+\subsection{Spin parity and the conjectural $\QDFH$-tower spin ansatz}
+\label{P13:sec:spin_tower}
+
+For a general even $\QDFH = 2\QH$ ($\QH \in \mathbb{Z}_{\ge 0}$), the
+Finkelstein--Rubinstein / Hopf-fibre holonomy under a $2\pi$ rotation is
+\begin{equation}
+  e^{i 2\pi J} \;=\; e^{i\pi \QH} \;=\; e^{i\pi \QDFH/2} \;=\; (-1)^{\QH},
+  \label{P13:eq:berry_general}
+\end{equation}
+which rigorously determines \textbf{statistics parity}:
+\begin{itemize}[noitemsep]
+  \item $\QH$ even ($\QDFH \equiv 0 \pmod 4$: $\QDFH = 0, 4, 8, \dots$)
+    $\implies$ $e^{i 2\pi J} = +1$ $\implies$ \textbf{bosonic} ($J \in \{0, 1, 2, \dots\}$).
+  \item $\QH$ odd ($\QDFH \equiv 2 \pmod 4$: $\QDFH = 2, 6, \dots$)
+    $\implies$ $e^{i 2\pi J} = -1$ $\implies$ \textbf{fermionic} ($J \in \{\tfrac{1}{2}, \tfrac{3}{2}, \dots\}$).
+\end{itemize}
+Because~\eqref{P13:eq:berry_general} fixes $J$ only modulo $1$, minimising the
+WZW conformal weight $h(J) = J(J+1)/5$ over the full congruence class alone
+selects $J_{\min} = 0$ for all even $\QH$ and $J_{\min} = \tfrac{1}{2}$ for
+all odd $\QH$; selecting higher spins ($J = 1$ at $\QDFH = 4$, $J = 2$ at
+$\QDFH = 8$) requires an additional dynamical selection rule beyond
+mod-$2\pi$ Berry phase.  We therefore record the linear tower $J = \QDFH/4$
+explicitly as a \textbf{conjecture} (correcting an earlier proof that omitted
+$J = \QDFH/4 - 1, \dots$ from the mod-$1$ congruence class).
+
+\begin{conjecture}[Conjectural spin-tower assignment $J = \QDFH/4$]
+\label{P13:conj:spin_tower}
+Subject to a dynamical selection rule forbidding spin collapse across distinct
+topological sectors, the ground state of sector $\QDFH = 2\QH$ ($\QH = 0,1,2,3,4$)
+carries spin
+\begin{equation}
+  J \;=\; \frac{\QDFH}{4} \;=\; \frac{\QH}{2},
+  \label{P13:eq:J_Q4}
+\end{equation}
+transforming in the $(2J+1) = (\QH + 1)$-dimensional irreducible
+representation of $2I \subset SU(2)$ (Table~\ref{P13:tab:spin_assignments}).
+\end{conjecture}
+
 \begin{table}[h!]
 \centering
-\caption{Spin assignments from the $Q$-tower. The conformal weight
-is $h = J(J+1)/5$ at WZW level $k=3$. The $2I$-irrep dimension is $2J+1$.
-The Q=6 slot has no Standard Model assignment (it would be the gravitino
-in supersymmetric extensions).}
+\caption{Conjectural spin-tower assignments (Conjecture~\ref{P13:conj:spin_tower}).
+  Statistics parity (bosonic vs.\ fermionic) is proved from
+  $e^{i\pi\QH} = (-1)^{\QH}$; the specific spin magnitude $J = \QH/2$ for
+  $\QH \ge 2$ is conjectural.  The conformal weight is $h = J(J+1)/5$ at WZW
+  level $k = 3$, and the $2I$-irrep dimension is $2J + 1$.}
 \label{P13:tab:spin_assignments}
-\begin{tabular}{cccccl}
+\begin{tabular}{ccccccl}
 \toprule
-$Q$ & $J=Q/4$ & $2J+1$ & $h$ & Statistics & SM identification \\
+$\QDFH$ & $\QH$ & $J=\QDFH/4$ & $2J+1$ & $h$ & Statistics (proved) & SM identification \\
 \midrule
-$0$ & $0$ & $1$ & $0$    & bosonic  & Higgs $H^0$ \\
-$2$ & $\tfrac{1}{2}$ & $2$ & $\tfrac{3}{20}$ & fermionic & $e,\mu,\tau,\nu$; quarks \\
-$4$ & $1$ & $3$ & $\tfrac{2}{5}$ & bosonic  & $\gamma,W^\pm,Z^0$; gluons \\
-$6$ & $\tfrac{3}{2}$ & $4$ & $\tfrac{3}{4}$ & fermionic & --- (gravitino slot) \\
-$8$ & $2$ & $5$ & $\tfrac{6}{5}$ & bosonic  & graviton \\
+$0$ & $0$ & $0$ & $1$ & $0$ & bosonic & Higgs $H^0$ \\
+$2$ & $1$ & $\tfrac{1}{2}$ & $2$ & $\tfrac{3}{20}$ & fermionic & $e,\mu,\tau,\nu$; quarks \\
+$4$ & $2$ & $1$ & $3$ & $\tfrac{2}{5}$ & bosonic & $\gamma,W^\pm,Z^0$; gluons \\
+$6$ & $3$ & $\tfrac{3}{2}$ & $4$ & $\tfrac{3}{4}$ & fermionic & --- (no SM partner) \\
+$8$ & $4$ & $2$ & $5$ & $\tfrac{6}{5}$ & bosonic & graviton \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{remark}[The Higgs boson as the $Q=0$ condensate modulus]
-\label{P13:rem:higgs_q0}
-The condensate density $\rho(x)$ is a Lorentz scalar field.
-Its amplitude excitation $\delta\rho(x)$ around the condensate VEV
-(the Higgs boson) is therefore also a scalar: $J_{\rm Higgs}=0$.
-In terms of the $Q$-tower, $Q=0$ corresponds to the trivial homotopy
-class (no Hopf knot): the Higgs is not a topological soliton but rather
-the radial fluctuation of the condensate field, consistent with
-$e^{i\pi\cdot0/2} = +1$ (bosonic, $J=0$).
-The condensate framework therefore derives the Higgs spin of zero rather
-than postulating it.
+\begin{remark}[Higgs, gauge bosons, graviton, and charge-notation separation]
+\label{P13:rem:tower_remarks}
+In Table~\ref{P13:tab:spin_assignments}:
+(i)~the radial condensate modulus ($\QDFH = \QH = 0$) is a Lorentz scalar
+($J = 0$);
+(ii)~gauge bosons (treated directly as linear Hopf-fibre connections in
+Section~\ref{P13:sec:photon}) carry bosonic parity and $J = 1$;
+(iii)~at $\QDFH = 8$ ($J = 2$), $h = 6/5$ exceeds the $k = 3$ integrable WZW
+unitarity bound ($J_{\max} = k/2 = 3/2$);
+(iv)~the icosahedral group-order invariant $\Qgrp = \mathrm{ord}(q_{2I}) = 10$
+of Paper~I is \emph{not} a Hopf charge $\QDFH$ and should not be conflated
+with the $\QDFH$-tower; and
+(v)~every $\QDFH = 2$ ($\QH = 1$) charged lepton along Paper~VI's golden tower
+($n_e \approx 23.049 < n_\mu \approx 28.490 < n_\tau \approx 31.754$) carries
+$J = \tfrac{1}{2}$ and obeys Fermi statistics by Theorem~\ref{P13:thm:spin_half}.
 \end{remark}
 
-\begin{remark}[Gauge bosons as $Q=4$, $J=1$]
-\label{P13:rem:gauge_q4}
-Gauge bosons (photon, $W^\pm$, $Z^0$, gluons) are spin-1 connections
-in the condensate's fibre bundles.
-Their spin $J=1$ is consistent with $Q=4$ (the minimal non-trivial bosonic
-Hopf charge), placing them in the $3$-dimensional ($J=1$) irreducible
-representation of $I\subset SO(3)$.
-The conformal weight $h=2/5$ at the $Q=4$ level is larger than the
-fermionic $h=3/20$ at $Q=2$, consistent with gauge bosons being
-``composite'' objects (binding two $Q=2$ knots mediated by the
-condensate gauge connection).
-The specific gauge group structure ($\mathrm{U}(1)$, $\mathrm{SU}(2)$,
-$\mathrm{SU}(3)_C$) is established separately in Papers~I and~V;
-here we derive only the universal spin-$1$ assignment.
+%══════════════════════════════════════════════════════════════════════════════
+\section{The Photon as a Ripple of the Hopf Fibre}
+\label{P13:sec:photon}
+%══════════════════════════════════════════════════════════════════════════════
+
+In the condensate framework, gauge bosons are connections in the condensate's
+fibre bundles.
+The condensate has three channels in which it can ripple: the density/scalar
+channel $\rho$ (whose minimal linearised wave speed is $c$ in Paper~VII and
+whose anisotropic excitations carry the semi-Dirac dispersion), the director
+$\nhat$ (orientation mode), and the phase of the Hopf fibre.
+The photon is the massless ripple of the fibre.
+Write the director through a unit two-component spinor $z$,
+$\nhat=z^\dagger\boldsymbol{\sigma}z$, $z^\dagger z=1$.
+The fibre carries the connection
+\begin{equation}
+  A_\mu \;=\; i\,z^\dagger\partial_\mu z ,
+  \label{P13:eq:fibre_connection}
+\end{equation}
+which is real because $\partial_\mu(z^\dagger z)=0$.
+The phase $z\to e^{i\lambda}z$ leaves $\nhat$ unchanged, so the fibre
+direction is invisible to the director: this is the gauge redundancy of the
+photon.
+
+\begin{proposition}[Fibre field strength]
+\label{P13:prop:fibre_field}
+The curvature of~\eqref{P13:eq:fibre_connection} is
+\begin{equation}
+  F_{\mu\nu} \;\equiv\; \partial_\mu A_\nu-\partial_\nu A_\mu
+  \;=\; -\tfrac12\,\nhat\cdot\bigl(\partial_\mu\nhat\times\partial_\nu\nhat\bigr).
+  \label{P13:eq:fibre_curvature}
+\end{equation}
+The Faddeev--Niemi quartic term is therefore the magnetic energy of the
+fibre field, $\sum_{i<j}[\nhat\cdot(\partial_i\nhat\times\partial_j\nhat)]^2
+=4|\mathbf{B}|^2$ with $B_k=\tfrac12\epsilon_{kij}F_{ij}$, and the Hopf charge
+is its helicity, $\QH=(4\pi^2)^{-1}\int\mathbf{A}\cdot\mathbf{B}\,d^3x$.
+\end{proposition}
+
+\begin{proof}
+Write $z=(\cos\tfrac f2\,e^{ia},\ \sin\tfrac f2\,e^{ib})$ with $f,a,b$
+functions of position.
+Then $A=-(\cos^2\tfrac f2\,da+\sin^2\tfrac f2\,db)$ and, using
+$d\cos^2\tfrac f2=-\tfrac12\sin f\,df$ and
+$d\sin^2\tfrac f2=\tfrac12\sin f\,df$,
+\[
+  dA \;=\; \tfrac12\sin f\,df\wedge da \;-\; \tfrac12\sin f\,df\wedge db
+  \;=\; \tfrac12\sin f\,df\wedge(da-db).
+\]
+The director is
+$\nhat=(\sin f\cos\chi,\ \sin f\sin\chi,\ \cos f)$ with $\chi=b-a$
+($z^\dagger\sigma_xz=2\cos\tfrac f2\sin\tfrac f2\cos\chi$, and similarly),
+whose area two-form is
+$\nhat\cdot(d\nhat\times d\nhat)=\sin f\,df\wedge d\chi
+=\sin f\,df\wedge(db-da)$.
+Hence $dA=-\tfrac12\,\nhat\cdot(d\nhat\times d\nhat)$, which
+is~\eqref{P13:eq:fibre_curvature}; the quartic identity follows from
+$\nhat\cdot(\partial_i\nhat\times\partial_j\nhat)=-2F_{ij}$, and the helicity
+form is the Whitehead integral of the Hopf map.
+\qed
+\end{proof}
+
+\begin{proposition}[A linear photon requires a wound vacuum]
+\label{P13:prop:wound_vacuum}
+Let $\nhat=\nhat_0+\varepsilon\,\delta\nhat$ with
+$\delta\nhat\perp\nhat_0$, and let
+$h_{ij}=\nhat\cdot(\partial_i\nhat\times\partial_j\nhat)$.
+\begin{enumerate}[label=(\roman*),noitemsep]
+\item For a uniform vacuum $\nhat_0=$ const, $h_{ij}$ has no term linear in
+  $\varepsilon$: there is no linear fibre ripple.
+\item For a helically wound vacuum
+  $\nhat_0=(\cos kz,\sin kz,0)$ and
+  $\delta\nhat=c\,\hat z+s\,\hat t$
+  ($\hat t=\partial_z\nhat_0/k$),
+  $\delta h_{xz}=-k\,\partial_xc$, $\delta h_{yz}=-k\,\partial_yc$,
+  $\delta h_{xy}=0$, i.e.\ $\delta\mathbf{A}=\tfrac{k}{2}\,c\,\hat z$:
+  one polarization, with amplitude proportional to the winding density $k$.
+  The in-plane mode $s$ gives $h_{ij}\equiv0$ exactly.
+\item For a three-dimensional texture
+  $\nhat_0=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$,
+  $\theta=k_1x$, $\phi=k_2z$, with
+  $\delta\nhat=u\,\hat e_\theta+w\,\hat e_\phi$,
+  the linear field is the curl of
+  $\delta\mathbf{A}=\bigl(\tfrac{k_1}{2}w,\ 0,\ -\tfrac{k_2}{2}\sin(k_1x)\,u\bigr)$:
+  two independent polarizations, each coupled through the winding density
+  along one axis.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $|\nhat|=1+O(\varepsilon^2)$ for $\delta\nhat\perp\nhat_0$, the linear
+term is
+$\delta h_{ij}=\delta\nhat\cdot(\partial_i\nhat_0\times\partial_j\nhat_0)
++\nhat_0\cdot(\partial_i\delta\nhat\times\partial_j\nhat_0)
++\nhat_0\cdot(\partial_i\nhat_0\times\partial_j\delta\nhat)$.
+Both $\partial_i\nhat_0$ and $\partial_j\nhat_0$ are orthogonal to $\nhat_0$,
+so their cross product is parallel to $\nhat_0$ and the first term vanishes;
+the remaining two each carry a derivative of $\nhat_0$.
+(i) follows.
+For (ii), $\partial_z\nhat_0=k\hat t$ and $\partial_x\nhat_0=\partial_y\nhat_0=0$,
+so only pairs containing $z$ survive:
+$\delta h_{xz}=\nhat_0\cdot(\partial_x\delta\nhat\times k\hat t)
+=k\,\partial_xc\;\nhat_0\cdot(\hat z\times\hat t)=-k\,\partial_xc$, using
+$\hat z\times\hat t=-\nhat_0$; likewise for $yz$.
+The in-plane mode keeps $\nhat$ in the $xy$ plane, where all
+$\partial_i\nhat$ lie in that plane and $h_{ij}$ vanishes identically.
+For (iii), the same expansion in the frame
+$(\nhat_0,\hat e_\theta,\hat e_\phi)$ gives
+$\delta h_{xy}=k_1\partial_yw$,
+$\delta h_{xz}=\partial_x(k_2\sin\theta\,u)+k_1\partial_zw$,
+$\delta h_{yz}=k_2\sin\theta\,\partial_yu$,
+which is the curl of $(-k_1w,0,k_2\sin\theta\,u)$; dividing by $-2$
+(Proposition~\ref{P13:prop:fibre_field}) gives $\delta\mathbf{A}$.
+\qed
+\end{proof}
+
+\noindent
+Light therefore exists as a linear excitation because the condensate is
+wound: the vacuum's $2I$ structure is what light propagates through.
+For a vacuum carrying $2I$ symmetry, the rank-two and rank-four tensors built
+from the winding densities are isotropic, which is the natural source of the
+isotropy of light in a locally anisotropic medium.
+
+\begin{proposition}[Confined null Beltrami light and rest mass on $2I\backslash S^3_R$]
+\label{P13:prop:beltrami_confined_light}
+On the closed Poincar\'e homology sphere $\Sigma(2,3,5)=2I\backslash S^3_R$
+(radius $R$, volume $\mathrm{Vol}=\pi^2 R^3/60$), let $(X_1,X_2,X_3)$ be the
+left-invariant orthonormal frame descending from unit quaternions $S^3_R$.
+Then:
+\begin{enumerate}[label=(\roman*),noitemsep]
+  \item $[X_a,X_b]=\frac{2}{R}\varepsilon_{abc}X_c$, $\nabla\cdot X_a=0$,
+    and $\nabla\times X_a=-\frac{2}{R}X_a$ (exact left-handed Beltrami eigenfields).
+  \item The time-dependent field
+    \begin{equation}
+      \mathbf{E}=A\bigl(\cos\omega t\,X_1+\sin\omega t\,X_2\bigr),
+      \qquad
+      c\mathbf{B}=A\bigl(\sin\omega t\,X_1-\cos\omega t\,X_2\bigr),
+      \qquad
+      \omega=\frac{2c}{R},
+      \label{P13:eq:beltrami_null}
+    \end{equation}
+    satisfies all four source-free Maxwell equations identically, is everywhere
+    nonzero and locally null ($\mathbf{E}\cdot\mathbf{B}=0$,
+    $|\mathbf{E}|=c|\mathbf{B}|=A>0$), has uniform energy density
+    $u=\varepsilon_0 A^2$ (SI), and circulates energy at speed $c$ along closed
+    Seifert fibres with Poynting flux $\mathbf{S}=-cu\,X_3$.
+  \item Because $-1\in 2I$, regular Seifert fibres close at length
+    $L_\gamma=\pi R=2\pi c/\omega$ (one exact wavelength), while the three
+    exceptional fibres of multiplicities $m\in\{2,3,5\}$ close at $\pi R/m$.
+    Quantised to a single mode $E=\hbar\omega$, this wall-free, charge-free
+    topological confinement of null light yields stationary rest mass
+    $M=E/c^2=2\hbar/(Rc)$ purely from $T_{00}>0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For unit quaternions $q\in S^3_R$, the left-invariant vector fields
+$X_a(q)=q\,e_a/R$ satisfy $[X_a,X_b]=(2/R)\varepsilon_{abc}X_c$ and commute
+with left multiplication by $2I\subset\mathrm{SU}(2)_L$, hence descend to
+$2I\backslash S^3_R$. By Cartan's structure equation for the dual orthonormal
+coframe, $d\theta^a=-\frac{1}{R}\varepsilon^a{}_{bc}\,\theta^b\wedge\theta^c$,
+giving $\star d\theta^a=-\frac{2}{R}\theta^a$ (i.e.\ $\nabla\times X_a=-\frac{2}{R}X_a$)
+and $\nabla\cdot X_a=0$. Direct substitution into~\eqref{P13:eq:beltrami_null}
+gives $\nabla\times\mathbf{E}=-\frac{2}{R}\mathbf{E}=-\partial_t\mathbf{B}$
+and $\nabla\times\mathbf{B}=-\frac{2}{R}\mathbf{B}=c^{-2}\partial_t\mathbf{E}$,
+with $\mathbf{E}\cdot\mathbf{B}=0$, $|\mathbf{E}|^2=c^2|\mathbf{B}|^2=A^2$,
+and $\mathbf{E}\times(c\mathbf{B})=-A^2 X_3$. Identifying $q\sim -q$ halves
+the $2\pi R$ Hopf fibre to $L_\gamma=\pi R=2\pi c/\omega$, and elements of
+orders $2m$ ($m=2,3,5$) quotient the exceptional fibres to $\pi R/m$.
+\qed
+\end{proof}
+
+\begin{remark}[Scope of the left-invariant Beltrami construction]
+\label{P13:rem:beltrami_scope}
+Proposition~\ref{P13:prop:beltrami_confined_light} uses only standard
+differential geometry on spherical space forms: the same left-invariant
+Beltrami wave exists on any left quotient $\Gamma\backslash S^3_R$ with
+$-1\in\Gamma$ (such as $2T,2O,2I$). What singles out $2I$ uniquely in this
+series is the integral homology condition $H_1(\Sigma(2,3,5);\mathbb{Z})=0$
+and the Brieskorn surgery bridge of Paper~XV (which also proves maximal
+low-energy chirality on $2I\backslash S^3_R$: the right-handed partner
+$\nabla\times\mathbf{A}=+\frac{2}{R}\mathbf{A}$ is killed by the $2I$ quotient
+and gapped up to $\omega R=12$).
 \end{remark}
 
-\begin{remark}[Graviton at $Q=8$, $J=2$]
-\label{P13:rem:graviton_q8}
-The graviton carries $J=2$, consistent with $Q=8$ and the
-$5$-dimensional ($J=2$) representation of $I\subset SO(3)$.
-Paper~VII~\cite{Paper7} derives gravity as emergent from the condensate
-metric; whether the graviton is a fundamental $Q=8$ gradient-knot or
-an acoustic mode of the condensate (both giving $J=2$) is not
-resolved here.
-The conformal weight $h=6/5$ at $Q=8$ exceeds unity, placing
-the graviton above the unitarity bound of the $k=3$ WZW theory
-(where $h_{\max}=J_{\max}(J_{\max}+1)/5$ with $J_{\max}=k/2=3/2$ for
-ordinary WZW primaries at $k=3$).
-This is consistent with the graviton being outside the renormalisable
-sector of the condensate's boundary CFT, which encodes its
-non-renormalisable nature in the conventional framework.
+\begin{proposition}[The fibre ripple in a density-shaped geometry]
+\label{P13:prop:fibre_medium}
+In a static isotropic geometry
+$ds^2=-N^2c^2dt^2+a^2d\mathbf{x}^2$, where $N(\mathbf{x})$ is the rate of
+movement (clocks) and $a(\mathbf{x})$ the scale of paths (rulers), the
+covariant fibre ripple $\mathcal{L}=-(16\pi)^{-1}\sqrt{-g}\,F_{\mu\nu}F^{\mu\nu}$
+is a medium with
+\begin{equation}
+  \epsilon_{\rm F} \;=\; \mu_{\rm F} \;=\; \frac{a}{N},
+  \qquad
+  n \;=\; \frac{a}{N},
+  \qquad
+  \sqrt{\mu_{\rm F}/\epsilon_{\rm F}} \;=\; 1 .
+  \label{P13:eq:fibre_medium}
+\end{equation}
+The ripple has no birefringence and no reflection off density gradients, and
+is unchanged by any common rescaling $N\to\Omega N$, $a\to\Omega a$.
+In the weak field $N=1-U$, $a=1+\gamma U$, $U=GM/(rc^2)$, the deflection at
+impact parameter $b$ is
+\begin{equation}
+  \alpha \;=\; 2(1+\gamma)\,\frac{GM}{bc^2},
+  \label{P13:eq:deflection}
+\end{equation}
+half from the slowing of movement ($N$) and half from the reshaping of paths
+($a$) when $\gamma=1$.
+\end{proposition}
+
+\begin{proof}
+With $c=1$: $\sqrt{-g}=Na^3$, $g^{00}=-N^{-2}$, $g^{ij}=a^{-2}\delta^{ij}$, and
+$F_{\mu\nu}F^{\mu\nu}=2g^{00}g^{ij}F_{0i}F_{0j}+g^{ik}g^{jl}F_{ij}F_{kl}
+=-2E^2/(N^2a^2)+2B^2/a^4$.
+Hence
+$\mathcal{L}=(8\pi)^{-1}\bigl[(a/N)E^2-(N/a)B^2\bigr]$,
+which is a medium with $\epsilon_{\rm F}=a/N$ and $1/\mu_{\rm F}=N/a$.
+A common factor $\Omega$ cancels in $a/N$.
+To first order $n=a/N=1+(1+\gamma)U$, and
+$\alpha=-\int_{-\infty}^{\infty}\partial_b n\,dz
+=(1+\gamma)\,GM\int_{-\infty}^{\infty}b\,(b^2+z^2)^{-3/2}dz/c^2
+=2(1+\gamma)GM/(bc^2)$.
+\qed
+\end{proof}
+
+\noindent
+A fibre sector in which density entered only the static magnetic term
+($\epsilon_{\rm F}=1$, $1/\mu_{\rm F}=1-2U$) would give $n=1+U$, half the
+deflection, and impedance $1+U\neq1$, so that light would reflect off every
+mass's density gradient.
+The movement (electric) coefficient must therefore respond to density equally
+with the static (magnetic) one; the fibre sector is covariant in the
+condensate geometry.
+
+\begin{proposition}[Light and the density scalar]
+\label{P13:prop:light_scalar}
+In the scalar-tensor gravity of Paper~VII~\cite{Paper7}, with
+$\oBD=\vp^{12}/(3\beta)$, the density scalar enters the weak field
+conformally and so drops out of the photon's index~\eqref{P13:eq:fibre_medium}.
+With the tensor field $h_{00}=h_{ij}=2U_0$, $U_0=G_0M/(rc^2)$, and the scalar
+contribution $\delta h_{00}=2sU_0$, $\delta h_{ij}=-2sU_0$,
+$s=1/(3+2\oBD)$:
+\begin{equation}
+  \gamma=\frac{1+\oBD}{2+\oBD},
+  \qquad
+  \frac{G_{\rm dyn}}{G_0}=\frac{2\oBD+4}{2\oBD+3},
+  \qquad
+  \frac{G_{\rm lens}}{G_0}=1,
+  \qquad
+  \frac{G_{\rm lens}}{G_{\rm dyn}}=\frac{1+\gamma}{2}.
+  \label{P13:eq:lens_dyn}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+To first order $N=1-U_0(1+s)$ and $a=1+U_0(1-s)$, so
+$n=a/N=1+2U_0$, independent of $s$: $G_{\rm lens}=G_0$.
+Slow matter follows $h_{00}=2U_0(1+s)$: $G_{\rm dyn}=G_0(1+s)
+=G_0(2\oBD+4)/(2\oBD+3)$.
+$\gamma=h_{ij}/h_{00}=(1-s)/(1+s)=(1+\oBD)/(2+\oBD)$, and
+$G_{\rm lens}/G_{\rm dyn}=1/(1+s)=(2\oBD+3)/(2\oBD+4)=(1+\gamma)/2$.
+\qed
+\end{proof}
+
+\begin{remark}[What light sees of the density]
+\label{P13:rem:light_density}
+Light sees the density fully as the source of the tensor geometry, so
+deflection scales with the enclosed mass.
+Its frequency sees the scalar as well: gravitational redshift is a comparison
+of the emitting and receiving clocks and tracks $h_{00}$, that is $G_{\rm dyn}$.
+Only the direct effect of the conformal channel on the path vanishes.
+At Paper~VII's continuum coupling $\bst = 0.6944$, the unscreened scalar-tensor
+parameter is $\oBD = \vp^{12}/(3\bst) \approx 154.6$ (giving $\gamma \approx 0.9936$
+and $G_{\rm lens}/G_{\rm dyn} \approx 0.9968$ where unscreened; inside the solar
+system, chameleon screening raises $\oBD^{\rm eff} \gg 43\,000$ to satisfy the
+Cassini bound, Paper~VII~\cite{Paper7}).
+Furthermore, the scalar is Vainshtein-screened inside $r_V \propto M^{1/3}$:
+from Paper~VII's continuum solar value $r_{V,\odot} = 4.90\times 10^6\,\mathrm{AU}$,
+this corresponds to $\sim 238\,\mathrm{kpc}$ for a $10^{12}M_\odot$ halo and
+$\sim 2.38\,\mathrm{Mpc}$ for a $10^{15}M_\odot$ cluster.
+Lensing galaxies and clusters therefore lie inside their own screening radii
+and lens as in general relativity, $\alpha = 4GM/(bc^2)$.
+The split~\eqref{P13:eq:lens_dyn} survives only beyond $r_V$, on linear
+large-scale structure, as a gravitational slip $\Phi/\Psi = \gamma \approx 0.994$.
 \end{remark}
 
-\begin{remark}[The $Q=10$ condensate and its spin representation]
-\label{P13:rem:condensate_q10}
-The condensate itself has Hopf charge $Q=10$ (Paper~I~\cite{Paper1}).
-By equation~\eqref{P13:eq:J_Q4}, this corresponds to $J=5/2$ and the
-$6$-dimensional half-integer representation of $2I$, which is
-the \emph{largest} irreducible representation appearing in
-Table~\ref{P13:tab:spin_assignments} and the character table of $2I$.
-This is consistent with the condensate being the ``maximal'' object
-in the framework — all lower-$Q$ particles are excitations of it —
-and with the $6$-dimensional rep of $2I$ exhausting the half-integer
-sector's largest representation.
-The condensate VEV $\langle\rho\rangle$ is of course a scalar
-(Lorentz singlet); the $J=5/2$ assignment refers to the transformation
-properties of the full $Q=10$ gradient-knot under the icosahedral
-symmetry of the condensate, not to its Lorentz spin.
+\begin{proposition}[Hopf-fibre polaritons, dark-state slow light, and GRB Lorentz bounds]
+\label{P13:prop:fibre_polariton_liv}
+Consider the linearised fibre ripple on a wound condensate background:
+\begin{enumerate}[label=(\roman*),noitemsep]
+  \item \emph{Composite Faddeev--Niemi expansion and gauge-protection requirement.}
+    Expanding
+    $\mathcal{L}_{\rm FN}=-\mu\,\partial_\mu\nhat\cdot\partial^\mu\nhat
+    -\tfrac{\lambda}{4}H_{\mu\nu}H^{\mu\nu}-\mu m_{\rm dir}^2|\delta\nhat|^2$
+    to $O(\varepsilon^2)$ around the helical texture of
+    Proposition~\ref{P13:prop:wound_vacuum}(ii) (keeping $|\nhat|^2=1$)
+    decouples the in-plane mode $s$ identically ($\delta H_{\mu\nu}[s]=0$),
+    while the out-of-plane fibre mode $c$ ($\delta\mathbf{A}=\tfrac{k}{2}c\hat z$,
+    $\delta H_{0z}=-k\dot c$, $\delta H_{xz}=-k c_x$, $\delta H_{yz}=-k c_y$)
+    obeys
+    \begin{equation}
+      \omega_c^2(q_\perp,q_z)
+      \;=\; q_\perp^2 + \frac{q_z^2}{1+\chi}
+            + \frac{m_{\rm dir}^2-k^2}{1+\chi},
+      \qquad
+      \chi \;\equiv\; \frac{\lambda k^2}{2\mu},
+      \label{P13:eq:helical_fn_disp}
+    \end{equation}
+    slowing along the winding axis to $v_\parallel=c/\sqrt{1+\chi}$.
+    On the 3D texture of Proposition~\ref{P13:prop:wound_vacuum}(iii), both
+    electric and magnetic linearisations satisfy
+    $\delta F_{0i}=-\tfrac{1}{2}\delta H_{0i}=\partial_t(\delta A_i)$ and
+    $\mathbf{B}=\nabla\times\delta\mathbf{A}$ identically for both
+    polarizations.
+    Crucially,~\eqref{P13:eq:helical_fn_disp} shows that equating
+    $\delta\mathbf{A}\propto\delta\nhat$ without exact $\mathrm{U}(1)$ fibre
+    gauge protection transmits Paper~I's~\cite{Paper1} director mass
+    $m_{\rm dir}=\sqrt{21\varepsilon^*/(2\mu^*)}\approx 70.8\,\mathrm{keV}$ into
+    an effective photon mass $M_{\gamma,\rm eff}=m_{\rm dir}/\sqrt{1+\chi}$
+    ($\approx 8.56\times 10^{-12}\,\mathrm{eV}$ at $k=\Lambda_{\rm UV}=M_{\rm Pl}/\vp^6$
+    and $f=v_{\rm EW}$, violating the PDG limit $m_\gamma<10^{-18}\,\mathrm{eV}$).
+    Physical couplings of the fibre photon to gapped condensate modes must
+    therefore enter gauge-invariantly through $F_{\mu\nu}$ (as protected by
+    $z\to e^{i\lambda}z$, which leaves $\nhat$ and $V_{2I}(\nhat)$ invariant).
+  \item \emph{Gauge-invariant Hopfield polariton, stopped light, and Beltrami limit.}
+    Coupling the transverse fibre field to a gapped condensate oscillator
+    $\mathbf{P}$ via
+    $\mathcal{L}_{\rm pol}=\tfrac{1}{2}(|\mathbf{E}|^2-c^2|\mathbf{B}|^2)
+    +\tfrac{1}{2}(|\dot{\mathbf{P}}|^2-c_s^2|\nabla\mathbf{P}|^2-\omega_0^2|\mathbf{P}|^2)
+    +g\,\mathbf{E}\cdot\mathbf{P}$
+    yields
+    \begin{equation}
+      (\omega^2-c^2 q^2)(\omega^2-\omega_0^2-c_s^2 q^2)-g^2\omega^2 \;=\; 0.
+      \label{P13:eq:hopfield_disp}
+    \end{equation}
+    The lower branch is strictly massless, $\omega_-(0)=0$, with IR speed
+    $\tilde c=c/\sqrt{1+\eta}$ ($\eta\equiv g^2/\omega_0^2$) and
+    \emph{identically vanishing linear Lorentz violation} ($O(q^2)$ coefficient
+    $=0$).  At $c_s=0$, its leading dispersion is purely quadratic,
+    \begin{equation}
+      \frac{v_g(E_\gamma)-\tilde c}{\tilde c}
+      \;=\; -\frac{3}{2}\,\frac{\eta}{1+\eta}
+            \left(\frac{E_\gamma}{E_0}\right)^2,
+      \qquad
+      E_{\rm QG,2} \;=\; E_0\sqrt{\frac{1+\eta}{\eta}} \;\ge\; E_0,
+      \label{P13:eq:polariton_liv}
+    \end{equation}
+    and in the short-wavelength limit ($q\to\infty$) the group velocity drops to
+    zero, $\omega_-(q)=\omega_0-g^2\omega_0/(2c^2 q^2)+O(q^{-4})$,
+    $v_g(q)=g^2\omega_0/(c^2 q^3)\to 0$.
+    The upper branch starts at $\Omega_+=\sqrt{\omega_0^2+g^2}$ with inertial
+    mass $m_*=(\hbar\Omega_+/c^2)(\omega_0^2+g^2)/g^2$, which approaches
+    $m_*=\hbar\Omega_+/c^2$ identically in the pure-cavity limit $\omega_0\to 0$
+    (matching Proposition~\ref{P13:prop:beltrami_confined_light}'s rest mass
+    $M=2\hbar/(Rc)$).
+  \item \emph{Dark-state polariton ($v_g:c\to 0$) and GRB safety.}
+    Adding a metastable dark twist mode $D$ coupled to the bright mode via a
+    control field $\Omega_c$ (as in BEC dark-state polaritons~\cite{Fleischhauer2000})
+    produces an exact dark eigenmode $\Psi_{\rm DSP}\propto(\Omega_c,0,-g)$ with
+    tunable group velocity $v_g^{\rm EIT}=c\cos^2\theta=c/(1+g^2/\Omega_c^2)$
+    ($\tan\theta=g/\Omega_c$), interpolating continuously from $c$ to $0$.
+    Under a helicity coupling $g_a\phi\,\mathbf{E}\cdot\mathbf{B}$ in a local
+    winding field $\mathbf{B}_0$, $\mathbf{A}_\parallel$ slows to
+    $c/\sqrt{1+(g_a B_0/m_\phi)^2}$ while the $2I$ vacuum average
+    $\langle\mathbf{B}_0\rangle_{2I}=\mathbf{0}$ eliminates empty-vacuum
+    birefringence identically.
+    By~\eqref{P13:eq:polariton_liv}, a vacuum polariton at Paper~VII's~\cite{Paper7} UV scale
+    $E_0=\Lambda_{\rm UV}=M_{\rm Pl}/\vp^6\approx 6.80\times 10^{17}\,\mathrm{GeV}$
+    gives $E_{\rm QG,2}\ge 6.80\times 10^{17}\,\mathrm{GeV}$
+    ($|\Delta v_g/\tilde c|=1.62\times 10^{-28}$ at $10\,\mathrm{TeV}$ for
+    $\eta=1$), clearing Fermi-LAT ($E_{\rm QG,2}>1.3\times 10^{11}\,\mathrm{GeV}$~\cite{Vasileiou2013})
+    and LHAASO ($E_{\rm QG,2}>6.0\times 10^{11}\,\mathrm{GeV}$~\cite{LHAASO2024})
+    by more than six orders of magnitude; conversely, $O(1)$ empty-vacuum mixing
+    with any low-energy mode ($m_H$, $m_{\rm dir}$) is excluded
+    ($\eta_{\rm vac}<4.3\times 10^{-20}$ at $m_H$, $<1.4\times 10^{-32}$ at
+    $m_{\rm dir}$), restricting low-energy slow-light mixing to localised
+    condensate or soliton cores where $\mathbf{B}_0\neq\mathbf{0}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), expand
+$\nhat=\nhat_0+\varepsilon(c\hat z+s\hat t)-\tfrac{1}{2}\varepsilon^2(c^2+s^2)\nhat_0+O(\varepsilon^3)$
+with $\partial_z\nhat_0=k\hat t$ and $\partial_z\hat t=-k\nhat_0$.
+The $O(\varepsilon^2)$ Dirichlet density is
+$\mu(\dot c^2-|\nabla_\perp c|^2-c_z^2+k^2 c^2)+\mu(\dot s^2-|\nabla s|^2)$,
+while the linear fibre curvature has $\delta H_{0z}=-k\dot c$,
+$\delta H_{xz}=-k c_x$, $\delta H_{yz}=-k c_y$, and all other components zero,
+yielding
+$\mathcal{L}_c^{(2)}=(\mu+\tfrac{1}{2}\lambda k^2)(\dot c^2-|\nabla_\perp c|^2)
+-\mu c_z^2-\mu(m_{\rm dir}^2-k^2)c^2$ and~\eqref{P13:eq:helical_fn_disp}.
+The 3D electric identity follows by differentiating
+Proposition~\ref{P13:prop:wound_vacuum}(iii)'s frame with respect to $t$.
+For (ii), Fourier-transforming the transverse Euler--Lagrange equations gives
+the $2\times 2$ secular determinant~\eqref{P13:eq:hopfield_disp}; rationalising
+the lower root $\omega_-^2=c^2 q^2(\omega_0^2+c_s^2 q^2)/\omega_+^2$ gives
+$\omega_-(0)=0$, Maclaurin series
+$\omega_-=\tilde c q-\tfrac{1}{2}c^3 g^2\omega_0^{-4}(1+\eta)^{-5/2}q^3+O(q^5)$
+at $c_s=0$ (zero $q^2$ term), and substituting $q=(E_\gamma/E_0)\omega_0/\tilde c$
+yields~\eqref{P13:eq:polariton_liv}.
+Expanding in $u=1/q$ gives the $q\to\infty$ stopped-light asymptotics, and
+expanding $\omega_+(q)$ at $q=0$ gives
+$\omega_+(q)=\Omega_++\tfrac{g^2 c^2}{2\Omega_+^3}q^2+O(q^4)$, hence
+$m_*=\hbar/(2\,\partial_{q^2}\omega_+)=(\hbar\Omega_+/c^2)(\omega_0^2+g^2)/g^2$.
+For (iii), the 3-mode secular matrix
+$\mathrm{diag}(\omega-cq,\omega-\Delta_B,\omega)$ coupled by $g$ and $\Omega_c$
+has exact null vector $(\Omega_c,0,-g)^T$ at $\omega=q=0$ and implicit slope
+$\partial\omega/\partial q|_{0}=c\Omega_c^2/(\Omega_c^2+g^2)=c\cos^2\theta$;
+summing the $12$ icosahedral vertices cancels $\langle\mathbf{B}_0\rangle_{2I}$
+identically, and substituting $E_0=\Lambda_{\rm UV},m_H,m_{\rm dir}$ into
+$E_{\rm QG,2}=E_0\sqrt{(1+\eta)/\eta}$ gives the quoted bounds.
+\qed
+\end{proof}
+
+\begin{proposition}[Canonical quantisation, single-photon helicity, anti-bunching, and Ra\~nada null pulses]
+\label{P13:prop:fibre_quantization_helicity}
+Quantising the free transverse fibre ripple
+$\mathcal{L}_{\rm F}=\tfrac{\kappa_{\rm F}}{2}(|\mathbf{E}|^2-c^2|\mathbf{B}|^2)$
+($\kappa_{\rm F}=(4\pi)^{-1}$ in Gaussian units with $c\mathbf{B}\to\mathbf{B}$,
+or $\kappa_{\rm F}=\varepsilon_0$ in SI) on the flat $2I$-wound vacuum in
+Coulomb gauge ($\nabla\cdot\mathbf{A}=0$, $A_0=0$) yields:
+\begin{enumerate}[label=(\roman*),noitemsep]
+  \item \emph{Fock spectrum and exact optical helicity.}
+    With canonical momentum $\Pi^i=\kappa_{\rm F}\partial_t A^i=-\kappa_{\rm F}E^i$,
+    circular helicity vectors $\boldsymbol{\epsilon}_{\mathbf{k},\pm}$ satisfying
+    $i\hat{\mathbf{k}}\times\boldsymbol{\epsilon}_{\mathbf{k},\lambda}
+    =\lambda\boldsymbol{\epsilon}_{\mathbf{k},\lambda}$ and
+    $\sum_{\lambda=\pm}\epsilon_{\mathbf{k},\lambda,i}\epsilon^*_{\mathbf{k},\lambda,j}
+    =\delta_{ij}-\hat k_i\hat k_j$, and
+    $[a_{\mathbf{k},\lambda},a^\dagger_{\mathbf{k}',\lambda'}]
+    =\delta_{\mathbf{k}\mathbf{k}'}\delta_{\lambda\lambda'}$, the equal-time
+    commutator $[A_i(\mathbf{x}),\Pi^j(\mathbf{y})]=i\hbar\delta_{ij}^\perp(\mathbf{x}-\mathbf{y})$
+    holds identically, with
+    \begin{equation}
+      H \;=\; \sum_{\mathbf{k},\lambda=\pm}\hbar\omega_k
+              \bigl(a^\dagger_{\mathbf{k},\lambda}a_{\mathbf{k},\lambda}+\tfrac{1}{2}\bigr),
+      \qquad
+      \mathcal{H}_{\rm opt}
+      \;=\; \kappa_{\rm F}c\int\mathbf{A}\cdot\mathbf{B}\,d^3x
+      \;=\; \sum_{\mathbf{k}}\hbar\bigl(n_{\mathbf{k},+}-n_{\mathbf{k},-}\bigr),
+      \label{P13:eq:fibre_fock_helicity}
+    \end{equation}
+    where the zero-point $\tfrac{1}{2}$ terms cancel identically between
+    $\lambda=+1$ and $\lambda=-1$.
+  \item \emph{Single-photon Hopf integral vs.\ classical Ra\~nada knots.}
+    Under the minimal coupling $\mathbf{A}_{\rm geom}=(e/\hbar c)\mathbf{A}_{\rm EM}$
+    of Section~\ref{P13:sec:schrodinger}
+    (Gaussian, or $(e/\hbar)\mathbf{A}_{\rm EM}$ in SI), the dimensionless Hopf
+    integral of Proposition~\ref{P13:prop:fibre_field} evaluated on a single
+    circularly polarised photon is unit-independently
+    \begin{equation}
+      Q_H^{\rm geom}\bigl(|1_{\mathbf{k},\pm}\rangle\bigr)
+      \;=\; \pm\frac{\alpha}{\pi}
+      \;\approx\; \pm 2.3228\times 10^{-3}.
+      \label{P13:eq:single_photon_qh}
+    \end{equation}
+    A single photon therefore carries quantised optical helicity
+    $\mathcal{H}_{\rm opt}=\pm\hbar$ (not $Q_H^{\rm geom}=\pm 1$), whereas a
+    classical topological Ra\~nada electromagnetic knot with
+    $Q_H^{\rm geom}=1$ requires a coherent state of mean photon number
+    $\langle N_\gamma\rangle=\pi/\alpha\approx 430.51$.
+  \item \emph{Interferometric wave--particle indivisibility.}
+    Linearity of $\delta\mathbf{A}$ on the wound vacuum supports the two-path
+    single-quantum superposition
+    $|\psi_1\rangle=\tfrac{1}{\sqrt{2}}(a_1^\dagger+e^{i\phi}a_2^\dagger)|0\rangle$,
+    which produces unit-visibility interference at the output ports
+    $c_\pm=\tfrac{1}{\sqrt{2}}(a_1\pm a_2)$,
+    $P_\pm(\phi)=\tfrac{1}{2}(1\pm\cos\phi)$, together with exact
+    Grangier--Roger--Aspect anti-bunching~\cite{Grangier1986}
+    $G^{(2)}_{+-}=\langle\psi_1|c_+^\dagger c_-^\dagger c_- c_+|\psi_1\rangle=0$
+    (against $g^{(2)}_{+-}=1$ for a classical coherent wavepacket of equal mean
+    photon number).
+    Coupled to localised detector electron knots of Section~\ref{P13:sec:schrodinger}
+    via $\boldsymbol{\pi}=\mathbf{p}+(e/c)\mathbf{A}$, absorption transfers the
+    entire quantum $\hbar\omega$ to a single detector knot, leaving $|0\rangle$.
+  \item \emph{Exact $(1,1)$ Ra\~nada null pulse vs.\ stationary Beltrami light.}
+    In flat $\mathbb{R}^{3,1}$ ($c=1$), the Bateman--Ra\~nada $(1,1)$ Riemann--Silberstein
+    field $\mathbf{F}=\mathbf{E}+i\mathbf{B}=\nabla\alpha_{\rm B}\times\nabla\beta_{\rm B}$
+    with $\alpha_{\rm B}=(r^2-t^2-1+2iz)/(r^2-(t-i)^2)$ and
+    $\beta_{\rm B}=2(x-iy)/(r^2-(t-i)^2)$~\cite{Ranada1989,Irvine2008,Kedia2013}
+    satisfies $\mathbf{F}\cdot\mathbf{F}=0$, $\nabla\cdot\mathbf{F}=0$, and
+    $\partial_t\mathbf{F}=-i\nabla\times\mathbf{F}$ identically, carries pure
+    positive helicity ($\mathcal{H}_{\rm opt}=+\hbar$ when normalised to a
+    single-photon Fock wavepacket), and has exact $t=0$ energy $E=2\pi^2$ and
+    momentum $P_z=-\pi^2$ (centre-of-energy drift $v_{\rm CM}/c=-\tfrac{1}{2}$,
+    invariant mass $M_{\rm inv}/E=\tfrac{\sqrt{3}}{2}$).
+    Unlike Proposition~\ref{P13:prop:beltrami_confined_light}'s strictly
+    stationary ($v_{\rm CM}=0$) Beltrami wave on $2I\backslash S^3_R$, the
+    flat-space Ra\~nada pulse is transient and defocuses as $t\to\pm\infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (i) follows directly by substituting the circular-mode expansion of
+$\mathbf{A}$ and $\boldsymbol{\Pi}$ into $[A_i,\Pi^j]$, $H$, and
+$\kappa_{\rm F}c\int\mathbf{A}\cdot\mathbf{B}\,d^3x$, using
+$\boldsymbol{\epsilon}_{\mathbf{k},+}\cdot\boldsymbol{\epsilon}_{\mathbf{k},-}=1$
+to cancel the $a_+a_-$ cross-terms in $\mathbf{A}\cdot\mathbf{B}$ identically.
+For (ii), $\int\mathbf{A}_{\rm EM}\cdot\mathbf{B}_{\rm EM}\,d^3x
+=4\pi c\,\mathcal{H}_{\rm opt}$ in Gaussian units (or
+$\mathcal{H}_{\rm opt}/(\varepsilon_0 c)$ in SI), so
+$Q_H^{\rm geom}=(4\pi^2)^{-1}(e/\hbar c)^2(4\pi c\,\mathcal{H}_{\rm opt})
+=(\alpha/\pi)(\mathcal{H}_{\rm opt}/\hbar)=\pm\alpha/\pi$.
+Part (iii) is immediate from $c_\pm|\psi_1\rangle=\tfrac{1}{2}(1\pm e^{i\phi})|0\rangle$
+and $c_-c_+|\psi_1\rangle=0$.
+For (iv), direct differentiation verifies $\mathbf{F}\cdot\mathbf{F}=0$,
+$\nabla\cdot\mathbf{F}=0$, and $\partial_t\mathbf{F}+i\nabla\times\mathbf{F}=0$;
+at $t=0$, $|\mathbf{F}_0|^2=32/(1+r^2)^4$ and
+$S_z=\tfrac{1}{2}\mathrm{Im}(\mathbf{F}_0^*\times\mathbf{F}_0)_z
+=16(r^2-1-2r^2\cos^2\theta)/(1+r^2)^5$, whose exact 3D spherical integrals give
+$E=\tfrac{1}{2}\int|\mathbf{F}_0|^2 d^3x=2\pi^2$ and $P_z=\int S_z d^3x=-\pi^2$,
+hence $v_{\rm CM}/c=P_z/E=-\tfrac{1}{2}$ and
+$M_{\rm inv}/E=\sqrt{1-(v_{\rm CM}/c)^2}=\tfrac{\sqrt{3}}{2}$.
+\qed
+\end{proof}
+
+\begin{remark}[Epistemic boundary of single-photon quantisation]
+\label{P13:rem:photon_measurement_scope}
+Proposition~\ref{P13:prop:fibre_quantization_helicity} brings the emergent
+Hopf-fibre photon to the same canonical quantum footing as the electron knot
+of Section~\ref{P13:sec:schrodinger} (single-quantum superposition,
+$G^{(2)}_{+-}=0$ indivisibility, quantised optical helicity
+$\mathcal{H}_{\rm opt}=\pm\hbar$, and discrete $\hbar\omega$ absorption by a
+localised detector knot).
+Just as in standard quantum electrodynamics, this establishes the full
+kinematic and correlation structure of wave--particle duality without claiming
+to resolve the interpretational question of wavefunction collapse.
 \end{remark}
 
-\begin{remark}[Scope: fermionic statistics from the $Q$-tower]
-\label{P13:rem:scope_fermi}
-The $Q=2$ gradient-knot at tower level $n=20$ is the electron.
-By Theorem~\ref{P13:thm:spin_tower}, any $Q=2$ gradient-knot at any
-tower level $n$ carries $J=\tfrac{1}{2}$ and obeys Fermi statistics:
-muons ($n=18$), tau leptons ($n=16$), and quarks with colour
-(Paper~V~\cite{Paper5}) are therefore all fermionic.
-For $Q=4$, Theorem~\ref{P13:thm:spin_tower} gives $J=1$ (bosonic);
-for $Q=8$, $J=2$ (also bosonic, graviton).
-The complete spin assignment is given in Table~\ref{P13:tab:spin_assignments}.
+\begin{remark}[Movement, masslessness, and helicity]
+\label{P13:rem:photon_interpretation}
+Time is the measure of movement through the condensate.
+Clocks and rulers are themselves movement through the same medium, so every
+local observer measures the same $c$; a distant observer sees movement slowed
+near density, and the ratio $a/N$ is what bends light.
+A massive particle is a permanent, localised configuration of the condensate;
+the photon is a change in the fibre that propagates without a permanent local
+configuration, and is massless.
+The two polarizations and the photon helicity correspond to the handedness of
+the Hopf linking of the fibre field.
+Electromagnetism built from a map onto $S^2$ with Hopf index, including the
+quantisation of charge from the Hopf index, is the topological electromagnetism
+of Ra\~nada~\cite{Ranada1989,Ranada1990}; knotted null solutions of Maxwell's
+equations encoding torus knots and links are given in~\cite{Kedia2013}.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -1599,43 +2246,76 @@ The complete spin assignment is given in Table~\ref{P13:tab:spin_assignments}.
 \label{P13:sec:open}
 %══════════════════════════════════════════════════════════════════════════════
 
-All theoretical open problems identified at the start of this project
-have been resolved in the course of the paper.
-The single remaining item is experimental.
-
 \begin{enumerate}[noitemsep]
 
-\item \textbf{[Experimental] Penning-trap mass anisotropy measurement.}
-The $2.13\%$ free-electron mass anisotropy
-$\Delta m/m_e = 1/\vp^8$ (Proposition~\ref{P13:prop:mass_anisotropy})
-is the only prediction of this paper accessible to near-term experiment.
-A dedicated Penning-trap programme should:
-(a) identify the local condensate gradient direction
-(likely aligned with the CMB dipole or galactic centre);
-(b) measure the cyclotron frequency $\omega_c = eB/m_{\rm eff}$ as a
-function of trap orientation over a full annual cycle;
-(c) search for a $2.13\%$ sinusoidal modulation.
-Current $g$-factor measurements (Hanneke et al.~\cite{Hanneke2008})
-achieve fractional precision $\sim10^{-13}$;
-in principle they could detect a $2\%$ anisotropy if correctly modelled.
+\item \textbf{[Retracted / Excluded] Penning-trap and coherent cosmic-void mass anisotropy.}
+The local single-axis semi-Dirac mass anisotropy
+$\Delta m/m_e = 1/(\vp^8 - 1) \approx 2.175\%$ exact ($1/\vp^8 \approx 2.129\%$
+linear order; Proposition~\ref{P13:prop:mass_anisotropy}) is screened inside
+a $1\text{--}5\,\mathrm{T}$ Penning trap to
+$5.8\times 10^{-22}\text{--}2.3\times 10^{-23}$
+(Proposition~\ref{P13:prop:trap_screening}), returning a null laboratory result
+consistent with trapped-ion and optical-clock Lorentz tests
+(Remark~\ref{P13:rem:lorentz_tests}).  Moreover, a \emph{macroscopically
+coherent} intergalactic-void realization of the same $1/\vp^8$ electron
+anisotropy is excluded by cosmological photon birefringence
+($\Delta c/c \sim 1.6\times 10^{-5}$ vs.\ $10^{-16}\text{--}10^{-32}$;
+Remark~\ref{P13:rem:void_birefringence}).
+
+\item \textbf{[Open] The charge--ripple vertex and the anomalous moment.}
+Section~\ref{P13:sec:photon} establishes the photon as the fibre ripple and
+its propagation in the condensate geometry. How a charged gradient-knot
+sources the fibre ripple (its Coulomb field, the electric sector) is not yet
+derived. That vertex, with the spinor coupling of
+Proposition~\ref{P13:prop:gyromagnetic}, gives the one-loop anomalous moment
+$a_e=\aem/(2\pi)$ on the condensate value of $\aem$; corrections from the
+fibre structure are bounded by the measured $a_e$
+(Hanneke et al.~\cite{Hanneke2008}).
+
+\item \textbf{[Open] The first-order spinor equation and dynamical spin selection.}
+The Pauli form of the spinor kinetic operator is adopted in
+Proposition~\ref{P13:prop:gyromagnetic}; deriving it as the square of a
+first-order Dirac-like equation from knot collective dynamics — and deriving a
+dynamical selection rule for Conjecture~\ref{P13:conj:spin_tower} ($J=\QDFH/4$
+for $\QDFH \ge 4$) — remains open.
+
+\item \textbf{[Open] The condensate weak field at the ripple level.}
+Proposition~\ref{P13:prop:light_scalar} takes $\gamma$ from the scalar-tensor
+gravity of Paper~VII~\cite{Paper7}. Deriving the clock and path factors $N(\rho)$
+and $a(\rho)$ of Proposition~\ref{P13:prop:fibre_medium} directly from density
+feedback would derive the factor of two in~\eqref{P13:eq:deflection}.
+
+\item \textbf{[Open --- mechanism] Void-isotropy mechanism (single-$2I$, random-domain, or wall-localized).}
+Because coherent cosmic-void realization of the $1/\vp^8$ electron anisotropy
+(Proposition~\ref{P13:prop:mass_anisotropy}) is excluded by one-loop photon
+birefringence (Remark~\ref{P13:rem:void_birefringence}), determining which of
+the three viable isotropic-void mechanisms operates in the condensate---fixed-$2I$
+orientational averaging (first residual harmonic $\ell = 6$), randomly oriented
+domains (all $\ell\ge 1$ averaged out), or wall-localized Pauli-dipole
+anisotropy (strictly isotropic voids with $F^{\mathrm{Hopf}}=0$)---remains open.
+
+\item \textbf{[Open --- observation] Gravitational slip on large scales.}
+Beyond the Vainshtein radius of bound systems, lensing and dynamics differ by
+$(1+\gamma)/2$ (Remark~\ref{P13:rem:light_density}), a slip
+$\Phi/\Psi\approx0.994$ on linear large-scale structure at $\bst = 0.6944$.
 
 \end{enumerate}
 
 \noindent
 The resolved items are recorded here for completeness:
 \begin{enumerate}[noitemsep,label=(\roman*)]
-\item Schr\"odinger equation from condensate quantisation, with BO coupling
-  $d_{0k}=0$ exactly and error $O(\eps_{\rm cond})\sim10^{-27}$
-  (Theorem~\ref{P13:thm:schrodinger}, Theorem~\ref{P13:thm:NA_vanishing},
-  Corollary~\ref{P13:cor:improved_BO}).
-\item Condensate chameleon screening at the QCD scale
-  (Paper~V~\cite{Paper5}, Proposition~6.9).
-\item Spin-$\tfrac{1}{2}$, Fermi statistics, Pauli exclusion, and
-  $J=Q/4$ for all SM particles
-  (Theorems~\ref{P13:thm:spin_half}--\ref{P13:thm:spin_tower}).
+\item One-particle Schr\"odinger equation from Paper~X's collective-coordinate
+  phase space $T^*(\mathbb{R}^3\times S^1)$, with free-knot BO coupling
+  $d_{0k}=0$ exactly (Theorem~\ref{P13:thm:schrodinger},
+  Theorem~\ref{P13:thm:NA_vanishing}, Corollary~\ref{P13:cor:improved_BO}).
+\item Spin-$\tfrac{1}{2}$, Fermi statistics, Pauli exclusion, and bosonic/fermionic
+  parity $(-1)^{\QH}$ from $\QDFH=2$ ($\QH=1$) topology and $2I\subset SU(2)$
+  (Theorem~\ref{P13:thm:spin_half}, Corollaries~\ref{P13:cor:fermi_stats}--\ref{P13:cor:pauli_exclusion}).
+\item The electron gyromagnetic ratio $g=2$ from the $2I$ spinor
+  kinetic operator (Proposition~\ref{P13:prop:gyromagnetic}).
 \item Condensate corrections to multi-electron atoms ($Z>1$):
-  spherical harmonics universal, $\Delta E\lesssim10^{-24}\,\mathrm{eV}$,
-  Hartree--Fock exact
+  spherical harmonics universal, $\Delta E_{2p} \approx -1.62\times 10^{-25}\,\mathrm{eV}$
+  ($Z^{-4}$ inner-shell scaling), Hartree--Fock exact
   (Propositions~\ref{P13:prop:multi_electron_screening},
   \ref{P13:prop:multi_electron_energy}).
 \end{enumerate}
@@ -1645,104 +2325,97 @@ The resolved items are recorded here for completeness:
 \label{P13:sec:summary}
 %══════════════════════════════════════════════════════════════════════════════
 
-This paper derives ten results constituting a complete foundation for
-atomic and molecular quantum mechanics from the density-feedback
-Faddeev--Niemi Hopfion condensate.
-All results follow without additional postulates.
+This paper establishes eleven main results connecting the semi-Dirac
+density-feedback Faddeev--Niemi Hopfion condensate to atomic and molecular
+quantum mechanics.
 
 \paragraph{The condensate-modified Hamiltonian.}
-The suppression law $\Seff(\theta,\rho)=\sin^4\!\theta/[\vp^6(1+\bst\rho)]$
-adds a single correction to the hydrogen Hamiltonian:
+The semi-Dirac suppression law
+$\Seff(\theta,\rho_E)=\sin^4\!\theta/[\vp^6(1+\bst\rho_E)]$
+adds a single angular correction to the hydrogen Hamiltonian:
 \begin{equation*}
   \Heff
   = H_{\rm Coulomb}
-  - \frac{\hbar^2}{2m_e}\,\frac{\epsr}{r^2}\,L^2,
+  - \frac{\epsr}{2m_e r^2}\,L^2,
   \qquad
-  \epsr = \frac{1}{\vp^6(1+\bst\rho(r))},
+  \epsr = \frac{1}{\vp^6(1+\bst\rho_E(r))},
 \end{equation*}
-acting only on angular kinetic energy (radial correction is exactly zero).
+acting only on angular kinetic energy (radial correction is identically zero),
+with heavier tangential inertia $m_{\rm eff} = m_e/(1 - \epsr) > m_e$.
 
 \paragraph{Chameleon screening and spherical harmonics.}
-Inside atoms the Coulomb field drives
-$\bst\rho_{\rm atom}(a_0)\approx2.6\times10^{25}$,
-suppressing the correction to $\eps(a_0)\approx2.2\times10^{-27}$.
-The effective Hamiltonian reduces to the standard Coulomb Hamiltonian,
-giving spherical harmonics $Y_\ell^m$ as exact orbital shapes ---
-derived from the chameleon mechanism, not assumed.
-The condensate energy correction to hydrogen levels is $\sim10^{-24}\,\mathrm{eV}$
-($\sim10^{20}$ below the fine structure); it breaks SO(4) degeneracy but is unobservable.
+Inside atoms the Coulomb energy density $u_{\rm EM} = \aem/(8\pi r^4)$ drives
+$\bst\rho_{\rm atom}(a_0) \approx 2.80\times 10^{26}$,
+suppressing the semi-Dirac anisotropy to $\eps(a_0) \approx 1.99\times 10^{-28}$.
+The effective Hamiltonian reduces to the standard isotropic Coulomb Hamiltonian,
+recovering spherical harmonics $Y_\ell^m$ as exact orbital shapes.
+The hydrogen $2p$ energy shift is $\Delta E_{2p} \approx -1.62\times 10^{-25}\,\mathrm{eV}$
+($\sim 2\times 10^{-21}$ below fine structure).
 
 \paragraph{Universality for all atoms.}
-The chameleon screening satisfies $\bst\rho_{\rm atom}^{(Z)}\ge\bst\rho_{\rm atom}^{(1)}\gg1$
-throughout the electronic density of every $Z$-electron atom, because
-$Z_{\rm eff}(r)\ge1$ always.
-Spherical harmonics are therefore exact for all atoms and all $Z$.
-The condensate energy correction scales as $Z^{-4}$ for inner electrons
-and is bounded by $\sim10^{-24}\,\mathrm{eV}$ for valence electrons.
-The Hartree--Fock equations are exact within the condensate framework.
+Because $Z_{\rm eff}(r)\ge 1$, $\bst\rho_{\rm atom}^{(Z)}\ge\bst\rho_{\rm atom}^{(1)}\gg 1$
+throughout every $Z$-electron atom: spherical harmonics are universal, inner-shell
+corrections scale as $Z^{-4}$, valence corrections remain $\lesssim 10^{-25}\,\mathrm{eV}$,
+and the Hartree--Fock equations hold to all measurable precision.
 
-\paragraph{The free-electron mass anisotropy.}
-In the cosmic condensate background at $\bst\rhoinf=\vp$ (exact),
-using $1+\vp=\vp^2$:
+\paragraph{Local free-electron semi-Dirac mass anisotropy and void constraint.}
+Within a single unscreened domain at $\bst\rhoinf = \vp$ ($1+\vp = \vp^2$, $\eps = 1/\vp^8$):
 \[
-  \frac{\Delta m}{m_e} = \frac{1}{\vp^8} \approx 2.13\%,
+  \frac{\Delta m}{m_e} = \frac{1}{\vp^8 - 1} \approx 2.175\%
+  \quad\Bigl(\frac{1}{\vp^8} \approx 2.129\% \text{ linear order}\Bigr),
   \qquad
-  \frac{m_{\rm tangential}}{m_{\rm radial}}
-  = \frac{\vp^8+1}{\vp^8} \approx 1.02129,
+  \frac{m_{\rm radial}}{m_{\rm tangential}}
+  = \frac{\vp^8 - 1}{\vp^8} \approx 0.97871.
 \]
-a falsifiable Penning-trap prediction.
+A $1\text{--}5\,\mathrm{T}$ Penning trap screens this to
+$5.8\times 10^{-22}\text{--}2.3\times 10^{-23}$
+(Proposition~\ref{P13:prop:trap_screening}), consistent with laboratory
+Lorentz-symmetry bounds~\cite{Pruttivarasin2015,Sanner2019}.
+On cosmological scales, however, a coherent single-axis void realization is
+excluded by one-loop $e^+e^-$ photon birefringence
+($\Delta c/c \sim 1.6\times 10^{-5}$ vs.\ $10^{-16}\text{--}10^{-32}$),
+requiring single-$2I$-orientation averaging, randomly oriented domains, or
+wall-localized anisotropy (Remark~\ref{P13:rem:void_birefringence}).
 
-\paragraph{The Schr\"odinger equation.}
-The Schr\"odinger equation is derived from Paper~X's condensate quantum
-theory via the translation fibration $\mathcal{C}_Q^{\rm red}=\mathbb{R}^3\times\mathcal{C}_{\rm internal}$,
-the Noether momentum, Lorentz covariance fixing $M_{\rm eff}=m_e$,
-and the Born--Oppenheimer separation at $\eps_{\rm BO}=\aem^2/(2\vp)\approx1.6\times10^{-5}$.
+\paragraph{The photon as a fibre ripple.}
+The Hopf fibre carries the connection $A_\mu = iz^\dagger\partial_\mu z$ with
+curvature $F_{\mu\nu} = -\tfrac{1}{2}\nhat\cdot(\partial_\mu\nhat\times\partial_\nu\nhat)$:
+the Faddeev--Niemi quartic term is its magnetic energy and $\QH$ is its helicity.
+A linear photon exists only on the wound condensate, with two polarizations
+from a 3D texture.  In a density-shaped geometry the fibre ripple forms an
+impedance-matched medium $\epsilon_{\rm F} = \mu_{\rm F} = a/N$ with no
+birefringence, no reflection off density gradients, conformal blindness to the
+density scalar, and GR lensing inside Paper~VII's Vainshtein radii
+($r_{V,\odot} = 4.90\times 10^6\,\mathrm{AU}$).
+Gauge-invariant polariton coupling to gapped condensate modes preserves exact
+masslessness ($\omega_-(0)=0$), eliminates linear Lorentz violation identically
+(clearing Fermi-LAT and LHAASO by $>10^6\times$ in energy at
+$E_0=\Lambda_{\rm UV}=M_{\rm Pl}/\vp^6$), and admits a dark-state slow-light
+branch ($v_g:c\to 0$) bridging free fibre light and stationary Beltrami light
+on $2I\backslash S^3_R$ (Proposition~\ref{P13:prop:fibre_polariton_liv}).
+Transverse-gauge canonical quantisation gives exact optical helicity
+$\mathcal{H}_{\rm opt}=\sum_{\mathbf{k}}\hbar(n_{\mathbf{k},+}-n_{\mathbf{k},-})$,
+single-photon anti-bunching $G^{(2)}_{+-}=0$ with $100\%$ interferometric
+visibility, and geometric Hopf integral $Q_H^{\rm geom}=\pm\alpha/\pi$ per
+photon ($\langle N_\gamma\rangle=\pi/\alpha\approx 430.5$ photons per classical
+$Q_H^{\rm geom}=1$ Ra\~nada knot; Proposition~\ref{P13:prop:fibre_quantization_helicity}).
 
-The formal BO bound $O(\eps_{\rm BO}^2)\approx2.7\times10^{-10}$
-is improved dramatically: the derivative coupling $d_{0k}=\langle k_{\rm int}|\partial/\partial R|0_{\rm int}\rangle=0$
-exactly for all $k$, because internal states are $R$-independent by
-the translation fibration.
-The actual error is $O(\eps_{\rm cond})\approx10^{-27}$,
-a factor of $\sim10^{17}$ tighter than the formal bound.
-The Schr\"odinger equation is derived, not postulated, and is exact to
-one part in $10^{27}$.
-
-\paragraph{Fermionic statistics, Pauli exclusion, and the spin tower.}
-The binary icosahedral group $2I$ is a double cover of $I$;
-its central element $z$ acts as $-1$ on the fundamental spinor representation.
-The $Q=2$ gradient-knot transforms in this representation, giving
-spin $J=\tfrac{1}{2}$ (Theorem~\ref{P13:thm:spin_half}), Fermi statistics
-(Corollary~\ref{P13:cor:fermi_stats}), and Pauli exclusion
-(Corollary~\ref{P13:cor:pauli_exclusion}).
-
-The general formula $J=Q/4$ (Theorem~\ref{P13:thm:spin_tower}) extends
-this to all Hopf charges, with the ground-state spin selected by
-minimising the WZW conformal weight $h=J(J+1)/5$ at level $k=3$:
-\begin{center}
-$J=0$ (Higgs, $Q=0$),\quad
-$J=\tfrac{1}{2}$ (fermions, $Q=2$),\quad
-$J=1$ (gauge bosons, $Q=4$),\quad
-$J=2$ (graviton, $Q=8$).
-\end{center}
-The same $\mathbb{Z}_2$ structure gives the colour level shift
-$\delta n^{(C)}=\tfrac{1}{2}$ of Paper~V~\cite{Paper5}.
-
-\paragraph{Unified mechanism.}
-The single denominator $(1+\bst\rho)$ unifies all results:
-it resolves the cosmological constant hierarchy at $\rho=\rhoinf$
-(Paper~VII~\cite{Paper7}), forces orbital shapes to spherical harmonics
-at $\rho=\rho_{\rm atom}$, produces the $1/\vp^8$ mass anisotropy at
-$\rho=\rhoinf$, and underlies the $Q=2$ fermionic statistics via the
-$2I$ double-cover structure.
-All of standard atomic and molecular quantum mechanics follows from
-the condensate without additional postulates.
+\paragraph{The Schr\"odinger equation and fermionic statistics.}
+Canonical quantisation of Paper~X's finite-dimensional collective phase space
+$T^*(\mathbb{R}^3\times S^1)$ yields the one-particle Schr\"odinger equation
+(with exact $d_{0k} = 0$ for a free knot and tidal polarization bounds in an
+external Coulomb field).  The binary icosahedral double cover $2I\subset SU(2)$
+gives spin $J = \tfrac{1}{2}$, Fermi statistics, Pauli exclusion, and $g = 2$
+for $\QDFH = 2$ ($\QH = 1$) leptons, while the higher-sector spin-tower
+relation $J = \QDFH/4$ is isolated cleanly as Conjecture~\ref{P13:conj:spin_tower}.
 
 
 \begin{thebibliography}{99}
 
 \bibitem{Paper1}
 F.~Manfredi,
-\textit{The Density-Feedback Faddeev--Niemi Hopfion},
+\textit{The Density-Feedback Faddeev--Niemi Hopfion:
+  Exact Algebraic Predictions for Standard-Model Parameters},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19342027}{doi:10.5281/zenodo.19342027}
 
@@ -1755,22 +2428,22 @@ Zenodo (2026).
 
 \bibitem{Paper5}
 F.~Manfredi,
-\textit{Colour Confinement, the QCD Scale, and Hadronic Structure
-  from the Density-Feedback Hopfion},
+\textit{Colour Confinement, the QCD Scale, Strong CP, and the $2I$ Orbifold Spectrum
+  from the Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19638857}{doi:10.5281/zenodo.19638857}
 
 \bibitem{Paper7}
 F.~Manfredi,
-\textit{Emergent Gravity, Inflation, Dark Energy, and the Weak
-  Equivalence Principle from the Density-Feedback Hopfion Condensate},
+\textit{Emergent Gravity, Director-Strain Dark Matter, and Cosmological Constraints
+  from the Density-Feedback Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19646953}{doi:10.5281/zenodo.19646953}
 
 \bibitem{Paper10}
 F.~Manfredi,
-\textit{Quantisation of the Hopfion Condensate: Hilbert Space,
-  Liouville Measure, and the Born Rule},
+\textit{Canonical Phase Space, Golden-Ratio $q$-Oscillator Algebra,
+  Semi-Dirac Thermal Traces, and Wald Entropy of the Density-Feedback Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.20075279}{doi:10.5281/zenodo.20075279}
 
@@ -1781,19 +2454,77 @@ F.~Manfredi,
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.20173763}{doi:10.5281/zenodo.20173763}
 
-\bibitem{Paper12}
-F.~Manfredi,
-\textit{The Profile Normalisation Conjecture ---
-  Proof via CMB Energy Identity and Two-Route Equivalence},
-Zenodo (2026).
-\href{https://doi.org/10.5281/zenodo.20210460}{doi:10.5281/zenodo.20210460}
-
 \bibitem{Hanneke2008}
 D.~Hanneke, S.~Fogwell, and G.~Gabrielse,
 \textit{New Measurement of the Electron Magnetic Moment and
   the Fine Structure Constant},
 Phys.\ Rev.\ Lett.\ \textbf{100}, 120801 (2008).
 \href{https://doi.org/10.1103/PhysRevLett.100.120801}{doi:10.1103/PhysRevLett.100.120801}
+
+\bibitem{Pruttivarasin2015}
+T.~Pruttivarasin, M.~Ramm, S.~G.~Porsev, I.~I.~Tupitsyn, M.~S.~Safronova,
+M.~A.~Hohensee, and H.~H\"affner,
+\textit{Michelson--Morley analogue for electrons using trapped ions to test
+  Lorentz symmetry},
+Nature \textbf{517}, 592--595 (2015).
+\href{https://doi.org/10.1038/nature14091}{doi:10.1038/nature14091}
+
+\bibitem{Sanner2019}
+C.~Sanner, N.~Huntemann, R.~Lange, C.~Tamm, E.~Peik, M.~S.~Safronova, and
+S.~G.~Porsev,
+\textit{Optical clock comparison for Lorentz symmetry testing},
+Nature \textbf{567}, 204--208 (2019).
+\href{https://doi.org/10.1038/s41586-019-0972-2}{doi:10.1038/s41586-019-0972-2}
+
+\bibitem{Ranada1989}
+A.~F.~Ra\~nada,
+\textit{A topological theory of the electromagnetic field},
+Lett.\ Math.\ Phys.\ \textbf{18}, 97--106 (1989).
+
+\bibitem{Ranada1990}
+A.~F.~Ra\~nada,
+\textit{Knotted solutions of the Maxwell equations in vacuum},
+J.\ Phys.\ A \textbf{23}, L815 (1990).
+\href{https://doi.org/10.1088/0305-4470/23/16/007}{doi:10.1088/0305-4470/23/16/007}
+
+\bibitem{Kedia2013}
+H.~Kedia, I.~Bialynicki-Birula, D.~Peralta-Salas, and W.~T.~M.~Irvine,
+\textit{Tying knots in light fields},
+Phys.\ Rev.\ Lett.\ \textbf{111}, 150404 (2013).
+
+\bibitem{Irvine2008}
+W.~T.~M.~Irvine and D.~Bouwmeester,
+\textit{Linked and knotted beams of light},
+Nature Phys.\ \textbf{4}, 716--720 (2008).
+\href{https://doi.org/10.1038/nphys1056}{doi:10.1038/nphys1056}
+
+\bibitem{Grangier1986}
+P.~Grangier, G.~Roger, and A.~Aspect,
+\textit{Experimental evidence for a photon anticorrelation effect on a beam splitter:
+  A new light on single-photon interferences},
+Europhys.\ Lett.\ \textbf{1}, 173--179 (1986).
+\href{https://doi.org/10.1209/0295-5075/1/4/004}{doi:10.1209/0295-5075/1/4/004}
+
+\bibitem{Fleischhauer2000}
+M.~Fleischhauer and M.~D.~Lukin,
+\textit{Dark-state polaritons in electromagnetically induced transparency},
+Phys.\ Rev.\ Lett.\ \textbf{84}, 5094--5097 (2000).
+\href{https://doi.org/10.1103/PhysRevLett.84.5094}{doi:10.1103/PhysRevLett.84.5094}
+
+\bibitem{Vasileiou2013}
+V.~Vasileiou, A.~Jacholkowska, F.~Piron, J.~Bolmont, C.~Couturier, J.~Granot,
+F.~W.~Stecker, J.~Cohen-Tanugi, and F.~Longo,
+\textit{Constraints on Lorentz invariance violation from Fermi-Large Area Telescope
+  observations of gamma-ray bursts},
+Phys.\ Rev.\ D \textbf{87}, 122001 (2013).
+\href{https://doi.org/10.1103/PhysRevD.87.122001}{doi:10.1103/PhysRevD.87.122001}
+
+\bibitem{LHAASO2024}
+Z.~Cao \textit{et al.} (LHAASO Collaboration),
+\textit{Stringent tests of Lorentz invariance violation from LHAASO observations
+  of GRB 221009A},
+Phys.\ Rev.\ Lett.\ \textbf{133}, 071501 (2024).
+\href{https://doi.org/10.1103/PhysRevLett.133.071501}{doi:10.1103/PhysRevLett.133.071501}
 
 \end{thebibliography}
 

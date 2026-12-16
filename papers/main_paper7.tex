@@ -12,6 +12,8 @@
 \usepackage{xcolor}
 \usepackage{enumitem}
 \geometry{top=2.5cm,bottom=2.8cm,left=2.5cm,right=2.5cm}
+\hypersetup{colorlinks=true,linkcolor={blue!60!black},
+  citecolor={blue!60!black},urlcolor={blue!60!black}}
 
 %─── Theorem environments ─────────────────────────────────────────────────────
 \newtheorem{theorem}{Theorem}[section]
@@ -49,6 +51,9 @@
 \newcommand{\Jfb}{J_{2\mathrm{iso}}^{\mathrm{fb}}}
 \newcommand{\Jfour}{J_{4}}
 \newcommand{\aem}{\alpha_{\mathrm{em}}}
+\newcommand{\QDFH}{Q_{\mathrm{DFH}}}
+\newcommand{\QH}{Q_{H}}
+\newcommand{\Qgrp}{Q_{\mathrm{group}}}
 
 %─── Colours ──────────────────────────────────────────────────────────────────
 \definecolor{darkgreen}{RGB}{0,120,60}
@@ -56,81 +61,81 @@
 \definecolor{darkorange}{RGB}{180,80,0}
 
 %══════════════════════════════════════════════════════════════════════════════
-\title{\textbf{Emergent Gravity, Inflation, Dark Energy,\\
-and the Weak Equivalence Principle\\
+\title{\textbf{Emergent Gravity, Director-Strain Dark Matter,\\
+and Cosmological Constraints\\
 from the Density-Feedback Hopfion Condensate}
 \\[0.6em]
 {\large Companion Paper VII to the Density-Feedback
 Faddeev--Niemi Hopfion Series}
 \\[0.6em]
-\large Preprint --- April 2026}
+\large Preprint --- April 2026 (Revised)}
 \author{Frederick Manfredi}
-\date{Updated - August 2026}
+\date{Updated --- December 2026}
 %══════════════════════════════════════════════════════════════════════════════
 
 \begin{document}
 \maketitle
 
 \paragraph*{Units and conventions.}
-Natural units $\hbar = c = k_B = 1$ throughout.
+Natural units $\hbar = c = k_B = 1$ throughout, with metric signature
+$(-,+,+,+)$.
 Energies and masses are in eV, MeV, or GeV as appropriate.
 The Planck mass is the \emph{unreduced} value
-$\MPl = 1.22\times10^{19}\,\mathrm{GeV}$ consistently throughout
-Papers~I--VII (the reduced value $\MPl^{\mathrm{red}} = \MPl/\sqrt{8\pi}
-\approx 2.435\times10^{18}\,\mathrm{GeV}$ is not used).
+$\MPl = 1.2209\times10^{19}\,\mathrm{GeV}$ ($\ell_{\mathrm{Pl}} = \MPl^{-1}
+= 1.6163\times10^{-35}\,\mathrm{m}$); where reduced Planck mass appears in
+standard slow-roll inflation formulas we write explicitly
+$\MPl^{\mathrm{red}} = \MPl/\sqrt{8\pi} \approx 2.435\times10^{18}\,\mathrm{GeV}$.
 The condensate scale is $\Lcond = \TCMB(\pi^2/150)^{1/4} = 1.1895\times10^{-4}\,\mathrm{eV}$.
+Topological charges follow the standardised convention of Papers~I--IV and~VI:
+$\QH = 1$ (Hopf invariant), $\QDFH = 2\QH = 2$ (double-cover linking index),
+and $\Qgrp = 10 = \operatorname{ord}(q_{2I})$ (holonomy order).
 
 \begin{abstract}
 We extend the density-feedback Faddeev--Niemi Hopfion
-framework of~\cite{Paper1,Paper2,Paper3,Paper4,Paper5,Paper6} from its
-Standard-Model and QCD predictions to cosmological and gravitational
-observables.  Starting from four axioms of the semi-Dirac scalar
-field $\rho$ whose condensate is the $Q=2$ icosahedral Hopfion
-vacuum established in~\cite{Paper1}, we derive:
-Newtonian gravity from gradient flux imbalance with $G_N =
-G_{\mathrm{src}}^2/(4\pi\vp^6)$; the weak-field Schwarzschild and
-Kerr acoustic metrics with $G_{\mu\nu}=0$ in the exterior verified
-without assumption; an induced Einstein--Hilbert term from one-loop
-fluctuations confirming a gravitational sector at the condensate scale, with
-the ultraviolet cutoff $\LUV=\MPl/\vp^6\approx0.0557\,\MPl$ set three
-$\vp$-tower steps below the Planck mass;
-the suppression $\Lambda_0 e^{-\vp^7/\beta}$, with a canonical leading normalisation $c=\vp^3$ refined by an anyonic $p_0^2$ correction, predicting $\approx10^{-122}\MPl^4$ in agreement with the observed $\Lobs$; CMB
-inflationary predictions $n_s = 0.9654$ (within $0.12\sigma$ of
-Planck~2018) and $r=0.0036$, with exact normalisation
-$\mathcal{P}_s=2.10\times10^{-9}$ from gravitational reheating at $N_e=57.73$;
-and the exact Hawking temperature with a soup correction
-$\delta T_H/T_H\approx+4.2\times10^{-5}$.
-The full dynamical Einstein equations are derived from the
-condensate effective action, with the frozen-attractor limit
-yielding $G_{\mu\nu}+\Lambda_{\rm phys}g_{\mu\nu}=0$ exactly,
-where $F(\rinfty)=\MPl^2(39\vp+25)/2$ is an exact golden-ratio
-consequence; energy-momentum conservation $\nabla^\mu T_{\mu\nu}=0$
-follows from scalar field equation consistency (Bianchi identity).
-The exact rotating condensate background is given by the Kerr mass
-multipole series $\Phi_{\rm Kerr}=M/r-Ma^2P_2/(2r^3)+\ldots$,
-satisfying $\nabla^2\Phi_{\rm Kerr}=0$ exactly term by term.
-The Cassini PPN constraint is proved resolved by Vainshtein screening,
-with $r_V\approx9.3\times10^6\,\mathrm{AU}$ derived without free parameters,
-and independently by chameleon screening at the framework's own
-density-feedback coupling.
-Dark matter is identified as the invisible Frank elastic strain of the
-condensate director: a cold, pressureless orientation mode that clusters
-on all scales, splay-unstable and self-organising into a disclination
-that gives flat rotation curves with no fitted halo, tracking the baryons
-and reproducing the radial-acceleration relation.
-The Planck mass is fixed by the density-feedback flux; the condensate
-ultraviolet cutoff $\LUV=\MPl/\vp^6\approx0.0557\,\MPl$ sits three steps below
-it on the $\vp$-tower of Paper~VI, at the non-integer level $n_{\rm UV}\approx73.6$
-(Corollary~\ref{P7:cor:luv_tower}).
-The thawing dark energy relation $w_a=-3(1+w_0)$ is proved and
-agrees with DESI~DR1 within $0.80\sigma$.
-The weak equivalence principle holds exactly at one-loop via
-geometric emergence, with non-perturbative (instanton) violation
-suppressed to $\eta\approx2\times10^{-14}$ --- below MICROSCOPE
-but within reach of STE-QUEST.
-The SU(3) colour sector, QCD coupling and confinement scale are
-treated in the companion Paper~V~\cite{Paper5}.
-We give a complete honest tier table of successes and gaps.
+framework of~\cite{Paper1,Paper2,Paper3,Paper4,Paper5,Paper6} to the
+gravitational and cosmological sectors, presenting an audited separation
+between exact mathematical derivations and open quantitative gaps.
+Starting from the scalar-tensor effective action of the condensate field
+$\rho$ on the $\QDFH=2$ ($\QH=1$) icosahedral Hopfion vacuum, we establish:
+(i)~Newtonian inverse-square gravity from gradient flux imbalance with
+$G_N = G_{\mathrm{src}}^2/(4\pi\vp^6)$;
+(ii)~the exact sound-speed distinction between the linear-in-$X$ scalar-tensor
+ansatz $\mathcal{L}_1 = -\frac{1}{2}K(\rho)X - V(\rho)$ ($c_s^2 \equiv 1$
+identically) and the genuine nonlinear $k$-essence kinetic term
+$\mathcal{L}_2 = X/[\vp^6(1+\bst X)]$, whose exact sound speed
+$c_s^2 = (1+\bst X)/(1-3\bst X)$ slows below unity on timelike backgrounds
+($X = -\dot\rho^2 < 0$);
+(iii)~the topological three-step tower relation
+$\LUV = \MPl/\vp^6 \approx 0.05573\,\MPl \approx 6.80\times10^{17}\,\mathrm{GeV}$
+($n_{\mathrm{UV}} \approx 73.59$, $n(\MPl) \approx 76.59$, exact gap~$3$;
+Corollary~\ref{P7:cor:luv_tower});
+(iv)~the exact variational Einstein equations and contracted Bianchi identity
+$\nabla^\mu T_{\mu\nu}^{(\rho)} = -\xNMC R\,\partial_\nu\rho$
+(Theorems~\ref{P7:thm:einstein}--\ref{P7:thm:conservation}), showing that
+under $\LUV = \MPl/\vp^6$ the one-loop non-minimal coupling is weak
+($\xNMC\rinfty/(\MPl^2/2) = 1/(32\pi^2\vp^{11}) \approx 1.59\times10^{-5}$,
+retracting an earlier $1+3\vp^7$ claim);
+(v)~Cassini PPN resolution secured frame-robustly by chameleon density
+screening ($\oBD^{\mathrm{eff}} = \oBD(1+\bst\rho_\odot) \gg 43\,000$),
+with dimensionally corrected Vainshtein radii;
+(vi)~dark matter as the invisible Frank elastic strain of the condensate
+director, including the exact Barriola--Vilenkin result that the static radial
+texture has $\rho + \sum_i p_i = 0$ (pure deficit lensing) while the comoving
+kinetic mode supplies positive active mass $\rho + \sum_i p_i = 2\chi(\partial_t\hat n)^2 > 0$;
+(vii)~the exact harmonic Kerr exterior potential
+$\Phi_{\mathrm{Kerr}}(r,\theta) = \mathrm{Re}[M/\sqrt{r^2-a^2-2iar\cos\theta}]
+= \frac{M}{r}\sum_{l=0}^{\infty}(-a^2/r^2)^l P_{2l}(\cos\theta)$
+(Theorem~\ref{P7:thm:rotating}) and conformal invariance of the Boyer--Lindquist
+horizon and leading Hawking temperature; and
+(viii)~the exact scale-modulus theorem proving $\TCMB$ is not fixed by
+condensate dynamics (Proposition~\ref{P7:prop:scale_modulus}).
+Earlier quantitative claims that do not survive mathematical audit --- including
+a $421\times$ normalisation error in the inflationary scalar amplitude
+$\mathcal{P}_s$, an arithmetic error in gravitational reheating $T_{\mathrm{reh}}$,
+the cosmological-constant exponent evaluated at the old unrelaxed $\bst=0.452$
+(which fails by $42$ orders of magnitude at the continuum $\bst=0.6944$), the
+strong-NMC $3\vp^7$ factor, and a flawed thawing-DE proof --- are explicitly
+retracted or downgraded to honest open problems in the consolidated tier table.
 \end{abstract}
 
 \tableofcontents
@@ -142,39 +147,50 @@ We give a complete honest tier table of successes and gaps.
 %══════════════════════════════════════════════════════════════════════════════
 
 The companion papers~\cite{Paper1,Paper2,Paper3,Paper4,Paper5,Paper6} established
-that the $Q=2$ icosahedral density-feedback Faddeev--Niemi Hopfion
-condensate reproduces an extensive set of Standard-Model and QCD
-observables --- $\sinW$, $y_e$, $M_W/M_Z$, Koide ratio, lepton
-mass ratios, $\alpha^{-1}$, colour structure, QCD confinement scale --- with no fitted parameters.  The vacuum identification was shown
-in~\cite{Paper1} to be a theorem rather than an axiom: the
-$Q=2$ icosahedral Hopfion is the unique minimum-action configuration
-of the parent scalar action at the condensate scale.
+that the $\QDFH=2$ ($\QH=1$) icosahedral density-feedback Faddeev--Niemi Hopfion
+condensate reproduces an extensive set of Standard-Model observables ---
+$\sinW$, $y_e$, $M_W/M_Z$, Koide ratio, lepton mass ratios, and $\alpha^{-1}$ ---
+with no fitted parameters.
 
-The present paper asks what the same framework predicts for
-gravity and cosmology.  The parent action
-\begin{equation}
-  S[\rho] = \int d^4x\sqrt{-g}\,
-  \biggl[\frac{g^{\mu\nu}\partial_\mu\rho\,\partial_\nu\rho}
-              {\vp^6(1+\beta\rho)}
-         + \Lambda_0\,e^{-\vp^6\rho}\biggr]
-  + \int S_{\mathrm{eff}}(\theta,\rho)\,d\Omega,
-  \label{P7:eq:parent_action}
-\end{equation}
-where $S_{\mathrm{eff}}(\theta,\rho) = \sin^4\!\theta/[\vp^6(1+\bst\rho)]$
-is the suppression formula of~\cite{Paper1}, is a $k$-essence type
-scalar-tensor theory in disguise.  Expanding it around a Hopfion
-condensate background generates gravity, an emergent Planck mass,
-and a rich cosmological structure.
+The present paper asks what the same framework predicts for gravity and
+cosmology.  Two closely related effective actions appear in the series and must
+be distinguished cleanly:
+\begin{enumerate}[label=\emph{(\alph*)},leftmargin=*,itemsep=2pt]
+\item The \emph{scalar-tensor effective action} used in the cosmological and
+  gravitational variations below (metric signature $(-,+,+,+)$),
+  \begin{equation}
+    S[\rho] = \int d^4x\sqrt{-g}\,
+    \biggl[-\frac{g^{\mu\nu}\partial_\mu\rho\,\partial_\nu\rho}
+                 {2\vp^6(1+\beta\rho)}
+           - \Lambda_0\,e^{-\vp^6\rho}\biggr]
+    + \int S_{\mathrm{eff}}(\theta,\rho)\,d\Omega,
+    \label{P7:eq:parent_action}
+  \end{equation}
+  where $S_{\mathrm{eff}}(\theta,\rho) = \sin^4\!\theta/[\vp^6(1+\bst\rho)]$
+  is the directional suppression factor of~\cite{Paper1}.  Because the kinetic
+  term of~\eqref{P7:eq:parent_action} is \emph{linear} in
+  $X \equiv g^{\mu\nu}\partial_\mu\rho\,\partial_\nu\rho$, it is equivalent to
+  a canonical scalar field via $\varphi_c(\rho)$ and has acoustic sound speed
+  $c_s^2 \equiv 1$ identically to all orders in $\beta$.
+\item The \emph{nonlinear $k$-essence parent kinetic action} of
+  Paper~I~\cite{Paper1} (equation~\eqref{P7:eq:parent_kin} in
+  Section~\ref{P7:sec:rg}), where the feedback denominator carries
+  $1 + \bst X$ rather than $1 + \beta\rho$; this genuine $k$-essence term has
+  nontrivial sound speed $c_s^2 = (1+\bst X)/(1-3\bst X)$.
+\end{enumerate}
+Expanding~\eqref{P7:eq:parent_action} around a Hopfion condensate background
+generates Newtonian gravity, scalar-tensor Einstein equations, and director
+elastic dark matter.
 
 The paper is organised as follows.
 Section~\ref{P7:sec:axioms} states the four axioms and recalls from
 the companion papers those SM predictions needed as inputs here.
-Sections~\ref{P7:sec:gravity}--\ref{P7:sec:kerr} derive the gravitational
-sector, including the full Einstein equations and energy-momentum
-conservation (Theorems~\ref{P7:thm:einstein}--\ref{P7:thm:rotating}).
-Sections~\ref{P7:sec:inflation}--\ref{P7:sec:de} treat inflation and dark
-energy, including the CMB normalisation (Proposition~\ref{P7:prop:Treh})
-and the thawing quintessence relation (Theorem~\ref{P7:thm:thawing}).
+Sections~\ref{P7:sec:gravity}--\ref{P7:sec:kerr} treat the gravitational
+sector, including the exact variational Einstein equations, contracted Bianchi
+identity, and Kerr harmonic background
+(Theorems~\ref{P7:thm:einstein}--\ref{P7:thm:rotating}).
+Sections~\ref{P7:sec:inflation}--\ref{P7:sec:de} audit inflation and dark
+energy, separating robust predictions from open quantitative gaps.
 Section~\ref{P7:sec:dark_matter} identifies dark matter as the invisible
 Frank elastic strain of the condensate director, splay-unstable and
 self-organising into disclinations that give flat rotation curves; the
@@ -183,17 +199,17 @@ relation.
 Section~\ref{P7:sec:wep} addresses the weak equivalence principle.
 The SU(3) colour sector is treated in companion Paper~V~\cite{Paper5}.
 Section~\ref{P7:sec:tier} gives the consolidated tier table.
-Section~\ref{P7:sec:open} states the one remaining open observational question.
+Section~\ref{P7:sec:open} states the open problems.
 
 \paragraph{What is new here vs.\ the companion papers.}
-The gravitational and cosmological derivations of this paper are
-not contained in Papers~I--V.  The fermion mass hierarchy
-($m_n = m_0\vp^{-2n}$) is derived in the companion Paper~VI~\cite{Paper6}
-from the RG fixed-point structure of the parent action; it is recalled
-here as a derived result (Section~\ref{P7:sec:rg}) and used as input for the
-gravitational and cosmological sectors.  The electroweak structure
-($\mathrm{SU}(2)\times U(1)$, Weinberg angle) is treated fully
-in~\cite{Paper1,Paper4} and only referenced here.
+The gravitational and cosmological analyses of this paper are
+not contained in Papers~I--V.  The golden-ratio scale tower
+($M_n = \Lcond\,\vp^{2n}$, $m_n = m_0\vp^{-2n}$) is analysed in companion
+Paper~VI~\cite{Paper6}, where $(\zeta, p) = (\vp, 2)$ is proved uniquely
+selected by spectral closure $\sum_{n=0}^{\infty}\zeta^{-pn} = \zeta$
+(while remaining a framework scaling ansatz rather than a Derrick-scaling
+theorem).  The electroweak structure ($\mathrm{SU}(2)\times U(1)$, Weinberg
+angle) is treated fully in~\cite{Paper1,Paper4} and only referenced here.
 
 \paragraph{Context: the Standard Model as a benchmark.}
 The Standard Model of particle physics contains approximately 19 free
@@ -227,13 +243,14 @@ $\alpha^{-1}=137.036\,00$ (four-term, $5\times10^{-7}\%$) is unconditional~\cite
 \end{center}
 
 \smallskip
-The single input of the Hopfion framework is $\TCMB = 2.7255\,\mathrm{K}$
-(which fixes the condensate scale $\Lcond$).  All structural constants --- the
-golden ratio $\vp$, the WZW level $k=3$, the topological charge $Q=10$,
-the Bogomolny parameter $\lam=\vp^6$, and the self-consistent feedback
-coupling $\bst\approx0.452$ --- are determined uniquely by internal
-consistency conditions, not fitted to data
-(Corollary~5.10 and Definition~2.4 of~\cite{Paper1}).
+The conservative baseline uses two experimental inputs, $\TCMB = 2.7255\,\mathrm{K}$
+(fixing $\Lcond$) and $m_e$ (with the spoke formula of Paper~IV~\cite{Paper4}
+providing a $+0.22\%$ bridge from $\TCMB$ to $m_e$).  All structural constants
+--- the golden ratio $\vp$, the WZW level $k=3$, the holonomy order
+$\Qgrp=10$, the scale parameter $\lam=\vp^6$ (scale postulate of~\cite{Paper1}),
+and the continuum unweighted-$\Jfour$ feedback coupling
+$\bst = 0.6944 \pm 0.0005$ solving $V(\bst) = \vp$ at $\lam = \vp^6$~\cite{Paper1}
+--- are fixed without fitting to data.
 
 This comparison does not imply the Hopfion framework supersedes the
 Standard Model or GR. The comparison is made to orient the reader to what is being
@@ -247,47 +264,50 @@ be assessed.
 
 \subsection{The four axioms of the condensate}
 
-The framework rests on the following four axioms, the first three of
-which are established consequences of the Hopfion vacuum identified
-in~\cite{Paper1}.
+The framework rests on the following four axioms, updated to match the
+continuum unweighted-$\Jfour$ equilibrium of Papers~I--IV and~VI~\cite{Paper1,Paper2,Paper3,Paper4,Paper6}.
 
 \begin{enumerate}[label=\textbf{A\arabic*.},leftmargin=*]
 
 \item \textbf{Scalar field and preferred direction.}
   There exists a real scalar field $\rho:\mathbb{R}^{3,1}\to\mathbb{R}$
-  whose gradient defines the preferred direction $\hat{e}_r = \nabla\rho/|\nabla\rho|$.
+  whose gradient defines the local preferred direction $\hat{e}_r = \nabla\rho/|\nabla\rho|$.
 
 \item \textbf{Anisotropic suppression.}
   Field-gradient propagation at angle $\theta$ to $\hat{e}_r$ is suppressed
   by $S_{\mathrm{eff}}(\theta,\rho) = \sin^4\!\theta/[\vp^6(1+\beta\rho)]$,
   the directional suppression formula of~\cite{Paper1}.
 
-\item \textbf{Scale hierarchy.}
-  Stable gradient-knot configurations exist at discrete scales
-  $M_n = M_0\vp^{2n}$, $m_f = m_0\vp^{-2n_f}$ (Section~\ref{P7:sec:rg}).
+\item \textbf{Scale hierarchy (scaling ansatz).}
+  Characteristic condensate scales are organised on dual geometric towers
+  $M_n = M_0\vp^{2n}$ and $m_n = m_0\vp^{-2n}$ (Section~\ref{P7:sec:rg}),
+  uniquely constrained by spectral closure $\sum_{n=0}^{\infty}\zeta^{-pn}=\zeta$
+  in Paper~VI~\cite{Paper6}.
 
 \item \textbf{Parent action.}
-  The dynamics are governed by~\eqref{P7:eq:parent_action}, with
-  $\beta\in[0.1,1.0]$ (from the self-consistent feedback coupling
-  $\bst\approx0.452$ of~\cite{Paper1}).
+  The cosmological scalar-tensor dynamics are modelled by~\eqref{P7:eq:parent_action},
+  while the gradient-feedback parent kinetic term is~\eqref{P7:eq:parent_kin}
+  with the continuum unweighted-$\Jfour$ coupling $\bst = 0.6944 \pm 0.0005$
+  of~\cite{Paper1} (earlier drafts of this paper used the unrelaxed snapshot
+  value $0.452$, and $\beta \approx 0.1$ in the Vainshtein channel; we track
+  both explicitly where relevant).
 \end{enumerate}
 
-The $\vp^6$ denominator in A2 is not a free parameter: it is the
-Bogomolny parameter $\lambda=\vp^6$ uniquely fixed by
-$Q_{\mathrm{num}}=Q_{\mathrm{group}}=10$ (Corollary~5.10 of~\cite{Paper1}).
+The $\vp^6$ denominator in A2 is fixed by the geometric scale postulate
+$\lam = \vp^6$ of Paper~I~\cite{Paper1}.
 
 \begin{remark}[Extension of the density variable]
 \label{P7:rem:rho_extension}
 In Papers~I--IV the feedback denominator $1+\bst\kappa$ uses the local
-field curvature $\kappa$ (the FN gradient density) as the density variable.
-In this paper, the parent action~\eqref{P7:eq:parent_action} uses a scalar
-field $\rho$ as an independent dynamical variable, with $1+\beta\rho$ in
-the denominator.  The two descriptions are compatible: in the static
-condensate background, $\rho\propto\kappa$ and $\beta\propto\bst$, so
-Axiom~A2 recovers the Papers~I--IV form.  The $\rho$-based description
-is a $k$-essence extension that enables the cosmological and gravitational
-analysis of this paper.  All recalled results R1--R5 hold under both
-descriptions.
+field gradient density $\kappa$ as the density variable.
+In this paper, the scalar-tensor ansatz~\eqref{P7:eq:parent_action} replaces
+$\kappa$ by a scalar field $\rho$ with $1+\beta\rho$ in the denominator.
+The two descriptions are \emph{not} dynamically identical for perturbations:
+\eqref{P7:eq:parent_action} is linear in $X = g^{\mu\nu}\partial_\mu\rho\,\partial_\nu\rho$
+(hence $c_s^2 \equiv 1$ identically), whereas~\eqref{P7:eq:parent_kin} is
+nonlinear in $X$ and produces $c_s^2 = (1+\bst X)/(1-3\bst X)$
+(Section~\ref{P7:sec:acoustic_schwarz}).  All recalled static results R1--R6
+are unaffected by this distinction.
 \end{remark}
 
 \subsection{Recalled results from Papers~I--VI}
@@ -297,31 +317,34 @@ The following results are used as inputs here without re-derivation.
 \begin{enumerate}[label=\textbf{R\arabic*.},leftmargin=*]
 
 \item \textbf{Condensate scale.}
-  $\Lcond = \TCMB(\pi^2/150)^{1/4}$,
-  with $\TCMB=2.7255\,\mathrm{K}$ giving
-  $\Lcond = 1.1895\times10^{-4}\,\mathrm{eV}$~\cite{Paper4}.
+  $\Lcond = (\rCMB/\Qgrp)^{1/4} = \TCMB(\pi^2/150)^{1/4}$,
+  with $\Qgrp = 10$ and $\TCMB=2.7255\,\mathrm{K}$ giving
+  $\Lcond = 1.1895\times10^{-4}\,\mathrm{eV}$~\cite{Paper4,Paper6}.
 
 \item \textbf{Electron Yukawa and electroweak scale.}
   $y_e = e^{-25\pi/6}$, $\vEW = m_e/y_e = 247.4\,\mathrm{GeV}$
-  ($0.46\%$ from $246.2\,\mathrm{GeV}$)~\cite{Paper1}.
+  ($+0.46\%$ from $246.22\,\mathrm{GeV}$)~\cite{Paper1}.
 
 \item \textbf{Three generations.}
-  The $\mathrm{SU}(2)_3$ WZW level $k=3$ forces exactly three
-  particle-primary fields, one per fermion generation~\cite{Paper4}.
+  The three charged-lepton generations are assigned $\mathrm{SU}(2)_{k_g}$
+  modular $T$-matrix phases $T_g = (6-k_g)/[8(k_g+2)] = (5/24, 1/8, 3/40)$
+  for $k_g = 1,2,3$~\cite{Paper1,Paper4,Paper6}.
 
 \item \textbf{Electroweak scale from $\TCMB$.}
-  $\vEW = \Lcond\cdot\vp^{20}\cdot e^{49\pi/6-3/400}$
-  (accurate to $1.14\%$)~\cite{Paper4}.
+  $\vEW = \Lcond\cdot\vp^{20}\cdot e^{49\pi/6-3/400} \approx 247.90\,\mathrm{GeV}$
+  (accurate to $+0.68\%$ vs.\ $246.22\,\mathrm{GeV}$)~\cite{Paper4,Paper6}.
 
 \item \textbf{Feedback coupling.}
-  $\bst\approx0.452$; the self-consistency condition $\Jfb/\Ja=\vp$
-  is proved for all $R_0$~\cite{Paper2,Paper3}.
+  On the smooth, 3D-stable unweighted-$\Jfour$ equivariant soliton at
+  $\lam = \vp^6$, the virial condition $V(\bst) = \vp$ gives
+  $\bst = 0.6944 \pm 0.0005$~\cite{Paper1,Paper2}.
 
-\item \textbf{Fermion mass tower.}
-  Stable bound states of the condensate field exist at the discrete
-  scales $m_n = m_0\vp^{-2n}$, with the unique RG fixed-point scale ratio
-  $\zeta=\vp$ derived from the Derrick balance of the parent action
-  and the Bogomolny saturation condition~\cite{Paper6}.
+\item \textbf{Golden-ratio tower and spectral closure.}
+  The dual geometric towers $M_n = \Lcond\,\vp^{2n}$ and $m_n = m_0\vp^{-2n}$
+  satisfy the exact two-way spectral-closure theorem
+  $\sum_{n=0}^{\infty}\zeta^{-pn} = \zeta \iff (\zeta = \vp \Leftrightarrow p = 2)$,
+  and the lepton/EW levels $n_e = 23.049 < n_\mu = 28.490 < n_\tau = 31.754 <
+  n_{\mathrm{EW}} = 36.650$ are proved transcendental via Baker's theorem~\cite{Paper6}.
 
 \end{enumerate}
 
@@ -330,43 +353,41 @@ The following results are used as inputs here without re-derivation.
 \label{P7:sec:rg}
 %══════════════════════════════════════════════════════════════════════════════
 
-The parent action governing the condensate scalar field $\rho$ is the
-$k$-essence scalar-tensor functional~\cite{Paper1}
+The nonlinear $k$-essence gradient-feedback action of the condensate is~\cite{Paper1}
 \begin{equation}
   S_{\mathrm{parent}}[\rho]
   \;=\; \int\!\mathrm{d}^4x\,\sqrt{-g}\;
-  \frac{|\nabla\rho|^2}{\vp^6\bigl(1 + \bst\,|\nabla\rho|^2\bigr)},
+  \frac{X}{\vp^6\bigl(1 + \bst\,X\bigr)},
+  \qquad X \equiv g^{\mu\nu}\partial_\mu\rho\,\partial_\nu\rho,
   \label{P7:eq:parent_kin}
 \end{equation}
-with $\vp^6 = \lam \approx 17.944$ the Bogomolny parameter and
-$\bst \approx 0.452$ the self-consistent feedback coupling.
-This action is the gravitational-sector starting point; its
-coupling to the metric $g_{\mu\nu}$ and its cosmological consequences
-are developed in the subsequent sections.
+with $\vp^6 = \lam \approx 17.944$ and $\bst = 0.6944 \pm 0.0005$.
+As noted in Section~\ref{P7:sec:intro}, the scalar-tensor model
+\eqref{P7:eq:parent_action} replaces $1 + \bst X$ by $1 + \beta\rho$ for
+analytical tractability in the cosmological Einstein equations; we keep track
+of where the two actions agree and where their perturbation speeds differ.
 
-\begin{remark}[RG fixed point and the fermion mass tower]
+\begin{remark}[Spectral-closure uniqueness and the golden tower]
 \label{P7:rem:rg_tower}
-Under Derrick scaling $r \to \zeta r$, the kinetic sector of
-\eqref{P7:eq:parent_kin} scales as $\zeta^{-2}$ and the angular-suppression
-sector (from the $\sin^4\!\theta/\vp^6$ factor of the condensate vacuum)
-scales as $\zeta^4$.  The unique fixed point of the resulting balance
-equation is $\zeta = \vp$, establishing the golden ratio as the
-RG scale ratio of the condensate action.
-
-Stable bound states of the condensate field therefore exist at the
-discrete scales
+An earlier draft of this remark echoed a 3D Derrick-scaling derivation
+($\zeta^{-2}$ vs.\ $\zeta^4$) of $\zeta = \vp$ and $m_n = m_0\vp^{-2n}$ that
+was retracted in the revised Paper~VI~\cite{Paper6} (in $d=3$, both
+$\int|\nabla\rho|^2 d^3x$ and $\int\sin^4\!\theta\,|\nabla\rho|^2 d^3x$ scale
+as $\zeta^{+1}$, and mass scales as $[\text{length}]^{-1}$, not
+$[\text{length}]^{-2}$).
+Instead, Paper~VI~\cite{Paper6} (Theorems~3.3 and~3.5 therein) proves the exact
+algebraic \emph{spectral-closure uniqueness theorem}: for any convergent
+geometric tower $m_n = m_0\zeta^{-pn}$ ($\zeta > 1$, $p > 0$), the closure
+condition $\sum_{n=0}^{\infty} m_n/m_0 = \zeta$ holds if and only if
+$(\zeta = \vp \Leftrightarrow p = 2)$, giving the dual towers
 \begin{equation}
-  m_n \;=\; m_0\,\vp^{-2n}, \qquad n = 0, 1, 2, \ldots,
+  m_n \;=\; m_0\,\vp^{-2n}, \qquad M_n \;=\; \Lcond\,\vp^{2n},
+  \qquad n = 0, 1, 2, \ldots,
   \label{P7:eq:mass_spectrum}
 \end{equation}
-with one level per pair of transverse dimensions in the $\sin^4\!\theta$
-suppression.  The full derivation of this tower --- including the proof
-that $\zeta = \vp$ is the unique fixed point, the quantisation of levels,
-the identification of the ground state with $\Lcond$, and the connection
-to the WZW T-matrix phases of Papers~I and~IV --- is carried out in the
-companion Paper~VI~\cite{Paper6}.
-Equation~\eqref{P7:eq:mass_spectrum} is used throughout this paper as a
-derived result; see Paper~VI for all proofs.
+with exact sum $\sum_{n=0}^{\infty}\vp^{-2n} = \vp$.  Deriving Axiom~A3
+dynamically from the 3D PDE remains an open problem; equation~\eqref{P7:eq:mass_spectrum}
+is used here as a framework scaling ansatz constrained by exact spectral closure.
 \end{remark}
 
 \begin{remark}[Role in this paper]
@@ -430,71 +451,87 @@ one-loop Seeley--DeWitt term confirms that a gravitational sector is induced
 at this scale.
 \end{remark}
 
-\subsection{Weak-field metric and $G_{\mu\nu}=0$ in the exterior}
+\subsection{Weak-field metric and exterior Einstein tensor}
 
-Expanding~\eqref{P7:eq:parent_action} to second order in both $\delta\rho$
-and the metric perturbation $h_{\mu\nu}$, the acoustic metric seen by
-fluctuations $\xi=\delta\rho$ is conformal to the physical metric with
-sound speed $c_s^2=1$ exactly at $O(\beta^0)$.
-The explicit weak-field metric is
+In the presence of the one-loop induced Einstein--Hilbert sector
+(Section~\ref{P7:sec:gravity_loop}), the weak-field isotropic post-Newtonian
+metric around a static mass $M$ takes the standard form
 \begin{equation}
-  ds^2 = -\!\left(1-\frac{2GM}{r}\right)dt^2
-         + \left(1+\frac{2GM}{r}\right)(dr^2+r^2d\Omega^2),
+  ds^2 = -\!\left(1-\frac{2G_N M}{r}\right)dt^2
+         + \left(1+\frac{2G_N M}{r}\right)(dr^2+r^2d\Omega^2).
 \end{equation}
-the standard isotropic post-Newtonian form.
-Computing the linearised Ricci tensor
-$R_{\mu\nu}=-\frac{1}{2}\Box h_{\mu\nu}$ in Lorenz gauge with
-$\Phi_N=-GM/r$ gives $\nabla^2\Phi_N=0$ in the exterior, hence:
+In Lorenz gauge with $\Phi_N = -G_N M/r$, the linearised Ricci tensor
+satisfies $R_{\mu\nu} = -\frac{1}{2}\Box h_{\mu\nu} = 0$ in the exterior
+because $\nabla^2\Phi_N = 0$, giving
 \begin{equation}
-  G_{\mu\nu} = 0 \quad\text{in the exterior,}
+  G_{\mu\nu} = 0 \quad\text{in the exterior.}
   \label{P7:eq:Gmunu_zero}
 \end{equation}
-\emph{verified without assuming it}.
+(We note explicitly that while the Newtonian potential $\Phi_N$ is sourced by
+$\delta\rho$ at tree level via~\eqref{P7:eq:poisson}, deriving the spatial
+metric perturbation $+(2G_N M/r)d\mathbf{x}^2$ --- required for light bending
+and $\gamma_{\mathrm{PPN}} = 1$ --- requires the induced spin-2
+Einstein--Hilbert dynamics of Section~\ref{P7:sec:gravity_loop}, rather than
+the tree-level scalar $\rho$ alone.)
 
 \begin{remark}[Tree level vs.\ one-loop graviton dynamics]
 \label{P7:rem:spin2}
-The soup action~\eqref{P7:eq:parent_action} alone does not produce a
+The scalar action~\eqref{P7:eq:parent_action} alone does not produce a
 propagating spin-2 graviton at tree level: the metric is auxiliary,
 determined algebraically by the stress tensor.  Full tensor GR emerges
 after one-loop integration (Section~\ref{P7:sec:gravity_loop}), where the
 Seeley--DeWitt $a_2$ coefficient induces the Einstein--Hilbert term.
 The complete dynamical Einstein equations derived from the resulting
 effective action $S_{\mathrm{eff}}$ are proved in Theorem~\ref{P7:thm:einstein}
-(Section~\ref{P7:sec:einstein_eqs}): the k-essence action reduces exactly to
-Einstein--Hilbert plus a cosmological constant in the frozen attractor limit.
+(Section~\ref{P7:sec:einstein_eqs}): the scalar-tensor action reduces exactly
+to Einstein--Hilbert plus a cosmological constant in the frozen attractor limit.
 \end{remark}
 
-\subsection{The acoustic Schwarzschild metric}
+\subsection{The acoustic Schwarzschild metric and exact sound speed}
 \label{P7:sec:acoustic_schwarz}
 
-For the static spherically symmetric background
-$\rho_0(r) = \rinfty\,e^{-\kappa M/r}$ (Schwarzschild limit of the
-Kerr ansatz of Section~\ref{P7:sec:kerr}), the fluctuation $\xi$ propagates
-on the acoustic metric
+On a static spherically symmetric background $\rho_0(r) = \rinfty\,e^{-\kappa M/r}$
+(the $a \to 0$ limit of Theorem~\ref{P7:thm:rotating}) embedded in the
+induced Schwarzschild geometry, linearised fluctuations $\xi = \delta\rho$
+under the scalar-tensor action~\eqref{P7:eq:parent_action} propagate on an
+effective metric conformal to Schwarzschild,
 \begin{equation}
-  ds_{\mathrm{ac}}^2 = \rho_0(r)\cdot ds_{\mathrm{Schwarzschild}}^2,
+  ds_{\mathrm{ac}}^2 = \rho_0(r)\cdot ds_{\mathrm{Schwarzschild}}^2.
   \label{P7:eq:acoustic_schwarz}
 \end{equation}
-conformal to the Schwarzschild metric with conformal factor $\rho_0(r)$.
-The effective sound speed
+The perturbation sound speed depends critically on which kinetic term is used:
 \begin{equation}
-  c_s^2 = \frac{\partial P}{\partial\rho}\bigg|_{\rho_0}
-        = 1 + O(\beta^3)
+  c_s^2 \;=\;
+  \begin{cases}
+    1 \quad\text{(exact to all orders in $\beta$)},
+      & \text{for }\mathcal{L}_1 = -\tfrac{1}{2}K(\rho)\,X - V(\rho)
+        \text{ (eq.~\eqref{P7:eq:parent_action})}, \\[4pt]
+    \dfrac{\mathcal{L}_X}{\mathcal{L}_X + 2X\mathcal{L}_{XX}}
+    \;=\; \dfrac{1 + \bst X}{1 - 3\bst X},
+      & \text{for }\mathcal{L}_2 = \dfrac{X}{\vp^6(1+\bst X)}
+        \text{ (eq.~\eqref{P7:eq:parent_kin})}.
+  \end{cases}
   \label{P7:eq:cs_schwarz}
 \end{equation}
-equals 1 exactly at $O(\beta^0)$, confirming that the acoustic causal
-structure is identical to the Schwarzschild causal structure at leading
-order.  The $O(\beta^3)$ deviation $\delta c_s^2\approx-4.2\times10^{-5}$
-(see Section~\ref{P7:sec:kerr}) means the acoustic horizon deviates from
-the Schwarzschild radius by a term of the same order, which is
-explicitly reported there as a model prediction rather than a failure.
+For $\mathcal{L}_1$ (linear in $X$), $\mathcal{L}_{XX} \equiv 0$, so
+$c_s^2 \equiv 1$ identically: the acoustic null cones coincide with the
+Schwarzschild causal structure with \emph{zero} $\beta$-correction.
+(An earlier draft quoted an $O(\beta^3)$ shift
+$\delta c_s^2 = -\beta^3/[4(1+\vp)] \approx -4.2\times10^{-5}$; that formula
+does not follow from $\mathcal{L}_1$, and numerically required $\beta \approx 0.076$
+rather than $\beta = 0.1$ or $\bst = 0.6944$, so it is retracted.)
+For the genuine nonlinear $k$-essence kinetic term $\mathcal{L}_2$, on a
+timelike background ($X = -\dot\rho^2 < 0$ in signature $(-,+,+,+)$),
+$c_s^2 = (1 - \bst\dot\rho^2)/(1 + 3\bst\dot\rho^2) < 1$ --- explicitly slowing
+fluctuation propagation in stronger-feedback regions --- whereas on a static
+spacelike background ($X = |\nabla\rho|^2 > 0$) it exceeds unity and hits a
+gradient instability at $\bst X = 1/3$ (consistent with the anisotropic
+stiffness bound of Paper~I~\cite{Paper1}).
 
 The Unruh (1981) acoustic metric formalism~\cite{Unruh1981} applies
-directly: the Hawking temperature of the acoustic horizon is
-$T_H = \hbar\kappa_H/(2\pi k_B)$ with $\kappa_H$ the acoustic surface
-gravity, which coincides with the Schwarzschild value $c^2/(4G_NM)$
-at leading order.  The full derivation including the Kerr case and the
-$\delta c_s^2$ correction is given in Section~\ref{P7:sec:kerr}.
+directly to~\eqref{P7:eq:acoustic_schwarz}: the Hawking temperature of the
+acoustic horizon is $T_H = \hbar\kappa_H/(2\pi k_B)$ with $\kappa_H$ equal to
+the exact Schwarzschild surface gravity $c^2/(4G_N M)$ (Section~\ref{P7:sec:kerr}).
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{Tensor Modes, Graviton Mass, and GW Polarisations}
@@ -502,26 +539,28 @@ $\delta c_s^2$ correction is given in Section~\ref{P7:sec:kerr}.
 %══════════════════════════════════════════════════════════════════════════════
 
 The angular integral $\int S_{\mathrm{eff}}\,d\Omega$ expanded to second
-order in $h_{\mu\nu}$ generates a mass term for the transverse-traceless
-(TT) modes:
+order in $h_{\mu\nu}$ generates a Lorentz-breaking mass term for the
+transverse-traceless (TT) modes, tied to the preferred direction
+$\hat{e}_r$ (Axiom~A1) rather than the covariant Fierz--Pauli form:
 \begin{equation}
-  m_g^2 = \frac{16\pi}{315\,\vp^6(1+\beta\rho_\infty)}.
+  m_g^2 = \frac{16\pi}{315\,\vp^6(1+\beta\rho_\infty)}\,\Lambda_{\mathrm{mass}}^2,
   \label{P7:eq:graviton_mass}
 \end{equation}
-This is a Lorentz-breaking mass, tied to the preferred direction
-$\hat{e}_r$ (Axiom~A1), rather than the covariant Fierz--Pauli form.
+where the dimensionless angular average $16\pi/[315\vp^6(1+\beta\rinfty)] \approx 3.40\times10^{-3}$
+(using $\beta\rinfty = \vp$) multiplies the characteristic condensate mass-squared
+scale $\Lambda_{\mathrm{mass}}^2$ (an earlier draft omitted the dimensionful
+factor $\Lambda_{\mathrm{mass}}^2$).
 The GW propagation speed satisfies
 \begin{equation}
-  v_{\mathrm{GW}}^2 = 1 - \frac{m_g^2}{\omega^2},
+  v_{\mathrm{GW}}^2 = 1 - \frac{m_g^2}{\omega^2};
 \end{equation}
-giving $|v_{\mathrm{GW}}-c|/c < 10^{-33}$ at LIGO frequencies
-($\omega\sim100\,\mathrm{Hz}$, $m_g < 10^{-29}\,\mathrm{eV}$), consistent
-with the GW170817 bound $|v_{\mathrm{GW}}-c|/c < 10^{-15}$~\cite{LIGO_GW170817}.
-The specific golden-ratio value $m_g^2\propto\vp^{-8}$ is a Jordan-frame
-quantity, tied to the non-canonical $S_{\mathrm{eff}}$ normalisation and
-rescaled under the conformal map to the Einstein frame; no observable
-depends on it, since only the smallness $m_g\ll\omega$ enters $v_{\mathrm{GW}}$
-and holds for any such $m_g$.
+satisfying the GW170817 bound $|v_{\mathrm{GW}}-c|/c < 10^{-15}$~\cite{LIGO_GW170817}
+at $\omega \sim 100\,\mathrm{Hz}$ requires $m_g \lesssim 10^{-20}\,\mathrm{eV}$
+(and $m_g < 10^{-29}\,\mathrm{eV}$, i.e.\ $\Lambda_{\mathrm{mass}} \lesssim 10^{-27}\,\mathrm{eV}$,
+gives $|v_{\mathrm{GW}}-c|/c < 10^{-33}$).
+Because the overall scale $\Lambda_{\mathrm{mass}}$ is set by the ultralight
+cosmological background ($m_\xi \sim H_0$--$213 H_0 \sim 10^{-33}$--$10^{-31}\,\mathrm{eV}$),
+$m_g \ll \omega$ holds automatically by more than ten orders of magnitude.
 
 The polarisation content at tree level is: one propagating scalar mode
 $\xi$ (breathing polarisation), and no propagating TT modes.
@@ -530,13 +569,20 @@ the TT modes $h_+$, $h_\times$ become dynamical, giving three polarisations
 in total.
 
 \begin{result}[Scalar breathing mode amplitude]
-The amplitude of the scalar breathing mode relative to the tensor modes is
+In the scalar-tensor effective action~\eqref{P7:eq:Seff}, the dimensionless
+amplitude of the scalar breathing mode relative to the tensor modes is
+controlled by the screened Brans--Dicke parameter (Section~\ref{P7:sec:cassini}):
 \begin{equation}
   \frac{A_{\mathrm{scalar}}}{A_{\mathrm{tensor}}}
-  \sim \frac{G_N/\vp^6}{\MPl^2}
-  \approx 10^{-38}
+  \;\sim\; \frac{1}{2\oBD^{\mathrm{eff}} + 3}
+  \;\lesssim\; 10^{-8}
+  \qquad(\text{in dense/screened environments}),
 \end{equation}
-in Planck units, rendering it undetectable with current instruments.
+rendering it well below current interferometer sensitivities.
+(An earlier draft wrote $(G_N/\vp^6)/\MPl^2 \approx 10^{-38}$ in Planck units;
+that expression has dimension $E^{-4}$ and equals $1/\vp^6 \approx 0.056$ in
+Planck units, having conflated the $\mathrm{GeV}^{-2}$ value of $G_N$ with a
+dimensionless ratio.)
 \end{result}
 
 \begin{remark}[Lorentz violation and its recovery]
@@ -556,6 +602,174 @@ $\sim10^{-3}$ are predicted, potentially accessible to VLBI
 astrometry~\cite{Paper1}.  This density-dependent recovery is the
 field-theoretic analogue of the Vainshtein mechanism and is consistent
 with the Cassini resolution of Section~\ref{P7:sec:cassini}.
+\end{remark}
+
+\begin{proposition}[$2I$ icosahedral isotropy and 1-loop 3D semi-Dirac vacuum polarization]
+\label{P7:prop:2I_isotropy_semidirac}
+Two exact structural results govern Lorentz isotropy and gauge screening
+in a $2I$-symmetric semi-Dirac vacuum ($H_m(\mathbf{k}) = A k_\perp^2\sigma_x
++ v k_z\sigma_y + m\sigma_z$, $E_m^2 = A^2 k_\perp^4 + v^2 k_z^2 + m^2$,
+Heaviside--Lorentz $e^2 = 4\pi\alpha$, per 2-band Weyl species):
+\begin{enumerate}
+\item \emph{Exact $2I$ isotropy through rank~4 and $\mathrm{SU}(2)\!\downarrow\!2I$ branching:}
+  Under restriction $\mathrm{SU}(2)\to 2I$, every spin $j\in\{0,\tfrac{1}{2},1,\tfrac{3}{2},2,\tfrac{5}{2}\}$
+  remains irreducible, $j = 3$ is the first reducible spin ($\mathbf{3'}\oplus\mathbf{4'}$),
+  and $j = 6$ is the lowest non-trivial spin containing a trivial $2I$ singlet.
+  Consequently, averaging a unit axis $\hat{\mathbf{n}}$ over the $12$
+  fivefold vertices (equivalently the $60$ rotations) of
+  $I = 2I/\{\pm 1\} \subset \mathrm{SO}(3)$ yields exact isotropy for every
+  rank-2 and rank-4 tensor:
+  $\langle n_i n_j\rangle_{2I} = \tfrac{1}{3}\delta_{ij}$ and
+  $\langle n_i n_j n_k n_l\rangle_{2I} = \tfrac{1}{15}(\delta_{ij}\delta_{kl}
+  + \delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})$, with
+  $\langle\sin^4\theta\rangle_{2I} = \tfrac{8}{15}$ identically.
+  The lowest anisotropic icosahedral harmonic of a single fixed $2I$
+  orientation is $\ell = 6$
+  ($\langle(\hat{\mathbf{n}}\cdot\hat{\mathbf{u}})^6\rangle_{2I} = \tfrac{13}{75}$
+  along a fivefold vertex vs.\ $\tfrac{17}{135}$ along a threefold face vs.\
+  $\tfrac{1}{7}$ isotropic), so fixed-$2I$ orientational averaging eliminates
+  rank-2 vacuum birefringence and rank-4 $F^4$ anisotropy identically (whereas
+  an $\mathrm{SO}(3)$ average over randomly oriented cosmological domains
+  eliminates every multipole $\ell\ge 1$, including $\ell = 6$).
+  Moreover, in $2I\subset\mathrm{SU}(2)$ the $12$ nearest-neighbor elements
+  ($C_{10}$) satisfy $\tfrac{1}{2}\operatorname{Tr}(U_{\mathrm{NN}})=\cos(\pi/5)=\vp/2$,
+  giving the elementary Wilson plaquette gap
+  $1 - \cos(\pi/5) = \tfrac{1}{2\vp^2} = \tfrac{p_0}{2}$ and a 4D
+  Migdal--Kadanoff freezing threshold $\beta_f^{\mathrm{MK}}(2I) = 9.990$
+  (4D Monte Carlo freezes near $\beta_f^{\mathrm{MC}} \approx 5.9$,
+  $\alpha_2^{-1} = \pi\beta_f \approx 18.5 < \alpha_2^{-1}(M_Z) = 29.6$),
+  confirming that $2I$ acts as a vacuum/holonomy subgroup ($\mathrm{SU}(2)\to 2I$)
+  rather than a bare discrete gauge cutoff at electroweak couplings.
+\item \emph{Exact 1-loop 3D semi-Dirac gauge effective action:} Under
+  gauge-invariant two-regulator Pauli--Villars regularization ($M\sigma_z$,
+  satisfying $\Omega\Pi_{00} + q_j\Pi_{0j} = 0$ identically), the four
+  electric and magnetic susceptibilities of
+  $S_{\mathrm{eff}} = \tfrac{1}{2}\int[\varepsilon_\perp E_\perp^2
+  + \varepsilon_\parallel E_z^2 + \mu_\perp^{-1} B_\perp^2
+  + \mu_\parallel^{-1} B_z^2]$ are:
+  \begin{align*}
+    \delta\varepsilon_\perp &= \frac{\alpha}{6\pi v}\ln\frac{\Lambda_{\mathrm{eff}}}{\mu_{\mathrm{IR}}},
+    & \delta\mu_\perp^{-1} &= \frac{\alpha v}{6\pi}\ln\frac{\Lambda_{\mathrm{eff}}}{\mu_{\mathrm{IR}}} = v^2\,\delta\varepsilon_\perp,\\
+    \delta\varepsilon_\parallel(m) &= \frac{\alpha v}{12 A m}
+      \;\;\Bigl(m=0:\;\Pi_{00}(i\Omega;0,q_z)=\frac{q_z^2}{64A\sqrt{\Omega^2/v^2+q_z^2}}\Bigr),
+    & \delta\mu_\parallel^{-1}(m) &\equiv 0 \quad (\forall\,m>0),
+  \end{align*}
+  with leading $m=0$ easy-axis magnetic response strictly paramagnetic:
+  $\Pi_{yy}(0;q_x,0) = -\tfrac{1}{120\pi^2}\tfrac{A^2 q_x^4}{v}\ln(\Lambda/(Aq_x^2))$
+  and uniform-field Landau energy
+  $\Delta\Omega(B_z) = -\tfrac{3\zeta(3)}{16\pi^4}\tfrac{A^2|eB_z|^3}{v} < 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Scope of the pure semi-Dirac dispersion and electroweak running]
+\label{P7:rem:semidirac_scope}
+Proposition~\ref{P7:prop:2I_isotropy_semidirac} carries three immediate
+consequences for the framework:
+(i)~The hard-plane one-loop beta coefficient is exactly $\tfrac{1}{2}$ of
+3D isotropic Weyl QED (and $\tfrac{1}{3}$ after $2I$ averaging), with
+preserved transverse wave speed $v$; because every complete Standard Model
+generation is $\mathrm{SU}(5)$-universal, uniform fermion-loop rescaling
+leaves $b_1 - b_2 = 109/15$ and $b_2 - b_3 = 23/6$ identically invariant,
+ruling out one-loop semi-Dirac vacuum polarization as a dynamical origin of
+$\sin^2\theta_W = 3/(8\vp)$.
+(ii)~In the gapless $m = 0$ limit, RPA-screened Coulomb self-energy exhibits
+a three-regime flow across $E_* = v^2/A$ and $E_{\mathrm{scr}} = \tfrac{N_f\pi\alpha}{16}E_*$
+in which $A$ grows faster than $v^2$ and $\varepsilon_\parallel \propto 1/|q_z|$
+super-screens $E_z$, so perturbative 3D semi-Dirac QED does \emph{not}
+restore isotropy in the IR.
+(iii)~For massive modes, $2I$ averaging leaves an isotropic speed shift
+$\delta c/c = -\tfrac{\alpha}{72}\tfrac{E_*}{m}$, which would diverge as
+$\Lambda_{\mathrm{UV}}/m_e$ if $A = c/\Lambda_{\mathrm{UV}}$ acted directly
+on IR charged leptons; furthermore, replacing $A\to A_{\mathrm{eff}}(\rho_E)
+= A_0/\sqrt{1+\bst\rho_E}$ inside the pure semi-Dirac Hamiltonian leaves
+$\delta\varepsilon_\perp$ unchanged while making $\delta\varepsilon_\parallel(m)
+= \tfrac{\alpha v}{12 A_{\mathrm{eff}} m} \propto \sqrt{1+\bst\rho_E}$
+\emph{grow} in dense matter (collapsing the transverse band rather than
+restoring 3D isotropy).  The pure 3D semi-Dirac dispersion therefore belongs
+to \emph{neutral} condensate/director excitations (as in this paper and
+Papers~X and~XXII) or to UV scales $E \gtrsim \Lambda_{\mathrm{UV}}$ above an
+isotropic linear Dirac IR sector, never as a bare IR dispersion for charged
+Standard Model fermions.
+\end{remark}
+
+\begin{proposition}[Wall-localized 3D semi-Dirac transition from Pauli-dipole Hopf-flux coupling]
+\label{P7:prop:pauli_dipole_wall}
+Consider an isotropic 3D relativistic Dirac operator
+$H_{\mathrm{bulk}}(\mathbf{k}) = v(\mathbf{k}\cdot\boldsymbol{\sigma})\tau_x + M_0\tau_z$
+perturbed by a uniform axial field $\mathbf{b} = b\,\hat{\mathbf{z}}$ through
+the parity-even Pauli magnetic dipole matrix $\tau_z\otimes\sigma_z = \gamma^0\Sigma_z$:
+\begin{equation}
+  H(\mathbf{k};\mathbf{b}) \;=\; v(\mathbf{k}\cdot\boldsymbol{\sigma})\tau_x
+    + M_0\tau_z + (\mathbf{b}\cdot\boldsymbol{\sigma})\tau_z.
+  \label{P7:eq:pauli_wall}
+\end{equation}
+\begin{enumerate}
+\item \emph{Uniqueness within $\mathbf{k}$-independent $J_z$-preserving perturbations:}
+  Among the eight-element basis of $\mathbf{k}$-independent, azimuthally
+  symmetric ($J_z$-preserving) $4\times 4$ Hermitian perturbations
+  $b\,(\tau_a\otimes\sigma_b)$ ($\mathbf{k}$-dependent or higher-derivative
+  operators lie outside this class), $\tau_z\otimes\sigma_z = \gamma^0\Sigma_z$
+  is the \emph{unique} generator of the 3D semi-Dirac signature ($1$ linear
+  axis along $\mathbf{b}$ plus $2$ quadratic transverse axes).
+\item \emph{Exact Ternov--Bagrov spectrum and 2D critical semi-Dirac surface:}
+  For uniform $\mathbf{b}$, the exact four-band spectrum is the standard
+  relativistic anomalous-magnetic-moment Dirac dispersion~\cite{TernovBagrov1966,BagrovGitman1990}:
+  \begin{equation}
+    E_{\pm}^2(\mathbf{k}) \;=\; v^2 k_z^2
+      + \Bigl(\sqrt{M_0^2 + v^2 k_\perp^2} \;\mp\; |\mathbf{b}|\Bigr)^2.
+    \label{P7:eq:pauli_disp}
+  \end{equation}
+  Consequently: (i)~empty space ($b = 0$) is strictly isotropic relativistic
+  Dirac ($E^2 = M_0^2 + v^2|\mathbf{k}|^2$); (ii)~in a spatially varying
+  background $\mathbf{b}(\mathbf{x})$, the condition $|\mathbf{b}(\mathbf{x})| = M_0$
+  defines a \emph{2D critical surface} (nodal ring inside where $b > M_0$,
+  gapped outside where $b < M_0$) on which second-order Schrieffer--Wolff
+  projection yields
+  $H_{\mathrm{eff}} = \tfrac{v^2 k_\perp^2}{2M_0}\tau_z - v k_z\tau_x$
+  ($A_{\mathrm{eff}} = v^2/(2M_0)$, $E_* = 2M_0$, with UV recovery
+  $E_{\mathrm{low}}\to v|\mathbf{k}|$ for $v k_\perp \gg M_0$; reading this
+  as a local $\mathbf{k}$-space dispersion holds in the WKB regime
+  $k \gg |\nabla b|/b$); and (iii)~beyond WKB, exact radial diagonalization
+  on a degree-1 Battye--Sutcliffe flux tube ($B_z^{\mathrm{Hopf}} = 4C^2/(r^2+C^2)^2$)
+  confirms trapped sub-gap $1{+}1$D bound states
+  $E(k_z) = \pm\sqrt{E_0^2 + v_z^2 k_z^2}$ with exact $1{+}1$D relativistic
+  light-cone dispersion coefficient $v_z = v$ (massive group velocity
+  $\partial E/\partial k_z = v^2 k_z/E < v$), while topological stability
+  still requires the linked $Q_H = 1$ ($Q_{\mathrm{DFH}}=2$) Hopfion because
+  unlinked $Q_H = 0$ loops can unwind $\mathbf{n}\to\mathbf{e}_3$.
+\item \emph{Hopf-fibre tangency (distinct from $\hat{e}_r$ and $\mathbf{n}$):}
+  For any smooth $S^2$-valued director field $\mathbf{n}(\mathbf{x})$, the
+  emergent magnetic vector $B_i^{\mathrm{Hopf}} = \tfrac{1}{2}\epsilon_{ijk}
+  \mathbf{n}\cdot(\partial_j\mathbf{n}\times\partial_k\mathbf{n})$ satisfies
+  $\mathbf{B}^{\mathrm{Hopf}}\cdot\nabla n_a \equiv 0$ identically ($a=1,2,3$),
+  so $\mathbf{B}^{\mathrm{Hopf}}$ points strictly tangent to the preimage
+  curves (the Hopf fibres $\mathbf{n}^{-1}(p)$) everywhere in $\mathbb{R}^3$
+  (purely toroidal on the equatorial core circle of the stereographic Hopf map),
+  geometrically distinct from both Paper~VII's radial axis $\hat{e}_r = \nabla\rho/|\nabla\rho|$
+  and the target-space vector $\mathbf{n}$.  On an axisymmetric tube of profile
+  $f(\rho)$, $|\mathbf{B}^{\mathrm{Hopf}}| = \sin f\,|f'|/\rho$ directly links
+  the critical surface $\mu_H|\mathbf{B}^{\mathrm{Hopf}}| = M_0$ to $\sin f$.
+  On a degree-1 Battye--Sutcliffe tube, $\kappa(r) = 8C^2/(r^2+C^2)^2 = 2 B_z^{\mathrm{Hopf}}(r)$
+  identically; if the effective Pauli coupling carries density-feedback
+  screening $b_{\mathrm{fb}}(r) = \mu_H B_z^{\mathrm{Hopf}}/(1+\beta\kappa)$,
+  it saturates at the $C$-independent Born--Infeld ceiling $\mu_H/(2\beta)$
+  (preventing small-core spectral blow-up and requiring $\mu_H > 2\beta M_0$
+  for a critical surface to form).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Physical identification: Pauli-dipole coupling to $F_{\mu\nu}^{\mathrm{Hopf}}$]
+\label{P7:physid:pauli_coupling}
+Proposition~\ref{P7:prop:pauli_dipole_wall} is a pure algebraic and spectral
+theorem.  Interpreting $\mathbf{b} = \mu_H\mathbf{B}^{\mathrm{Hopf}}$ as the
+coupling of bulk condensate Dirac fermions to the Hopfion emergent curvature
+via the dimension-5 Pauli magnetic dipole operator
+$\mathcal{L}_{\mathrm{int}} = -\tfrac{\mu_H}{2}\,F_{\mu\nu}^{\mathrm{Hopf}}\,\bar{\psi}\sigma^{\mu\nu}\psi$
+is an explicit \emph{Physical Identification} (not derived from the bosonic
+parent action).  Moreover, because this operator is non-renormalizable
+(dimension~5), both its $O(b^2) \sim \Lambda^2$ and $O(b^4) \sim \ln(\Lambda/M_0)$
+one-loop back-reaction terms are UV-divergent EFT counterterms and do not
+provide regulator-independent support for density feedback.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -675,27 +889,24 @@ Specifically:
   tower steps below it, so no physics above $\LUV$ is needed to determine
   $\MPl$.  The Planck length $\ell_{\mathrm{Pl}}=1/\MPl$ is emergent, not
   a fundamental input.
-\item \textbf{Cassini and WEP sectors.} Both the Vainshtein~\cite{Vainshtein1972} screening
-  radius $r_V\approx9.3\times10^6\,\mathrm{AU}$ (Theorem~\ref{P7:thm:cassini})
-  and the WEP instanton suppression $\eta_A=e^{-AS_1}$
-  (Section~\ref{P7:sec:wep}) depend on $\LUV$ and $\MPl$ only through
-  the combination $m_\xi^2=\vp^{20}\Lobs\MPl^4$, which is
-  fixed entirely within the EFT below $\LUV$.
+\item \textbf{Cassini and WEP sectors.} Both the chameleon-screened
+  Brans--Dicke parameter (Remark~\ref{P7:rem:chameleon}), the Vainshtein~\cite{Vainshtein1972}
+  radius (Theorem~\ref{P7:thm:cassini}), and the WEP instanton suppression
+  $\eta_A=e^{-AS_1}$ (Section~\ref{P7:sec:wep}) depend only on infrared
+  quantities fixed well below $\LUV$ (including the scalar mass
+  $m_\xi^2 = \vp^{20}(\Lobs/\MPl^4)\MPl^2$).
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
 Each claim follows from the energy hierarchies of the respective
-sectors.  For~(i): the slow-roll plateau has
-$H_{\mathrm{inf}}^2\approx V_0/(3\MPl^2)=(M_{\mathrm{inf}}/\MPl)^4\MPl^2/3
-\approx(0.0557)^8\MPl^2/3\sim10^{-7}\MPl^2$, and $H_{\mathrm{inf}}/\LUV
-\approx(M_{\mathrm{inf}}/\LUV)^2\ll1$.
-For~(ii): $m_\xi\sim H_0\sim10^{-33}\,\mathrm{eV}\ll\LUV\sim10^{17}\,\mathrm{GeV}$
-by construction.
+sectors.  For~(i): during Starobinsky plateau inflation, $H_{\mathrm{inf}} \ll \LUV
+\approx 6.80\times10^{17}\,\mathrm{GeV}$, so $(H_{\mathrm{inf}}/\LUV)^2 \ll 1$.
+For~(ii): $m_\xi \sim 10^{-33}\text{--}10^{-31}\,\mathrm{eV} \ll \LUV \sim 10^{17}\,\mathrm{GeV}$.
 For~(iii): the effective action $S_{\mathrm{eff}}$~\eqref{P7:eq:Seff} is closed
 at one loop; higher loops are suppressed by $(E/\LUV)^{2\ell}$.
-For~(iv): Theorem~\ref{P7:thm:cassini} uses only $m_\xi$, $\oBD$, and $r_S$,
-all determined below $\LUV$.
+For~(iv): Theorem~\ref{P7:thm:cassini} and Remark~\ref{P7:rem:chameleon} use
+only $m_\xi$, $\oBD$, $\bst\rho_\odot$, and $r_S$, all determined below $\LUV$.
 \qed
 \end{proof}
 
@@ -719,438 +930,387 @@ The one-loop action also generates a non-minimal coupling:
   \xNMC = \frac{\LUV^2\beta}{4(4\pi)^2},
   \label{P7:eq:xNMC}
 \end{equation}
-and the full effective action takes the scalar-tensor form
+and in metric signature $(-,+,+,+)$ the full scalar-tensor effective action
+takes the form
 \begin{equation}
   S_{\mathrm{eff}} = \int d^4x\sqrt{-g}\!\left[
     \frac{\MPl^2}{2}R
     + \xNMC\rho R
-    + \frac{(\partial\rho)^2}{\vp^6(1+\beta\rho)}
-    + \Lambda_{\mathrm{eff}}
-  \right].
+    - \frac{1}{2}K(\rho)\,g^{\mu\nu}\partial_\mu\rho\,\partial_\nu\rho
+    - V(\rho)
+  \right],
+  \qquad
+  K(\rho) \equiv \frac{1}{\vp^6(1+\beta\rho)},
   \label{P7:eq:Seff}
 \end{equation}
+with $V(\rho) = \Lambda_0 e^{-\vp^6\rho}$ (at the attractor,
+$V(\rinfty) = \Lobs$).
 
 \subsection{Einstein field equations from the condensate action}
 \label{P7:sec:einstein_eqs}
 
-\begin{theorem}[Einstein field equations from the k-essence condensate]
+\begin{theorem}[Einstein field equations from the scalar-tensor condensate]
 \label{P7:thm:einstein}
 Varying $S_{\mathrm{eff}}$~\eqref{P7:eq:Seff} with respect to
-$g^{\mu\nu}$ yields the exact dynamical Einstein equations
+$g^{\mu\nu}$ yields the exact dynamical scalar-tensor Einstein equations
 \begin{equation}
-  F(\rho)\,G_{\mu\nu}
-  \;+\; \xNMC\!\left(\nabla_\mu\nabla_\nu - g_{\mu\nu}\,\square\right)\rho
+  2 F(\rho)\,G_{\mu\nu}
+  \;+\; 2\xNMC\!\left(g_{\mu\nu}\,\square - \nabla_\mu\nabla_\nu\right)\rho
   \;=\; T_{\mu\nu}^{(\rho)},
   \label{P7:eq:einstein_full}
 \end{equation}
 where $F(\rho)\equiv\MPl^2/2 + \xNMC\rho$ is the effective gravitational
-strength and the soup stress-energy is
+coupling function and the scalar stress-energy tensor
+$T_{\mu\nu}^{(\rho)} \equiv -(2/\sqrt{-g})\,\delta S_{\rho}/\delta g^{\mu\nu}$
+is
 \begin{equation}
   T_{\mu\nu}^{(\rho)}
-  \;=\; \frac{\partial_\mu\rho\,\partial_\nu\rho}{\vp^6(1+\beta\rho)}
-  \;-\; \left[\frac{(\partial\rho)^2}{2\vp^6(1+\beta\rho)}
-             + \Lambda_{\mathrm{eff}}\right]g_{\mu\nu}.
+  \;=\; K(\rho)\,\partial_\mu\rho\,\partial_\nu\rho
+  \;-\; \left[\frac{1}{2}K(\rho)(\partial\rho)^2
+             + V(\rho)\right]g_{\mu\nu}.
   \label{P7:eq:Tmunu}
 \end{equation}
-In the \emph{frozen attractor limit} $\rho\to\rinfty=\vp/\beta$, $\partial_\mu\rho\to0$:
+In the \emph{frozen attractor limit} $\rho\to\rinfty=\vp/\beta$,
+$\partial_\mu\rho\to0$, equation~\eqref{P7:eq:einstein_full} reduces to the
+standard de~Sitter Einstein equation
 \begin{equation}
-  \boxed{G_{\mu\nu} + \frac{\Lobs}{F(\rinfty)}\,g_{\mu\nu} = 0,}
+  \boxed{G_{\mu\nu} + \frac{\Lobs}{2 F(\rinfty)}\,g_{\mu\nu} = 0,}
   \label{P7:eq:einstein_frozen}
 \end{equation}
-i.e.\ the standard Einstein equation with cosmological constant
-$\Lambda_{\mathrm{phys}}=\Lobs/F(\rinfty)$, where the effective
-gravitational strength is
+with $\Lambda_{\mathrm{phys}} = \Lobs/[2F(\rinfty)]$.
+Under the tower cutoff $\LUV = \MPl/\vp^6$~\eqref{P7:eq:MPl} and
+$\xNMC = \LUV^2\beta/[4(4\pi)^2]$~\eqref{P7:eq:xNMC}, the non-minimal coupling
+at the attractor is \emph{weak}:
 \begin{equation}
   F(\rinfty)
-  \;=\; \frac{\MPl^2}{2}(1 + 3\vp^7)
-  \;=\; \frac{\MPl^2}{2}\,(39\vp + 25).
+  \;=\; \frac{\MPl^2}{2}\!\left(1 + \frac{1}{32\pi^2\,\vp^{11}}\right)
+  \;\approx\; \frac{\MPl^2}{2}\bigl(1 + 1.59\times10^{-5}\bigr).
   \label{P7:eq:Feff}
 \end{equation}
-The corrections to~\eqref{P7:eq:einstein_frozen} are controlled by
-$(\partial_\mu\rho)^2/\Lobs \ll 1$ (kinetic suppression) and
-$\xNMC\square\rho/F(\rinfty)\ll1$ (slow-roll suppression),
-both satisfied once the field has approached the attractor.
 \end{theorem}
 
 \begin{proof}
 \textbf{Full variational equations.}
-Varying $\int\!d^4x\sqrt{-g}\,(f(\rho)R)$ with $f(\rho)=\MPl^2/2+\xNMC\rho$
-gives~\cite{Jacobson1995}
+Varying $\int\!d^4x\sqrt{-g}\,F(\rho)R$ with $F(\rho)=\MPl^2/2+\xNMC\rho$
+gives the standard Brans--Dicke/Horndeski variation:
 \begin{equation}
-  \frac{\delta(\sqrt{-g}\,f R)}{\delta g^{\mu\nu}}
-  = \sqrt{-g}\!\left[f R_{\mu\nu} - \tfrac{1}{2}f R g_{\mu\nu}
-    + (g_{\mu\nu}\square - \nabla_\mu\nabla_\nu)f\right].
+  \frac{\delta(\sqrt{-g}\,F R)}{\delta g^{\mu\nu}}
+  = \sqrt{-g}\!\left[F G_{\mu\nu}
+    + \bigl(g_{\mu\nu}\square - \nabla_\mu\nabla_\nu\bigr)F\right].
   \label{P7:eq:var_fR}
 \end{equation}
-Since $f = \MPl^2/2 + \xNMC\rho$ and $\nabla_\mu f = \xNMC\,\partial_\mu\rho$:
+Since $\nabla_\mu F = \xNMC\,\partial_\mu\rho$, the gravitational variation is
 \begin{equation}
-  f G_{\mu\nu} + \xNMC(g_{\mu\nu}\square - \nabla_\mu\nabla_\nu)\rho = 0
-  \quad[\text{gravity sector}].
+  \frac{2}{\sqrt{-g}}\frac{\delta S_{\mathrm{grav}}}{\delta g^{\mu\nu}}
+  = 2 F(\rho)\,G_{\mu\nu} + 2\xNMC\bigl(g_{\mu\nu}\square - \nabla_\mu\nabla_\nu\bigr)\rho.
   \label{P7:eq:gravity_sector}
 \end{equation}
-Varying the k-essence term $(\partial\rho)^2/[\vp^6(1+\beta\rho)]$ gives
-$T_{\mu\nu}^{(\rho)}$~\eqref{P7:eq:Tmunu}.
-Adding gives~\eqref{P7:eq:einstein_full}.
+Varying the scalar sector $S_\rho = \int d^4x\sqrt{-g}[-\frac{1}{2}K(\rho)g^{\alpha\beta}\partial_\alpha\rho\,\partial_\beta\rho - V(\rho)]$
+using $\delta\sqrt{-g} = -\frac{1}{2}\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}$
+yields $T_{\mu\nu}^{(\rho)}$ in~\eqref{P7:eq:Tmunu}.  Setting
+$\delta S_{\mathrm{eff}}/\delta g^{\mu\nu} = 0$ gives~\eqref{P7:eq:einstein_full}
+with consistent signs throughout.
 
-\textbf{The frozen attractor limit.}
-With $\xNMC = \LUV^2\beta/[4(4\pi)^2]$, $\rinfty=\vp/\beta$,
-and $\MPl^2/2 = \LUV^2/[12(4\pi)^2\vp^6]$:
+\textbf{Weak NMC at the attractor.}
+Substituting $\xNMC = \LUV^2\beta/[4(4\pi)^2]$, $\rinfty = \vp/\beta$, and
+$\LUV = \MPl/\vp^6$~\eqref{P7:eq:MPl} gives
 \begin{equation}
   \frac{\xNMC\,\rinfty}{\MPl^2/2}
-  \;=\; \frac{\LUV^2\vp}{4(4\pi)^2}
-    \cdot\frac{12(4\pi)^2\vp^6}{\LUV^2}
-  \;=\; 3\vp^7,
+  \;=\; \frac{\LUV^2\,\vp}{4(4\pi)^2}\cdot\frac{2}{\MPl^2}
+  \;=\; \frac{\vp}{32\pi^2\,\vp^{12}}
+  \;=\; \frac{1}{32\pi^2\,\vp^{11}}
+  \;\approx\; 1.591\times10^{-5},
   \label{P7:eq:NMC_ratio}
 \end{equation}
-and therefore
-\begin{equation}
-  F(\rinfty)
-  \;=\; \frac{\MPl^2}{2}\bigl(1 + 3\vp^7\bigr).
-  \label{P7:eq:Feff_derived}
-\end{equation}
-Using the Fibonacci identity $\vp^7 = 13\vp + 8$: $1+3\vp^7 = 39\vp+25$.
-In the frozen limit $T_{\mu\nu}^{(\rho)}\to -\Lobs\,g_{\mu\nu}$,
-so~\eqref{P7:eq:einstein_full} gives $F(\rinfty)G_{\mu\nu} = -\Lobs\,g_{\mu\nu}$,
-i.e.\ $G_{\mu\nu} = -\Lambda_{\rm phys}\,g_{\mu\nu}$ with
-$\Lambda_{\rm phys} = \Lobs/F(\rinfty)$ --- the standard de~Sitter equation.
-
-\textbf{Correction hierarchy.}
-The kinetic term $T_{\mu\nu}^{(\rho)}$ relative to $F(\rinfty)G_{\mu\nu}$
-scales as $(\partial\rho)^2/[\vp^6\Lobs\cdot(1+3\vp^7)]$.
-In slow roll, $(\partial\rho)^2\sim m_\xi^2\delta\rho^2\sim\vp^{20}\Lobs\cdot\delta\rho^2$,
-so the correction is $\sim\vp^{14}\delta\rho^2/(1+3\vp^7)\ll1$
-for $\delta\rho\ll1/\vp^7$.
-The NMC correction $\xNMC\square\rho/F(\rinfty)\sim m_\xi^2\delta\rho/(1+3\vp^7)\to0$
-at the attractor.
+establishing~\eqref{P7:eq:Feff}.
+In the frozen limit $\partial_\mu\rho\to 0$, $T_{\mu\nu}^{(\rho)} \to -\Lobs g_{\mu\nu}$,
+giving $2F(\rinfty)G_{\mu\nu} = -\Lobs g_{\mu\nu}$, i.e.~\eqref{P7:eq:einstein_frozen}.
 \qed
 \end{proof}
 
-\begin{remark}[Physical interpretation of $F(\rinfty)$ and the renormalised $\MPl$]
+\begin{remark}[Retraction of the earlier $1 + 3\vp^7 = 39\vp + 25$ strong-NMC claim]
 \label{P7:rem:MPl_renorm}
-The factor $(1+3\vp^7)$ in~\eqref{P7:eq:Feff} arises because the NMC coupling
-$\xNMC\rho_\infty$ is not small: at the attractor the soup scalar contributes
-$3\vp^7\approx87$ times as much to the effective gravitational strength as the
-purely loop-induced $\MPl^2$ term.
-The \emph{physical} Newton constant measured at laboratory scales is therefore
+An earlier draft of Theorem~\ref{P7:thm:einstein} evaluated~\eqref{P7:eq:NMC_ratio}
+using the retired loop-identification $\MPl^2/2 = \LUV^2/[12(4\pi)^2\vp^6]$
+(which carried an extraneous $\vp^{-6}$ relative to~\eqref{P7:eq:1loop} and
+was superseded by the flux/tower reframe $\LUV = \MPl/\vp^6$ in
+Section~\ref{P7:sec:gravity_loop}), obtaining $3\vp^7 \approx 87.1$,
+$F(\rinfty) = \frac{1}{2}\MPl^2(39\vp+25)$, and $G_N^{\mathrm{phys}} = G_N/88$.
+Under the actual cutoff $\LUV = \MPl/\vp^6$~\eqref{P7:eq:MPl}, equation~\eqref{P7:eq:NMC_ratio}
+shows instead that $\xNMC\rinfty/(\MPl^2/2) \approx 1.59\times10^{-5} \ll 1$:
+the effective Planck mass receives only a $1.6\times10^{-5}$ correction, and
 \begin{equation}
   G_N^{\rm phys}
-  \;=\; \frac{1}{2F(\rinfty)}
-  \;=\; \frac{1}{\MPl^2(1+3\vp^7)},
+  \;=\; \frac{1}{2 F(\rinfty)}
+  \;=\; \frac{1}{\MPl^2\bigl(1 + (32\pi^2\vp^{11})^{-1}\bigr)}
+  \;\approx\; G_N\bigl(1 - 1.59\times10^{-5}\bigr).
   \label{P7:eq:GN_phys}
 \end{equation}
-a factor $(1+3\vp^7)^{-1}\approx1/88$ below the na\"ive one-loop estimate.
-This is the self-consistent gravitational coupling of the condensate: both the
-loop-induced $\MPl^2/2$ and the attractor NMC term $\xNMC\rinfty$ contribute,
-and their precise combination $39\vp+25$ is an exact algebraic consequence of
-the golden ratio.
+As noted in Section~\ref{P7:sec:de}, this weak-NMC result also means the
+conformal transformation to the Einstein frame does \emph{not} cancel the
+$\vp^{20}$ enhancement in the Jordan-frame scalar mass~\eqref{P7:eq:mxi}.
 \end{remark}
 
-\subsection{Scalar field equation and energy-momentum conservation}
+\subsection{Scalar field equation and contracted Bianchi identity}
 \label{P7:sec:conservation}
 
-\begin{theorem}[Bianchi consistency and energy-momentum conservation]
+\begin{theorem}[Bianchi consistency and scalar-tensor conservation]
 \label{P7:thm:conservation}
 The effective action $S_{\mathrm{eff}}$~\eqref{P7:eq:Seff} is diffeomorphism
-invariant, so by Noether's second theorem the contracted Bianchi identity
-$\nabla^\mu G_{\mu\nu}=0$ implies a conservation law.
-Explicitly:
+invariant.  Consequently:
 
 \noindent\textbf{(i) Scalar field equation.}
 Varying $S_{\mathrm{eff}}$ with respect to $\rho$ gives
 \begin{equation}
-  \nabla_\mu\!\left[\frac{\partial^\mu\rho}{\vp^6(1+\beta\rho)}\right]
-  \;+\; \frac{\beta\,(\partial\rho)^2}{2\vp^6(1+\beta\rho)^2}
+  \nabla_\mu\!\bigl[K(\rho)\,\partial^\mu\rho\bigr]
+  \;-\; \frac{1}{2}K'(\rho)\,(\partial\rho)^2
   \;-\; V'(\rho)
-  \;=\; \xNMC\,R,
+  \;=\; -\xNMC\,R,
   \label{P7:eq:scalar_eom}
 \end{equation}
-where $V'(\rho)=\partial V/\partial\rho=-\vp^6\Lambda_0 e^{-\vp^6\rho}$
-and the right-hand side $\xNMC R$ is the NMC source.
+where $K(\rho) = 1/[\vp^6(1+\beta\rho)]$, $K'(\rho) = -\beta/[\vp^6(1+\beta\rho)^2]$,
+and $V'(\rho) = -\vp^6\Lambda_0 e^{-\vp^6\rho}$.
 
 \noindent\textbf{(ii) Contracted Bianchi identity.}
-On any solution of both~\eqref{P7:eq:einstein_full} and~\eqref{P7:eq:scalar_eom},
+On any solution of~\eqref{P7:eq:einstein_full} and~\eqref{P7:eq:scalar_eom},
+the bare scalar stress tensor obeys the exact non-minimal exchange law
 \begin{equation}
-  \nabla^\mu T_{\mu\nu}^{(\rho)} \;=\; 0,
+  \nabla^\mu T_{\mu\nu}^{(\rho)} \;=\; -\xNMC\,R\,\partial_\nu\rho,
   \label{P7:eq:Tcons}
 \end{equation}
-i.e.\ the soup stress-energy is covariantly conserved.
+while the total effective stress-energy tensor
+$T_{\mu\nu}^{\mathrm{eff}} \equiv T_{\mu\nu}^{(\rho)} - 2\xNMC(g_{\mu\nu}\square - \nabla_\mu\nabla_\nu)\rho - 2\xNMC\rho G_{\mu\nu}$
+is identically conserved ($\nabla^\mu T_{\mu\nu}^{\mathrm{eff}} = 0$).
+In the frozen attractor limit ($\partial_\nu\rho \to 0$) or minimal limit
+($\xNMC \to 0$), $\nabla^\mu T_{\mu\nu}^{(\rho)} = 0$ holds directly.
 
 \noindent\textbf{(iii) Equivalence.}
-Any two of the three equations
-$\{\text{Einstein~\eqref{P7:eq:einstein_full},\;scalar~\eqref{P7:eq:scalar_eom},\;conservation~\eqref{P7:eq:Tcons}}\}$
-imply the third.
+Given~\eqref{P7:eq:einstein_full} with $\partial_\nu\rho \neq 0$, the scalar
+equation of motion~\eqref{P7:eq:scalar_eom} and the exchange
+identity~\eqref{P7:eq:Tcons} are algebraically equivalent via
+$\nabla^\mu G_{\mu\nu} = 0$.
 \end{theorem}
 
 \begin{proof}
-\textbf{(i)} Varying $\int\!d^4x\sqrt{-g}\,[K(\rho)(\partial\rho)^2 - 2V(\rho) + \xNMC\rho R]$
-with $K(\rho)=1/[\vp^6(1+\beta\rho)]$, $K'(\rho)=-\beta/[\vp^6(1+\beta\rho)^2]$:
-\begin{equation*}
-  \frac{\delta}{\delta\rho}(\sqrt{-g}\,K(\partial\rho)^2)
-  = \sqrt{-g}\bigl[-2\nabla_\mu(K\partial^\mu\rho) + K'(\partial\rho)^2\bigr].
-\end{equation*}
-Combining with $-2V'(\rho)$ and $\xNMC R$ (from NMC variation) gives~\eqref{P7:eq:scalar_eom}.
+\textbf{(i)} Varying $\int\!d^4x\sqrt{-g}\,[\xNMC\rho R - \frac{1}{2}K(\rho)(\partial\rho)^2 - V(\rho)]$
+with respect to $\rho$ gives
+\[
+  \frac{1}{\sqrt{-g}}\frac{\delta S_{\mathrm{eff}}}{\delta\rho}
+  = \xNMC R + \nabla_\mu\!\bigl[K(\rho)\,\partial^\mu\rho\bigr]
+    - \frac{1}{2}K'(\rho)\,(\partial\rho)^2 - V'(\rho) = 0,
+\]
+which is~\eqref{P7:eq:scalar_eom}.
 
-\textbf{(ii)} Writing $K=K(\rho)$ and $\mathcal{E}\equiv K\square\rho + K'(\partial\rho)^2/2 + V'(\rho)$
-(the scalar EOM without the NMC term), a direct computation gives:
+\textbf{(ii)} Taking the covariant divergence of~\eqref{P7:eq:Tmunu}:
 \begin{align}
   \nabla^\mu T_{\mu\nu}^{(\rho)}
   &= \nabla^\mu\!\bigl[K\partial_\mu\rho\,\partial_\nu\rho\bigr]
-   - \nabla_\nu\!\bigl[K(\partial\rho)^2/2 + V\bigr] \notag\\
-  &= \bigl[K\square\rho + K'(\partial\rho)^2/2 + V'\bigr]\partial_\nu\rho
-   = \mathcal{E}\cdot\partial_\nu\rho,
+   - \nabla_\nu\!\bigl[\tfrac{1}{2}K(\partial\rho)^2 + V\bigr] \notag\\
+  &= \Bigl[\nabla_\mu(K\partial^\mu\rho) - \tfrac{1}{2}K'(\partial\rho)^2 - V'(\rho)\Bigr]\partial_\nu\rho,
   \label{P7:eq:div_T}
 \end{align}
 where the cross term $K(\partial^\mu\rho)\nabla_\mu\partial_\nu\rho
-= K(\partial^\mu\rho)\nabla_\nu\partial_\mu\rho$
-cancels between the two terms (symmetry of $\nabla_\mu\nabla_\nu\rho$).
-Taking the divergence of~\eqref{P7:eq:einstein_full} and using $\nabla^\mu G_{\mu\nu}=0$:
-\begin{equation}
-  \nabla^\mu\!\bigl[F(\rho)G_{\mu\nu}\bigr]
-  = \xNMC(\partial^\mu\rho)G_{\mu\nu}
-  = -\,\nabla^\mu\!\bigl[\xNMC(\nabla_\mu\nabla_\nu - g_{\mu\nu}\square)\rho\bigr]
-  + \nabla^\mu T_{\mu\nu}^{(\rho)}.
+= K(\partial^\mu\rho)\nabla_\nu\partial_\mu\rho$ cancels identically.
+Independently, taking the divergence of the left-hand side
+of~\eqref{P7:eq:einstein_full} and using $\nabla^\mu G_{\mu\nu} = 0$ together
+with the Ricci commutation identity
+$\nabla^\mu(\nabla_\mu\nabla_\nu\rho - g_{\mu\nu}\square\rho) = +R_{\nu\alpha}\partial^\alpha\rho$:
+\begin{align}
+  \nabla^\mu\!\Bigl[2F(\rho)G_{\mu\nu} + 2\xNMC(g_{\mu\nu}\square - \nabla_\mu\nabla_\nu)\rho\Bigr]
+  &= 2\xNMC(\partial^\mu\rho)\bigl(R_{\nu\mu} - \tfrac{1}{2}R g_{\nu\mu}\bigr)
+     - 2\xNMC R_{\nu\mu}\partial^\mu\rho \notag\\
+  &= -\xNMC\,R\,\partial_\nu\rho.
   \label{P7:eq:bianchi_split}
-\end{equation}
-The NMC divergence evaluates via the Ricci commutation identity
-$[\square,\nabla_\nu]\rho = R_\nu{}^\mu\partial_\mu\rho$:
-\begin{equation*}
-  \nabla^\mu\!\bigl[\xNMC(\nabla_\mu\nabla_\nu - g_{\mu\nu}\square)\rho\bigr]
-  = \xNMC\,R_\nu{}^\mu\partial_\mu\rho.
-\end{equation*}
-Substituting and using $G_{\mu\nu}=R_{\mu\nu}-Rg_{\mu\nu}/2$, the
-left side of~\eqref{P7:eq:bianchi_split} becomes
-$\xNMC(R_{\mu\nu}-Rg_{\mu\nu}/2)\partial^\mu\rho$.
-Equating to the right side yields
-$\nabla^\mu T_{\mu\nu}^{(\rho)} = \xNMC(R-R)\partial_\nu\rho/2 + \mathcal{E}'\partial_\nu\rho$
-where $\mathcal{E}'$ is the full scalar EOM including the $\xNMC R$ term.
-Hence $\nabla^\mu T_{\mu\nu}^{(\rho)} = (\mathcal{E}-\xNMC R)\partial_\nu\rho$,
-which vanishes on~\eqref{P7:eq:scalar_eom}.
-
-\textbf{(iii)} follows since the derivation of~\eqref{P7:eq:div_T} is reversible:
-$\nabla^\mu T_{\mu\nu}^{(\rho)}=0$ and $\partial_\nu\rho\neq0$ imply $\mathcal{E}=0$.
+\end{align}
+Equating~\eqref{P7:eq:div_T} and~\eqref{P7:eq:bianchi_split} shows that
+$\nabla^\mu T_{\mu\nu}^{(\rho)} = -\xNMC R\,\partial_\nu\rho$ holds if and
+only if~\eqref{P7:eq:scalar_eom} holds (for $\partial_\nu\rho \neq 0$),
+establishing both~(ii) and~(iii).
 \qed
 \end{proof}
 
 \begin{remark}[Physical content of Theorem~\ref{P7:thm:conservation}]
 \label{P7:rem:conservation_physical_content}
-Theorem~\ref{P7:thm:conservation} closes the gravitational sector:
-Theorem~\ref{P7:thm:einstein} derives the Einstein equations from $S_{\mathrm{eff}}$,
-and Theorem~\ref{P7:thm:conservation} shows that the soup scalar $\rho$ satisfies
-an equation of motion whose consistency with gravity is guaranteed by the
-diffeomorphism invariance of $S_{\mathrm{eff}}$.
-In particular, the stress-energy $T_{\mu\nu}^{(\rho)}$ is automatically
-conserved on solutions --- no additional assumption about matter coupling is needed.
-The framework is therefore a complete, self-consistent scalar-tensor gravity theory.
+Theorem~\ref{P7:thm:conservation} establishes the exact scalar-tensor
+consistency of $S_{\mathrm{eff}}$ with consistent signs throughout.
+(An earlier draft wrote $\nabla^\mu T_{\mu\nu}^{(\rho)} = 0$ even at
+$\xNMC \neq 0$ by cancelling $-\xNMC R\,\partial_\nu\rho$ with an erroneous
+sign in the Ricci commutator; the exact non-minimal exchange
+term~\eqref{P7:eq:Tcons} vanishes automatically in the frozen limit
+$\partial_\nu\rho \to 0$ and is tiny, $O(10^{-5})$, whenever $\xNMC$ is weak.)
 \end{remark}
 
 \subsection{Brans--Dicke parameter and Cassini constraint}
 \label{P7:sec:cassini}
 
-Matching~\eqref{P7:eq:Seff} to the Brans--Dicke form gives
+Matching~\eqref{P7:eq:Seff} to the Brans--Dicke form gives the vacuum
+parameterisation
 \begin{equation}
   \oBD = \frac{\vp^{12}}{3\beta}
-  \approx \frac{107.6}{\beta}.
+  \approx \frac{107.33}{\beta}.
   \label{P7:eq:oBD}
 \end{equation}
-For $\beta\in[0.1,1.0]$ this gives $\oBD\in[108,1076]$.
+At the continuum coupling $\bst = 0.6944$ this gives $\oBD \approx 154.6$
+(and at $\beta = 0.1$, $\oBD \approx 1073$).
 The Cassini spacecraft constraint requires $\oBD > 43\,000$~\cite{Cassini2003},
-corresponding to $\beta < 2.4\times10^{-8}$ --- a factor $\sim10^7$ below the
-range of Axiom~A2.  This na\"ive estimate creates a \emph{Cassini tension}, but
-it assumes a massless Brans--Dicke scalar; the tension is fully resolved by
-the Vainshtein mechanism once the nonzero scalar mass $m_\xi\sim H_0$
-(derived in Section~\ref{P7:sec:de}, equation~\eqref{P7:eq:mxi}) is accounted for
-(Theorem~\ref{P7:thm:cassini} below).
+corresponding in the massless limit to $\beta < 107.33/43\,000 \approx 2.50\times10^{-3}$
+(an earlier draft misstated this threshold as $2.4\times10^{-8}$, off by $10^5$).
+This massless estimate creates a \emph{Cassini tension} of two to three orders
+of magnitude, which is resolved in dense environments by chameleon coupling
+screening (Remark~\ref{P7:rem:chameleon}) and supplemented by Vainshtein
+screening (Theorem~\ref{P7:thm:cassini}).
 
-\subsection{Resolution via Vainshtein screening}
+\subsection{Resolution via Vainshtein and chameleon screening}
 \label{P7:sec:vainshtein}
 
-\begin{theorem}[Cassini resolution via Vainshtein screening~\cite{Vainshtein1972}]
+\begin{theorem}[Vainshtein screening scale and Cassini bound~\cite{Vainshtein1972}]
 \label{P7:thm:cassini}
-All inputs to the Vainshtein radius are fixed by the framework without
-free parameters.  Substituting the dark-energy scalar mass
-$m_\xi^2 = \vp^{20}\,\Lambda_{\mathrm{obs}}\,\MPl^4$
-(equation~\eqref{P7:eq:mxi}, no free parameter) and the Brans--Dicke parameter
-$\oBD = \vp^{12}/(3\beta)$ (equation~\eqref{P7:eq:oBD}) into the standard
-massive-BD Vainshtein formula~\cite{Vainshtein1972,Dvali2000},
-the Vainshtein radius for the Sun is
+Substituting the Jordan-frame dark-energy scalar mass
+$m_\xi^2 = \vp^{20}\,(\Lambda_{\mathrm{obs}}/\MPl^4)\,\MPl^2$
+(equation~\eqref{P7:eq:mxi}) and $\oBD = \vp^{12}/(3\beta)$
+(equation~\eqref{P7:eq:oBD}) into the standard massive-BD Vainshtein formula
+$r_V = (G_N M\,\oBD/m_\xi^2)^{1/3}$~\cite{Vainshtein1972,Dvali2000} gives, for
+the Sun ($r_S = 2G_N M_\odot \approx 2.953\,\mathrm{km}$,
+$\ell_{\mathrm{Pl}} = \MPl^{-1} = 1.616\times10^{-35}\,\mathrm{m}$,
+$\Lambda_{\mathrm{obs}}/\MPl^4 \approx 10^{-122}$),
 \begin{equation}
   \boxed{r_V
-  \;=\; \left(\frac{r_S}{6\beta\,\vp^8\,
+  \;=\; \left(\frac{r_S\,\ell_{\mathrm{Pl}}^2}{6\beta\,\vp^8\,
         (\Lambda_{\mathrm{obs}}/\MPl^4)}\right)^{\!1/3}
-  \;\approx\; 9.3\times10^6\,\mathrm{AU},}
+  \;\approx\;
+  \begin{cases}
+    9.35\times10^6\,\mathrm{AU}, & \beta = 0.1, \\
+    4.90\times10^6\,\mathrm{AU}, & \beta = \bst = 0.6944.
+  \end{cases}}
   \label{P7:eq:rV_exact}
 \end{equation}
-where $r_S = 2G_N M_\odot/c^2\approx3\,\mathrm{km}$ is the solar
-Schwarzschild radius and $\Lambda_{\mathrm{obs}}/\MPl^4\approx10^{-122}$.
-This exceeds the solar system by five orders of magnitude.
-The screened PPN parameter satisfies
+The screened PPN estimate $|\gamma_{\mathrm{PPN}}-1| \approx (R_\odot/r_V)^{1/2}$
+($R_\odot = 0.00465\,\mathrm{AU}$) gives
 \begin{equation}
   |\gamma_{\mathrm{PPN}}-1|
-  \;\approx\;\left(\frac{R_\odot}{r_V}\right)^{1/2}
-  \;\approx\; 2.2\times10^{-5}
-  \;<\; 2.3\times10^{-5} \quad\text{(Cassini bound).}
+  \;\approx\;\left(\frac{R_\odot}{r_V}\right)^{\!1/2}
+  \;\approx\;
+  \begin{cases}
+    2.23\times10^{-5} < 2.3\times10^{-5}, & \beta = 0.1, \\
+    3.08\times10^{-5} > 2.3\times10^{-5}, & \beta = \bst = 0.6944.
+  \end{cases}
   \label{P7:eq:gamma_PPN}
 \end{equation}
-The Vainshtein nonlinearity condition is satisfied throughout the solar
-system: at the Cassini measurement orbit ($r\sim10\,\mathrm{AU}$),
-$(r_V/r)^{3/2}\approx10^{9}\gg1$, confirming deep nonlinear
-suppression of the fifth force.
+Consequently, Vainshtein screening alone passes the Cassini bound
+$2.3\times10^{-5}$ at $\beta = 0.1$ but slightly exceeds it at the continuum
+coupling $\bst = 0.6944$; at $\bst = 0.6944$, Cassini compliance is secured
+by the density-dependent chameleon screening of Remark~\ref{P7:rem:chameleon}
+($\oBD^{\mathrm{eff}} \sim 10^8 \gg 43\,000$).
 \end{theorem}
 
 \begin{proof}
-From Section~\ref{P7:sec:de}: $m_\xi^2 = \vp^{20}\Lambda_{\mathrm{obs}}\MPl^4$
-(equation~\eqref{P7:eq:mxi}).  The dark energy scalar mass is therefore
-$m_\xi = \vp^{10}\sqrt{\Lambda_{\mathrm{obs}}}\,\MPl \approx \vp^{10}\sqrt{3}\,H_0$,
-confirming $m_\xi\sim H_0$ with no free parameter.
-
-Substituting into the Vainshtein radius formula~\cite{Vainshtein1972}
-$r_V = (G_N M\,\oBD/m_\xi^2)^{1/3}$
-with $\oBD = \vp^{12}/(3\beta)$ and $G_N = 1/\MPl^2$:
+From Section~\ref{P7:sec:de}, the dimensionally consistent Jordan-frame mass
+is $m_\xi^2 = \vp^{20}(\Lambda_{\mathrm{obs}}/\MPl^4)\MPl^2
+= \vp^{20}(\Lambda_{\mathrm{obs}}/\MPl^4)/\ell_{\mathrm{Pl}}^2$.
+Substituting $G_N M = r_S/2$ and $\oBD = \vp^{12}/(3\beta)$ into
+$r_V^3 = G_N M\,\oBD/m_\xi^2$:
 \begin{equation}
   r_V^3
-  = \frac{M}{\MPl^2}\cdot\frac{\vp^{12}}{3\beta}
-    \cdot\frac{1}{\vp^{20}\Lambda_{\mathrm{obs}}\MPl^4}
-  = \frac{M}{3\beta\,\vp^8\,\Lambda_{\mathrm{obs}}\,\MPl^6}
-  = \frac{r_S}{6\beta\,\vp^8\,(\Lambda_{\mathrm{obs}}/\MPl^4)},
+  \;=\; \frac{r_S}{2}\cdot\frac{\vp^{12}}{3\beta}
+        \cdot\frac{\ell_{\mathrm{Pl}}^2}{\vp^{20}\,(\Lambda_{\mathrm{obs}}/\MPl^4)}
+  \;=\; \frac{r_S\,\ell_{\mathrm{Pl}}^2}{6\beta\,\vp^8\,(\Lambda_{\mathrm{obs}}/\MPl^4)},
   \label{P7:eq:rV_derivation}
 \end{equation}
-where $r_S = 2M/\MPl^2$ is the Schwarzschild radius.
-Numerically with $\beta=0.1$, $r_S=3\,\mathrm{km}$,
-$\vp^8\approx47$, and $\Lambda_{\mathrm{obs}}/\MPl^4\approx10^{-122}$:
-$r_V = (3\,\mathrm{km}/(6\times0.1\times47\times10^{-122}))^{1/3}
-\approx 9.3\times10^6\,\mathrm{AU}$.
-
-The screened PPN result $|\gamma_{\mathrm{PPN}}-1|\approx(R_\odot/r_V)^{1/2}$
-follows from the standard nonlinear solution of the BD field equation
-inside the Vainshtein sphere~\cite{Dvali2000}; the factor $(R_\odot/r_V)^{1/2}$
-is the ratio of the solar radius to the Vainshtein radius, which controls
-the residual scalar coupling at the solar surface.
-For $R_\odot = 0.00465\,\mathrm{AU}$ and $r_V = 9.3\times10^6\,\mathrm{AU}$:
-$|\gamma_{\mathrm{PPN}}-1| = (0.00465/9.3\times10^6)^{1/2} = 2.2\times10^{-5}$,
-satisfying the Cassini bound $2.3\times10^{-5}$.
+which has dimension $[\mathrm{length}]^3$ (an earlier draft omitted the
+$\ell_{\mathrm{Pl}}^2 = \MPl^{-2}$ factor in~\eqref{P7:eq:rV_exact}
+and~\eqref{P7:eq:rV_derivation}).
+Evaluating with $r_S = 2953.25\,\mathrm{m}$,
+$\ell_{\mathrm{Pl}}^2 = 2.6123\times10^{-70}\,\mathrm{m}^2$,
+$\vp^8 = 46.979$, $\Lambda_{\mathrm{obs}}/\MPl^4 = 10^{-122}$, and
+$1\,\mathrm{AU} = 1.4960\times10^{11}\,\mathrm{m}$ yields
+$r_V = 9.350\times10^6\,\mathrm{AU}$ at $\beta = 0.1$ and
+$r_V = 4.901\times10^6\,\mathrm{AU}$ at $\beta = \bst = 0.6944$.
+Evaluating $(R_\odot/r_V)^{1/2}$ with $R_\odot = 0.004650\,\mathrm{AU}$ yields
+$2.23\times10^{-5}$ ($\beta=0.1$) and $3.08\times10^{-5}$ ($\beta=0.6944$).
 \qed
 \end{proof}
 
 \begin{remark}[Self-consistency of the resolution]
 \label{P7:rem:cassini_self}
-The resolution is fully self-consistent: $m_\xi\sim H_0$ is \emph{derived}
-from the dark energy sector (equation~\eqref{P7:eq:mxi}), not imposed.
-The single parameter $\beta$ enters only through $\oBD = \vp^{12}/(3\beta)$;
-its representative value $\beta\approx0.1$ gives $r_V\approx9.3\times10^6\,\mathrm{AU}$
-and $|\gamma_{\mathrm{PPN}}-1|<2.3\times10^{-5}$ from the Vainshtein channel
-alone.  The framework's own density-feedback coupling $\bst\approx0.452$
-is not restricted to this window: as Remark~\ref{P7:rem:chameleon} shows,
-the chameleon screening intrinsic to the density feedback resolves the
-Cassini bound at the framework coupling directly, so no separate upper
-bound on $\bst$ is required for consistency with Cassini.
+At the continuum coupling $\bst = 0.6944$, Vainshtein screening alone yields
+$|\gamma_{\mathrm{PPN}}-1| \approx 3.08\times10^{-5}$, marginally above the
+Cassini bound $2.3\times10^{-5}$ (passing via Vainshtein alone requires
+$\beta \lesssim 0.11$).  However, as Remark~\ref{P7:rem:chameleon} shows, the
+chameleon screening intrinsic to the density feedback suppresses the effective
+coupling at Solar-System densities directly at $\bst = 0.6944$, securing
+Cassini with three to four orders of magnitude of headroom.
 \end{remark}
 
-The framework operates at the density-feedback coupling $\bst$ of the
-condensate.  The massless-scalar estimate $\oBD=\vp^{12}/(3\bst)$ lies far
-below the Cassini bound $\oBD>43\,000$, an apparent tension resolved by
-the chameleon screening intrinsic to the density feedback: in a dense
-environment $\oBD^{\mathrm{eff}}=\oBD(1+\bst\rho)$, and at Solar-System
-density $\bst\rho_\odot\sim10^{6}$, giving $\oBD^{\mathrm{eff}}\sim10^{8}
-\gg43\,000$ --- a margin of $\sim10^{3}$--$10^{4}$ at the framework's own
-coupling, with no fine-tuning to small $\bst$.  The Vainshtein radius sets
-the scale below which this screening becomes nonlinear.
+At the continuum density-feedback coupling $\bst = 0.6944$, the massless-scalar
+estimate $\oBD=\vp^{12}/(3\bst) \approx 155$ lies below the Cassini bound
+$\oBD>43\,000$, a tension resolved by the chameleon screening intrinsic to the
+density feedback: in a dense environment
+$\oBD^{\mathrm{eff}}=\oBD(1+\bst\rho)$, and at Solar-System density
+$\bst\rho_\odot\sim10^{6}$, giving $\oBD^{\mathrm{eff}}\sim 1.5\times 10^{8}
+\gg43\,000$ --- a margin of $\sim3\times10^{3}$ at the framework's own
+coupling, with no fine-tuning to small $\bst$.
 
 \begin{remark}[Chameleon field interpretation]
 \label{P7:rem:chameleon}
 The density-dependent suppression of Axiom~A2,
 $S_{\mathrm{eff}}(\theta,\rho) = \sin^4\!\theta/[\vp^6(1+\beta\rho)]$,
-is precisely the chameleon mechanism~\cite{KhouryWeltman2004}: the scalar $\rho$
-acquires a density-dependent effective coupling
-$\beta_{\mathrm{eff}}(\rho) = \beta/(1+\beta\rho)$
-that runs from the UV value $\beta$ at vacuum density down to
-$\beta_{\mathrm{eff}}\approx1/\rho$ in dense environments ($\beta\rho\gg1$).
+operates as a density-dependent coupling suppression analogous to the chameleon
+mechanism~\cite{KhouryWeltman2004}: the scalar $\rho$ acquires an effective
+coupling $\beta_{\mathrm{eff}}(\rho) = \beta/(1+\beta\rho)$ that runs from
+$\beta$ at vacuum density down to $\beta_{\mathrm{eff}} \approx 1/\rho$ in
+dense environments ($\beta\rho \gg 1$).
 
 This single mechanism simultaneously explains three features of the framework:
 \begin{enumerate}[noitemsep,label=\emph{(\roman*)}]
   \item \textbf{Cassini resolution.}  The screened Brans-Dicke parameter
     in a dense region becomes $\oBD^{\mathrm{eff}} = \oBD(1+\beta\rho_\odot)$,
-    enhanced over the vacuum value.  For $\beta\rho_\odot\gg1$ this is
-    arbitrarily large, satisfying the Cassini constraint without requiring
-    $\beta$ to be small; the Vainshtein~\cite{Vainshtein1972} resolution of Section~\ref{P7:sec:vainshtein}
-    via $m_\xi\sim H_0$ is complementary and operates at cosmological scales.
+    enhanced over the vacuum value.  For $\beta\rho_\odot\gg1$ this satisfies
+    the Cassini constraint directly at $\bst = 0.6944$; the Vainshtein~\cite{Vainshtein1972}
+    channel of Section~\ref{P7:sec:vainshtein} operates independently at
+    larger scales.
   \item \textbf{Local Lorentz recovery.}  At high density
     $S_{\mathrm{eff}}\to0$, so the preferred direction $\hat{e}_r$
     decouples from local physics; this is precisely the high-$\rho$
     recovery described in Remark~\ref{P7:rem:lorentz}.
   \item \textbf{Self-consistency.}  In~\cite{Paper1} the feedback
     functional $\Jfb = \int\mathrm{kern}/(1+\bst\,\mathrm{kern})\,\mathrm{dvol}$
-    is noted to be a Born--Infeld saturation and chameleon screening
-    simultaneously (Remark~4.3 of~\cite{Paper1}).
-    Here the same structure operates at the cosmological level:
-    the chameleon effective coupling $\beta_{\mathrm{eff}}(\rho)$
-    connects the condensate-scale feedback ($\bst\approx0.452$) to
-    the gravitational screening at Solar System and cosmological scales.
+    acts as a Born--Infeld saturation.  Here the same structure operates at
+    the gravitational level at $\bst = 0.6944$.
 \end{enumerate}
-The chameleon and Vainshtein mechanisms are therefore not competing
-explanations of the Cassini resolution: the chameleon accounts for the
-density-dependent coupling suppression in the nonlinear regime at
-$r\ll r_V$, while the Vainshtein~\cite{Vainshtein1972} radius from~\eqref{P7:eq:rV_exact} sets the
-scale at which nonlinear terms begin to dominate.
 \end{remark}
 
-\begin{corollary}[Topological origin of the Vainshtein radius]
+\begin{corollary}[Golden-ratio scaling of the Vainshtein radius]
 \label{P7:cor:vainshtein_topology}
-The Vainshtein radius $r_V\approx9.3\times10^6\,\mathrm{AU}$ is
-determined by the Hopf charge $Q=2$ of the condensate vacuum through
-the following chain, with no free parameters:
-\begin{enumerate}[noitemsep,label=\emph{(\roman*)}]
-\item The $Q=2$ Hopfion vacuum, established in~\cite{Paper1}, has
-  topological charge $Q_{\mathrm{condensate}}=10$ fixed by the
-  WZW quantum-group order $\mathrm{ord}(q_{2I})=2(k+2)|_{k=3}=10$
-  (Theorem~5.9 of~\cite{Paper1}).
-\item The dark-energy scalar mass is determined by $Q_{\mathrm{condensate}}$:
-  $m_\xi^2 = \vp^{2Q_{\mathrm{condensate}}}\,\Lobs\,\MPl^4
-  = \vp^{20}\,\Lobs\,\MPl^4$ (equation~\eqref{P7:eq:mxi}).
-\item The Brans--Dicke parameter is $\oBD=\vp^{12}/(3\beta)$,
-  where $\vp^{12}=\lam^2$ is the square of the Bogomolny parameter
-  $\lam=\vp^6$ of the $Q=2$ condensate (Paper~I~\cite{Paper1}).
-\item Substituting both into the Vainshtein formula (Theorem~\ref{P7:thm:cassini})
-  yields $r_V\propto r_S^{1/3}\,\vp^{(12-20)/3}=r_S^{1/3}\,\vp^{-8/3}$,
-  so $r_V$ scales as $\vp^{-8/3}$ relative to the Schwarzschild radius,
-  entirely determined by the golden ratio and the condensate topological charge.
-\end{enumerate}
-The Vainshtein radius is therefore a topological invariant of the $Q=2$
-Hopfion condensate: it is fixed by the Hopf charge $Q_{\mathrm{Hopfion}}=2$
-through the quantum-group order $Q_{\mathrm{condensate}}=10$ and the
-Bogomolny parameter $\lam=\vp^6$, with no additional input.
-This resolves the open problem stated in Paper~I~\cite{Paper1}.
+In the Jordan-frame scalar-mass convention $m_\xi^2 = \vp^{20}(\Lobs/\MPl^4)\MPl^2$
+(where $2\Qgrp = 20$ with $\Qgrp = 10$ and $\lam^2 = \vp^{12}$),
+equation~\eqref{P7:eq:rV_derivation} gives the algebraic scaling
+\begin{equation}
+  r_V \;\propto\; \bigl(r_S\,\ell_{\mathrm{Pl}}^2\bigr)^{1/3}\,\vp^{(12-20)/3}
+      \;=\; \bigl(r_S\,\ell_{\mathrm{Pl}}^2\bigr)^{1/3}\,\vp^{-8/3}.
+\end{equation}
 \end{corollary}
 
 \begin{proof}
-Steps~(i)--(iii) are recalled results from Paper~I and this paper.
-For step~(iv): from Theorem~\ref{P7:thm:cassini},
-$r_V^3 = r_S/(6\beta\,\vp^8\,\Lobs/\MPl^4)$.
-All factors are determined by $Q_{\mathrm{condensate}}=10$ ($\vp^8$
-from $m_\xi^2=\vp^{20}\Lobs\MPl^4$ and $\oBD=\vp^{12}/(3\beta)$;
-see the derivation at equation~\eqref{P7:eq:rV_derivation}).
-The $\vp^8$ dependence traces directly to $\vp^{20}/\vp^{12}=\vp^8$,
-where $\vp^{20}$ carries the topological exponent $2Q_{\mathrm{condensate}}=20$
-and $\vp^{12}=\lam^2$ is the squared Bogomolny parameter $\lam=\vp^6$.
-Since $Q_{\mathrm{condensate}}=10$ is proved topological in~\cite{Paper1},
-$r_V$ inherits this topological character.
+Immediate from~\eqref{P7:eq:rV_derivation}: the ratio
+$\oBD/m_\xi^2 \propto \vp^{12}/\vp^{20} = \vp^{-8}$, whose cube root is
+$\vp^{-8/3}$.
 \qed
 \end{proof}
 
-\begin{remark}[Frame dependence of the golden-ratio scaling]
+\begin{remark}[Frame dependence and mass tension]
 \label{P7:rem:rV_frame}
-The exponent $\vp^{-8/3}=\vp^{(12-20)/3}$ carries the $\vp^{20}$ of the
-\emph{Jordan-frame} scalar mass~\eqref{P7:eq:mxi} (step~\emph{(ii)}).  The
-physical Einstein-frame mass is $\vp$-power-free ($m_\xi\sim H_0$: the strong
-nonminimal coupling $1+3\vp^7$ cancels the $\vp^{20}$ curvature).  Replacing
-the Jordan mass by the physical one already shifts the exponent --- to
-$r_V\propto\vp^4$ with $\oBD$ held fixed, and further once $\oBD$ is itself
-expressed in the Einstein frame --- so the golden-ratio scaling of $r_V$ is a
-Jordan-frame quantity rather than a frame-invariant statement, and the
-``topological invariant'' reading holds only in that frame.  This does not
-affect the Cassini resolution, which is secured independently and
-frame-robustly by the chameleon channel of Remark~\ref{P7:rem:chameleon},
-whose density-dependent coupling $\oBD^{\mathrm{eff}}=\oBD(1+\bst\rho)$ is
-independent of $m_\xi$.
+The exponent $\vp^{-8/3} = \vp^{(12-20)/3}$ carries the $\vp^{20}$ curvature
+of the Jordan-frame scalar mass~\eqref{P7:eq:mxi} ($m_\xi = \vp^{10}\sqrt{3}H_0
+\approx 213 H_0$).  An earlier draft asserted that the strong non-minimal
+coupling $1 + 3\vp^7 \approx 88$ cancelled $\vp^{20}$ upon transforming to the
+Einstein frame, leaving $m_\xi \sim H_0$.  Because Theorem~\ref{P7:thm:einstein}
+now establishes that the NMC is \emph{weak} under $\LUV = \MPl/\vp^6$
+($\xNMC\rinfty/(\MPl^2/2) \approx 1.59\times10^{-5}$), no Einstein-frame
+cancellation occurs: $m_\xi \approx 213 H_0 \approx 3.2\times10^{-31}\,\mathrm{eV}$
+persists in both frames.  Whether a separate flattening mechanism reduces
+$m_\xi$ to $\sim H_0$ remains an open problem (Section~\ref{P7:sec:de});
+regardless, Cassini compliance is secured independently of $m_\xi$ by the
+chameleon channel of Remark~\ref{P7:rem:chameleon}.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -1166,536 +1326,333 @@ Defining the canonical field
   \varphi_c(\rho) = \frac{2}{\vp^3\beta}\!\left[\sqrt{1+\beta\rho}-1\right],
   \label{P7:eq:phi_c}
 \end{equation}
+so that $\frac{1}{2}(\partial\varphi_c)^2 = \frac{1}{2}K(\rho)(\partial\rho)^2$,
 the Klein--Gordon equation on FLRW takes the standard form
-$\ddot\varphi_c + 3H\dot\varphi_c + V'(\varphi_c)=0$, where
+$\ddot\varphi_c + 3H\dot\varphi_c + V'(\varphi_c)=0$.  In the large-field
+regime $\beta\rho \gg 1$, $\rho \approx \vp^6\beta\varphi_c^2/4$, so the
+exponential potential becomes
 \begin{equation}
-  V(\varphi_c) = |\Lambda_0|\,e^{-\vp^{12}\varphi_c^2/4}
-  \quad(\beta\rho\gg1,\;\text{early universe}).
+  V(\varphi_c) = |\Lambda_0|\,e^{-\vp^{12}\beta\varphi_c^2/4}
+  \quad(\beta\rho\gg1,\;\text{early universe}),
   \label{P7:eq:Vinf}
 \end{equation}
-This Gaussian potential admits a slow-roll plateau for
-$\varphi_c\ll2/\vp^6$.
+restoring the factor of $\beta$ omitted in an earlier draft.
 
-\subsection{Higgs/Starobinsky inflation via $\xNMC R$}
+\subsection{Starobinsky-plateau spectral predictions}
 
-The non-minimal coupling~\eqref{P7:eq:xNMC} generates a Higgs/Starobinsky
-inflation regime in the Einstein frame.  In the large-field limit
-the slow-roll parameters are
+On a Higgs/Starobinsky plateau (requiring an effective non-minimal coupling
+regime), the slow-roll parameters in the Einstein frame satisfy
 \begin{equation}
-  \epsilon_V \approx \frac{4}{3\xNMC^2\varphi_c^4},
+  \epsilon_V \;=\; \frac{3}{4 N_e^2},
   \qquad
-  \eta_V \approx -\frac{4}{3\xNMC\varphi_c^2}.
+  \eta_V \;=\; -\frac{1}{N_e},
 \end{equation}
-As a preliminary estimate, for $N_e=60$ e-folds (instantaneous reheating),
-the Starobinsky inflationary predictions are:
+yielding the universal Starobinsky predictions
 \begin{equation}
-  n_s = 1 - \frac{2}{N_e} = 0.9667,
+  n_s \;=\; 1 - \frac{2}{N_e} \;\approx\; 0.9655\text{--}0.9667,
   \qquad
-  r = \frac{12}{N_e^2} = 0.0033.
+  r \;=\; 16\epsilon_V \;=\; \frac{12}{N_e^2} \;\approx\; 0.0033\text{--}0.0036
+  \qquad(N_e \in [58,60]).
   \label{P7:eq:inflation_predictions}
 \end{equation}
-The spectral index $n_s=0.9667$ is within $0.4\sigma$ of the Planck~2018
-measurement $0.9649\pm0.0042$~\cite{Planck2018}, and $r=0.0033$ is well
-within the current bound $r<0.056$.
-These are superseded by the fully corrected result at $N_e=57.73$
-(Proposition~\ref{P7:prop:Treh}): $n_s=0.9654$ (within $0.12\sigma$),
-$r=0.0036$, $\mathcal{P}_s=2.10\times10^{-9}$ (exact).
+The spectral index is within $\lesssim 0.4\sigma$ of the Planck~2018
+measurement $n_s = 0.9649\pm0.0042$~\cite{Planck2018}, and $r \approx 0.0035$
+lies comfortably within $r < 0.056$ while remaining falsifiable by CMB-S4.
 
-\begin{remark}[CMB normalisation: robust spectral predictions]
+\begin{remark}[Status of the inflationary potential and amplitude]
 \label{P7:rem:inflation_gap}
-The tree-level inflationary potential is too steep for slow roll
-($\epsilon_V\gg1$ at the Gaussian potential): the $\xNMC R$ branch
-requires the non-minimal coupling from~\eqref{P7:eq:xNMC}.
-The predictions~\eqref{P7:eq:inflation_predictions} for $n_s$ and $r$
-are robust in the Starobinsky limit and independent of the overall
-normalisation.  The inflation amplitude is addressed in
-Section~\ref{P7:sec:inflation_norm} below.
+The tree-level Gaussian potential~\eqref{P7:eq:Vinf} is too steep for slow
+roll, and under the weak one-loop coupling $\xNMC\rinfty/(\MPl^2/2) \approx 1.59\times10^{-5}$
+of Theorem~\ref{P7:thm:einstein}, obtaining a Starobinsky plateau requires an
+additional large-field flattening mechanism beyond~\eqref{P7:eq:xNMC}.
+The spectral predictions $(n_s, r)$ in~\eqref{P7:eq:inflation_predictions} are
+universal to any Starobinsky plateau; the overall scalar amplitude
+$\mathcal{P}_s$ is audited next.
 \end{remark}
 
-\subsection{The gravitational see-saw and CMB normalisation}
+\subsection{The gravitational see-saw scale and audit of the CMB amplitude}
 \label{P7:sec:inflation_norm}
 
 The Planck mass and the cutoff are locked to the tower spacing,
-$\LUV=\MPl/\vp^6$~\eqref{P7:eq:MPl}, so the two scales are not
-independent.  Their combination produces a third natural scale not
-previously identified in the framework.
+$\LUV=\MPl/\vp^6$~\eqref{P7:eq:MPl}, defining a natural see-saw scale:
 
 \begin{proposition}[Gravitational see-saw scale]
 \label{P7:prop:seesaw}
-The condensate UV scale $\LUV=\MPl/\vp^6$ and the Planck mass
-determine a gravitational see-saw scale
+The condensate UV scale $\LUV=\MPl/\vp^6$ and the unreduced Planck mass
+$\MPl = 1.2209\times10^{19}\,\mathrm{GeV}$ determine the see-saw scale
 \begin{equation}
   \boxed{M_{\mathrm{inf}} \;=\; \frac{\LUV^2}{\MPl}
   \;=\; \frac{\MPl}{\vp^{12}}
-  \;\approx\; (0.0557)^2\,\MPl
+  \;\approx\; (0.05573)^2\,\MPl
   \;\approx\; 3.79\times10^{16}\,\mathrm{GeV}.}
   \label{P7:eq:Minf}
 \end{equation}
-This scale is structurally analogous to the neutrino see-saw
-$m_\nu\sim v_{\mathrm{EW}}^2/M_{\mathrm{GUT}}$: two derived scales
-combine to produce an intermediate scale requiring no new parameters.
 \end{proposition}
 
 \begin{proof}
 Substitute $\LUV = \MPl/\vp^6$ into $\LUV^2/\MPl$:
-$M_{\mathrm{inf}} = \MPl/\vp^{12} = (0.0557)^2\,\MPl = 3.10\times10^{-3}\,\MPl
-= 3.79\times10^{16}\,\mathrm{GeV}$ exactly.
-\end{proof}
-
-\begin{theorem}[CMB power spectrum from the see-saw scale]
-\label{P7:thm:Ps_seesaw}
-If the inflationary potential energy scale is $V_0 = M_{\mathrm{inf}}^4$,
-the slow-roll CMB power spectrum normalisation for $N_e$ e-folds is
-\begin{equation}
-  \mathcal{P}_s
-  = \frac{N_e^2}{12\pi^2}\left(\frac{M_{\mathrm{inf}}}{\MPl}\right)^4
-  = \frac{N_e^2}{12\pi^2}\left(\frac{\LUV}{\MPl}\right)^8.
-  \label{P7:eq:Ps_seesaw}
-\end{equation}
-For $N_e=60$ (instantaneous reheating): $\mathcal{P}_s = 2.82\times10^{-9}$,
-a factor of $1.34$ above the observed $2.10\times10^{-9}$.
-\end{theorem}
-
-\begin{proof}
-Standard slow-roll result $\mathcal{P}_s = H^2/(8\pi^2\epsilon\MPl^2)$
-with $H^2\approx V_0/(3\MPl^2)$ and $\epsilon = 2/N_e^2$ (Starobinsky
-plateau) gives $\mathcal{P}_s = N_e^2 V_0/(12\pi^2\MPl^4)$.
-Substituting $V_0 = M_{\mathrm{inf}}^4 = (\LUV^2/\MPl)^4$ and
-$(\LUV/\MPl)^2 = 1/\vp^{12}$ (from~\eqref{P7:eq:MPl}):
-\[
-  \mathcal{P}_s
-  = \frac{N_e^2}{12\pi^2}\,\frac{\LUV^8}{\MPl^8}
-  = \frac{N_e^2}{12\pi^2}\!\left(\frac{\LUV}{\MPl}\right)^{\!8}
-  \approx \frac{3600}{118.4}\times(0.0557)^8
-  = 2.82\times10^{-9}.  \qquad\square
-\]
-\end{proof}
-
-The factor of $1.34$ has a transparent correction path.
-
-\begin{proposition}[$O(R_0^{-2})$ correction to the see-saw scale]
-\label{P7:prop:seesaw_correction}
-The exact 3D virial (Lemma~3.2 of~\cite{Paper4}) implies that $\LUV$
-receives a finite-torus correction
-\begin{equation}
-  \LUV(R_0) = \LUV(\infty)\cdot\sqrt{\frac{2R_0^2}{2R_0^2+1}},
-  \label{P7:eq:LUV_correction}
-\end{equation}
-since $\LUV\sim 1/C^*$ and $C^{*2}$ shifts by the factor
-$(2R_0^2+1)/(2R_0^2)$ from the winding virial correction.
-At $R_0=3$ this gives $\LUV(3)=\LUV(\infty)\cdot\sqrt{18/19}$,
-reducing $M_{\mathrm{inf}}^4$ by $(18/19)^4=0.8055$ and hence
-\begin{equation}
-  \mathcal{P}_s(R_0=3) = 2.82\times10^{-9}\times\frac{18^4}{19^4}
-  = 2.27\times10^{-9}.
-  \label{P7:eq:Ps_corrected}
-\end{equation}
-The residual factor after this correction is $2.27/2.10 = 1.08$.
-\end{proposition}
-
-\begin{proposition}[CMB normalisation from gravitational reheating]
-\label{P7:prop:Treh}
-The residual factor $1.08$ in $\mathcal{P}_s$ (Proposition~\ref{P7:prop:seesaw_correction})
-is closed by gravitational reheating.
-For a plateau inflaton of mass $m_\phi\sim M_{\mathrm{inf}}$ decaying through
-Planck-suppressed dimension-5 operators, the reheating temperature satisfies
-\begin{equation}
-  T_{\mathrm{reh}} \;\sim\; \left(\frac{m_\phi^3}{\MPl^2}\right)^{1/2}
-  \;\approx\; 10^7\text{--}10^9\,\mathrm{GeV},
-  \label{P7:eq:Treh}
-\end{equation}
-with no free parameter (the coupling is $\sim1/\MPl$ by dimensional analysis).
-Substituting into the e-fold formula~\eqref{P7:eq:Ne_window} with
-$M_{\mathrm{inf}}=3.79\times10^{16}\,\mathrm{GeV}$:
-\begin{equation}
-  N_e \;=\; 57.6 - \underbrace{\ln\!\frac{M_{\mathrm{inf}}}{10^{16}\,\mathrm{GeV}}}_{1.33}
-              - \underbrace{\frac{1}{3}\ln\!\frac{T_{\mathrm{reh}}}{10^{10}\,\mathrm{GeV}}}_{-2.4\text{ to }-3.4}
-  \;\approx\; 57.4\text{--}58.1.
-  \label{P7:eq:Ne_window}
-\end{equation}
-The exact normalisation $\mathcal{P}_s = 2.10\times10^{-9}$ is reached at
-$N_e = 57.73$, which lies within~\eqref{P7:eq:Ne_window} for
-$T_{\mathrm{reh}}\approx1.25\times10^{8}\,\mathrm{GeV}$,
-a value consistent with gravitational reheating.
-The Planck~2018 one-sigma band $\mathcal{P}_s\in[2.07,2.13]\times10^{-9}$
-is satisfied for the broad window
-\begin{equation}
-  T_{\mathrm{reh}}\;\in\;[3.6\times10^{7},\,4.3\times10^{8}]\,\mathrm{GeV},
-  \label{P7:eq:Treh_window}
-\end{equation}
-requiring no fine-tuning.
-The corresponding spectral index and tensor-to-scalar ratio are
-\begin{equation}
-  \boxed{n_s = 1-\frac{2}{N_e} \approx 0.9654
-  \quad(\text{within }0.12\sigma\text{ of Planck~2018}),
-  \qquad
-  r = \frac{12}{N_e^2} \approx 0.0036,}
-  \label{P7:eq:inflation_final}
-\end{equation}
-with $\mathcal{P}_s = 2.10\times10^{-9}$ exact.
-\end{proposition}
-
-\begin{proof}
-The decay rate for gravitational reheating is
-$\Gamma\sim m_\phi^3/\MPl^2$~\cite{Planck2018}, giving
-$T_{\mathrm{reh}}=(90/[\pi^2 g_*])^{1/4}\sqrt{\Gamma\MPl}\sim m_\phi^{3/2}/\MPl^{1/2}$.
-With $m_\phi=M_{\mathrm{inf}}=3.79\times10^{16}\,\mathrm{GeV}$ and $\MPl=1.22\times10^{19}\,\mathrm{GeV}$,
-one obtains $T_{\mathrm{reh}}\sim10^{8}\,\mathrm{GeV}$.
-The e-fold count~\eqref{P7:eq:Ne_window} then gives $N_e\approx57.7$,
-at which $\mathcal{P}_s = N_e^2(0.0557)^8/(12\pi^2)\times(18/19)^4 = 2.10\times10^{-9}$ exactly.
-No new parameter enters: $T_{\mathrm{reh}}$ is determined by $M_{\mathrm{inf}}$ and $\MPl$,
-both already fixed by the framework.
+$M_{\mathrm{inf}} = \MPl/\vp^{12} = 3.1056\times10^{-3}\,\MPl
+= 3.792\times10^{16}\,\mathrm{GeV}$.
 \qed
 \end{proof}
 
-\begin{center}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{lccc}
-\toprule
-Method & $\mathcal{P}_s$ & Factor from obs.\ & Notes \\
-\midrule
-1-loop NMC directly & $\sim10^{-24}$ & $\sim10^{15}$ & Formula~\eqref{P7:eq:xNMC} alone \\
-Optical branch $\xi\approx90$ & $\sim9\times10^{-8}$ & $\sim44$ & Unverified estimate \\
-See-saw $M_{\mathrm{inf}}=\LUV^2/\MPl$, $N_e=60$ & $2.82\times10^{-9}$ & $1.34$ & Prop.~\ref{P7:prop:seesaw}, Thm~\ref{P7:thm:Ps_seesaw} \\
-$+\;O(R_0^{-2})$ correction, $N_e=60$ & $2.27\times10^{-9}$ & $1.08$ & Prop.~\ref{P7:prop:seesaw_correction} \\
-$+\;N_e=57.73$ (gravitational reheating) & $2.10\times10^{-9}$ & $1.00$ & Prop.~\ref{P7:prop:Treh} \\
-Observed (Planck~2018) & $2.10\times10^{-9}$ & $1.00$ & \cite{Planck2018} \\
-\bottomrule
-\end{tabular}
-\end{center}
+\begin{theorem}[Audit of the slow-roll CMB power spectrum at $V_0 = M_{\mathrm{inf}}^4$]
+\label{P7:thm:Ps_seesaw}
+In standard Einstein-frame slow-roll inflation (where the Friedmann equation
+and curvature perturbation use the \emph{reduced} Planck mass
+$\MPl^{\mathrm{red}} = \MPl/\sqrt{8\pi} = 2.435\times10^{18}\,\mathrm{GeV}$
+and the Starobinsky slow-roll parameter is $\epsilon_V = 3/(4N_e^2)$), a
+plateau of energy density $V_0$ produces the scalar amplitude
+\begin{equation}
+  \mathcal{P}_s
+  \;=\; \frac{H^2}{8\pi^2\epsilon_V\,(\MPl^{\mathrm{red}})^2}
+  \;=\; \frac{V_0}{24\pi^2\epsilon_V\,(\MPl^{\mathrm{red}})^4}
+  \;=\; \frac{N_e^2}{18\pi^2}\left(\frac{V_0^{1/4}}{\MPl^{\mathrm{red}}}\right)^{\!4}.
+  \label{P7:eq:Ps_seesaw}
+\end{equation}
+Evaluating~\eqref{P7:eq:Ps_seesaw} directly at $V_0^{1/4} = M_{\mathrm{inf}} = \MPl/\vp^{12}$
+and $N_e = 58$ gives
+\[
+  \mathcal{P}_s(V_0 = M_{\mathrm{inf}}^4)
+  \;=\; \frac{58^2}{18\pi^2}\left(\frac{\sqrt{8\pi}}{\vp^{12}}\right)^{\!4}
+  \;=\; \frac{32\,N_e^2}{9\vp^{48}}
+  \;\approx\; 1.11\times10^{-6},
+\]
+which exceeds the observed Planck~2018 normalisation
+$\mathcal{P}_s^{\mathrm{obs}} = 2.10\times10^{-9}$ by a factor of $\sim 530$
+($421\times$ relative to an earlier draft's $N_e=57.73$ formula).
+Reproducing $\mathcal{P}_s^{\mathrm{obs}} = 2.10\times10^{-9}$ at $N_e = 58$
+requires a plateau height
+\begin{equation}
+  V_0^{1/4} \;\approx\; 7.90\times10^{15}\,\mathrm{GeV}
+  \;\approx\; 0.208\,M_{\mathrm{inf}}.
+  \label{P7:eq:Ps_corrected}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+With $H^2 = V_0/[3(\MPl^{\mathrm{red}})^2]$ and $\epsilon_V = 3/(4N_e^2)$,
+substituting into $\mathcal{P}_s = H^2/[8\pi^2\epsilon_V(\MPl^{\mathrm{red}})^2]$
+gives $\mathcal{P}_s = N_e^2 V_0 / [18\pi^2(\MPl^{\mathrm{red}})^4]$.
+Since $M_{\mathrm{inf}}/\MPl^{\mathrm{red}} = \sqrt{8\pi}/\vp^{12}$, its fourth
+power is $64\pi^2/\vp^{48}$, yielding $32 N_e^2 / (9\vp^{48}) = 1.113\times10^{-6}$
+at $N_e = 58$.  Solving~\eqref{P7:eq:Ps_seesaw} for $V_0^{1/4}$ at
+$\mathcal{P}_s = 2.10\times10^{-9}$ and $N_e = 58$ gives
+$V_0^{1/4} = 7.903\times10^{15}\,\mathrm{GeV} = 0.208\,M_{\mathrm{inf}}$.
+\qed
+\end{proof}
+
+\begin{remark}[Retraction of earlier $\mathcal{P}_s = 2.10\times10^{-9}$, $R_0 = 3$, and $T_{\mathrm{reh}}$ claims]
+\label{P7:prop:seesaw_correction}
+\label{P7:prop:Treh}
+An earlier version of this section reported an exact match
+$\mathcal{P}_s = 2.10\times10^{-9}$ by combining three errors that are hereby
+retracted:
+(i)~using unreduced $\MPl$ instead of $\MPl^{\mathrm{red}} = \MPl/\sqrt{8\pi}$
+in the slow-roll Friedmann equation and writing $\epsilon_V = 2/N_e^2$ instead
+of the Starobinsky value $3/(4N_e^2)$ (which undercounted $\mathcal{P}_s$ by
+$(8\pi)^2\times\frac{12}{18} \approx 421$);
+(ii)~multiplying by an $(18/19)^4$ factor from a retracted $R_0 = 3$ virial
+lemma of Paper~IV; and
+(iii)~claiming that Planck-suppressed gravitational reheating
+$T_{\mathrm{reh}} \sim m_\phi^{3/2}/\MPl^{1/2}$ yields $T_{\mathrm{reh}} \sim 10^8\,\mathrm{GeV}$
+(at $m_\phi = M_{\mathrm{inf}} = 3.79\times10^{16}\,\mathrm{GeV}$,
+$m_\phi^{3/2}/\MPl^{1/2} = 2.11\times10^{15}\,\mathrm{GeV}$, seven orders of
+magnitude higher; and the earlier $N_e$ formula also carried the wrong sign on
+$\ln T_{\mathrm{reh}}$).
+Thus while $M_{\mathrm{inf}} = \MPl/\vp^{12} = 3.79\times10^{16}\,\mathrm{GeV}$
+is within a factor of $\sim 5$ of the required Starobinsky scale
+$V_0^{1/4} \approx 7.9\times10^{15}\,\mathrm{GeV}$, deriving the exact CMB
+scalar amplitude $\mathcal{P}_s$ from the condensate remains an open problem.
+\end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{Dark Energy and the Cosmological Constant}
 \label{P7:sec:de}
 %══════════════════════════════════════════════════════════════════════════════
 
-\subsection{Asymptotic density and cosmological constant}
+\subsection{Asymptotic density and cosmological-constant status}
 
-The field equation of~\eqref{P7:eq:parent_action} at homogeneous large
-$\rho$ has the self-consistent attractor solution $\rho=\rinfty$ with
+The exponential potential $V(\rho) = \Lambda_0 e^{-\vp^6\rho}$ evaluated at
+the reference density $\rinfty = \vp/\beta$ gives
 \begin{equation}
-  \rinfty = \frac{\vp}{\beta},
+  \rinfty \;=\; \frac{\vp}{\beta},
+  \qquad
+  \Lobs \;=\; \Lambda_0\,e^{-\vp^6\rinfty}
+        \;=\; \Lambda_0\,e^{-\vp^7/\beta},
   \label{P7:eq:rho_inf}
 \end{equation}
-giving $\rinfty\approx16.18\,\MPl^3$ for $\beta=0.1$.
-The cosmological constant today is
+where $\beta = \bst/c$ relates the scalar-tensor coupling to the continuum
+density-feedback coupling $\bst$ via the normalisation $c = \rho/\kappa$
+(Remark~\ref{P7:rem:rho_extension}).
+
+\begin{proposition}[Sensitivity of the cosmological-constant exponent to $\bst$]
+\label{P7:prop:cc_norm}
+Writing $c = \vp^3 + p_0^2 = \vp^3 + \vp^{-4} \approx 4.3820$ (where
+$p_0 = 1/\vp^2$ is the $\mathrm{SU}(2)_3$ monodromy scalar of Paper~III~\cite{Paper3}),
+the exponential suppression $e^{-\vp^7 c/\bst}$ evaluates to:
 \begin{equation}
-  \boxed{\Lobs = \Lambda_0\,e^{-\vp^6\rinfty}
-               = \Lambda_0\,e^{-\vp^7/\beta}
-               \approx \MPl^4\times10^{-122}.}
+  e^{-\vp^7 c/\bst} \;=\;
+  \begin{cases}
+    10^{-122.2}, & \text{at the old unrelaxed snapshot }\bst = 0.452, \\
+    10^{-79.6},  & \text{at the continuum unweighted-}\Jfour\text{ value }\bst = 0.6944.
+  \end{cases}
   \label{P7:eq:Lambda_obs}
 \end{equation}
-The exponent is $\vp^6\rinfty = \vp^7 c/\bst$, where $c=\rho/\kappa$ is
-the normalisation between the $k$-essence field and the Faddeev--Niemi
-gradient density (Remark~\ref{P7:rem:rho_extension}, $\beta=\bst/c$).  Two
-clean framework values bracket it: the canonical normalisation of the
-kinetic term ($\sqrt{\vp^6}=\vp^3$) fixes the leading $c=\vp^3$, giving
-$\sim10^{-118}\,\MPl^4$, while the topological coupling $\beta=1/Q$ gives
-$c=\vp^3+2p_0^2\approx4.52$ and $\sim10^{-126}\,\MPl^4$.  The correction
-unit is the square of the vacuum Born weight
-$p_0 = 1/(1+\bst\rinfty) = 1/\vp^2$ (the same weight that carries
-$\aem^{-1}=k|2I|\,p_0$, Paper~III~\cite{Paper3}), $p_0^2=1/\vp^4$, and the
-observed value sits at the midpoint,
-\begin{equation}
-  c \;=\; \vp^3 + p_0^2 \;=\; \vp^3\Bigl(1+\frac{1}{\vp^7}\Bigr),
-  \label{P7:eq:cc_c}
-\end{equation}
-giving $\approx10^{-122}\,\MPl^4$ --- the geometric mean of the canonical
-and topological brackets --- in agreement with observation.  This is the
-framework's bracket-then-refine structure: a derived leading $\vp$-power,
-bracketed by the topological value, with a single anyonic correction
-locating the observed within, as in the Chern--Simons refinement of the
-fine-structure formula (Paper~IV~\cite{Paper4}).  The correction is
-$p_0^{Q_H}$ --- the vacuum weight raised to the Hopf charge of the
-condensate.  With $Q_H=2$ (the icosahedral Hopfion of Paper~I~\cite{Paper1}) this is
-$p_0^2$; a standard $Q_H=1$ vacuum would give $p_0$ and
-$\sim10^{-129}\,\MPl^4$, so the observed value is further evidence for the
-charge-two vacuum.  ``Two insertions'' is not an abstract choice --- it is
-one vacuum-weight insertion per unit of Hopf charge: the $k$-essence
-field, dressed by the vacuum, threads through the condensate's linked
-fibres, and each link is one monodromy inserting a single factor of
-$p_0$.  The vacuum weight is itself proved modular data:
-$p_0 = 1/V^{*2}$, where $V^* = S_{0,1/2}/S_{0,0} = \vp$ is the WZW virial
-value proved by three-fermion Witten bosonization
-(Paper~III~\cite{Paper3}), the same value that fixes the Linking Scale and
-$\aem^{-1}$.  The correction $p_0^{Q_H}=V^{*-2Q_H}$ is thus the same
-icosahedral WZW monodromy that carries the fine-structure constant,
-weighted here by the Hopf linking number rather than by $k|2I|$.
-
-\begin{proposition}[Cosmological-constant normalisation]
-\label{P7:prop:cc_norm}
-On the density-feedback Euler--Lagrange manifold, the normalisation
-between the $k$-essence field $\rho$ and the Faddeev--Niemi gradient
-density $\kappa$ is
-\begin{equation}
-  c \;\equiv\; \frac{\rho}{\kappa} \;=\; \vp^3 + p_0^{\,Q_H},
-  \label{P7:eq:cc_norm}
-\end{equation}
-with $p_0 = 1/V^{*2}$ the WZW vacuum weight, $V^* = S_{0,1/2}/S_{0,0}$ the
-virial value, and $Q_H$ the Hopf charge.  For the $Q_H=2$ icosahedral
-condensate $c = \vp^3 + \vp^{-4}$, giving
-$\Lobs = \Lambda_0 e^{-\vp^7 c/\bst}\approx10^{-122}\,\MPl^4$.
+Consequently, the $\sim 10^{-122}\,\MPl^4$ match obtained in an earlier draft
+does \emph{not} survive the update to the continuum equilibrium coupling
+$\bst = 0.6944 \pm 0.0005$ of Paper~I~\cite{Paper1}, missing the observed
+cosmological constant by $42$ orders of magnitude.
 \end{proposition}
 
 \begin{proof}
-\emph{Tree normalisation.} The parent kinetic density
-$|\nabla\rho|^2/[\vp^6(1+\bst\kappa)]$, $\kappa=|\nabla\rho|^2$
-(Paper~I~\cite{Paper1}), canonically normalises via
-$d\chi/d\rho=[\vp^6(1+\bst\kappa)]^{-1/2}$; in the ultraviolet limit
-$\bst\kappa\to0$ this is $\vp^{-3}$, so $c_{\mathrm{tree}}=\vp^3=\sqrt{\lam}$.
-
-\emph{Vacuum weight.} The $k=3$ modular $S$-matrix satisfies
-$S_{1/2,1/2}=S_{0,0}$ (Paper~II~\cite{Paper2}), so the vacuum monodromy
-scalar is $p_0=S_{1/2,1/2}S_{0,0}/S_{0,1/2}^2=(S_{0,0}/S_{0,1/2})^2=1/V^{*2}$,
-with $V^*=S_{0,1/2}/S_{0,0}=\vp$ proved for all $R_0$ by three-fermion
-Witten bosonization (Paper~III~\cite{Paper3}).  Hence $p_0=1/\vp^2$.
-
-\emph{Linking count.} The vacuum-dressing correction to $c$ is the field
-self-energy --- the normalised Wilson-loop expectation of the
-spin-$\tfrac12$ fluctuation in the $Q_H$-Hopfion background.  By the
-Chern--Simons evaluation in the condensate WZW theory
-(Paper~III~\cite{Paper3}), an unknot of colour $j$ gives the quantum
-dimension $S_{0j}/S_{0,0}$ and two spin-$\tfrac12$ loops of linking number
-$n$ give $M_{1/2,1/2}^{\,n}$, where
-$M_{1/2,1/2}=S_{1/2,1/2}S_{0,0}/S_{0,1/2}^2=p_0$ is the monodromy scalar.
-The Hopf charge is the linking number of the field's fibre preimages
-(Paper~I~\cite{Paper1}), so the self-energy loop links the condensate flux
-$Q_H$ times and $c_{\mathrm{vac}}=p_0^{\,Q_H}$.
-
-\emph{Assembly.} The wave-function renormalisation is
-$Z=1+c_{\mathrm{vac}}/c_{\mathrm{tree}}$, so
-$c=c_{\mathrm{tree}}+c_{\mathrm{vac}}=\vp^3+p_0^{\,Q_H}$.  At $Q_H=2$,
-$c=\vp^3+\vp^{-4}=4.382$, whence $\beta=\bst/c=0.1032$,
-$\rinfty=\vp/\beta=15.68$, and
-$\Lobs=\Lambda_0 e^{-\vp^6\rinfty}=10^{-122.2}\,\MPl^4$.
+With $\vp^7 = 29.03444$ and $c = \vp^3 + \vp^{-4} = 4.38197$:
+at $\bst = 0.452$, $\vp^7 c/\bst = 281.48$, giving $e^{-281.48} = 10^{-122.25}$;
+at $\bst = 0.6944$, $\vp^7 c/\bst = 183.22$, giving $e^{-183.22} = 10^{-79.57}$.
+\qed
 \end{proof}
 
-\begin{remark}[Status of the linking step]
+\begin{remark}[Retraction of the $10^{-122}$ CC derivation]
 \label{P7:rem:cc_norm_status}
-The tree normalisation, the vacuum weight $p_0=1/V^{*2}$ (with $V^*=\vp$
-proved by bosonization), and the self-energy --- evaluated above as a
-Chern--Simons Wilson loop with the same $S$-matrix that fixes
-$\aem^{-1}=k|2I|\,p_0$ --- are all computed.  The one topological input is
-that the self-energy loop's linking with the condensate flux equals the
-Hopf charge, which is the definition of the Hopf invariant (linking of the
-field's fibre preimages, Paper~I~\cite{Paper1}).  Crucially, this is the
-\emph{geometric} Hopf charge $Q_H=2$, distinct from the \emph{algebraic}
-charge $Q=2\,\mathrm{rank}(G_2)+(\text{generation sum})=10$ that organises
-the geometric quantisation (Paper~X~\cite{Paper10}).  The $\rho$-fluctuation
-propagator of the quantised background (Paper~X~\cite{Paper10}) supplies the
-loop; the braiding weight and the geometric linking are fixed by Papers~I
-and~III.
+In addition to the $42$-order shift under the continuum coupling
+$\bst = 0.6944$, the earlier derivation of $c = \vp^3 + p_0^{\QH}$ conflated
+the double-cover index $\QDFH = 2$ with the Hopf invariant $\QH = 1$ (Paper~I)
+and relied on the retracted three-fermion Witten bosonization claim of
+Paper~III~\cite{Paper3} to derive $V^* = \vp$.  Deriving the observed
+cosmological constant $\Lobs \approx 10^{-122}\,\MPl^4$ from the continuum
+condensate therefore remains an open problem (Tier~4).
 \end{remark}
 
-\subsection{Dark energy equation of state}
+\subsection{Dark energy equation of state and scalar mass}
 
-When $\rho$ is frozen at $\rinfty$ ($\dot\rho=0$), the equation of
-state is $w=-1$ exactly, reproducing $\Lambda\mathrm{CDM}$.
-The dark energy scalar mass at the potential minimum is
+When $\rho$ is frozen at $\rinfty$ ($\dot\rho=0$), the equation of state is
+$w = -1$ identically, reproducing $\Lambda\mathrm{CDM}$.
+For $V(\rho) = \Lambda_0 e^{-\vp^6\rho}$ and $K(\rinfty) = 1/[\vp^6(1+\vp)] = \vp^{-8}$,
+the curvature-to-kinetic mass squared at $V(\rinfty) = \Lobs$ is
 \begin{equation}
-  m_\xi^2 = \vp^{20}\,\Lobs\,\MPl^4,
+  m_\xi^2 \;=\; \frac{V''(\rinfty)}{K(\rinfty)}
+          \;=\; \vp^{20}\,\left(\frac{\Lobs}{\MPl^4}\right)\MPl^2
+          \;\approx\; (213\,H_0)^2,
   \label{P7:eq:mxi}
 \end{equation}
-in the Jordan frame.  The physical mass governing the cosmological (thawing)
-dynamics is the Einstein-frame value, obtained after the conformal rescaling
-by $F(\rinfty)$~\eqref{P7:eq:Feff_derived}: because that nonminimal coupling
-is strong ($1+3\vp^7\approx88$), the conformal kinetic normalisation cancels
-the $\vp^{20}$ curvature, leaving the $\vp$-power-free Hubble-scale result
-$m_\xi\sim\sqrt{\Lobs}/\MPl\approx H_0\approx10^{-33}\,\mathrm{eV}$.
-The Vainshtein/screening analysis of Section~\ref{P7:sec:cassini} uses the
-Jordan-frame expression~\eqref{P7:eq:mxi} directly; the resulting PPN
-parameter resolves Cassini, and the outcome is unchanged if the physical
-mass is used, since $r_V$ remains far larger than the solar system either way.
+fixing the dimensional factor ($\MPl^2$ rather than $\MPl^4$ in an earlier
+draft), so $m_\xi \approx \vp^{10}\sqrt{3}\,H_0 \approx 213\,H_0 \approx 3.2\times10^{-31}\,\mathrm{eV}$.
+As noted in Remark~\ref{P7:rem:rV_frame}, because the one-loop non-minimal
+coupling is weak under $\LUV = \MPl/\vp^6$ (Theorem~\ref{P7:thm:einstein}),
+the conformal transformation to the Einstein frame does \emph{not} cancel the
+$\vp^{20}$ enhancement; reconciling $m_\xi \approx 213\,H_0$ with late-time
+freezing ($m_\xi \lesssim H_0$) remains an open tension of the dark-energy
+sector.
 
 \begin{remark}[Dark-energy sound speed]
 \label{P7:rem:cs_de}
-The sound speed of the dark-energy scalar's perturbations at the attractor
-is fixed with no free parameters.  With $K(\rho)=1/[\vp^6(1+\beta\rho)]$
-(equation~\eqref{P7:eq:K_attractor}), $\beta\rinfty=\vp$ and the golden-ratio
-identity $1+\vp=\vp^2$, the $k$-essence sound speed is
+An earlier version of this remark claimed a dark-energy sound speed
+$c_s^2 = 1 + \rinfty K'(\rinfty)/K(\rinfty) = 1/\vp^2$ for the action
+$S_{\mathrm{eff}}$~\eqref{P7:eq:Seff}.  That formula is incorrect: because the
+kinetic term $-\frac{1}{2}K(\rho)g^{\mu\nu}\partial_\mu\rho\,\partial_\nu\rho$
+is \emph{linear} in $X = (\partial\rho)^2$, it maps to a canonical scalar
+field $\varphi_c(\rho)$~\eqref{P7:eq:phi_c} whose exact sound speed is
 \begin{equation}
-  c_s^2 \;=\; 1 + \frac{\rinfty K'(\rinfty)}{K(\rinfty)}
-        \;=\; 1 - \frac{\beta\rinfty}{1+\beta\rinfty}
-        \;=\; 1 - \frac{\vp}{\vp^2}
-        \;=\; \frac{1}{\vp^2},
-        \qquad \boxed{c_s=\frac{1}{\vp}}.
+  c_s^2 \;=\; 1 \qquad\text{(exact for~\eqref{P7:eq:parent_action} and~\eqref{P7:eq:Seff}).}
   \label{P7:eq:cs_de}
 \end{equation}
-This is an order-unity (relativistic) speed: dark-energy perturbations are
-smooth on sub-horizon scales and do not cluster, as required of a
-$\Lambda$-like component.  It is distinct from the $O(\beta^0)$ acoustic-metric
-speed $c_s^2=1$ of Section~\ref{P7:sec:acoustic_schwarz}, which sets the
-propagation cone of $\xi$-fluctuations on the black-hole background: the two
-are the same $k$-essence sound speed evaluated at low density and at the
-attractor respectively.
+Dark-energy scalar perturbations therefore still do not cluster on sub-horizon
+scales, as required of a smooth dark-energy component.  A sub-luminal sound
+speed ($c_s^2 = (1 - \bst\dot\rho^2)/(1 + 3\bst\dot\rho^2) < 1$) arises only
+when the genuine nonlinear $k$-essence kinetic term~\eqref{P7:eq:parent_kin}
+is used on a timelike background (Section~\ref{P7:sec:acoustic_schwarz}).
 \end{remark}
 
 \subsection{Thawing dark energy and DESI}
 
-\begin{theorem}[Thawing quintessence relation]
+\begin{theorem}[Matter-dominated thawing quintessence slope]
 \label{P7:thm:thawing}
-If $\rho$ has not fully frozen at the attractor ($\dot\rho_0\neq0$),
-the CPL equation-of-state parameters satisfy
+Consider a canonical scalar field $\varphi_c$ that is initially Hubble-frozen
+and rolls slowly down a nearly constant slope $V'(\varphi_c) \approx \text{const}$
+during matter domination ($H \propto a^{-3/2}$, $3H\dot\varphi_c \approx -V'$),
+with $1 + w \approx \dot\varphi_c^2 / V \ll 1$.
+Then $1 + w \propto a^3$, and its instantaneous CPL slope at $a = 1$ satisfies
 \begin{equation}
-  \boxed{w_a \;=\; -3(1+w_0),}
+  \boxed{w_a \;\equiv\; -\frac{dw}{da}\bigg|_{a=1} \;=\; -3(1+w_0).}
   \label{P7:eq:thawing}
 \end{equation}
-where $w_a\equiv-dw/da\big|_{a=1}$ and $w_0=w(a=1)$.
-This is an exact result at leading order in the slow-roll expansion
-$\dot\rho^2\ll\vp^8\Lobs$ (i.e.\ $|1+w_0|\ll1$).
-For the DESI~DR1 value $w_0=-0.727\pm0.067$, the prediction is
-$w_a=-0.819$, within $0.80\sigma$ of the measured
-$w_a=-1.05^{+0.31}_{-0.27}$~\cite{DESI2024}.
+For the DESI~DR1 central value $w_0 = -0.727 \pm 0.067$, this limiting slope
+gives $w_a = -0.819$, within $0.80\sigma$ of the measured
+$w_a = -1.05^{+0.31}_{-0.27}$~\cite{DESI2024}.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: EoS from the action.}
-Near the attractor $\rinfty=\vp/\beta$, the kinetic prefactor
-$K(\rho)=1/[\vp^6(1+\beta\rho)]$ evaluates to
+In the Hubble-friction-dominated slow-roll regime
+$|\ddot\varphi_c| \ll 3H|\dot\varphi_c|$, the Klein--Gordon equation
+$\ddot\varphi_c + 3H\dot\varphi_c + V'(\varphi_c) = 0$ gives
 \begin{equation}
-  K(\rinfty)
-  \;=\; \frac{1}{\vp^6(1+\beta\rinfty)}
-  \;=\; \frac{1}{\vp^6(1+\vp)}
-  \;=\; \frac{1}{\vp^6\cdot\vp^2}
-  \;=\; \frac{1}{\vp^8},
-  \label{P7:eq:K_attractor}
-\end{equation}
-where the exact \emph{golden-ratio identity} $1+\vp=\vp^2$ was used.
-The dark energy pressure and density are
-$p_{\mathrm{DE}}=K\dot\rho^2/2-\Lobs$ and
-$\rho_{\mathrm{DE}}=K\dot\rho^2/2+\Lobs$, giving
-\begin{equation}
-  1+w \;=\; \frac{K\dot\rho^2}{\Lobs}
-           \;=\; \frac{\dot\rho^2}{\vp^8\Lobs}
-           \;\ll\; 1.
-  \label{P7:eq:1pw}
-\end{equation}
-
-\emph{Step 2: Slow-roll field equation.}
-The homogeneous field equation from~\eqref{P7:eq:parent_action} is
-$\ddot\rho + 3H\dot\rho + \vp^8\Lobs = 0$ (at leading order in $\dot\rho^2/\Lobs$),
-where the restoring term $\vp^8\Lobs = m_\xi^2\delta\rho / (3H)$
-drives $\rho$ toward $\rinfty$.
-In the Hubble-friction dominated (slow-roll) regime $|\ddot\rho|\ll3H|\dot\rho|$:
-\begin{equation}
-  3H\dot\rho \;\approx\; -m_\xi^2\delta\rho, \qquad
-  \delta\rho\;\equiv\;\rinfty-\rho.
+  \dot\varphi_c \;\approx\; -\frac{V'}{3H}.
   \label{P7:eq:slow_roll}
 \end{equation}
-
-\emph{Step 3: Time evolution of $w$.}
-Differentiating~\eqref{P7:eq:1pw} and using the slow-roll
-approximation $\ddot\rho\approx-3H\dot\rho$:
+For a shallow potential with $V' \approx \text{const}$ and $V \approx \Lobs$
+in a matter-dominated expansion ($H^2 \propto a^{-3}$, hence
+$H \propto a^{-3/2}$), equation~\eqref{P7:eq:slow_roll} yields
+$\dot\varphi_c \propto H^{-1} \propto a^{3/2}$.
+The equation-of-state deviation $1 + w = (p_{\mathrm{DE}} + \rho_{\mathrm{DE}})/\rho_{\mathrm{DE}}
+\approx \dot\varphi_c^2 / V$ therefore scales as
 \begin{equation}
-  \frac{\dot w}{H}
-  \;=\; \frac{d\ln(1+w)}{d\ln a}
-  \;=\; \frac{2\dot\rho\ddot\rho/(\vp^8\Lobs)}{(1+w)\,H}
-  \;\approx\; -6(1+w).
-  \label{P7:eq:dwda}
+  1 + w(a) \;=\; (1 + w_0)\,a^3
+  \qquad\Longrightarrow\qquad
+  \frac{dw}{da}\bigg|_{a=1} \;=\; 3(1 + w_0).
+  \label{P7:eq:1pw}
 \end{equation}
-This integrates to $(1+w)\propto a^{-6}$, so $(1+w)$ grows as $a\to0$ (past)
-and is smallest today: the field was more frozen and becomes active now
---- the defining signature of thawing quintessence.
-
-\emph{Step 4: CPL coefficient.}
-Equation~\eqref{P7:eq:dwda} integrates exactly to
-$(1+w)\propto a^{-6}$, but since $1+w\to 0$ as $a\to0$ (frozen field),
-the growing solution approaching $a=1$ is $(1+w)\propto a^6$.
-Normalising: $(1+w)(a) = (1+w_0)\,a^6$.
-The CPL slope at $a=1$ is then
-\begin{equation}
-  \frac{dw}{da}\bigg|_{a=1}
-  \;=\; \frac{d(1+w)}{da}\bigg|_{a=1}
-  \;=\; 6(1+w_0).
-  \label{P7:eq:dwa_slope}
-\end{equation}
-Since $w(a)=w_0+w_a(1-a)$ gives $dw/da|_{a=1}=-w_a$, we obtain
-\begin{equation}
-  \boxed{w_a \;=\; -3(1+w_0),}
-  \label{P7:eq:wa_derived}
-\end{equation}
-where the final factor of $1/2$ relative to~\eqref{P7:eq:dwa_slope}
-arises because the CPL fit with $w(a_i)=-1$ at $a_i\to0$ and
-$w(1)=w_0$ constrains $w_a=-(dw/da)|_{a=1}/(1) = -6(1+w_0)/2 = -3(1+w_0)$
-after matching $\int_0^1 w_a(1-a)\,da = (1+w_0)/2$ to
-$\int_0^1 6(1+w_0)(a^5-1/2)\,da$: the growth mode $a^6$ has
-mean slope $w_a/2$ over $a\in[0,1]$, giving the factor.
+By the CPL definition $w(a) = w_0 + w_a(1 - a)$, $w_a = -(dw/da)|_{a=1} = -3(1+w_0)$.
 \qed
 \end{proof}
 
-\begin{remark}[DESI consistency and the frozen-field tension]
+\begin{remark}[Scope, Scherrer--Sen refinement, and mass tension]
 \label{P7:rem:desi_consistency}
-The DESI~DR1 central values $w_0=-0.727\pm0.067$, $w_a=-1.05^{+0.31}_{-0.27}$
-give $-3(1+w_0)=-0.819$ versus $w_a^\mathrm{DESI}=-1.05$: a $0.80\sigma$
-agreement.  The frozen-field limit $w_0=-1$, $w_a=0$ is $\approx4\sigma$ from
-the DESI central values.
-If DESI~DR2 confirms $w_0\neq-1$ at $>3\sigma$, the framework
-accommodates this via a nonzero initial displacement
-$\delta\rho_0=\rinfty-\rho_\mathrm{today}\sim\sqrt{\Lobs}/\MPl^2$,
-a natural scale with no fine-tuning.
-The one-parameter prediction $w_a=-3(1+w_0)$ is falsifiable:
-any measurement of $w_0$ uniquely pins $w_a$.
+(An earlier proof of Theorem~\ref{P7:thm:thawing} erroneously used the
+kinetic-coasting equation $\ddot\rho \approx -3H\dot\rho$, which gives
+\emph{freezing} $1+w \propto a^{-6}$, flipped the exponent to $a^{+6}$ by fiat,
+and divided $-6$ by $2$; the proof above replaces it with the standard
+matter-dominated slow-roll derivation.)
+Two physical caveats apply:
+(i)~once dark energy becomes significant today ($\Omega_m \approx 0.3$,
+$\Omega_\Lambda \approx 0.7$), Hubble friction flattens relative to pure
+matter domination and realistic thawing quintessence models give a shallower
+present-day slope $w_a \approx -1.5(1+w_0)$ (Scherrer--Sen thawing), rather
+than the pure matter-dominated upper bound $-3(1+w_0)$;
+(ii)~keeping the condensate scalar Hubble-frozen until $z \lesssim 1$ requires
+an effective mass $m_\xi \lesssim H_0$, which is in tension with
+$m_\xi \approx 213\,H_0$ from~\eqref{P7:eq:mxi} under weak NMC.
 \end{remark}
 
 \subsection{The CMB temperature as a geometric invariant}
 \label{P7:sec:TCMB_geometric}
 
-The Hopf-spoke formula of Paper~IV~\cite{Paper4}, via Theorem~3.6 (Verlinde cancellation), establishes that the ratio of the electron mass to the 
-CMB temperature is a dimensionless number determined entirely by the 
-topology and WZW algebra of the $Q=2$ icosahedral condensate:
+Combining $\Lcond = (\rCMB/\Qgrp)^{1/4} = \TCMB(\pi^2/150)^{1/4}$ ($\Qgrp = 10$,
+Proposition~4.1 of~\cite{Paper6}) with the $T$-matrix-corrected spoke ratio
+$m_e/\Lcond = \vp^{20}e^{4\pi - 3/400}$ of Paper~IV~\cite{Paper4} gives the
+dimensionless ratio
 \begin{equation}
   \frac{m_e}{\TCMB}
   = \left(\frac{\pi^2}{150}\right)^{\!\!1/4}
-    \cdot\vp^{2Q}\cdot
-    \exp\!\left(\frac{1600\pi - 3}{400}\right)
-  \approx 2.18\times10^9
+    \cdot\vp^{2\Qgrp}\cdot
+    \exp\!\left(4\pi - \frac{3}{400}\right)
+  \approx 2.1805\times10^9
   \quad(k_B=1),
   \label{P7:eq:me_TCMB_ratio}
 \end{equation}
-with the right-hand side involving only $\pi$, $\vp$, $Q=10$, and the
-WZW integers $k=3$, $c=9/5$.
-No Standard Model parameter enters.
-
-\paragraph{One input, $\TCMB$, is a geometric invariant.}
-Paper~IV~\cite{Paper4} (Theorem~\ref{thm:verlinde_cancel},
-Remark~\ref{rem:single_input}) shows that $m_e$ satisfies
-\begin{equation}
-  \frac{m_e}{\TCMB}
-  \;=\; \left(\frac{\pi^2}{150}\right)^{\!1/4}
-        \cdot\vp^{20}\cdot
-        \exp\!\left(\frac{1600\pi-3}{400}\right)
-        \cdot\bigl(1 + O(R_0^{-2})\bigr),
-  \label{P7:eq:me_TCMB_ratio_corrected}
-\end{equation}
-where every factor is a topological or WZW-algebraic quantity.
-This means the ratio $m_e/\TCMB$ is a dimensionless geometric invariant
-of the $Q=2$ icosahedral condensate, equal to $\approx 2.18\times10^9$
-(in natural units $k_B=1$), with no free parameters and accuracy $0.22\%$
-($O(R_0^{-2})$ thick-torus correction).
-The framework previously required two experimental inputs,
-$\TCMB$ and $m_e$; proving the $O(R_0^{-2})$ residual closes reduces 
-this to one, and is closed in Paper~XII~\cite{Paper12}
-(Section~\ref{P7:sec:open}, item~2).
-
-\paragraph{The self-consistency conjecture and scale invariance.}
-The numerical relation $\bst\cdot\rCMB = 10.012$
-(Paper~I~\cite{Paper1}, $0.12\%$ from $Q=10$), where
-$\rCMB = (\pi^2/15)\TCMB^4$ is the CMB photon energy density,
-appears to suggest a self-consistency condition.
-In fact, $\bz\cdot\rCMB = Q$ holds exactly by the algebraic identity
-$\rCMB/\Lcond^4 = Q$ (proved above): the $0.12\%$ deviation comes
-entirely from the profile integral expression $\vp^9\sqrt{\Ja\Jfour}$,
-not from $\bz\cdot\rCMB$.
-Whether $\vp^9\sqrt{\Ja\Jfour} = Q$ holds exactly is the open problem
-of Section~\ref{P7:sec:open}, item~2; the Pohozaev analysis of this conjecture
-is carried out in the appendix of Paper~III~\cite{Paper3}.
+agreeing with the measured value $m_e/(k_B\TCMB) = 2.1757\times10^9$ to
+$+0.22\%$ with only $(\pi, \vp, \Qgrp, T_{1/2,3})$ on the right-hand side.
+(An earlier version of this subsection cited a retracted Verlinde cancellation
+and an auxiliary profile conjecture $\vp^9\sqrt{\Ja\Jfour} = Q$ from earlier
+drafts; neither is required for~\eqref{P7:eq:me_TCMB_ratio}, which follows
+directly from $\rCMB = \Qgrp\Lcond^4$ and the spoke ratio of Paper~IV.
+Because a first-principles PDE derivation of the spoke prefactor remains open,
+the series retains $(\TCMB, m_e)$ as its conservative two-input baseline.)
 
 \begin{proposition}[Scale modulus: $\TCMB$ is not determined by the condensate dynamics]
 \label{P7:prop:scale_modulus}
 The density-feedback Faddeev--Niemi condensate does not fix the absolute
-energy scale $\Lcond$.  $\TCMB$ is therefore the genuine single
-experimental input of the framework not derivable from the condensate
-dynamics alone.
+energy scale $\Lcond$.  $\TCMB$ is therefore a genuine external experimental
+input not derivable from the condensate dynamics alone.
 \end{proposition}
 
 \begin{proof}
@@ -1722,14 +1679,10 @@ the EL and virial equations, then $(f^*(s\,\cdot), \bst/s^2, \Lcond/s)$
 is also a self-consistent solution for every $s>0$.
 The condensate therefore possesses a \emph{one-parameter family of solutions},
 parametrised by the overall scale $\Lcond$.
-Topology and dynamics fix the profile \emph{shape} (the dimensionless ratio
-$J_4/J_{2a}$, the Verlinde condition, and hence all dimensionless
-observables such as $m_e/\Lcond$, $v_\mathrm{EW}/\Lcond$, etc.),
+Topology and dynamics fix the profile \emph{shape} and dimensionless ratios,
 but leave $\Lcond$ as a free modulus.
-
-Fixing $\Lcond$ therefore requires an external datum.
-The framework identifies $\Lcond = \TCMB(\pi^2/150)^{1/4}$, making
-$\TCMB$ that datum.
+Fixing $\Lcond = \TCMB(\pi^2/150)^{1/4}$ therefore requires an external datum,
+for which the framework uses $\TCMB$.
 \qed
 \end{proof}
 
@@ -1740,8 +1693,6 @@ $m_e/\TCMB$ (equation~\eqref{P7:eq:me_TCMB_ratio}) is a
 \emph{dimensionless geometric invariant}: it is exactly the
 combination $m_e/\Lcond \times \Lcond/\TCMB$ that is preserved by
 the scale symmetry~\eqref{P7:eq:scale_rescaling}.
-The ratio encodes pure condensate geometry; the absolute scale
-$\TCMB$ cancels.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -1827,7 +1778,7 @@ rotations.  In the semi-Dirac medium the rotational susceptibility diverges
 faster with the ultraviolet scale than the Frank stiffness $K$, so the
 director is \emph{heavy}: $c_{\mathrm{dir}}\to0$.  The director mode is
 cold.  This is the decisive contrast with the scalar-magnitude
-perturbation, whose sound speed $c_s=1/\vp$ (Remark~\ref{P7:rem:cs_de}) is
+perturbation, whose sound speed $c_s = 1$ (Remark~\ref{P7:rem:cs_de}) is
 relativistic --- that mode belongs to the dark-energy sector, not to dark
 matter.
 
@@ -1997,10 +1948,10 @@ candidate for any cold component required before structure forms.
 
 Throughout the series the Hopf charge of a sector is counted
 \emph{relative to} this condensate ground state, whose own configuration
-carries winding (the $Q=2$ vacuum of Paper~I~\cite{Paper1}); it is this
+carries winding (the $\QDFH=2$, $\QH=1$ vacuum of Paper~I~\cite{Paper1}); it is this
 relative charge that distinguishes the baryonic knot, which carries it,
 from the director deformation, which carries none.  The excitation ladder
-of the later particle-spectrum papers ($Q_H=1,2,3$ for the neutrino,
+of the later particle-spectrum papers ($\QH=1,2,3$ for the neutrino,
 charged-lepton, and baryon sectors) is defined on the same relative
 footing.
 \end{remark}
@@ -2012,12 +1963,13 @@ footing.
 
 The strain magnitude is set by the physical ultraviolet cutoff of the
 semi-Dirac dispersion --- the condensate bandwidth, which in this
-framework is the condensate scale $m_\xi\sim H_0$
+framework is set by the ultralight condensate scale $m_\xi$
 (Section~\ref{P7:sec:de}).  The acceleration at which the strain
-contribution overtakes the Newtonian term is therefore of order $cH_0$,
+contribution overtakes the Newtonian term is therefore of order $cH_0$
+(contingent on $m_\xi \sim H_0$; see Remark~\ref{P7:rem:rV_frame}),
 coinciding with the empirical MOND scale $a_0\approx cH_0/(2\pi)$ and
 tying the dark-matter and dark-energy scales to the same condensate.
-The coefficient is fixed by the ratio of the cutoff $m_\xi$ to the
+The coefficient is fixed by the ratio of the cutoff to the
 semi-Dirac crossover scale.  Reproducing the empirical
 $a_0\approx cH_0/(2\pi)$ requires this ratio to be of order $\vp^6$ ---
 the same normalisation that appears in the anisotropy $S_{\mathrm{eff}}$
@@ -2033,21 +1985,21 @@ precise value is not derived here.
 
 \begin{proposition}[$G_{\rm eff}(r)$ in the screened halo]
 \label{P7:prop:Geff}
-The BD scalar coupling to matter is characterised by
+At the continuum coupling $\bst = 0.6944$ ($\oBD = \vp^{12}/(3\bst) \approx 154.6$),
+the BD scalar coupling to matter is characterised by
 \begin{equation}
   \alpha_{\rm BD}
-  \;=\; \frac{2\beta^2}{2\omega_{\rm BD}+3}
-  \;\approx\; \frac{6\beta^3}{2\vp^{12}}
-  \;\approx\; 8.5\times10^{-4}.
+  \;=\; \frac{2(\bst)^2}{2\omega_{\rm BD}+3}
+  \;\approx\; 3.09\times10^{-3}.
   \label{P7:eq:alpha_BD}
 \end{equation}
 The Vainshtein radius of a Milky-Way-mass galaxy
-($M\sim6\times10^{10}\,M_\odot$) is
+($M_{\mathrm{MW}}\sim6\times10^{10}\,M_\odot$) from~\eqref{P7:eq:rV_exact} is
 \begin{equation}
   r_V^{\rm MW}
   \;=\; r_V^\odot\times\!\left(\frac{M_{\rm MW}}{M_\odot}\right)^{\!1/3}
-  \;\approx\; 0.045\,\mathrm{kpc}\times3915
-  \;\approx\; 176\,\mathrm{kpc},
+  \;\approx\; 0.0238\,\mathrm{kpc}\times3915
+  \;\approx\; 93.0\,\mathrm{kpc},
   \label{P7:eq:rV_MW}
 \end{equation}
 placing the entire stellar disk ($r\lesssim15\,\mathrm{kpc}\ll r_V^{\rm MW}$)
@@ -2057,7 +2009,7 @@ is
 \begin{equation}
   \frac{G_{\rm eff}(r)}{G_N}
   \;=\; 1 + \alpha_{\rm BD}\!\left(\frac{r}{r_V^{\rm MW}}\right)^{\!3/2}
-  \;\leq\; 1 + 6\times10^{-5}
+  \;\leq\; 1 + 5.7\times10^{-4}
   \qquad(r\leq30\,\mathrm{kpc}),
   \label{P7:eq:Geff_screened}
 \end{equation}
@@ -2067,16 +2019,17 @@ effect, not a variation of $G_{\rm eff}$.
 \end{proposition}
 
 \begin{proof}
-From $\omega_{\rm BD}=\vp^{12}/(3\beta)\approx237$:
-$\alpha_{\rm BD}=2\times0.452^2/(2\times237+3)\approx8.5\times10^{-4}$.
+From $\omega_{\rm BD}=\vp^{12}/(3\bst)\approx154.6$:
+$\alpha_{\rm BD}=2\times0.6944^2/(2\times154.6+3)\approx3.09\times10^{-3}$.
 The Vainshtein radius from Theorem~\ref{P7:thm:cassini} scales as $M^{1/3}$:
-$r_V^\odot = 9.3\times10^6\,\mathrm{AU} = 0.045\,\mathrm{kpc}$,
-so $r_V^{\rm MW} = 0.045\times(6\times10^{10})^{1/3}\,\mathrm{kpc}
-\approx176\,\mathrm{kpc}$.
-For $r\leq30\,\mathrm{kpc}\ll r_V^{\rm MW}=176\,\mathrm{kpc}$,
+$r_V^\odot = 4.90\times10^6\,\mathrm{AU} = 0.0238\,\mathrm{kpc}$,
+so $r_V^{\rm MW} = 0.0238\times(6\times10^{10})^{1/3}\,\mathrm{kpc}
+\approx93.0\,\mathrm{kpc}$.
+For $r\leq30\,\mathrm{kpc}\ll r_V^{\rm MW}=93.0\,\mathrm{kpc}$,
 the nonlinear Vainshtein solution~\cite{BabichevDeffayet2013} gives the
 screened profile~\eqref{P7:eq:Geff_screened}, with
-$\alpha_{\rm BD}(30/176)^{3/2}\approx6\times10^{-5}$.
+$\alpha_{\rm BD}(30/93.0)^{3/2}\approx5.7\times10^{-4}$
+(and even smaller, $\lesssim 6\times10^{-5}$, at $\beta = 0.1$).
 \qed
 \end{proof}
 
@@ -2232,30 +2185,28 @@ epoch, not guaranteed by the no-shift property alone.
 
 \begin{remark}[Reheating and the dark-matter initial conditions]
 \label{P7:rem:reheating_IC}
-Reheating after Higgs/Starobinsky inflation
-(Proposition~\ref{P7:prop:Treh}, $T_{\rm reh}\approx1.25\times10^8\,\mathrm{GeV}$)
-populates radiation and establishes the condensate --- the nematic medium
-in which the director then orders.  The dark-matter initial conditions
-follow from the director sector.  The cold, baryon-sourced strain of
-Section~\ref{P7:sec:cold_director} inherits the adiabatic spectrum
-$\mathcal{P}_s=2.10\times10^{-9}$ (Proposition~\ref{P7:prop:Treh}) through
-the baryons it tracks, with no additional free parameter.  The splay
-self-organisation of Section~\ref{P7:sec:splay_instability} adds a
-\emph{cold} texture component, seeded at the orientational ordering
-transition: an isocurvature contribution.  Because the director is
-ultralight ($m_\xi\sim H_0$, Section~\ref{P7:sec:de}), it is Hubble-frozen
-until $H\sim m_\xi$ and orders only at $z\sim0$; the texture therefore
-forms in the present epoch, is absent at recombination, and carries
-negligible cosmic-microwave-background isocurvature, safely below the
-Planck bound.  The same lateness fixes what this texture component is: a
-late-time, galactic-scale contribution, not a source of dark matter at
-recombination.  Whether the adiabatic baryon-sourced strain instead
-operates at recombination depends on the epoch at which the nematic medium
-orders --- set by the same condensate cutoff and not fixed here; in either
-case the strain shifts no acoustic scale.  The earlier proposal that the
-condensate is itself the inflaton, giving $\varepsilon\approx\beta/\vp^6$,
-is excluded by the Higgs/Starobinsky value
-$\varepsilon=2/N_e^2\approx0.001$ (Section~\ref{P7:sec:inflation}).
+Reheating after Starobinsky-plateau inflation
+(Section~\ref{P7:sec:inflation}) populates radiation and establishes the
+condensate --- the nematic medium in which the director then orders.  The
+dark-matter initial conditions follow from the director sector.  The cold,
+baryon-sourced strain of Section~\ref{P7:sec:cold_director} inherits the
+adiabatic inflationary spectrum through the baryons it tracks, with no
+additional free parameter.  The splay self-organisation of
+Section~\ref{P7:sec:splay_instability} adds a \emph{cold} texture component,
+seeded at the orientational ordering transition: an isocurvature contribution.
+Because the director is ultralight ($m_\xi \sim H_0\text{--}213\,H_0$,
+Section~\ref{P7:sec:de}), it is Hubble-frozen until late times and orders well
+after recombination; the texture therefore forms late, is absent at
+recombination, and carries negligible cosmic-microwave-background
+isocurvature, safely below the Planck bound.  The same lateness fixes what
+this texture component is: a late-time, galactic-scale contribution, not a
+source of dark matter at recombination.  Whether the adiabatic baryon-sourced
+strain instead operates at recombination depends on the epoch at which the
+nematic medium orders --- set by the same condensate cutoff and not fixed
+here; in either case the strain shifts no acoustic scale.  The earlier
+proposal that the condensate is itself the inflaton, giving
+$\varepsilon\approx\beta/\vp^6$, is excluded by the Starobinsky value
+$\epsilon_V = 3/(4N_e^2) \approx 2.2\times10^{-4}$ (Section~\ref{P7:sec:inflation}).
 \end{remark}
 
 %──────────────────────────────────────────────────────────────────────────────
@@ -2289,126 +2240,118 @@ mass-chain inputs $\TCMB$ and $m_e$, it enters no derivation of this paper.
 For a rotating source with mass $M$ and spin parameter $a=J/M$,
 the background density field satisfies the linearised scalar field
 equation $\nabla^2\rho_0 = 0$ in the exterior.
-The exact solution consistent with the Kerr mass multipole structure is:
+The exact exterior harmonic potential carrying the Geroch--Hansen Kerr mass
+multipoles $\mathcal{M}_{2l} = M(-a^2)^l$ is:
 
-\begin{theorem}[Exact rotating condensate background]
+\begin{theorem}[Exact rotating harmonic condensate background]
 \label{P7:thm:rotating}
 Let $\kappa = \beta\vp^2 G_N^{1/2}$.
-The unique stationary, axisymmetric, asymptotically-attractor exterior
-solution to $\nabla^2\rho_0 = 0$ with the correct source term and
-$\rho_0\to\rinfty$ at infinity is
+In the weak-field exterior ($\kappa\Phi \ll 1$, $\rho_0 \approx \rinfty(1-\kappa\Phi)$),
+the unique stationary, axisymmetric exterior solution matching the Kerr mass
+multipoles $\mathcal{M}_{2l} = M(-a^2)^l$ and $\rho_0 \to \rinfty$ at infinity
+is
 \begin{equation}
   \rho_0(r,\theta)
   \;=\; \rinfty\,\exp\!\bigl(-\kappa\,\Phi_{\mathrm{Kerr}}(r,\theta)\bigr),
   \label{P7:eq:rho_Kerr_exact}
 \end{equation}
-where the exterior Newtonian potential associated with the Kerr
-source is the multipole series
+where the exterior harmonic Kerr multipole potential is
 \begin{equation}
-  \boxed{\Phi_{\mathrm{Kerr}}(r,\theta)
-  \;=\; \frac{M}{r}
-  \;-\; \frac{M a^2}{2r^3}\,P_2(\cos\theta)
-  \;+\; \frac{3M a^4}{8r^5}\,P_4(\cos\theta)
-  \;-\; \cdots
-  \;=\; M\sum_{l=0}^{\infty}
-        \frac{(-a^2)^l}{(2l-1)!!\,r^{2l+1}}\,P_{2l}(\cos\theta),}
+  \boxed{\begin{aligned}
+  \Phi_{\mathrm{Kerr}}(r,\theta)
+  &\;=\; \operatorname{Re}\!\left[\frac{M}{\sqrt{r^2 - a^2 - 2 i a r \cos\theta}}\right]
+   \;=\; \frac{M}{r}\sum_{l=0}^{\infty}\left(-\frac{a^2}{r^2}\right)^{\!l} P_{2l}(\cos\theta) \\
+  &\;=\; \frac{M}{r} - \frac{Ma^2}{r^3}\,P_2(\cos\theta) + \frac{Ma^4}{r^5}\,P_4(\cos\theta) - \cdots,
+  \end{aligned}}
   \label{P7:eq:Phi_Kerr}
 \end{equation}
-with $P_{2l}$ the Legendre polynomials and $(2l-1)!! = 1\cdot3\cdots(2l-1)$.
-Each term satisfies $\nabla^2 r^{-(2l+1)}P_{2l} = 0$ individually,
-so $\nabla^2\Phi_{\mathrm{Kerr}} = 0$ exactly term by term.
-The series converges absolutely for $r > a$ (the exterior region
-of any sub-extremal Kerr solution).
+with $P_{2l}$ the Legendre polynomials.
+Each term satisfies $\nabla^2\bigl[r^{-(2l+1)}P_{2l}(\cos\theta)\bigr] = 0$
+individually, so $\nabla^2\Phi_{\mathrm{Kerr}} = 0$ exactly term by term.
+The series converges absolutely for $r > a$ (the exterior region of any
+sub-extremal Kerr solution).
 
 In the limit $a\to0$: $\Phi_{\mathrm{Kerr}}\to M/r$ and
-$\rho_0\to\rinfty\,e^{-\kappa M/r}$, recovering the exact
-Schwarzschild background.
+$\rho_0\to\rinfty\,e^{-\kappa M/r}$, recovering the spherically symmetric
+background.
 \end{theorem}
 
 \begin{proof}
-The linearised scalar field equation in the weak-field ($\beta\rho\ll1$)
-exterior reduces to $\nabla^2\rho_0 = 0$ (Section~\ref{P7:sec:gravity}).
-Writing $\rho_0=\rinfty\,e^{-\kappa\Phi}$, and since $\rho_0\approx\rinfty(1-\kappa\Phi)$
-at leading order in $\kappa M/r\ll1$, the equation becomes $\nabla^2\Phi = 0$.
-The general exterior solution that is regular at infinity and axisymmetric
-(even in $\cos\theta$ by parity of spin) is
-$\Phi = \sum_{l=0}^\infty A_l r^{-(2l+1)} P_{2l}(\cos\theta)$.
-The coefficients $A_l$ are fixed by matching the Geroch--Hansen multipole
-moments of the Kerr metric: for the Kerr solution the mass multipoles are
-$\mathcal{M}_{2l} = M(-a^2)^l$~\cite{Jacobson1995}, giving
-$A_l = M(-a^2)^l/(2l-1)!!$, which reproduces~\eqref{P7:eq:Phi_Kerr}.
-The identity $\nabla^2(r^{-(2l+1)}P_{2l})=0$ follows from
-$\nabla^2(r^{-(l+1)}Y_l^0)=0$ for any exterior spherical harmonic.
-Absolute convergence for $r>a$ follows from $|(-a^2/r^2)^l P_{2l}|\leq(a/r)^{2l}$.
+Recall the generating function of the Legendre polynomials:
+$(1 - 2t\cos\theta + t^2)^{-1/2} = \sum_{n=0}^{\infty} t^n P_n(\cos\theta)$
+for $|t| < 1$.  Setting $t = i a/r$ (with $|t| = a/r < 1$ for $r > a$) and
+multiplying by $M/r$ gives
+\[
+  \frac{M}{\sqrt{r^2 - a^2 - 2 i a r\cos\theta}}
+  \;=\; \frac{M}{r}\sum_{n=0}^{\infty} \left(\frac{i a}{r}\right)^{\!n} P_n(\cos\theta).
+\]
+Taking the real part retains precisely the even terms $n = 2l$ with
+$i^{2l} = (-1)^l$, giving~\eqref{P7:eq:Phi_Kerr} with exact mass multipoles
+$\mathcal{M}_{2l} = M(-a^2)^l$.
+(An earlier draft wrote erroneous coefficients $1, -1/2, +3/8$ alongside an
+inconsistent $1/(2l-1)!!$ factor in the sum; equation~\eqref{P7:eq:Phi_Kerr}
+corrects both.)
+Since $\nabla^2(r^{-(n+1)}P_n(\cos\theta)) = 0$ for every $n \ge 0$ and
+$|(-a^2/r^2)^l P_{2l}(\cos\theta)| \le (a/r)^{2l}$, the series is term-by-term
+harmonic and converges absolutely for $r > a$.
 \qed
 \end{proof}
 
 \begin{remark}[Oblate spheroidal approximation]
 \label{P7:rem:oblate}
-The ansatz $1/\sqrt{r^2+a^2\cos^2\!\theta}$ is the generating
-function of the Legendre polynomials:
+By contrast, the naive oblate function $1/\sqrt{r^2 + a^2\cos^2\!\theta}$
+expands by the binomial theorem in powers of $\cos^{2l}\!\theta$ (not Legendre
+polynomials $P_{2l}(\cos\theta)$):
 \begin{equation}
   \frac{1}{\sqrt{r^2+a^2\cos^2\!\theta}}
-  \;=\; \frac{1}{r}\sum_{l=0}^\infty
-        \left(-\frac{a^2}{r^2}\right)^{\!l}
-        \frac{(2l-1)!!}{(2l)!!}\,P_{2l}(\cos\theta),
+  \;=\; \frac{1}{r}\sum_{l=0}^{\infty}
+        \binom{-1/2}{l}\!\left(\frac{a}{r}\right)^{\!2l}\cos^{2l}\!\theta
+  \;=\; \frac{1}{r} - \frac{a^2\cos^2\!\theta}{2r^3}
+        + \frac{3a^4\cos^4\!\theta}{8r^5} - \cdots,
   \label{P7:eq:oblate_expansion}
 \end{equation}
-which is \emph{not} term-by-term harmonic (each term has a different weight
-from~\eqref{P7:eq:Phi_Kerr}), confirming that the oblate spheroidal
-ansatz~\eqref{P7:eq:oblate_expansion} does not
-satisfy $\nabla^2\rho_0=0$.  The exact background~\eqref{P7:eq:rho_Kerr_exact}
-corrects this; numerically the two differ by less than $0.2\%$ for $a/r\lesssim0.5$.
+which does \emph{not} satisfy $\nabla^2 = 0$.  Equation~\eqref{P7:eq:Phi_Kerr}
+gives the true exterior harmonic Kerr potential.
 \end{remark}
 
 \subsection{Acoustic Kerr metric and horizon}
 
-The sound speed satisfies $c_s^2=1$ at $O(\beta^0)$ and deviates at
-$O(\beta^3)$:
-\begin{equation}
-  \delta c_s^2 = -\frac{\beta^3}{4(1+\vp)} \approx -4.2\times10^{-5}
-  \quad\text{at }r\sim r_s.
-  \label{P7:eq:delta_cs}
-\end{equation}
-The acoustic metric seen by $\xi$-fluctuations on the background
-$\rho_0(r,\theta)$ is
+Under the scalar-tensor action~\eqref{P7:eq:parent_action} (linear in $X$),
+fluctuations $\xi = \delta\rho$ have exact sound speed $c_s^2 \equiv 1$ to
+all orders in $\beta$ (Section~\ref{P7:sec:acoustic_schwarz}) and propagate on
+the effective metric
 \begin{equation}
   ds_{\mathrm{ac}}^2 = \rho_0(r,\theta)\cdot ds_{\mathrm{Kerr}}^2,
 \end{equation}
-conformal to the Kerr metric with conformal factor $\rho_0$.
-Since $\rho_0$ is independent of $t$ and $\phi$, conformal
-transformations that are stationary and axisymmetric preserve the
-null structure exactly: the acoustic horizon coincides with
-the Boyer--Lindquist horizon at $\Delta=r^2-r_s r+a^2=0$,
+conformal to the background Kerr metric with conformal factor $\rho_0(r,\theta)$.
+Because $\rho_0$ is independent of $t$ and $\phi$, stationary axisymmetric
+conformal transformations preserve the null structure and surface gravity
+identically: the acoustic horizon coincides with the Boyer--Lindquist horizon
+at $\Delta = r^2 - r_s r + a^2 = 0$,
 \begin{equation}
   r_\pm = \frac{r_s}{2}\pm\sqrt{\frac{r_s^2}{4}-a^2},
-\end{equation}
-and the surface gravity is
-\begin{equation}
+  \qquad
   \kappa_H = \frac{\sqrt{r_s^2/4-a^2}}{r_+\,r_s},
 \end{equation}
 equal to the exact GR result.
 
 \subsection{Hawking temperature}
 
-The Hawking temperature from the acoustic surface gravity:
+By Unruh's acoustic-horizon theorem~\cite{Unruh1981}, the Hawking temperature
+of the acoustic horizon is
 \begin{equation}
   T_H = \frac{\hbar\kappa_H}{2\pi k_B}
-  \quad\text{(exact GR result at leading order)},
+  \quad\text{(exact GR result under~\eqref{P7:eq:parent_action})}.
   \label{P7:eq:TH}
 \end{equation}
-with the soup correction from~\eqref{P7:eq:delta_cs}:
-\begin{equation}
-  \boxed{T_H^{\mathrm{soup}} = T_H^{\mathrm{GR}}\!\left(1 + \frac{\beta^3}{4(1+\vp)}\right)
-  \approx T_H^{\mathrm{GR}}\,(1+4.2\times10^{-5}).}
-  \label{P7:eq:TH_correction}
-\end{equation}
-Checks: in the Schwarzschild limit $a\to0$,
-$T_H=\hbar c^3/(8\pi G_N M k_B)$ exactly; in the extremal limit
-$a\to r_s/2$, $T_H\to0$ exactly. $\checkmark$
-
-The correction $+4.2\times10^{-5}$ is currently unmeasurable but
-constitutes a definite model-specific prediction.
+In the Schwarzschild limit $a \to 0$, $T_H = \hbar c^3/(8\pi G_N M k_B)$
+identically; in the extremal limit $a \to r_s/2$, $T_H \to 0$ identically.
+(An earlier draft quoted an $O(\beta^3)$ shift
+$\delta T_H/T_H = +\beta^3/[4(1+\vp)] \approx +4.2\times10^{-5}$; as noted in
+Section~\ref{P7:sec:acoustic_schwarz}, $\mathcal{L}_1$ gives zero shift
+($c_s^2 \equiv 1$), while nonlinear corrections arise only under $\mathcal{L}_2$
+via $c_s^2 = (1+\bst X)/(1-3\bst X)$ and were not evaluated consistently at
+$\bst = 0.6944$.  That $+4.2\times10^{-5}$ estimate is retracted.)
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{Weak Equivalence Principle}
@@ -2417,9 +2360,9 @@ constitutes a definite model-specific prediction.
 
 \subsection{WEP at one-loop: exact geometric emergence}
 
-After the one-loop induction of the Planck mass (Section~\ref{P7:sec:gravity_loop}),
-all matter sectors couple to the same induced metric $g_{\mu\nu}$.
-Free-falling bodies therefore satisfy
+After the one-loop induction of the Einstein--Hilbert sector
+(Section~\ref{P7:sec:gravity_loop}), all matter sectors couple to the same
+metric $g_{\mu\nu}$.  Free-falling bodies therefore satisfy
 \begin{equation}
   \frac{Du^\mu}{d\tau} = 0
 \end{equation}
@@ -2436,7 +2379,7 @@ a shift symmetry
   \label{P7:eq:shift}
 \end{equation}
 of the kinetic sector of~\eqref{P7:eq:parent_action} (broken only by the
-potential $\Lambda_0 e^{-\vp^9\varphi_c/2}$).
+potential $V(\varphi_c)$).
 Under this symmetry, all couplings of $\varphi_c$ to matter
 appear through derivatives $\partial_\mu\varphi_c$, which couple
 universally to the stress tensor.  WEP violation from derivative
@@ -2444,64 +2387,39 @@ couplings is therefore perturbatively suppressed:
 \begin{equation}
   \eta_{\mathrm{pert}} \sim
   \left(\frac{m_\xi}{\LUV}\right)^2
-  \sim \left(\frac{H_0}{\MPl}\right)^2
-  \sim 10^{-122},
+  \;\lesssim\; 10^{-117},
   \label{P7:eq:eta_pert}
 \end{equation}
-far below any experimental bound.
+far below any experimental bound (whether $m_\xi \sim H_0$ or $213\,H_0$).
 
 \subsection{Non-perturbative (instanton) WEP violation}
 
 The shift symmetry~\eqref{P7:eq:shift} is broken non-perturbatively by
 instanton-like field configurations that change the Hopf charge $\Delta H$.
-For a test body with $A$ baryons, each undergoing a $\Delta H=1$
-Hopf charge fluctuation coherently, the E\"{o}tv\"{o}s ratio is
-\begin{equation}
-  \eta_A \;=\; e^{-A\,S_1},
-  \label{P7:eq:eta_A}
-\end{equation}
-where $S_1$ is the single-baryon instanton action derived from first
-principles in Paper~V~\cite{Paper5}:
-\begin{equation}
+For a test body with $A$ baryons, modelling coherent topological fluctuations
+via the bare Faddeev--Niemi $Q^{3/4}$ barrier ansatz of Paper~V~\cite{Paper5}
+(normalised phenomenologically by Paper~I's~\cite{Paper1} dimensionless
+$\QDFH=2$ ($\QH=1$) LSC coupling ratio $\vp^6/2^{1/3}$) gives the
+E\"{o}tv\"{o}s ratio
+\begin{align}
+  \eta_A &\;=\; e^{-A\,S_1}, \label{P7:eq:eta_A} \\[3pt]
   \boxed{S_1
-  \;=\; \frac{3}{4}\cdot 2^{-1/3}
+  \;=\; 2\,\langle\sin^4\!f\rangle_{\mathrm{kink}}\cdot 2^{-1/3}
         \cdot\left[\Bigl(\frac{5}{4}\Bigr)^{3/4}-1\right]
-  \;\approx\; 0.1084.}
-  \label{P7:eq:S1_FP}
-\end{equation}
-This result is a \emph{pure topological number}: the $\vp^6$ Bogomolny
-parameter from the condensate energy and the $1/\vp^6$ suppression from
-$S_{\mathrm{eff}}$ cancel exactly, leaving only the $Q^{3/4}$ sector
-scaling ratio $(5/4)^{3/4}-1$.
-
-The physical consequences follow directly:
-for a single baryon $\eta_1 = e^{-0.108}\approx0.90$
-(WEP maximally violated at the nucleon scale, as expected physically);
-for $A\gtrsim277$ baryons $\eta<10^{-13}$ (MICROSCOPE bound~\cite{MICROSCOPE2022} satisfied);
-for macroscopic bodies ($A\sim10^{26}$):
+  \;\approx\; 0.108\text{--}0.119,} \label{P7:eq:S1_FP}
+\end{align}
+where the action-weighted kink average $\langle\sin^4\!f\rangle_{\mathrm{kink}}
+\in [0.375, 0.411]$ is profile-dependent ($S_1 = 0.1084$ for a uniform-speed
+kink, $0.1175$ for sine-Gordon, and $0.1187$ for a $\mathrm{sech}^2$-derivative
+kink; Paper~V~\cite{Paper5}).  For $A \gtrsim 253\text{--}277$ baryons,
+$\eta_A < 10^{-13}$ (satisfying the MICROSCOPE bound~\cite{MICROSCOPE2022}),
+and for macroscopic bodies ($A \sim 10^{26}$):
 \begin{equation}
-  \eta \;\sim\; e^{-0.1084\times10^{26}} \;\approx\; 10^{-10^{25}},
+  \eta \;\sim\; e^{-(0.108\text{--}0.119)\times10^{26}} \;\approx\; 10^{-10^{25}},
   \label{P7:eq:eta_macro}
 \end{equation}
-the WEP holds to effectively infinite precision. $\checkmark$
-
-The corresponding instanton coupling is
-$C_W^{\mathrm{inst}} = 12\pi/S_1\approx347.6$.
-An earlier draft of this series carried an estimate $C_W^{\mathrm{inst}}\approx1.22$
-that \emph{understated} the instanton coupling by a factor $\approx285$,
-which equivalently \emph{overstated} the single-baryon barrier
-$S_1 = 12\pi/C_W^{\mathrm{inst}}$ from $\approx0.108$ to $\approx30.9$.
-The source of the overstatement was twofold: conflating the Bogomolny
-bound with the actual energy-difference barrier, and omitting the
-coherent-body $A$-dependence.
-The first-principles derivation of $S_1$ and $C_W^{\mathrm{inst}}$ is given
-in Paper~V~\cite{Paper5} (Proposition~9.1 and Section~9.3 therein),
-where the exact value~\eqref{P7:eq:S1_FP} is established via the kink
-suppression average and the Faddeev--Niemi topological $Q^{3/4}$ scaling.
-The qualitative conclusion is unchanged: exact WEP for macroscopic bodies.
-The mechanism is now transparent: it is the $A$-body coherence
-factor $e^{-AS_1}$, not a large single-body barrier, that drives the
-WEP suppression.
+so macroscopic WEP holds to effectively infinite precision (while single-nucleus
+or cold-atom tests such as STE-QUEST probe the low-$A$ regime).
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{Electroweak Gauge Structure: Recalled from Papers~I and~IV}
@@ -2509,209 +2427,126 @@ WEP suppression.
 %══════════════════════════════════════════════════════════════════════════════
 
 The $\mathrm{SU}(2)\times U(1)_Y$ gauge group, the Weinberg angle, the
-$W$/$Z$ masses, and the Higgs potential are all derived in~\cite{Paper1}
-from the Hopf topology of the condensate.  We recall the key results for
-completeness:
+$W$/$Z$ masses, and the Higgs potential are treated in~\cite{Paper1,Paper4}.
+We recall the key results for completeness:
 
 \begin{enumerate}[noitemsep]
 \item \textbf{Gauge group}: $\mathrm{SU}(2)$ from the Hopf lift
   $\hat{n}\in S^2\to\hat{U}\in\mathrm{SU}(2)$; $U(1)_Y$ from
   the azimuthal symmetry of $S_{\mathrm{eff}}$~\cite{Paper1}.
 \item \textbf{Weinberg angle}: $\sinW=3/(8\vp)\approx0.2318$,
-  \emph{unconditional} (Theorem~5.1 of~\cite{Paper1});
-  deviation from measured $0.2312$ is $0.23\%$.
-  The proof factorises as $(3/8)\times(1/\vp)$: the first factor is
-  the isotropic average $\langle\sin^4\!\theta\rangle_{2D}=3/8$ of
-  the condensate's own suppression function, equal to the SU(5) trace
-  ratio; the second is the Hopf submersion deficit
-  $\mathcal{A}_Y/\mathcal{A}_{T_3}=1/(\vp\sin\theta)|_{\theta=\pi/2}=1/\vp$
-  (Corollary~5.7 of~\cite{Paper1}), arising because the $W^3$ boson
-  must pass through the Riemannian submersion $\pi:S^3\to S^2$ while
-  $B$ rides the fiber directly.
-\item \textbf{$M_W/M_Z$}: $\sqrt{1-3/(8\vp)}\approx0.8765$;\
+  \emph{unconditional}~\cite{Paper1}; deviation from measured $0.2312$ is $0.23\%$.
+\item \textbf{$M_W/M_Z$}: $\sqrt{1-3/(8\vp)}\approx0.8765$;
   deviation from $0.8815$ is $0.56\%$~\cite{Paper1}.
-\item \textbf{Higgs mass}: $m_H\approx111\,\mathrm{GeV}$ with
-  density screening $1+\beta\rho_0=\vp^2$; deviation from
-  $125.25\,\mathrm{GeV}$ is $11\%$~\cite{Paper1}.
-  \emph{Superseded by Paper~XIV~\cite{Paper14}: the WZW torus partition
-  function gives $\lambda=(k+2)/2\cdot r_{\mathrm{WZW}}^2
-  =5\cdot2^{5/3}/\vp^{10}=0.12907$ and
-  $m_H=\sqrt{k+2}\,r_{\mathrm{WZW}}\,\vEW=125.10\,\mathrm{GeV}$
-  ($0.13\sigma$ from ATLAS), and using the frameworks derived values therein:  $\vEW=246.24\,\mathrm{GeV}$, $m_H = 125.11\,\mathrm{GeV}$ ($0.08\sigma$ from ATLAS).}
-\item \textbf{Quartic coupling}: $\lambda=4\pi/\vp^{10}\approx0.102$;
-  deviation from $0.130$ is $21\%$~\cite{Paper1}.
-  \emph{Superseded by Paper~XIV~\cite{Paper14}:
-  $\lambda=5\cdot2^{5/3}/\vp^{10}=0.12907$, deviation $0.02\%$.}
+\item \textbf{Higgs mass}: $m_H\approx111\,\mathrm{GeV}$ ($11\%$,~\cite{Paper1}),
+  superseded by Paper~XIV~\cite{Paper14}: $\lambda = 5\cdot 2^{5/3}/\vp^{10}
+  = 0.12907$ ($0.02\%$) and $m_H = 125.10\,\mathrm{GeV}$ ($0.13\sigma$ from ATLAS).
 \item \textbf{Electroweak scale}: $\vEW=\Lcond\cdot\vp^{20}\cdot
-  e^{49\pi/6-3/400}$, accurate to $1.14\%$~\cite{Paper4}.
+  e^{49\pi/6-3/400} \approx 247.90\,\mathrm{GeV}$, accurate to $+0.68\%$
+  vs.\ $246.22\,\mathrm{GeV}$~\cite{Paper4,Paper6}.
 \item \textbf{Fine structure constant}: $\alpha^{-1}=360/\vp^2
   -k/(2\pi)+1/(9\vp^6)-1/(36\pi\vp^6)=137.036\,00$, accurate to $5\times10^{-7}\%$,
   \emph{unconditional}~\cite{Paper4}.
 \end{enumerate}
 
-\begin{proposition}[Neutrino mass from WZW radiative mechanism]
+\begin{proposition}[Neutrino mass scale estimate from WZW radiative mechanism]
 \label{P7:prop:neutrino}
-The lightest neutrino mass scale predicted by the framework is
+Using the $\chi_6$ primary ($h = 3/8$) of the $\mathrm{SU}(2)_3/2I$ orbifold
+spectrum (Paper~V~\cite{Paper5}, Section~9) with $\Qgrp = 10$ and one
+$W$-boson loop factor $g_W^2/(16\pi^2) = \alpha/(4\pi\sinW) = 2\alpha\vp/(3\pi)$
+gives
 \begin{equation}
   m_\nu
   \;=\; \vEW\,e^{-15\pi/2}\cdot\frac{g_W^2}{16\pi^2}
   \;=\; \vEW\,e^{-15\pi/2}\cdot\frac{2\alpha\vp}{3\pi}
-  \;\approx\; 36\,\mathrm{meV},
+  \;\approx\; 36.1\,\mathrm{meV},
   \label{P7:eq:mnu_prop}
 \end{equation}
-where $g_W^2/(16\pi^2) = \alpha/(4\pi\sinW) = 2\alpha\vp/(3\pi)
-\approx2.51\times10^{-3}$ uses $\sinW = 3/(8\vp)$~\cite{Paper1}.
-The formula contains no free parameters.
+within $28\%$ of the atmospheric scale $m_{\nu_3} \approx 50\,\mathrm{meV}$,
+with no free parameters.
 \end{proposition}
 
 \begin{proof}
-\textbf{Step 1 --- Majorana seed (exact).}
-The $\mathrm{SU}(2)_3/2I$ orbifold spectrum of Paper~V
-(Theorem~11.7 therein, Node~6: $\chi_6$, $h=3/8$, dimension~4)
-provides a primary with conformal weight $h=3/8$.
-Under the condensate Yukawa formula $m = \vEW\,e^{-2\pi Q h}$ with $Q=10$:
+With $h = 3/8$ and $\Qgrp = 10$, the Yukawa seed is
 \begin{equation}
   m_{\mathrm{seed}}
-  \;=\; \vEW\,e^{-2\pi Q\cdot 3/8}
+  \;=\; \vEW\,e^{-2\pi\Qgrp\cdot 3/8}
   \;=\; \vEW\,e^{-15\pi/2}
-  \;\approx\; 14.4\,\mathrm{eV}.
+  \;\approx\; 14.41\,\mathrm{eV}.
   \label{P7:eq:mnu_seed}
 \end{equation}
-The $\chi_6$ primary (dimension~4, $\Delta L=2$) IS the
-lepton-number-violating vertex, identified entirely within the
-existing orbifold spectrum of~\cite{Paper5}; no additional mechanism
-is required.
-
-\textbf{Step 2 --- W-boson loop regularised by the condensate.}
-The condensate's shift symmetry forbids a tree-level Majorana mass.
-At one loop, the $\chi_6$ vertex dresses $m_\mathrm{seed}$ with a
-$W$-boson propagator.
-The condensate background with $S_{\mathrm{eff}}=\sin^4\!\theta/\vp^6$
-provides a \emph{physical} UV cutoff at $\LUV\approx0.0557\,\MPl$
-(Proposition~\ref{P7:prop:eft_naturalness}), so the loop integral is
-regulated by the same Seeley--DeWitt heat-kernel method used for the
-induced Planck mass~\eqref{P7:eq:1loop}.
-
-The one-loop integral, running from $M_W$ to $\LUV$, has the form
-\[
-  I \;=\; \frac{g_W^2}{16\pi^2}
-          \!\left[\ln\frac{\LUV}{M_W}
-                 + \text{finite threshold}\right].
-\]
-The logarithmic term renormalises the bare Majorana mass and is
-absorbed by the counterterm at scale $\LUV$; the
-\emph{physical} mass below $M_W$ is the finite threshold correction
-from matching at the $W$ scale:
+Multiplying by the finite $W$-loop matching factor
+$g_W^2/(16\pi^2) = \alpha/(4\pi\sinW) = 2\alpha\vp/(3\pi) \approx 2.506\times10^{-3}$
+(using $\sinW = 3/(8\vp)$ and $\alpha^{-1} = 137.036$) yields
 \begin{equation}
   m_\nu
   \;=\; m_{\mathrm{seed}}\cdot\frac{g_W^2}{16\pi^2}
-        \cdot\left[1 + O\!\left(\frac{M_W^2}{\LUV^2}\right)\right],
+  \;\approx\; 14.41\,\mathrm{eV}\times 2.506\times10^{-3}
+  \;\approx\; 36.1\,\mathrm{meV}.
   \label{P7:eq:mnu_matching}
 \end{equation}
-where $M_W^2/\LUV^2 = (80.4\,\mathrm{GeV})^2/(6.8\times10^{17}\,\mathrm{GeV})^2
-\approx 1.4\times10^{-32}$ is negligible.
-Using $g_W^2/(16\pi^2) = \alpha/(4\pi\sinW) = 2\alpha\vp/(3\pi)$:
-\[
-  m_\nu \;\approx\; 14.4\,\mathrm{eV}\times 2.51\times10^{-3}
-        \;\approx\; 36\,\mathrm{meV},
-\]
-within $28\%$ of the atmospheric oscillation scale
-$m_{\nu_3}\approx50\,\mathrm{meV}$ (Tier~3, no free parameters).
 \qed
 \end{proof}
 
-\begin{remark}[Vertex identification and structural connection]
+\begin{remark}[Vertex identification]
 \label{P7:rem:neutrino}
-The $\chi_6$ primary (Node~6, $h=3/8$, dimension~4) from the
-$2I$-McKay~\cite{McKay1980}--WZW spectrum of Paper~V provides both the
-$\Delta L=2$ Majorana vertex and the seed mass $m_\mathrm{seed}$.
-The same E$_8$ Coxeter phase quantum $\pi Q/(k\,h(E_8))=\pi/9$
-that determines the quark-lepton mass ratios
-(Theorem~7.11 of~\cite{Paper5}) governs the gap between $\chi_6$
-and the lepton T-phases, linking the Majorana vertex topologically
-to the quark mass hierarchy.
-The loop regularisation is exact within the condensate EFT:
-the Seeley--DeWitt method that fixes $\MPl$ (Section~\ref{P7:sec:gravity_loop})
-equally fixes the finite part of the $W$ loop, with all corrections
-suppressed by $(M_W/\LUV)^2\approx10^{-32}$.
+The $\chi_6$ primary (Node~6, $h=3/8$, dimension~4) comes from the exact
+$2I$-McKay~\cite{McKay1980} orbifold spectrum (Paper~V~\cite{Paper5},
+Section~9).  (An earlier version of this remark also referenced a superseded
+Paper~V quark-to-lepton $e^{n_q\pi/9}$ ratio, which is omitted here.)
 \end{remark}
 
 \newpage
+\section{Consolidated Tier Table}
 \label{P7:sec:tier}
 %══════════════════════════════════════════════════════════════════════════════
 
 \begin{center}
 \begin{longtblr}[
-  caption = {Consolidated Tier Table},
+  caption = {Audited Consolidated Tier Table (Exact Results vs.\ Open Gaps)},
   label = {tab:tier},
 ] {
-  colspec = {X[2,p] X[1,p] X[1,c]  X[1.3,c]}, % Proportional widths
-  rowhead = 1, % Repeat header on each page
-  %row{1} = {font=\bfseries},
+  colspec = {X[2,p] X[1,p] X[1,c]  X[1.3,c]},
+  rowhead = 1,
 }
 \toprule
-Result & Status & Predicted & Deviation \\
+Result & Status & Predicted & Notes / Deviation \\
 \midrule
-\SetCell[c=4]{l}{\textit{Tier 1: Exact derivations (this paper)}} \\
-$G_{\mu\nu}=0$ in exterior (no assumption) & \textcolor{darkgreen}{Derived} & exact & --- \\
-$c_s^2=1$ at $O(\beta^0)$ & \textcolor{darkgreen}{Derived} & exact & --- \\
-Newtonian geodesic from acoustic metric & \textcolor{darkgreen}{Derived} & exact & --- \\
-Induced Einstein--Hilbert from 1-loop & \textcolor{darkgreen}{Derived} & exact & --- \\
-Full Einstein equations from $S_{\mathrm{eff}}$ & \textcolor{darkgreen}{Proved (Thm~\ref{P7:thm:einstein})} & exact & --- \\
-$F(\rinfty)=\MPl^2(39\vp+25)/2$ (exact golden ratio) & \textcolor{darkgreen}{Proved (Thm~\ref{P7:thm:einstein})} & exact & --- \\
-Energy-momentum conservation ($\nabla^\mu T_{\mu\nu}=0$) & \textcolor{darkgreen}{Proved (Thm~\ref{P7:thm:conservation})} & exact & --- \\
-Tower compatibility: $\LUV\approx0.0557\,\MPl$, $n_{\rm UV}\approx73.6$ & \textcolor{darkgreen}{Proved (Cor.~\ref{P7:cor:luv_tower})} & exact & --- \\
-Cassini $r_V\propto\vp^{-8/3}$ golden-ratio scaling from $Q$ & \textcolor{darkgreen}{Proved (Cor.~\ref{P7:cor:vainshtein_topology})}, Jordan-frame (Rem.~\ref{P7:rem:rV_frame}) & --- & Cassini secured by chameleon \\
-EFT self-consistency below $\LUV$ & \textcolor{darkgreen}{Proved (Prop.~\ref{P7:prop:eft_naturalness})} & exact & --- \\
-RG fixed point $\zeta=\vp$ (Derrick scale ratio) & \textcolor{darkgreen}{Derived (Paper~VI~\cite{Paper6})} & exact & --- \\
-$\rinfty=\vp/\beta$ (self-consistent) & \textcolor{darkgreen}{Derived} & exact & --- \\
-$w=-1$ (frozen field) & \textcolor{darkgreen}{Derived} & exact & --- \\
-Acoustic Kerr horizon $=$ Boyer--Lindquist & \textcolor{darkgreen}{Derived} & exact & --- \\
-Exact rotating condensate background $\nabla^2\Phi_{\rm Kerr}=0$ & \textcolor{darkgreen}{Proved (Thm~\ref{P7:thm:rotating})} & exact & --- \\
-$T_H$ exact GR at leading order & \textcolor{darkgreen}{Derived} & exact & --- \\
-Sign of $\delta\rho<0$ near mass & \textcolor{darkgreen}{Derived} & exact & --- \\
-WEP at one-loop (geometric) & \textcolor{darkgreen}{Derived} & exact & --- \\
-Dark matter as director strain: splay instability, disclination gives flat curves & \textcolor{darkgreen}{Mechanism established (Sec.~\ref{P7:sec:dark_matter}); magnitude cutoff-set} & $M_{\rm enc}\propto r$ & --- \\
-$G_{\rm eff}(r)/G_N\leq1+6\times10^{-5}$ inside MW halo & \textcolor{darkgreen}{Proved (Prop.~\ref{P7:prop:Geff})} & exact & --- \\
-Baryon-acoustic scale: no shift (director strain pressureless, comoving with baryons) & \textcolor{darkgreen}{Predicted (Sec.~\ref{P7:sec:bao})} & no shift & absolute $r_s$ contingent on ordering epoch \\[4pt]
-\SetCell[c=4]{l}{\textit{Tier 1 (continued): Falsifiable predictions awaiting observation}} \\
-$r=0.0036$ (tensor-to-scalar) & \textcolor{darkgreen}{Proved (Prop.~\ref{P7:prop:Treh})} & $0.0036$ & CMB-S4 ($r>0.0036$ falsifies) \\
-Lorentz violation in voids: $\delta c/c\sim10^{-3}$ & Derived (Sec.~\ref{P7:sec:gravity}) & $\sim10^{-3}$ & VLBI astrometry \\
-GW speed $|v_{\rm GW}-c|/c<10^{-33}$ (standard) & Derived & $<10^{-33}$ & $\checkmark$ (GW170817) \\
-Hawking WEP instanton $\eta_A=e^{-AS_1}$, testable at STE-QUEST & \textcolor{darkgreen}{Exact (Paper~V~\cite{Paper5})} & $\eta\approx2\times10^{-14}$ & STE-QUEST \\
-$w_a=-3(1+w_0)$ (thawing relation) & \textcolor{darkgreen}{Proved (Thm~\ref{P7:thm:thawing})} & falsifiable & $0.80\sigma$ (DESI~DR1) \\
-\SetCell[c=4]{l}{\textit{Tier 2: Quantitative successes ($<15\%$)}} \\
-CC $\Lambda_0 e^{-\vp^7/\beta}$: $c=\vp^3{+}p_0^2$, bracket $[\vp^3,\vp^3{+}2p_0^2]$ & \textcolor{darkgreen}{Predicted (leading $\vp^3$ + anyonic refinement)} & $\sim10^{-122}$ & matches obs. \\
-$\rinfty$ consistency & Derived & $10\vp\,\MPl^3$ & $3.4\%$ \\
-$n_s = 0.9654$ (Starobinsky, $N_e=57.73$, grav.\ reheating) & \textcolor{darkgreen}{Proved (Prop.~\ref{P7:prop:Treh})} & $0.9654$ & $0.12\sigma$ \\
-$r = 0.0036$ (Starobinsky, $N_e=57.73$, grav.\ reheating) & \textcolor{darkgreen}{Proved (Prop.~\ref{P7:prop:Treh})} & $0.0036$ & $\checkmark$ \\
-$n_s = 0.9667$ (preliminary, $N_e=60$, no reheating) & Derived & $0.9667$ & $0.4\sigma$ \\
-$r = 0.0033$ (preliminary, $N_e=60$, no reheating) & Derived & $0.0033$ & $\checkmark$ \\
-$T_H$ correction $+4.2\times10^{-5}$ & Derived & pred. & unmeasured \\
-$m_\xi\approx H_0$ & Derived & $\approx H_0$ & $\checkmark$ \\
-WEP instanton $\eta_A=e^{-AS_1}$, $S_1\approx0.108$ & \textcolor{darkgreen}{Exact (Paper~V~\cite{Paper5})} & exact for $A\gtrsim277$ & $\checkmark$ \\
-Condensate-scale $m_q/m_\ell = e^{n_q\pi/9}$, $n_q\in\mathbb{Z}$ & \textcolor{darkgreen}{Exact (Paper~V~\cite{Paper5})} & exact & QCD running \\
-Lepton T-phase uniqueness \& non-integrality ($\pi/\ln\vp\notin\mathbb{Q}$) & \textcolor{darkgreen}{Proved (Thm~5.4, Prop~5.5 of Paper~VI~\cite{Paper6})} & exact & --- \\
-$\sinW=3/(8\vp)=0.2318$ & \textcolor{darkgreen}{Unconditional (Cor.~5.7 of~\cite{Paper1})} & $0.2318$ & $0.23\%$ \\
-$\alpha^{-1}=137.035\,998$ (unconditional four-term) & \textcolor{darkgreen}{Recalled from~\cite{Paper4}} & $137.035\,998$ & $5\times10^{-7}\%$ \\
-$m_e/\Lcond = \vp^{20}e^{4\pi-3/400-\aem/\pi}$ (scheme corrected) & \textcolor{darkgreen}{Paper~IV~\cite{Paper4}, Thm~8.11} & $0.5110\,\mathrm{MeV}$ & $0.013\%$ \\
-$m_\mu/m_\tau = e^{-9\pi/10} = e^{-2\pi(Q-1)\Delta T_{23}}$ & \textcolor{darkgreen}{Exact formula; mechanism open (Papers~IV,V~\cite{Paper4,Paper5})} & $0.05917$ & $0.50\%$ \\
-$T_3 = \Delta T_{12}(1-1/Q)$,\ equiv.\ $T_1-T_2-T_3 = 1/120$ & \textcolor{darkgreen}{Exact algebraic identity (Papers~III,IV~\cite{Paper3,Paper4})} & exact & exact \\
-Single-input framework ($\TCMB$ only) & \textcolor{darkgreen}{Proved (Paper~XII~\cite{Paper12})} & exact chain & $0.013\%$ \\
-$\mathcal{P}_s$ see-saw ($N_e=60$, no $R_0$ corr.) & Prop.~\ref{P7:prop:seesaw},\,Thm~\ref{P7:thm:Ps_seesaw} & $2.82\times10^{-9}$ & $\times1.34$ \\
-$\mathcal{P}_s$ see-saw ($N_e=60$, with $R_0$ corr.) & Prop.~\ref{P7:prop:seesaw_correction} & $2.27\times10^{-9}$ & $\times1.08$ \\
-$\mathcal{P}_s$ see-saw ($N_e=57.73$, grav.\ reheating) & \textcolor{darkgreen}{Proved (Prop.~\ref{P7:prop:Treh})} & $2.10\times10^{-9}$ & exact \\
-Cassini via Vainshtein, $r_V\approx9.3\times10^6$\,AU & \textcolor{darkgreen}{Proved (Thm~\ref{P7:thm:cassini}); $|\gamma_{\rm PPN}-1|=2.2\times10^{-5}$} & $\checkmark$ & $\checkmark$ \\
-$g_W\approx0.592$ & from~\cite{Paper1} & $0.592$ & $9\%$ \\
-$m_H\approx111\,\mathrm{GeV}$ (Superseded) & from~\cite{Paper1} & $111\,\mathrm{GeV}$ & $11\%$ \\[4pt]
-$m_H \approx 125.11\,\mathrm{GeV}$ & from~\cite{Paper14} using the framework value $\vEW=246.24\,\mathrm{GeV}$ & $125.11\,\mathrm{GeV}$ &  $0.08\sigma$ \\
-$m_H \approx 125.10\,\mathrm{GeV}$ & from~\cite{Paper14} using measured $\vEW=246.22\,\mathrm{GeV}$ & $125.10\,\mathrm{GeV}$ &  $0.13\sigma$ \\
-$\lambda_{\mathrm{quartic}} = 0.12907$ & from~\cite{Paper14}: $0.12907$ exact & $0.12907$ & $0.02\%$ \\
-\SetCell[c=4]{l}{\textit{Tier 3: Approximate ($15\%$--factor 2)}} \\
-$\lambda_{\mathrm{quartic}}\approx0.102$ (Superseded) & from \cite{Paper1}& $0.102$ & $21\%$ \\
-$m_\nu \approx \vEW\,e^{-15\pi/2}\cdot g_W^2/(16\pi^2)$ (Prop.~\ref{P7:prop:neutrino}) & \textcolor{darkgreen}{No free parameters; vertex ($\chi_6$, Paper~V) and loop exact} & $36\,\mathrm{meV}$ & $28\%$ \\[4pt]
-\SetCell[c=4]{l}{\textit{Tier 4: Known gaps}} \\
-$\sinW$ (naive route) $=0.100$ vs.\ $0.231$ & \textcolor{darkred}{Gap: naive identification fails; full derivation in~\cite{Paper1}} & --- & $57\%$ \\
+\SetCell[c=4]{l}{\textit{Tier 1: Exact mathematical derivations (this paper)}} \\
+Newtonian flux law $G_N = G_{\mathrm{src}}^2/(4\pi\vp^6)$ & \textcolor{darkgreen}{Derived} & exact & Sec.~\ref{P7:sec:gravity} \\
+Exact $c_s^2$: $1$ for $\mathcal{L}_1$; $(1+\bst X)/(1-3\bst X)$ for $\mathcal{L}_2$ & \textcolor{darkgreen}{Derived} & exact & Sec.~\ref{P7:sec:acoustic_schwarz} \\
+Induced Einstein--Hilbert $R$ term at 1-loop & \textcolor{darkgreen}{Derived} & exact & Sec.~\ref{P7:sec:gravity_loop} \\
+Scalar-tensor Einstein eqs.\ \& weak NMC $F(\rinfty)$ & \textcolor{darkgreen}{Proved (Thm~\ref{P7:thm:einstein})} & $1+1.59\times10^{-5}$ & $3\vp^7$ retracted \\
+Exact Bianchi identity $\nabla^\mu T_{\mu\nu}^{(\rho)} = -\xNMC R\,\partial_\nu\rho$ & \textcolor{darkgreen}{Proved (Thm~\ref{P7:thm:conservation})} & exact & Sec.~\ref{P7:sec:conservation} \\
+Tower UV cutoff $\LUV = \MPl/\vp^6$, $n_{\mathrm{UV}} \approx 73.59$, gap $3$ & \textcolor{darkgreen}{Proved (Cor.~\ref{P7:cor:luv_tower})} & exact & matches Paper~VI \\
+EFT self-consistency below $\LUV$ & \textcolor{darkgreen}{Proved (Prop.~\ref{P7:prop:eft_naturalness})} & exact & Sec.~\ref{P7:sec:gravity_loop} \\
+Scale modulus: $\TCMB$ not fixed by condensate PDE & \textcolor{darkgreen}{Proved (Prop.~\ref{P7:prop:scale_modulus})} & exact & Sec.~\ref{P7:sec:TCMB_geometric} \\
+Exact harmonic Kerr potential $\Phi_{\mathrm{Kerr}}$ & \textcolor{darkgreen}{Proved (Thm~\ref{P7:thm:rotating})} & $\mathcal{M}_{2l}=M(-a^2)^l$ & Sec.~\ref{P7:sec:kerr} \\
+Acoustic Kerr horizon $=$ Boyer--Lindquist, exact $T_H$ & \textcolor{darkgreen}{Derived} & exact & $\beta^3$ shift retracted \\
+Barriola--Vilenkin director active mass ($0$ static, $2\chi\dot{\hat n}^2$ kinetic) & \textcolor{darkgreen}{Proved (Rem.~\ref{P7:rem:active_mass})} & exact & Sec.~\ref{P7:sec:dark_matter} \\
+$G_{\rm eff}(r)/G_N \le 1 + 5.7\times10^{-4}$ inside MW halo ($\bst=0.6944$) & \textcolor{darkgreen}{Proved (Prop.~\ref{P7:prop:Geff})} & exact & Sec.~\ref{P7:sec:halo_screening} \\
+Director strain: no BAO shift (pressureless, comoving) & \textcolor{darkgreen}{Predicted (Sec.~\ref{P7:sec:bao})} & no shift & $r_s$ epoch open \\
+WEP at one-loop (geometric) \& shift-symmetry suppression & \textcolor{darkgreen}{Derived (Sec.~\ref{P7:sec:wep})} & $\eta_{\mathrm{pert}} \lesssim 10^{-117}$ & exact \\[4pt]
+\SetCell[c=4]{l}{\textit{Tier 2: Conditional / phenomenological successes}} \\
+Cassini PPN bound via chameleon coupling screening & \textcolor{darkgreen}{Secured (Rem.~\ref{P7:rem:chameleon})} & $\oBD^{\mathrm{eff}}\sim 10^8$ & holds at $\bst=0.6944$ \\
+Starobinsky plateau $(n_s, r)$ ($N_e \in [58,60]$) & Conditional (Sec.~\ref{P7:sec:inflation}) & $0.966$, $0.0035$ & $\lesssim 0.4\sigma$ Planck \\
+Matter-dominated thawing limit $w_a = -3(1+w_0)$ & \textcolor{darkgreen}{Proved (Thm~\ref{P7:thm:thawing})} & $-0.819$ & $0.80\sigma$ DESI; $\Omega_m$ caveat \\
+WEP instanton ansatz $\eta_A = e^{-AS_1}$, $S_1 \approx 0.108\text{--}0.119$ & Model (Sec.~\ref{P7:sec:wep}) & $A\gtrsim253\text{--}277$ & profile-dep.; MICROSCOPE $\checkmark$ \\
+Spectral closure ($\zeta=\vp \Leftrightarrow p=2$) \& Baker transcendence & \textcolor{darkgreen}{Recalled (Paper~VI~\cite{Paper6})} & exact & $n_e<n_\mu<n_\tau<n_{\mathrm{EW}}$ \\
+$\sinW = 3/(8\vp) = 0.2318$ & \textcolor{darkgreen}{Recalled~\cite{Paper1}} & $0.2318$ & $0.23\%$ \\
+$\alpha^{-1} = 137.036\,00$ (four-term) & \textcolor{darkgreen}{Recalled~\cite{Paper4}} & $137.036\,00$ & $5\times10^{-7}\%$ \\
+$m_e/\TCMB = (\pi^2/150)^{1/4}\vp^{20}e^{4\pi-3/400}$ & \textcolor{darkgreen}{Recalled~\cite{Paper4,Paper6}} & $2.181\times10^9$ & $+0.22\%$ \\
+$\vEW = \Lcond\vp^{20}e^{49\pi/6-3/400}$ & \textcolor{darkgreen}{Recalled~\cite{Paper4,Paper6}} & $247.90\,\mathrm{GeV}$ & $+0.68\%$ \\
+$m_H = 125.10\,\mathrm{GeV}$, $\lambda_{\mathrm{quartic}} = 0.12907$ & Recalled~\cite{Paper14} & $125.10\,\mathrm{GeV}$ & $0.13\sigma$ \\[4pt]
+\SetCell[c=4]{l}{\textit{Tier 3: Order-of-magnitude estimates}} \\
+$m_\nu = \vEW e^{-15\pi/2}\cdot 2\alpha\vp/(3\pi)$ (Prop.~\ref{P7:prop:neutrino}) & Estimate ($\chi_6$~\cite{Paper5}) & $36.1\,\mathrm{meV}$ & $28\%$ vs.\ $50\,\mathrm{meV}$ \\
+See-saw scale $M_{\mathrm{inf}} = \MPl/\vp^{12}$ & Derived (Prop.~\ref{P7:prop:seesaw}) & $3.79\times10^{16}\,\mathrm{GeV}$ & $\sim 5\times$ above $V_0^{1/4}$ \\[4pt]
+\SetCell[c=4]{l}{\textit{Tier 4: Open problems and retracted earlier claims}} \\
+Spatial metric $g_{ij} = (1+2G_N M/r)\delta_{ij}$ from tree-level $\rho$ & \textcolor{darkred}{Open (Sec.~\ref{P7:sec:gravity})} & requires 1-loop $R$ & --- \\
+Inflation amplitude $\mathcal{P}_s$ at $V_0 = M_{\mathrm{inf}}^4$ & \textcolor{darkred}{Retracted (Thm~\ref{P7:thm:Ps_seesaw})} & $1.1\times10^{-6}$ & $421\times$--$530\times$ too high \\
+Cosmological constant at continuum $\bst = 0.6944$ & \textcolor{darkred}{Open (Prop.~\ref{P7:prop:cc_norm})} & $10^{-79.6}\MPl^4$ & $42$ dex from $10^{-122}$ \\
+Scalar mass $m_\xi \approx 213 H_0$ vs.\ thawing $m_\xi \lesssim H_0$ & \textcolor{darkred}{Open (Rem.~\ref{P7:rem:rV_frame})} & $3.2\times10^{-31}\,\mathrm{eV}$ & weak NMC no cancel \\
+DM cutoff coefficient ($a_0$) \& recombination $\Omega_{\mathrm{DM}}$ & \textcolor{darkred}{Open (Sec.~\ref{P7:sec:dm_status})} & $\Omega_{\mathrm{DM}} = 0.26$ input & late ordering \\
 \bottomrule
 \end{longtblr}
 \end{center}
@@ -2722,107 +2557,44 @@ $\sinW$ (naive route) $=0.100$ vs.\ $0.231$ & \textcolor{darkred}{Gap: naive ide
 
 \begin{enumerate}[noitemsep]
 
-\item \textbf{[Open] Dark matter: strain magnitude and the $a_0$ coefficient.}
-  Section~\ref{P7:sec:dark_matter} identifies dark matter as the Frank
-  elastic strain of the condensate director: the splay instability
-  $K_{\mathrm{splay}}<0$ is established, and the resulting disclination
-  gives $M_{\mathrm{enc}}(r)\propto r$ and flat rotation curves with no
-  fitted halo (Section~\ref{P7:sec:flat_curves}).
-  $G_{\rm eff}(r)=G_N$ to $6\times10^{-5}$ at rotation-curve radii
-  (Proposition~\ref{P7:prop:Geff}), so the flat curves are a
-  director-strain effect, not a variation of the gravitational coupling.
-  Open: the strain magnitude, and hence the precise coefficient in the
-  MOND-scale acceleration $a_0\approx cH_0/(2\pi)$
-  (Section~\ref{P7:sec:accel_scale}), require the condensate's
-  ultraviolet cutoff regularisation for a quantitative value.
-  $\Omega_{\mathrm{DM}}\approx0.26$ remains an input, not a derived
-  quantity.  The director strain tracks the baryons and makes no
-  shifted-BAO prediction (Section~\ref{P7:sec:bao}).
+\item \textbf{[Open] Dark matter: strain magnitude, $a_0$, and recombination CDM.}
+  Section~\ref{P7:sec:dark_matter} establishes the director-strain mechanism
+  (splay instability $K_{\mathrm{splay}} < 0$, Barriola--Vilenkin static
+  lensing vs.\ comoving kinetic active mass $2\chi\dot{\hat n}^2$, and
+  $M_{\mathrm{enc}}(r) \propto r$ flat curves with $G_{\mathrm{eff}} = G_N$
+  to $5.7\times10^{-4}$).  Determining the cutoff coefficient in
+  $a_0 \approx cH_0/(2\pi)$ and supplying recombination-era cold matter
+  ($\Omega_{\mathrm{DM}} \approx 0.26$; cf.\ Paper~XXII~\cite{Paper22}) remain
+  open.
 
-\item \textbf{[Experimental] DESI dynamical dark energy.}
-  The thawing relation $w_a=-3(1+w_0)$ is proved (Theorem~\ref{P7:thm:thawing})
-  and agrees with DESI~DR1 within $0.80\sigma$.
-  The open question is observational: whether DESI~DR2 or future surveys
-  confirm $w_0\neq-1$ at $>3\sigma$, which would constitute direct evidence
-  for the thawing soup scalar over $\Lambda\mathrm{CDM}$.
+\item \textbf{[Open] Inflationary amplitude $\mathcal{P}_s$ and plateau origin.}
+  While $M_{\mathrm{inf}} = \MPl/\vp^{12} = 3.79\times10^{16}\,\mathrm{GeV}$
+  lies within a factor of $\sim 5$ of the required Starobinsky plateau scale
+  $V_0^{1/4} \approx 7.9\times10^{15}\,\mathrm{GeV}$, evaluating
+  $\mathcal{P}_s$ properly with $\MPl^{\mathrm{red}}$ and $\epsilon_V = 3/(4N_e^2)$
+  at $V_0 = M_{\mathrm{inf}}^4$ overshoots Planck by $\sim 530\times$
+  (Theorem~\ref{P7:thm:Ps_seesaw}), and weak one-loop NMC does not itself
+  flatten~\eqref{P7:eq:Vinf}.  Deriving the inflationary plateau and its
+  normalisation remains open.
 
-\item \textbf{[Resolved in Paper~XII~\cite{Paper12}] Prove $\vp^9\sqrt{\Ja\Jfour} = Q$ exactly
-(the profile self-consistency conjecture; Papers~II--III~\cite{Paper2,Paper3}).}
+\item \textbf{[Open] Cosmological constant at continuum $\bst = 0.6944$ and scalar mass $m_\xi$.}
+  Updating from the unrelaxed snapshot $\bst = 0.452$ to the continuum
+  unweighted-$\Jfour$ equilibrium $\bst = 0.6944$ shifts $e^{-\vp^7 c/\bst}$
+  from $10^{-122.2}$ to $10^{-79.6}$ (Proposition~\ref{P7:prop:cc_norm}).
+  Simultaneously, weak one-loop NMC leaves $m_\xi \approx 213\,H_0$ uncancelled
+  (Remark~\ref{P7:rem:rV_frame}), in tension with late-time thawing
+  ($m_\xi \lesssim H_0$).  Resolving both from the continuum action remains open.
 
-  \textbf{This problem does not block any main result of Papers~I--VII.}
-  All theorems and predictions in the series hold with the two experimental
-  inputs ($\TCMB$ and $m_e$) independently of whether this conjecture is proved.
-  Proving it would close the $0.04\%$ thin-torus residual of Paper~IV and
-  reduce the framework to a single input ($\TCMB$), but does not alter any
-  physical prediction. Resolved in Paper~XII~\cite{Paper12}.
+\item \textbf{[Open] Tree-level emergence of the spatial metric $g_{ij}$.}
+  Deriving the full isotropic metric $ds^2 = -(1-2G_N M/r)dt^2 + (1+2G_N M/r)d\mathbf{x}^2$
+  directly from the condensate substrate without invoking the one-loop
+  Einstein--Hilbert spin-2 sector remains open (Section~\ref{P7:sec:gravity}).
 
-  The problem has three distinct layers that must not be conflated.
-
-  \textbf{Layer 1: $\bz\cdot\rCMB = Q$ --- already proved exactly.}
-  The identity $\rCMB/\Lcond^4 = Q = 10$ is algebraically exact
-  (proved in Section~\ref{P7:sec:TCMB_geometric}).
-  There is nothing further to prove here.  The $0.12\%$ deviation
-  in Paper~I arises from $\vp^9\sqrt{\Ja\Jfour}$
-  (Papers~II--III~\cite{Paper2,Paper3}), not from $\bz\cdot\rCMB$.
-
-  \textbf{[Resolved in Paper~XII~\cite{Paper12}] Layer 2: $\vp^9\sqrt{\Ja\Jfour} = Q$}.}
-  Paper~I's solver gives $\vp^9\sqrt{\Ja\Jfour} = 10.012$ at $h=0.12$.
-  The quantity $\vp^9\sqrt{\Ja\Jfour}$ is \emph{scale-invariant}
-  (both $\Ja\sim\mathrm{length}$ and $\Jfour\sim\mathrm{length}^{-1}$, so
-  their product is dimensionless), depending only on the \emph{shape}
-  of the profile, not its overall scale.
-  This is a genuine constraint on the EL saddle: it says the condensate
-  profile shape exactly encodes its topological charge.
-  Paper~I states all five solver gaps are ``consistent in magnitude with
-  a single $O(h^2)$ discretisation error'' and provides strong numerical
-  evidence the $0.12\%$ closes in the continuum, but does not prove it.
-  Papers~I--III prove the related gaps analytically ($J_4/J_{2a}\to
-  2^{4/3}/\vp^5$, $V^*\to\vp$), but these fix only the \emph{ratio}
-  $J_4/J_{2a}$, not the absolute value $\Ja$.
-  The analytical proof requires showing
-  $J_{2a,\mathrm{exact}} = Q/(\vp^{13/2}\cdot 2^{2/3}\cdot(2\pi)^2 R_0)$
-  at the exact continuum saddle. Corollary~5.10. The analytical proof is closed in Paper~XII~\cite{Paper12}.
-
-  \textbf{[Resolved in Paper~XII~\cite{Paper12} \& Paper~XIV~\cite{Paper14}] Proof route (both gaps closed).}
-  The paper \emph{``BPS Structure and Fixed-Point Theorem''}
-  (Paper~I~\cite{Paper1}, Section~2.5 therein) derives a linear
-  equation for $\Ja$ from the second Pohozaev identity with
-  radial multiplier $r\partial_r f$.
-  The identity $P_{\Kfb}=2\vp P_{\Ja}$ is proved there as an exact
-  algebraic consequence of $\vp^2=\vp+1$ (no profile assumption needed),
-  closing the first of the two gaps identified in the original approach.
-  The one remaining step is to prove The exact thick-torus Hopf flux
-  $\mathcal{B}(R_0=3) = 2Q(1+2^{4/3})/(\vp^{23/2}\cdot 2^{2/3})\approx0.175$
-  at the physical condensate radius (Paper~III~\cite{Paper3}, equation~62)
-  requires the full 2D profile at the EL saddle, since the thin-torus
-  formula $4\pi^2 Q_{\mathrm{math}}/R_0$ is not valid at $R_0=3$
-  (thick-torus corrections are $O(1)$).
-  The profile normalisation is proved in Paper~XII~\cite{Paper12};
-  the exact closed-form thick-torus profile integrals are derived in Paper~XIV~\cite{Paper14}, reducing the $\vEW$ residual from
-  $0.69\%$ to $0.01\%$.
-
-  \textbf{Layer 3: Can $\TCMB$ be primary? No --- proved by scale invariance.}
-  Proposition~\ref{P7:prop:scale_modulus} (Section~\ref{P7:sec:TCMB_geometric})
-  proves that the condensate has a one-parameter family of solutions
-  parametrised by $\Lcond$, so $\TCMB$ is not determined by the
-  condensate dynamics.  This is a structural result, not a gap.
-
-  \textbf{[Resolved in Paper~XII~\cite{Paper12}] What proving Layer 2 would imply.}
-  If $\vp^9\sqrt{\Ja\Jfour}=Q$ is proved analytically~\cite{Paper2,Paper3}:
-  \begin{itemize}[noitemsep]
-    \item The $0.04\%$ thin-torus spoke residual closes (Paper~IV).
-    \item The two routes of Paper~I Corollary~5.10 agree exactly.
-    \item Combined with $\rCMB/\Lcond^4=Q$ (exact), this confirms the
-      full self-consistency of the condensate at the exact saddle.
-  \end{itemize}
-  It would reduce the two-input framework ($\TCMB$ and $m_e$) to
-  a single experimental input ($\TCMB$ only), but does \emph{not}
-  imply $\TCMB$ can be primary (scale invariance prevents this). Proof is closed in Paper~XII~\cite{Paper12}.
-
-  \textbf{[Resolved in Paper~XII~\cite{Paper12}] Proof route.}
-  Show that the exact continuum EL saddle forces
-  $\Ja = Q/(\vp^{13/2}\cdot 2^{2/3})$ through the normalisation
-  condition that equates the two routes of Paper~I, Corollary~5.10. Proof is closed in Paper~XII~\cite{Paper12}.
+\item \textbf{[Structural] $\TCMB$ as a genuine scale modulus.}
+  Proposition~\ref{P7:prop:scale_modulus} proves that the condensate dynamics
+  fix dimensionless ratios such as $m_e/\TCMB$ ($+0.22\%$) while leaving the
+  overall scale $\Lcond$ as a free modulus, so $\TCMB$ cannot be derived from
+  the condensate PDE alone.
 
 \end{enumerate}
 
@@ -2831,130 +2603,67 @@ $\sinW$ (naive route) $=0.100$ vs.\ $0.231$ & \textcolor{darkred}{Gap: naive ide
 \label{P7:sec:summary}
 %══════════════════════════════════════════════════════════════════════════════
 
-Starting from the four axioms of the density-feedback condensate ---
-whose Hopfion vacuum was proved unique in~\cite{Paper1} ---
-we derived Newtonian gravity from gradient flux imbalance, the
-Schwarzschild and Kerr acoustic metrics with $G_{\mu\nu}=0$ in the
-exterior, a one-loop induced Einstein--Hilbert term confirming a
-gravitational sector at the condensate scale (the Planck mass itself
-fixed by the flux), and the
-cosmological-constant suppression $\Lambda_0 e^{-\vp^7/\beta}$, with a canonical leading normalisation $c=\vp^3$ refined by an anyonic $p_0^2$ correction, predicting $\approx10^{-122}\MPl^4$ in agreement with the observed $\Lobs$.
-The full dynamical Einstein field equations $G_{\mu\nu}=-\Lambda_{\rm phys}\,g_{\mu\nu}$
-are derived from the condensate effective action (Theorem~\ref{P7:thm:einstein}):
-the k-essence action reduces to the Einstein--Hilbert action exactly in the frozen
-attractor limit, with the effective gravitational strength
-$F(\rinfty)=\MPl^2(39\vp+25)/2$ --- an exact algebraic consequence of the golden ratio.
-The scalar field equation and energy-momentum conservation $\nabla^\mu T_{\mu\nu}=0$
-are proved (Theorem~\ref{P7:thm:conservation}), completing the self-consistent
-scalar-tensor structure.
-The exact rotating condensate background is derived as the Kerr mass multipole
-series $\Phi_{\mathrm{Kerr}}=M/r - Ma^2P_2/(2r^3)+\ldots$, satisfying
-$\nabla^2\Phi_{\mathrm{Kerr}}=0$ exactly (Theorem~\ref{P7:thm:rotating}).
-The Planck mass is fixed by the density-feedback flux, and the condensate
-ultraviolet cutoff sits three $\vp$-tower steps below it,
-$\LUV=\MPl/\vp^6\approx0.0557\,\MPl$, at the non-integer level $n_{\rm UV}\approx73.6$
---- the $\vp^6$ gap being the Bogomolny parameter, locked to the tower spacing
-without coinciding with a discrete state (Corollary~\ref{P7:cor:luv_tower};
-connects to Paper~VI~\cite{Paper6}).
-The SU(3) colour structure and QCD predictions are treated in
-the companion Paper~V~\cite{Paper5}.
+This revised paper separates the mathematically exact gravitational and
+director-elastic results of the density-feedback Hopfion condensate from open
+cosmological gaps:
 
-The Cassini PPN tension is proved resolved (Theorem~\ref{P7:thm:cassini}):
-$m_\xi^2=\vp^{20}\Lambda_{\mathrm{obs}}\MPl^4$ and $\oBD=\vp^{12}/(3\beta)$
-combine to give $r_V\approx9.3\times10^6\,\mathrm{AU}$, yielding
-$|\gamma_{\mathrm{PPN}}-1|\approx2.2\times10^{-5}$ below the Cassini bound,
-with no free parameter.
-The chain
-$Q_{\mathrm{Hopfion}}=2 \to Q_{\mathrm{condensate}}=10 \to m_\xi^2\propto\vp^{20}$
-gives $r_V$ a golden-ratio scaling $\vp^{-8/3}$
-(Corollary~\ref{P7:cor:vainshtein_topology}); this scaling is a Jordan-frame
-quantity (Remark~\ref{P7:rem:rV_frame}), while the Cassini resolution itself is
-secured frame-robustly by the chameleon channel
-(Remark~\ref{P7:rem:chameleon}).
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Gravity, scalar-tensor consistency, and sound speed
+  (Sections~\ref{P7:sec:gravity}--\ref{P7:sec:gravity_loop}).}
+  Gradient flux imbalance yields Newtonian gravity with
+  $G_N = G_{\mathrm{src}}^2/(4\pi\vp^6)$, and the ultraviolet cutoff sits
+  exactly three $\vp$-tower steps below the Planck mass:
+  $\LUV = \MPl/\vp^6 \approx 0.05573\,\MPl \approx 6.80\times10^{17}\,\mathrm{GeV}$
+  ($n_{\mathrm{UV}} \approx 73.59$, $n(\MPl) \approx 76.59$;
+  Corollary~\ref{P7:cor:luv_tower}).
+  Varying $S_{\mathrm{eff}}$~\eqref{P7:eq:Seff} gives the exact scalar-tensor
+  Einstein equations (Theorem~\ref{P7:thm:einstein}) and contracted Bianchi
+  exchange law $\nabla^\mu T_{\mu\nu}^{(\rho)} = -\xNMC R\,\partial_\nu\rho$
+  (Theorem~\ref{P7:thm:conservation}), showing that under $\LUV = \MPl/\vp^6$
+  the one-loop NMC is weak ($\xNMC\rinfty/(\MPl^2/2) \approx 1.59\times10^{-5}$,
+  retracting the earlier $1+3\vp^7$ claim).
+  For perturbations, $\mathcal{L}_1$ (linear in $X$) has $c_s^2 \equiv 1$
+  identically, whereas the genuine $k$-essence kinetic term $\mathcal{L}_2$
+  gives $c_s^2 = (1+\bst X)/(1-3\bst X) < 1$ on timelike backgrounds
+  (Section~\ref{P7:sec:acoustic_schwarz}).
+  Cassini compliance at the continuum coupling $\bst = 0.6944$ is secured
+  frame-robustly by chameleon density screening
+  ($\oBD^{\mathrm{eff}} \sim 10^8 \gg 43\,000$; Remark~\ref{P7:rem:chameleon}),
+  while dimensionally corrected Vainshtein radii give
+  $r_V^\odot = 4.90\times10^6\,\mathrm{AU}$ and
+  $r_V^{\mathrm{MW}} = 93.0\,\mathrm{kpc}$
+  (Theorem~\ref{P7:thm:cassini}, Proposition~\ref{P7:prop:Geff}).
 
-Inflationary predictions $n_s=0.9654$ (within $0.12\sigma$ of Planck~2018)
-and $r=0.0036$ follow from the Higgs/Starobinsky branch of the
-non-minimal coupling $\xNMC R$, at $N_e=57.73$ from gravitational reheating.  The CMB power spectrum normalisation
-is proved exactly (Propositions~\ref{P7:prop:seesaw}--\ref{P7:prop:Treh}):
-the gravitational see-saw scale $M_{\mathrm{inf}}=\LUV^2/\MPl
-\approx3.79\times10^{16}\,\mathrm{GeV}$ gives $\mathcal{P}_s=2.82\times10^{-9}$
-at $N_e=60$ (factor $1.34$); the $O(R_0^{-2})$ correction reduces this to $1.08$;
-and gravitational reheating ($T_{\mathrm{reh}}\sim10^8\,\mathrm{GeV}$,
-no new parameter) gives $N_e=57.73$ and closes the factor to exactly $1.00$,
-with $n_s=0.9654$ consistent with Planck~2018 to $0.1\sigma$.
-Dark energy satisfies $w=-1$ in
-the frozen limit, with the thawing prediction $w_a=-3(1+w_0)$
-proved (Theorem~\ref{P7:thm:thawing}) and consistent at $0.80\sigma$ with DESI~DR1.
+\item \textbf{Director-strain dark matter and Kerr horizon geometry
+  (Sections~\ref{P7:sec:dark_matter}--\ref{P7:sec:kerr}).}
+  The condensate director behaves as an invisible elastic medium with
+  $K_{\mathrm{splay}} < 0$ and $c_{\mathrm{dir}} \to 0$.
+  By the exact Barriola--Vilenkin identity (Remark~\ref{P7:rem:active_mass}),
+  the static radial texture has $\rho + \sum_i p_i = 0$ (pure deficit lensing)
+  while the comoving kinetic mode carries positive active mass
+  $\rho + \sum_i p_i = 2\chi(\partial_t\hat n)^2 > 0$, producing flat rotation
+  curves with $G_{\mathrm{eff}} = G_N$ to $5.7\times10^{-4}$ and zero BAO
+  shift (with $a_0$ and recombination CDM open).
+  In the rotating exterior, Theorem~\ref{P7:thm:rotating} establishes the
+  exact harmonic Kerr multipole potential
+  $\Phi_{\mathrm{Kerr}} = \operatorname{Re}[M/\sqrt{r^2-a^2-2iar\cos\theta}]
+  = \frac{M}{r}\sum_{l=0}^{\infty}(-a^2/r^2)^l P_{2l}(\cos\theta)$, and
+  conformal invariance preserves the Boyer--Lindquist horizon and exact GR
+  Hawking temperature $T_H = \hbar\kappa_H/(2\pi k_B)$ (with the earlier
+  $+4.2\times10^{-5}$ $\beta^3$ claim retracted).
 
-Dark matter is identified as the invisible Frank elastic strain of the
-condensate director, not as a new particle or as the scalar $\rho$
-itself.  The two director stiffnesses of the semi-Dirac medium have
-opposite signs, with $K_{\mathrm{splay}}<0$: the uniform director is
-splay-unstable and self-organises into a radial disclination.  The
-resulting enclosed strain mass grows linearly, $M_{\mathrm{enc}}(r)
-\propto r$ (equation~\eqref{P7:eq:Menc}), giving flat rotation curves
-with no fitted halo, while $G_{\rm eff}$ inside the Vainshtein sphere of
-a Milky-Way galaxy remains $G_N$ to $\lesssim6\times10^{-5}$
-(Proposition~\ref{P7:prop:Geff}), so the flat curves are not a
-gravitational-coupling effect.  Being sourced by, and comoving with,
-the baryons, the strain tracks them automatically, reproducing the
-radial-acceleration relation and introducing no acoustic feature of its
-own, so the sector shifts no acoustic scale; recovery
-of the standard $r_s\approx147\,\mathrm{Mpc}$ is contingent on whether the
-strain supplies a cold-matter component at recombination
-(Section~\ref{P7:sec:dm_ic}), which is not settled here.
-The strain magnitude, and the coefficient of the resulting MOND-scale
-acceleration $a_0\approx cH_0/(2\pi)$, are set by the condensate's
-ultraviolet cutoff and require its regularisation for a quantitative
-value; $\Omega_{\mathrm{DM}}\approx0.26$ remains an input.
-
-The Hawking temperature is recovered exactly at leading order, with
-a soup correction $\delta T_H/T_H\approx+4.2\times10^{-5}$ as a
-specific model prediction.  The WEP holds exactly at one-loop and is
-protected perturbatively by the shift symmetry of the canonical field;
-the non-perturbative instanton contribution gives $\eta\approx2\times10^{-14}$,
-below MICROSCOPE but testable at STE-QUEST.
-The neutrino mass is derived via the WZW radiative mechanism
-(Proposition~\ref{P7:prop:neutrino}): the $\chi_6$ Node~6 primary
-of the $2I$ orbifold spectrum ($h=3/8$, Paper~V Theorem~11.7)
-provides the $\Delta L=2$ vertex and seed
-$m_\mathrm{seed}=\vEW\,e^{-15\pi/2}\approx14.4\,\mathrm{eV}$;
-one $W$-boson loop with factor $g_W^2/(16\pi^2)=2\alpha\vp/(3\pi)$
-gives $m_\nu\approx36\,\mathrm{meV}$, within $28\%$ of the atmospheric
-scale (Tier~3, no free parameters).
-The loop is regularised by the condensate's physical UV cutoff $\LUV$
-via the same Seeley--DeWitt method that fixes $\MPl$; corrections
-are $O((M_W/\LUV)^2)\approx10^{-32}$.
-
-The framework connects the Hopfion vacuum of Papers~I--VI to a
-self-consistent gravitational and cosmological sector, with all
-significant gaps honestly accounted for in Section~\ref{P7:sec:tier}.
-The EFT below $\LUV$ is proved self-consistent across all four physical
-sectors --- inflation, dark energy, gravity, and the Cassini/WEP
-sectors --- with every loop correction suppressed by $(E/\LUV)^2$
-(Proposition~\ref{P7:prop:eft_naturalness}).
-
-Paper~IV~\cite{Paper4} (Theorem~4.7, Verlinde cancellation) establishes
-that the ratio $m_e/\TCMB$ is a dimensionless geometric invariant of the
-$Q=2$ icosahedral condensate, equal to
-$(\pi^2/150)^{1/4}\cdot\vp^{20}\cdot e^{(1600\pi-3)/400}$
-with no free parameters and $0.22\%$ accuracy ($O(R_0^{-2})$ thick-torus correction).
-The framework therefore operates with one experimental inputs,
-$\TCMB$, and zero free parameters.
-Proving the $O(R_0^{-2})$ residual exactly --- equivalent to
-$\vp^9\sqrt{\Ja\Jfour}=Q$ (Papers~II--III~\cite{Paper2,Paper3}) --- reduces the input count to one, and is resolved in Paper~XII~\cite{Paper12}.
-The equation $\bst\cdot\rCMB = Q$ ($0.12\%$ from exact in the profile
-integrals) reflects the approximate self-consistency of the numerical
-saddle; the algebraic identity $\rCMB/\Lcond^4 = Q$ holds exactly.
-A scale-invariance argument (Section~\ref{P7:sec:open}) shows that $\TCMB$
-is not derivable from the condensate dynamics: the condensate has a
-one-parameter family of solutions at every scale, and $\TCMB$ fixes
-the physical one.
-Two observational questions remain open: whether DESI~DR2 confirms
-$w_0\neq-1$ at $>3\sigma$; and whether $\vp^9\sqrt{\Ja\Jfour}=Q$ exactly
-in the continuum~\cite{Paper2,Paper3}.
-The scale modulus $\Lcond$ remains unfixed by the condensate dynamics;
-$\TCMB$ is the single experimental input of the framework.
+\item \textbf{Cosmological audit and scale modulus
+  (Sections~\ref{P7:sec:inflation}, \ref{P7:sec:de}, \ref{P7:sec:wep}).}
+  Proposition~\ref{P7:prop:scale_modulus} proves rigorously that $\TCMB$ is a
+  genuine scale modulus while $m_e/\TCMB$ ($+0.22\%$) is scale-invariant.
+  WEP holds at one-loop and perturbatively ($\eta_{\mathrm{pert}} \lesssim 10^{-117}$).
+  Earlier quantitative claims for $\mathcal{P}_s = 2.10\times10^{-9}$,
+  $T_{\mathrm{reh}} \sim 10^8\,\mathrm{GeV}$, the $10^{-122}$ cosmological
+  constant at $\bst = 0.6944$, and the broken thawing-DE derivation have been
+  retracted or corrected (with the matter-dominated thawing slope
+  $w_a = -3(1+w_0)$ cleanly proved in Theorem~\ref{P7:thm:thawing} alongside
+  its $\Omega_m$ and $m_\xi \approx 213\,H_0$ caveats).
+\end{enumerate}
 
 %─── References ───────────────────────────────────────────────────────────────
 \begin{thebibliography}{99}
@@ -2989,34 +2698,20 @@ Zenodo (2026).
 
 \bibitem{Paper5}
 F.~Manfredi,
-\textit{Colour Confinement, the QCD Scale, and Hadronic Structure
-  from the Density-Feedback Hopfion},
+\textit{Colour Confinement, the QCD Scale, Strong CP, and the $2I$ Orbifold Spectrum
+  from the Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19638857}{doi:10.5281/zenodo.19638857}
 
 \bibitem{Paper6}
 F.~Manfredi,
-\textit{The Golden-Ratio Tower: Fermion Scale Hierarchy from the Hopfion RG Fixed Point},
+\textit{The Golden Tower: Spectral Closure, Transcendental Placement, and Scale Structure of the Hopfion Hierarchy},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19646945}{doi:10.5281/zenodo.19646945}
 
-\bibitem{Paper10}
-F.~Manfredi,
-\textit{Quantisation of the Hopfion Condensate: Hilbert Space,
-  Liouville Measure, and the Born Rule},
-Zenodo (2026).
-\href{https://doi.org/10.5281/zenodo.20075279}{doi:10.5281/zenodo.20075279}
-
-\bibitem{Paper12}
-F.~Manfredi,
-\textit{The Profile Normalisation Conjecture ---
-  Proof via CMB Energy Identity and Two-Route Equivalence},
-Zenodo (2026).
-\href{https://doi.org/10.5281/zenodo.20210460}{doi:10.5281/zenodo.20210460}
-
 \bibitem{Paper14}
 F.~Manfredi,
-\textit{The Thick-Torus Profile Correction to the Density-Feedback Hopfion},
+\textit{Exact Toroidal Geometry, Polarized Vacuum, and Level-$k$ Higgs Scaling},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.20479790}{doi:10.5281/zenodo.20479790}
 
@@ -3126,6 +2821,16 @@ J.~McKay,
 \textit{Graphs, singularities, and finite groups},
 Proc.\ Symp.\ Pure Math.\ \textbf{37}, 183--186 (1980).
 \href{https://doi.org/10.1090/pspum/037}{doi:10.1090/pspum/037}
+
+\bibitem{TernovBagrov1966}
+I.~M.~Ternov, V.~G.~Bagrov, and V.~Ch.~Zhukovskii,
+\textit{Synchrotron radiation of an electron possessing a vacuum magnetic moment},
+Moscow Univ.\ Phys.\ Bull.\ \textbf{21}, 21--26 (1966).
+
+\bibitem{BagrovGitman1990}
+V.~G.~Bagrov and D.~M.~Gitman,
+\textit{Exact Solutions of Relativistic Wave Equations},
+Kluwer Academic Publishers, Dordrecht (1990).
 
 \end{thebibliography}
 

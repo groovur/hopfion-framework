@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 8: Forcing the WZW level k = 3</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group here">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 8</p>
+  <h1>Layer 8: Forcing the WZW level k = 3</h1>
+<p class="trackline"><span class="track-pill tk-group">Double cover, 2I group theory &amp; particle embeddings</span></p>  <p class="counts">9 nodes —
+<span class="pill st-proven">6 PROVEN</span><span class="pill st-cited">1 CITED</span><span class="pill st-defined">2 DEFINED</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="layer02.html">Layer 2</a> <a href="layer05.html">Layer 5</a> <a href="layer06.html">Layer 6</a></div>
+    <div><b>Used by</b> <a href="layer09.html">Layer 9</a> <a href="layer14.html">Layer 14</a> <a href="layer15.html">Layer 15</a> <a href="layer16.html">Layer 16</a> <a href="layer17.html">Layer 17</a> <a href="layer18.html">Layer 18</a> <a href="layer19.html">Layer 19</a> <a href="layer20.html">Layer 20</a> <a href="layer21.html">Layer 21</a> <a href="layer22.html">Layer 22</a> <a href="layer23.html">Layer 23</a></div>
+  </div>
+  <ol class="toc"><li><a href="#SU2_k_WZW_data">SU2_k_WZW_data</a> <span class="mini st-cited">CITED</span></li><li><a href="#forcing_identification">forcing_identification</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#level_k3">level_k3</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#q_matches_2I_trace">q_matches_2I_trace</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#SU2_3_modular_S">SU2_3_modular_S</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#SU2_3_fusion">SU2_3_fusion</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#SU2_3_weights">SU2_3_weights</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#lambda_geometric_scale_postulate">lambda_geometric_scale_postulate</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#parent_coupling_is_lambda">parent_coupling_is_lambda</a> <span class="mini st-proven">PROVEN</span></li></ol>
+</div>
+<section class="node kind-cited st-cited" id="SU2_k_WZW_data">
+  <div class="nhead">
+    <a class="nname" href="#SU2_k_WZW_data">SU2_k_WZW_data</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">bb4a43390484</span>
+  </div>
+  <div class="tex">$SU(2)_k$ WZW model: primaries $j=0,\tfrac12,\dots,\tfrac k2$; conformal weights $h_j=j(j+1)/(k+2)$; central charge $c=3k/(k+2)$; modular $S$-matrix
+\[S_{jj&#39;}=\sqrt{\tfrac{2}{k+2}}\,\sin\frac{\pi(2j+1)(2j&#39;+1)}{k+2};\]
+quantum dimensions $d_j=S_{0j}/S_{00}$; fusion coefficients by the Verlinde formula $N_{ab}^{\ c}=\sum_m S_{am}S_{bm}S_{cm}/S_{0m}$; quantum-group parameter $q=e^{i\pi/(k+2)}$.</div>
+  <details class="plain"><summary>plain statement</summary><p>SU(2)_k WZW model: primaries j = 0, 1/2, ..., k/2; conformal weights h_j = j(j+1)/(k+2); central charge c = 3k/(k+2); modular S-matrix S_jj&#39; = sqrt(2/(k+2)) sin(pi (2j+1)(2j&#39;+1)/(k+2)); quantum dimensions d_j = S_0j/S_00; fusion coefficients by the Verlinde formula N_ab^c = sum_m S_am S_bm S_cm / S_0m; quantum-group parameter q = e^{i pi/(k+2)}</p></details>
+  <dl class="meta">
+<dt>Used by</dt><dd><a href="layer20.html#SO2r_1_T_closure_obstruction_and_Z4_spinor">SO2r_1_T_closure_obstruction_and_Z4_spinor</a><span class="lay">Layer 20</span>, <a href="layer08.html#SU2_3_modular_S">SU2_3_modular_S</a><span class="lay">Layer 8</span>, <a href="layer08.html#SU2_3_weights">SU2_3_weights</a><span class="lay">Layer 8</span>, <a href="layer18.html#casimir_uniqueness_selects_k3">casimir_uniqueness_selects_k3</a><span class="lay">Layer 18</span>, <a href="layer08.html#forcing_identification">forcing_identification</a><span class="lay">Layer 8</span>, <a href="layer19.html#gko_m56_coset_and_D4_potts_selection">gko_m56_coset_and_D4_potts_selection</a><span class="lay">Layer 19</span>, <a href="layer15.html#lepton_levels_T_phase">lepton_levels_T_phase</a><span class="lay">Layer 15</span>, <a href="layer20.html#master_mckay_cft_and_charge_dictionary">master_mckay_cft_and_charge_dictionary</a><span class="lay">Layer 20</span>, <a href="layer15.html#qdim_phi_only_at_k3">qdim_phi_only_at_k3</a><span class="lay">Layer 15</span>, <a href="layer19.html#su2_1_majorana_and_model2_k1">su2_1_majorana_and_model2_k1</a><span class="lay">Layer 19</span>, <a href="layer15.html#su2k_has_k_nonvacuum_primaries">su2k_has_k_nonvacuum_primaries</a><span class="lay">Layer 15</span>, <a href="layer15.html#top_primary_is_simple_current">top_primary_is_simple_current</a><span class="lay">Layer 15</span>, <a href="layer17.html#witten_conformal_embedding_SU2_3">witten_conformal_embedding_SU2_3</a><span class="lay">Layer 17</span></dd><dt>Source</dt><dd>V. G. Knizhnik &amp; A. B. Zamolodchikov, Nucl. Phys. B 247, 83 (1984); E. Verlinde, Nucl. Phys. B 300, 360 (1988)</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-authordefinition st-defined" id="forcing_identification">
+  <div class="nhead">
+    <a class="nname" href="#forcing_identification">forcing_identification</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">AUTHOR-DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">82720f956ea0</span>
+  </div>
+  <div class="tex">The order of the WZW quantum-group parameter, $\mathrm{ord}(q)=2(k+2)$, equals $Q_{group}=10$, the maximal element order of $2I$.</div>
+  <details class="plain"><summary>plain statement</summary><p>the order of the WZW quantum-group parameter, ord(q) = 2(k+2), equals Q_group = 10, the maximal element order of 2I</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#SU2_k_WZW_data">SU2_k_WZW_data</a><span class="lay">Layer 8</span>, <a href="layer05.html#Q_group">Q_group</a><span class="lay">Layer 5</span></dd><dt>Used by</dt><dd><a href="layer08.html#level_k3">level_k3</a><span class="lay">Layer 8</span>, <a href="layer14.html#phi_routes_coincide">phi_routes_coincide</a><span class="lay">Layer 14</span></dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="level_k3">
+  <div class="nhead">
+    <a class="nname" href="#level_k3">level_k3</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">f735f5ef91bd</span>
+  </div>
+  <div class="tex">$2(k+2)=10$ has the unique solution $k=3$. (Among the element orders of $2I$, those of the form $2(k+2)$ are $4,6,10$, i.e. $k=0,1,3$: it is the identification with the MAXIMAL order $Q_{group}$ that selects $k=3$.)</div>
+  <details class="plain"><summary>plain statement</summary><p>2(k+2) = 10 has the unique solution k = 3. (Among the element orders of 2I, those of the form 2(k+2) are 4, 6, 10, i.e. k = 0, 1, 3: it is the identification with the MAXIMAL order Q_group that selects k = 3.)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#forcing_identification">forcing_identification</a><span class="lay">Layer 8</span>, <a href="layer05.html#2I_element_orders">2I_element_orders</a><span class="lay">Layer 5</span></dd><dt>Used by</dt><dd><a href="layer08.html#SU2_3_modular_S">SU2_3_modular_S</a><span class="lay">Layer 8</span>, <a href="layer08.html#SU2_3_weights">SU2_3_weights</a><span class="lay">Layer 8</span>, <a href="layer18.html#alpha_cascade_delta1_and_anyonic_monodromy">alpha_cascade_delta1_and_anyonic_monodromy</a><span class="lay">Layer 18</span>, <a href="layer22.html#binary_icosahedral_2I_character_table_and_su2_3_orbifold_spectrum">binary_icosahedral_2I_character_table_and_su2_3_orbifold_spectrum</a><span class="lay">Layer 22</span>, <a href="layer18.html#casimir_uniqueness_selects_k3">casimir_uniqueness_selects_k3</a><span class="lay">Layer 18</span>, <a href="layer09.html#chain_is_physical">chain_is_physical</a><span class="lay">Layer 9</span>, <a href="layer15.html#k3_identification_is_series_convention">k3_identification_is_series_convention</a><span class="lay">Layer 15</span>, <a href="layer17.html#lsc_two_of_three_equivalence_and_gap_cancellation">lsc_two_of_three_equivalence_and_gap_cancellation</a><span class="lay">Layer 17</span>, <a href="layer15.html#pentagon_k_plus_2_equals_5_unification">pentagon_k_plus_2_equals_5_unification</a><span class="lay">Layer 15</span>, <a href="layer08.html#q_matches_2I_trace">q_matches_2I_trace</a><span class="lay">Layer 8</span>, <a href="layer22.html#semidirac_deff_43_14_and_wzw_qcd_matching">semidirac_deff_43_14_and_wzw_qcd_matching</a><span class="lay">Layer 22</span>, <a href="layer17.html#vstar_unification_and_multi_mu_k3_selection">vstar_unification_and_multi_mu_k3_selection</a><span class="lay">Layer 17</span>, <a href="layer17.html#witten_conformal_embedding_SU2_3">witten_conformal_embedding_SU2_3</a><span class="lay">Layer 17</span></dd>    <dt>Check</dt><dd class="check">solutions [3]; element orders of form 2(k+2): [(4, 0), (6, 1), (10, 3)]</dd>
+<dt>Proof</dt><dd><code>proof/layer8.py:47</code>      <details class="code"><summary>show the check code</summary><pre>            check=lambda: ((True, f&#39;solutions {sp.solve(sp.Eq(2 * (k + 2), 10), k)}; element orders of form 2(k+2): &#39;
+                            f&#39;{[(o, o // 2 - 2) for o in orders_of_form]}&#39;)
+                           if sp.solve(sp.Eq(2 * (k + 2), 10), k) == [3] and orders_of_form == [4, 6, 10] else (False, &#39;no&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="q_matches_2I_trace">
+  <div class="nhead">
+    <a class="nname" href="#q_matches_2I_trace">q_matches_2I_trace</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">57f3a16eae7e</span>
+  </div>
+  <div class="tex">At $k=3$, $q=e^{i\pi/5}$ is a primitive 10th root of unity and $q+1/q=2\cos(\pi/5)=\varphi$: the trace of the order-10 elements of $2I$.</div>
+  <details class="plain"><summary>plain statement</summary><p>at k = 3, q = e^{i pi/5} is a primitive 10th root of unity and q + 1/q = 2cos(pi/5) = phi: the trace of the order-10 elements of 2I (layer 6)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#level_k3">level_k3</a><span class="lay">Layer 8</span>, <a href="layer06.html#phi_in_2I">phi_in_2I</a><span class="lay">Layer 6</span></dd><dt>Used by</dt><dd><a href="layer14.html#holonomy_phase_period_10">holonomy_phase_period_10</a><span class="lay">Layer 14</span>, <a href="layer14.html#phi_routes_coincide">phi_routes_coincide</a><span class="lay">Layer 14</span></dd>    <dt>Check</dt><dd class="check">q^10 = 1, q^5 = -1, q^2 != 1 (so ord q = 10); q + 1/q - phi = 0</dd>
+<dt>Proof</dt><dd><code>proof/layer8.py:55</code>      <details class="code"><summary>show the check code</summary><pre>           check=lambda: ((True, &#39;q^10 = 1, q^5 = -1, q^2 != 1 (so ord q = 10); q + 1/q - phi = 0&#39;)
+                          if sp.simplify(qq ** 10 - 1) == 0 and sp.simplify(qq ** 5 + 1) == 0 and sp.simplify(qq ** 2 - 1) != 0
+                          and sp.simplify(sp.expand_complex(qq + 1 / qq) - (1 + sp.sqrt(5)) / 2) == 0 else (None, &#39;not shown&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="SU2_3_modular_S">
+  <div class="nhead">
+    <a class="nname" href="#SU2_3_modular_S">SU2_3_modular_S</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">b4755c4c17af</span>
+  </div>
+  <div class="tex">$SU(2)_3$: $S$ is real, symmetric and orthogonal; quantum dimensions $(d_0,d_{1/2},d_1,d_{3/2})=(1,\varphi,\varphi,1)$; $\dim_q(\tfrac12)=S_{0,1/2}/S_{00}=\sin(2\pi/5)/\sin(\pi/5)=\varphi$.</div>
+  <details class="plain"><summary>plain statement</summary><p>SU(2)_3: S is real, symmetric and orthogonal; quantum dimensions (d_0, d_1/2, d_1, d_3/2) = (1, phi, phi, 1); dim_q(1/2) = S_0,1/2 / S_00 = sin(2pi/5)/sin(pi/5) = phi</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#SU2_k_WZW_data">SU2_k_WZW_data</a><span class="lay">Layer 8</span>, <a href="layer08.html#level_k3">level_k3</a><span class="lay">Layer 8</span>, <a href="layer06.html#golden_equation">golden_equation</a><span class="lay">Layer 6</span></dd><dt>Used by</dt><dd><a href="layer20.html#SO2r_1_T_closure_obstruction_and_Z4_spinor">SO2r_1_T_closure_obstruction_and_Z4_spinor</a><span class="lay">Layer 20</span>, <a href="layer08.html#SU2_3_fusion">SU2_3_fusion</a><span class="lay">Layer 8</span>, <a href="layer18.html#alpha_cascade_delta1_and_anyonic_monodromy">alpha_cascade_delta1_and_anyonic_monodromy</a><span class="lay">Layer 18</span>, <a href="layer08.html#lambda_geometric_scale_postulate">lambda_geometric_scale_postulate</a><span class="lay">Layer 8</span>, <a href="layer14.html#phi_routes_coincide">phi_routes_coincide</a><span class="lay">Layer 14</span>, <a href="layer19.html#su2_1_majorana_and_model2_k1">su2_1_majorana_and_model2_k1</a><span class="lay">Layer 19</span>, <a href="layer17.html#vstar_unification_and_multi_mu_k3_selection">vstar_unification_and_multi_mu_k3_selection</a><span class="lay">Layer 17</span></dd>    <dt>Check</dt><dd class="check">S real symmetric orthogonal: True; quantum dimensions d_0, d_1/2, d_1, d_3/2 = [1, sqrt(sqrt(5) + 5)/sqrt(5 - sqrt(5)), sqrt(sqrt(5) + 5)/sqrt(5 - sqrt(5)), 1]; sin(2pi/5)/sin(pi/5) = phi: True</dd>
+<dt>Proof</dt><dd><code>proof/layer8.py:69</code> · <code>chk_S()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_S():
+    orth = all(sp.simplify((S * S.T)[a, b] - (1 if a == b else 0)) == 0 for a in range(K + 1) for b in range(K + 1))
+    symm = all(sp.simplify(S[a, b] - S[b, a]) == 0 for a in range(K + 1) for b in range(K + 1))
+    d_ok = [sp.simplify(d_ - v) == 0 for d_, v in zip(dq, (1, (1 + sp.sqrt(5)) / 2, (1 + sp.sqrt(5)) / 2, 1))]
+    ratio = sp.simplify(sp.sin(2 * sp.pi / 5) / sp.sin(sp.pi / 5) - (1 + sp.sqrt(5)) / 2) == 0
+    return (True if orth and symm and all(d_ok) and ratio else None,
+            f&#39;S real symmetric orthogonal: {orth and symm}; quantum dimensions d_0, d_1/2, d_1, d_3/2 = {dq}; &#39;
+            f&#39;sin(2pi/5)/sin(pi/5) = phi: {ratio}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="SU2_3_fusion">
+  <div class="nhead">
+    <a class="nname" href="#SU2_3_fusion">SU2_3_fusion</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">337be1894dd9</span>
+  </div>
+  <div class="tex">Verlinde fusion at $k=3$, primaries labelled by spin $j$: $\phi_{1/2}\times\phi_{1/2}=\phi_0+\phi_1$ and $\phi_1\times\phi_1=\phi_0+\phi_1$; the $j=1$ primary $\phi_1$ is the Fibonacci anyon $\tau$ (whose vacuum $\phi_0$ is written $\mathbb 1$ in Fibonacci notation): $\tau\times\tau=\mathbb 1+\tau$, with $d_\tau=d_1=\varphi$ solving $\varphi^2=1+\varphi$.</div>
+  <details class="plain"><summary>plain statement</summary><p>Verlinde fusion at k = 3, primaries labelled by spin j: phi_1/2 x phi_1/2 = phi_0 + phi_1 and phi_1 x phi_1 = phi_0 + phi_1; the j = 1 primary phi_1 is the Fibonacci anyon tau (whose vacuum phi_0 is written 1 in Fibonacci notation): tau x tau = 1 + tau, with d_tau = d_1 = phi solving phi^2 = 1 + phi (layer 6)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#SU2_3_modular_S">SU2_3_modular_S</a><span class="lay">Layer 8</span></dd>    <dt>Check</dt><dd class="check">all 64 Verlinde coefficients are non-negative integers: True; 1/2 x 1/2 -&gt; [1, 0, 1, 0] (= j0 + j1); 1 x 1 -&gt; [1, 0, 1, 0] (= j0 + j1, the Fibonacci rule tau x tau = 1 + tau); d_1^2 = 1 + d_1: True</dd>
+<dt>Proof</dt><dd><code>proof/layer8.py:90</code> · <code>chk_fusion()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_fusion():
+    Nf = {(a, b, c): fusion(a, b, c) for a, b, c in itertools.product(range(K + 1), repeat=3)}
+    ints = all(v.is_integer and v &gt;= 0 for v in Nf.values())
+    half = [Nf[(1, 1, c)] for c in range(K + 1)]
+    one = [Nf[(2, 2, c)] for c in range(K + 1)]
+    gold = sp.simplify(dq[2] ** 2 - (1 + dq[2])) == 0
+    return (True if ints and half == [1, 0, 1, 0] and one == [1, 0, 1, 0] and gold else None,
+            f&#39;all 64 Verlinde coefficients are non-negative integers: {ints}; 1/2 x 1/2 -&gt; {half} (= j0 + j1); &#39;
+            f&#39;1 x 1 -&gt; {one} (= j0 + j1, the Fibonacci rule tau x tau = 1 + tau); d_1^2 = 1 + d_1: {gold}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="SU2_3_weights">
+  <div class="nhead">
+    <a class="nname" href="#SU2_3_weights">SU2_3_weights</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">2255517bf231</span>
+  </div>
+  <div class="tex">Conformal weights $h_j=j(j+1)/5$ at $k=3$: $(0,\ \tfrac{3}{20},\ \tfrac25,\ \tfrac34)$; central charge $c=9/5$.</div>
+  <details class="plain"><summary>plain statement</summary><p>conformal weights h_j = j(j+1)/5 at k = 3: (0, 3/20, 2/5, 3/4); central charge c = 9/5</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#SU2_k_WZW_data">SU2_k_WZW_data</a><span class="lay">Layer 8</span>, <a href="layer08.html#level_k3">level_k3</a><span class="lay">Layer 8</span></dd><dt>Used by</dt><dd><a href="layer23.html#e8_dual_condensate_cubic_I3_4simplex_and_wrt_decoupling">e8_dual_condensate_cubic_I3_4simplex_and_wrt_decoupling</a><span class="lay">Layer 23</span></dd>    <dt>Check</dt><dd class="check">h = [0, 3/20, 2/5, 3/4], c = 9/5</dd>
+<dt>Proof</dt><dd><code>proof/layer8.py:108</code>      <details class="code"><summary>show the check code</summary><pre>           [N_wzw, N_k3], check=lambda: ((True, f&#39;h = {h}, c = {sp.Rational(3 * K, K + 2)}&#39;)
+                                         if h == [0, sp.Rational(3, 20), sp.Rational(2, 5), sp.Rational(3, 4)]
+                                         and sp.Rational(3 * K, K + 2) == sp.Rational(9, 5) else (False, f&#39;h = {h}&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-authordefinition st-defined" id="lambda_geometric_scale_postulate">
+  <div class="nhead">
+    <a class="nname" href="#lambda_geometric_scale_postulate">lambda_geometric_scale_postulate</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">AUTHOR-DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">2049272fa72a</span>
+  </div>
+  <div class="tex">Geometric scale postulate: each spatial dimension of a 3D flux tube carries $\dim_q(\tfrac12;\,k=3)=\varphi$, giving $\ell_4=\varphi^3$ and $\lambda=\ell_4^2=\varphi^6\approx 17.944$ (dimension $[\text{length}]^2$), setting the common $\varphi^6$ scale factor across the framework.</div>
+  <details class="plain"><summary>plain statement</summary><p>each spatial dimension of a 3D flux tube carries the SU(2)_3 quantum dimension dim_q(1/2; k=3) = phi, giving length scale l_4 = phi^3 and Skyrme coupling lambda = l_4^2 = phi^6 (carrying dimension [length]^2, setting the common phi^6 scale factor across the framework)</p></details>
+<div class="open"><p><b>Open:</b> derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer08.html#SU2_3_modular_S">SU2_3_modular_S</a><span class="lay">Layer 8</span></dd><dt>Used by</dt><dd><a href="layer18.html#alpha_cascade_delta1_and_anyonic_monodromy">alpha_cascade_delta1_and_anyonic_monodromy</a><span class="lay">Layer 18</span>, <a href="layer15.html#alpha_four_term_selects_k3">alpha_four_term_selects_k3</a><span class="lay">Layer 15</span>, <a href="layer21.html#canonical_kessence_momentum_symplectic_and_wald_entropy">canonical_kessence_momentum_symplectic_and_wald_entropy</a><span class="lay">Layer 21</span>, <a href="layer18.html#golden_tower_spectral_closure_and_baker_transcendence">golden_tower_spectral_closure_and_baker_transcendence</a><span class="lay">Layer 18</span>, <a href="layer19.html#hadj_parseval_and_model2_higgs">hadj_parseval_and_model2_higgs</a><span class="lay">Layer 19</span>, <a href="layer22.html#kessence_sound_speed_scalar_tensor_einstein_and_bianchi">kessence_sound_speed_scalar_tensor_einstein_and_bianchi</a><span class="lay">Layer 22</span>, <a href="layer17.html#lsc_two_of_three_equivalence_and_gap_cancellation">lsc_two_of_three_equivalence_and_gap_cancellation</a><span class="lay">Layer 17</span>, <a href="layer08.html#parent_coupling_is_lambda">parent_coupling_is_lambda</a><span class="lay">Layer 8</span>, <a href="layer22.html#qcd_tower_cutoff_and_uv_scale_identifications">qcd_tower_cutoff_and_uv_scale_identifications</a><span class="lay">Layer 22</span>, <a href="layer16.html#unweighted_J4_continuum_equilibrium_and_3D_stability">unweighted_J4_continuum_equilibrium_and_3D_stability</a><span class="lay">Layer 16</span></dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="parent_coupling_is_lambda">
+  <div class="nhead">
+    <a class="nname" href="#parent_coupling_is_lambda">parent_coupling_is_lambda</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">2216e151625e</span>
+  </div>
+  <div class="tex">Setting $c=\lambda=\varphi^6=8\varphi+5$ in the parent Lagrangian (layer 2) fixes $L_{\mathrm{kin}}=\dfrac{|\nabla\rho|^2}{\varphi^6(1+\beta|\nabla\rho|^2)}$ with Born–Infeld ceiling $1/(\varphi^6\beta)$.</div>
+  <details class="plain"><summary>plain statement</summary><p>setting the parent-Lagrangian scale constant c = lambda = phi^6 from the geometric scale postulate fixes L_kin = |grad rho|^2 / [phi^6 (1 + beta |grad rho|^2)] with Born-Infeld ceiling 1/(phi^6 beta)</p></details>
+<div class="open"><p><b>Open:</b> derive tilde{beta}* = beta*/lambda = 0.03870 (equivalently the Route D / Affleck-Ludwig matching V(tilde{beta}*) = p_1/p_0 = g_{1/2}/g_0 = phi) from the 3D microscopic action</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer02.html#parent_lagrangian">parent_lagrangian</a><span class="lay">Layer 2</span>, <a href="layer08.html#lambda_geometric_scale_postulate">lambda_geometric_scale_postulate</a><span class="lay">Layer 8</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer8.py:129</code>      <details class="code"><summary>show the check code</summary><pre>    check=lambda: zero(_phi8 ** 6 - (8 * _phi8 + 5)))
+</pre></details></dd>  </dl>
+</section>
+<p class="pager"><a href="layer07.html">← Layer 7: McKay correspondence</a><a class="right" href="layer09.html">Layer 9: E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

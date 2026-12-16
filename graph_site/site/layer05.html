@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 5: The group 2I</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group here">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 5</p>
+  <h1>Layer 5: The group 2I</h1>
+<p class="trackline"><span class="track-pill tk-group">Double cover, 2I group theory &amp; particle embeddings</span></p>  <p class="counts">9 nodes —
+<span class="pill st-proven">7 PROVEN</span><span class="pill st-defined">2 DEFINED</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="layer04.html">Layer 4</a></div>
+    <div><b>Used by</b> <a href="layer06.html">Layer 6</a> <a href="layer07.html">Layer 7</a> <a href="layer08.html">Layer 8</a> <a href="layer10.html">Layer 10</a> <a href="layer13.html">Layer 13</a> <a href="layer14.html">Layer 14</a> <a href="layer16.html">Layer 16</a> <a href="layer18.html">Layer 18</a> <a href="layer19.html">Layer 19</a> <a href="layer20.html">Layer 20</a> <a href="layer22.html">Layer 22</a> <a href="layer23.html">Layer 23</a></div>
+  </div>
+  <ol class="toc"><li><a href="#hopf_map_quaternion_form">hopf_map_quaternion_form</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#left_action_preserves_fibers">left_action_preserves_fibers</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#group_2I">group_2I</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#2I_element_orders">2I_element_orders</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#2I_conjugacy_classes">2I_conjugacy_classes</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#Q_group">Q_group</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#2I_covers_icosahedral_group">2I_covers_icosahedral_group</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#icosahedral_group_simple">icosahedral_group_simple</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#2I_not_on_two_great_circles">2I_not_on_two_great_circles</a> <span class="mini st-proven">PROVEN</span></li></ol>
+</div>
+<section class="node kind-derived st-proven" id="hopf_map_quaternion_form">
+  <div class="nhead">
+    <a class="nname" href="#hopf_map_quaternion_form">hopf_map_quaternion_form</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">a7db78a586c9</span>
+  </div>
+  <div class="tex">With $z=z_1+z_2\,j$, $\mathbf n(z)=z\,i\,\bar z$ is purely imaginary with $|\mathbf n|=|z|^2$; it equals the layer-4 map $z^\dagger\boldsymbol\sigma z$ after conjugating $z_2$ and the fixed improper relabelling $(X_1,X_2,X_3)\to(-X_3,-X_2,X_1)$ of the $S^2$ axes (the two conventions differ by orientation only).</div>
+  <details class="plain"><summary>plain statement</summary><p>with z = z1 + z2 j, n(z) = z i zbar is purely imaginary with |n| = |z|^2; it equals the layer-4 map z^dag sigma z after conjugating z2 and the fixed improper relabelling (X1, X2, X3) -&gt; (-X3, -X2, X1) of the S^2 axes (the two conventions differ by orientation only)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#hopf_map_is_FN_field">hopf_map_is_FN_field</a><span class="lay">Layer 4</span>, <a href="layer04.html#S3_coordinates">S3_coordinates</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer05.html#left_action_preserves_fibers">left_action_preserves_fibers</a><span class="lay">Layer 5</span></dd>    <dt>Check</dt><dd class="check">z i zbar = (0, a**2 + b**2 - c**2 - d**2, 2*a*d + 2*b*c, -2*a*c + 2*b*d); with z2 -&gt; conj(z2), z^dag sigma z = (-X3, -X2, X1)</dd>
+<dt>Proof</dt><dd><code>proof/layer5.py:35</code> · <code>chk_quat_hopf()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_quat_hopf():
+    X = [sp.expand(hopf_q.b), sp.expand(hopf_q.c), sp.expand(hopf_q.d)]
+    imag = zero(sp.expand(hopf_q.a))[0]
+    unit = zero(sp.expand(sum(x_ ** 2 for x_ in X) - (a ** 2 + b ** 2 + c ** 2 + d ** 2) ** 2))[0]
+    link = zero((sp.Matrix([-X[2], -X[1], X[0]]) - z1z2_conj).norm() ** 2)[0]
+    return (True if (imag and unit and link) else None,
+            f&#39;z i zbar = (0, {X[0]}, {X[1]}, {X[2]}); with z2 -&gt; conj(z2), z^dag sigma z = (-X3, -X2, X1)&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="left_action_preserves_fibers">
+  <div class="nhead">
+    <a class="nname" href="#left_action_preserves_fibers">left_action_preserves_fibers</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">a1b1b4e12837</span>
+  </div>
+  <div class="tex">Left multiplication $z\to qz$ by a unit quaternion $q$ commutes with the fiber action $z\to z\,e^{it}$, and $\mathbf n(qz)=q\,\mathbf n(z)\,\bar q$: every element of $S^3=SU(2)$ maps Hopf fibers to Hopf fibers and rotates $S^2$ by its image in $SO(3)$.</div>
+  <details class="plain"><summary>plain statement</summary><p>left multiplication z -&gt; q z by a unit quaternion q commutes with the fiber action z -&gt; z e^{it}, and n(q z) = q n(z) qbar: every element of S^3 = SU(2) maps Hopf fibers to Hopf fibers and rotates S^2 by its image in SO(3)</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Quaternion multiplication is associative: $(qz)\,e^{it}=q\,(z\,e^{it})$, so left multiplication commutes with the fibre action <span class="ok" title="checked by the build (exact)">✓</span></li><li>$e^{it}=\cos t+i\sin t$ commutes with $i$, so $\mathbf n(z\,e^{it})=z\,e^{it}\,i\,e^{-it}\,\bar z=z\,i\,\bar z=\mathbf n(z)$: the fibre moves, $\mathbf n$ does not <span class="ok" title="checked by the build (exact)">✓</span></li><li>Conjugation reverses products: $\overline{qz}=\bar z\,\bar q$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>So $\mathbf n(qz)=qz\,i\,\bar z\bar q=q\,\mathbf n(z)\,\bar q$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>For a unit quaternion $q$, $x\mapsto q\,x\,\bar q$ is the rotation of $S^2$ given by the double cover: fibres go to fibres and $S^2$ is rotated.</li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer05.html#hopf_map_quaternion_form">hopf_map_quaternion_form</a><span class="lay">Layer 5</span>, <a href="layer04.html#hopf_fibers">hopf_fibers</a><span class="lay">Layer 4</span>, <a href="layer04.html#double_cover">double_cover</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer05.html#2I_not_on_two_great_circles">2I_not_on_two_great_circles</a><span class="lay">Layer 5</span>, <a href="layer05.html#group_2I">group_2I</a><span class="lay">Layer 5</span>, <a href="layer13.html#swap_path_is_left_action">swap_path_is_left_action</a><span class="lay">Layer 13</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer5.py:54</code>      <details class="code"><summary>show the check code</summary><pre>              check=lambda: zero(sum(sp.expand(comp) ** 2 for comp in
+                                     [(nq(zq * et) - hopf_q).b, (nq(zq * et) - hopf_q).c, (nq(zq * et) - hopf_q).d,
+                                      (nq(qq * zq) - qq * hopf_q * conjq(qq)).b, (nq(qq * zq) - qq * hopf_q * conjq(qq)).c,
+                                      (nq(qq * zq) - qq * hopf_q * conjq(qq)).d])))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-definition st-defined" id="group_2I">
+  <div class="nhead">
+    <a class="nname" href="#group_2I">group_2I</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">cf9d2786f1d6</span>
+  </div>
+  <div class="tex">\[2I=\{\pm1,\pm i,\pm j,\pm k\}\cup\{\tfrac12(\pm1\pm i\pm j\pm k)\}\cup\{\text{even permutations of }\tfrac12(0,\pm1,\pm1/\varphi,\pm\varphi)\}\]
+120 unit quaternions, a subgroup of $S^3=SU(2)$, built exactly in $\mathbb Q(\sqrt5)$.</div>
+  <details class="plain"><summary>plain statement</summary><p>2I = {+-1, +-i, +-j, +-k} u {(+-1 +-i +-j +-k)/2} u {even permutations of (0, +-1, +-1/phi, +-phi)/2}: 120 unit quaternions, a subgroup of S^3 = SU(2), built exactly in Q(sqrt5)</p></details>
+<div class="notes"><h4>Notes</h4><p>As $SU(2)$ matrices: $q=a+b\,i+c\,j+d\,k\;\mapsto\;\begin{pmatrix}a+ib &amp; c+id\\ -c+id &amp; a-ib\end{pmatrix}$, a homomorphism (checked numerically; $i\,j=k$). $2I$ is generated by $S=\tfrac12(1+i+j+k)$ (order 6) and $T=\tfrac12(\varphi+\varphi^{-1}i+j)$ (order 10, trace $\varphi$):
+\[S=\frac12\begin{pmatrix}1+i &amp; 1+i\\ -1+i &amp; 1-i\end{pmatrix},\qquad T=\frac12\begin{pmatrix}\varphi+i\varphi^{-1} &amp; 1\\ -1 &amp; \varphi-i\varphi^{-1}\end{pmatrix};\]
+products of $S$ and $T$ give exactly the 120 elements listed (checked numerically; $ST$ has order 4).</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer04.html#S3_coordinates">S3_coordinates</a><span class="lay">Layer 4</span>, <a href="layer05.html#left_action_preserves_fibers">left_action_preserves_fibers</a><span class="lay">Layer 5</span></dd><dt>Used by</dt><dd><a href="layer05.html#2I_conjugacy_classes">2I_conjugacy_classes</a><span class="lay">Layer 5</span>, <a href="layer05.html#2I_covers_icosahedral_group">2I_covers_icosahedral_group</a><span class="lay">Layer 5</span>, <a href="layer05.html#2I_element_orders">2I_element_orders</a><span class="lay">Layer 5</span>, <a href="layer05.html#2I_not_on_two_great_circles">2I_not_on_two_great_circles</a><span class="lay">Layer 5</span>, <a href="layer18.html#alpha_cascade_delta1_and_anyonic_monodromy">alpha_cascade_delta1_and_anyonic_monodromy</a><span class="lay">Layer 18</span>, <a href="layer22.html#atomic_chameleon_screening_bo_separation_and_pauli_spin">atomic_chameleon_screening_bo_separation_and_pauli_spin</a><span class="lay">Layer 22</span>, <a href="layer20.html#binary_dihedral_subgroups_of_2I_and_no_E7">binary_dihedral_subgroups_of_2I_and_no_E7</a><span class="lay">Layer 20</span>, <a href="layer22.html#binary_icosahedral_2I_character_table_and_su2_3_orbifold_spectrum">binary_icosahedral_2I_character_table_and_su2_3_orbifold_spectrum</a><span class="lay">Layer 22</span>, <a href="layer19.html#brieskorn_235_algebraic_uniqueness_and_midpoint">brieskorn_235_algebraic_uniqueness_and_midpoint</a><span class="lay">Layer 19</span>, <a href="layer19.html#colour_invisibility_2I_and_Out2T_correction">colour_invisibility_2I_and_Out2T_correction</a><span class="lay">Layer 19</span>, <a href="layer10.html#double_cover_SL25_is_2I">double_cover_SL25_is_2I</a><span class="lay">Layer 10</span>, <a href="layer23.html#poincare_2I_beltrami_null_maxwell_and_seifert_fibers">poincare_2I_beltrami_null_maxwell_and_seifert_fibers</a><span class="lay">Layer 23</span></dd><dt>Source</dt><dd>standard (citation to be found for the rewrite)</dd>    <dt>Check</dt><dd class="check">120 unit quaternions, closed under multiplication (14400 exact products), contains 1</dd>
+<dt>Proof</dt><dd><code>proof/layer5.py:96</code> · <code>chk_group()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_group():
+    if len(G) != 120 or any(qnorm2(q_) != one for q_ in G):
+        return False, f&#39;{len(G)} elements or a non-unit element&#39;
+    bad = sum(1 for p in G for q_ in G if qmul(p, q_) not in G)
+    return (True, &#39;120 unit quaternions, closed under multiplication (14400 exact products), contains 1&#39;) if bad == 0 and IDQ in G \
+        else (False, f&#39;{bad} products leave the set&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="2I_element_orders">
+  <div class="nhead">
+    <a class="nname" href="#2I_element_orders">2I_element_orders</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">887495f6f57c</span>
+  </div>
+  <div class="tex">Element orders of $2I$: $\{1{:}1,\ 2{:}1,\ 3{:}20,\ 4{:}30,\ 5{:}24,\ 6{:}20,\ 10{:}24\}$; maximum 10.</div>
+  <details class="plain"><summary>plain statement</summary><p>element orders of 2I: {1:1, 2:1, 3:20, 4:30, 5:24, 6:20, 10:24}; maximum 10</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer05.html#group_2I">group_2I</a><span class="lay">Layer 5</span></dd><dt>Used by</dt><dd><a href="layer05.html#Q_group">Q_group</a><span class="lay">Layer 5</span>, <a href="layer08.html#level_k3">level_k3</a><span class="lay">Layer 8</span>, <a href="layer06.html#order10_elements_rotate_by_2pi_over_5">order10_elements_rotate_by_2pi_over_5</a><span class="lay">Layer 6</span>, <a href="layer06.html#phi_in_2I">phi_in_2I</a><span class="lay">Layer 6</span></dd>    <dt>Check</dt><dd class="check">computed {1: 1, 2: 1, 3: 20, 4: 30, 5: 24, 6: 20, 10: 24}</dd>
+<dt>Proof</dt><dd><code>proof/layer5.py:126</code>      <details class="code"><summary>show the check code</summary><pre>                [N_2I], check=lambda: ((True, f&#39;computed {dict(sorted(orders.items()))}&#39;)
+                                       if orders == {1: 1, 2: 1, 3: 20, 4: 30, 5: 24, 6: 20, 10: 24} else
+                                       (False, f&#39;computed {dict(sorted(orders.items()))}&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="2I_conjugacy_classes">
+  <div class="nhead">
+    <a class="nname" href="#2I_conjugacy_classes">2I_conjugacy_classes</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">19539affb8ac</span>
+  </div>
+  <div class="tex">$2I$ has 9 conjugacy classes, sizes $1,1,12,12,12,12,20,20,30$; the character of the defining 2-dim representation, $2\,\mathrm{Re}(q)$, takes exactly the values $2,\,-2,\,0,\,\pm1,\,\pm\varphi,\,\pm1/\varphi$ (exact in $\mathbb Q(\sqrt5)$).</div>
+  <details class="plain"><summary>plain statement</summary><p>2I has 9 conjugacy classes, sizes 1,1,12,12,12,12,20,20,30; the character of the defining 2-dim representation, 2 Re(q), takes exactly the values 2, -2, 0, +-1, +-phi, +-1/phi (exact in Q(sqrt5))</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer05.html#group_2I">group_2I</a><span class="lay">Layer 5</span></dd><dt>Used by</dt><dd><a href="layer07.html#2I_irreducible_characters">2I_irreducible_characters</a><span class="lay">Layer 7</span>, <a href="layer06.html#phi_in_2I">phi_in_2I</a><span class="lay">Layer 6</span></dd>    <dt>Check</dt><dd class="check">9 classes, sizes [1, 1, 12, 12, 12, 12, 20, 20, 30], traces [-2, -1/2+-1/2*sqrt5, -1, 1/2+-1/2*sqrt5, 0, -1/2+1/2*sqrt5, 1, 1/2+1/2*sqrt5, 2]</dd>
+<dt>Proof</dt><dd><code>proof/layer5.py:141</code>      <details class="code"><summary>show the check code</summary><pre>                 [N_2I], check=lambda: ((True, f&#39;{len(classes)} classes, sizes {sorted(len(cl) for cl in classes)}, traces {traces}&#39;)
+                                        if len(classes) == 9 and sorted(len(cl) for cl in classes) == [1, 1, 12, 12, 12, 12, 20, 20, 30]
+                                        and traces == expect_tr else (False, f&#39;{len(classes)} classes, traces {traces}&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-definition st-defined" id="Q_group">
+  <div class="nhead">
+    <a class="nname" href="#Q_group">Q_group</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">2ef4c132aed5</span>
+  </div>
+  <div class="tex">Define $Q_{\mathrm{group}}:=\max_{g\in 2I}\mathrm{ord}(g)=10$, the maximal element order of the binary icosahedral group $2I$ (attained by the 24 elements of order 10 that lift the $2\pi/5$ icosahedral rotations).</div>
+  <details class="plain"><summary>plain statement</summary><p>define Q_group := max_{g in 2I} ord(g) = 10, the maximal element order of the binary icosahedral group 2I (attained by the 24 elements of order 10 that lift the 2 pi/5 icosahedral rotations)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer05.html#2I_element_orders">2I_element_orders</a><span class="lay">Layer 5</span></dd><dt>Used by</dt><dd><a href="layer08.html#forcing_identification">forcing_identification</a><span class="lay">Layer 8</span>, <a href="layer14.html#holonomy_phase_period_10">holonomy_phase_period_10</a><span class="lay">Layer 14</span>, <a href="layer06.html#phi_in_2I">phi_in_2I</a><span class="lay">Layer 6</span></dd>    <dt>Check</dt><dd class="check">max(ord(g) for g in 2I) = 10 (24 elements)</dd>
+<dt>Proof</dt><dd><code>proof/layer5.py:148</code>      <details class="code"><summary>show the check code</summary><pre>            [N_orders], check=lambda: (True, &#39;max(ord(g) for g in 2I) = 10 (24 elements)&#39;) if max(orders) == 10 else (False, &#39;no&#39;))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="2I_covers_icosahedral_group">
+  <div class="nhead">
+    <a class="nname" href="#2I_covers_icosahedral_group">2I_covers_icosahedral_group</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">9e9563cbd997</span>
+  </div>
+  <div class="tex">$2I$ is closed under $q\to-q$ and $q,\,-q$ give the same rotation; the image of $2I$ in $SO(3)$ is a group $I$ of 60 rotations: $2I$ is the double cover of $I$, $|2I|=2|I|=120$.</div>
+  <details class="plain"><summary>plain statement</summary><p>2I is closed under q -&gt; -q and q, -q give the same rotation; the image of 2I in SO(3) is a group I of 60 rotations: 2I is the double cover of I, |2I| = 2|I| = 120</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer05.html#group_2I">group_2I</a><span class="lay">Layer 5</span>, <a href="layer04.html#double_cover">double_cover</a><span class="lay">Layer 4</span></dd><dt>Used by</dt><dd><a href="layer10.html#Gamma5_is_icosahedral_group">Gamma5_is_icosahedral_group</a><span class="lay">Layer 10</span>, <a href="layer10.html#golden_angle_from_axes">golden_angle_from_axes</a><span class="lay">Layer 10</span>, <a href="layer20.html#icosahedral_2I_rank4_isotropy">icosahedral_2I_rank4_isotropy</a><span class="lay">Layer 20</span>, <a href="layer16.html#icosahedral_A5_potential_uniqueness_and_LSC_lock">icosahedral_A5_potential_uniqueness_and_LSC_lock</a><span class="lay">Layer 16</span>, <a href="layer05.html#icosahedral_group_simple">icosahedral_group_simple</a><span class="lay">Layer 5</span>, <a href="layer06.html#order10_elements_rotate_by_2pi_over_5">order10_elements_rotate_by_2pi_over_5</a><span class="lay">Layer 6</span></dd>    <dt>Check</dt><dd class="check">-q in 2I and gives the same rotation for every q; 60 distinct rotations, all in SO(3)</dd>
+<dt>Proof</dt><dd><code>proof/layer5.py:170</code> · <code>chk_cover()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_cover():
+    pm = all(neg(q_) in G and rotation(neg(q_)) == rotation(q_) for q_ in G)
+    ok = pm and len(rots) == 60 and all(is_rotation(M) for M in rots)
+    return (True if ok else False, f&#39;-q in 2I and gives the same rotation for every q; {len(rots)} distinct rotations, all in SO(3)&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="icosahedral_group_simple">
+  <div class="nhead">
+    <a class="nname" href="#icosahedral_group_simple">icosahedral_group_simple</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">68cc75c1f334</span>
+  </div>
+  <div class="tex">$I=2I/\{\pm1\}$ has 5 conjugacy classes of sizes $1,12,12,15,20$; a normal subgroup is a union of classes containing 1 with order dividing 60, and only 1 and 60 qualify: $I$ is simple of order 60 (the simple group of order 60 is $A_5$).</div>
+  <details class="plain"><summary>plain statement</summary><p>I = 2I/{+-1} has 5 conjugacy classes of sizes 1, 12, 12, 15, 20; a normal subgroup is a union of classes containing 1 with order dividing 60, and only 1 and 60 qualify: I is simple of order 60 (the simple group of order 60 is A5)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer05.html#2I_covers_icosahedral_group">2I_covers_icosahedral_group</a><span class="lay">Layer 5</span></dd><dt>Used by</dt><dd><a href="layer10.html#Gamma5_is_icosahedral_group">Gamma5_is_icosahedral_group</a><span class="lay">Layer 10</span></dd>    <dt>Check</dt><dd class="check">class sizes [1, 12, 12, 15, 20]; unions containing 1 that divide 60: [1, 60]</dd>
+<dt>Proof</dt><dd><code>proof/layer5.py:192</code> · <code>chk_simple()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_simple():
+    rclasses, rseen = [], set()
+    for A in rot_list:
+        if A in rseen:
+            continue
+        cl = {rmul(rmul(B, A), rT(B)) for B in rot_list}
+        rseen |= cl; rclasses.append(cl)
+    sizes = sorted(len(cl) for cl in rclasses)
+    others = [s_ for s_ in sizes if s_ != 1]
+    unions = {1 + sum(sub) for r_ in range(len(others) + 1) for sub in itertools.combinations(others, r_)}
+    return ((True, f&#39;class sizes {sizes}; unions containing 1 that divide 60: &#39;
+             f&#39;{sorted(u for u in unions if 60 % u == 0)}&#39;)
+            if sizes == [1, 12, 12, 15, 20] and sorted(u for u in unions if 60 % u == 0) == [1, 60]
+            else (False, f&#39;sizes {sizes}&#39;))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="2I_not_on_two_great_circles">
+  <div class="nhead">
+    <a class="nname" href="#2I_not_on_two_great_circles">2I_not_on_two_great_circles</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">526da13f67e5</span>
+  </div>
+  <div class="tex">Every great circle of $S^3$ (2-plane through 0) contains at most 10 elements of $2I$ (left translation moves any such plane to one through 1, which then contains $r$ iff $\mathrm{Im}\,r$ is parallel to $\mathrm{Im}\,q$); so two great circles hold at most 20 of the 120: $2I$ spreads over $S^3$, unlike a binary dihedral group $\mathrm{Dic}_n$, whose $4n$ elements lie on the two great circles $\{e^{i\pi k/n}\}$ and $\{j\,e^{i\pi k/n}\}$.</div>
+  <details class="plain"><summary>plain statement</summary><p>every great circle of S^3 (2-plane through 0) contains at most 10 elements of 2I (left translation moves any such plane to one through 1, which then contains r iff Im r is parallel to Im q); so two great circles hold at most 20 of the 120: 2I spreads over S^3, unlike a binary dihedral group Dic_n, whose 4n elements lie on the two great circles {e^{i pi k/n}} and {j e^{i pi k/n}}</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer05.html#group_2I">group_2I</a><span class="lay">Layer 5</span>, <a href="layer05.html#left_action_preserves_fibers">left_action_preserves_fibers</a><span class="lay">Layer 5</span></dd>    <dt>Check</dt><dd class="check">max elements of 2I on one great circle = 10</dd>
+<dt>Proof</dt><dd><code>proof/layer5.py:230</code> · <code>chk_spread()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_spread():
+    mx = max_on_great_circle()
+    return (True, f&#39;max elements of 2I on one great circle = {mx}&#39;) if mx == 10 else (None, f&#39;max = {mx}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<p class="pager"><a href="layer04.html">← Layer 4: Double cover and the two tubes</a><a class="right" href="layer06.html">Layer 6: Group-theoretic origin of φ →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

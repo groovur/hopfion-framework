@@ -1,0 +1,198 @@
+{
+  "M0": 2.0,
+  "beta": 0.72235,
+  "E_bos0": 3.9760416041566207,
+  "Delta_JR_0": 0.03292125821505619,
+  "wall_interval": [
+    1.8666666666666667,
+    6.6
+  ],
+  "gate_B1_hf_err": 4.704653684537878e-08,
+  "gate_B1_wall_force_sum": -0.1667856834684494,
+  "channel_1_variational_yukawa": [
+    {
+      "R_Y_bare": 0.0,
+      "uA_wall_mean": 0.45069,
+      "uA_min": 0.15518,
+      "Delta_ratio": 1.0,
+      "dDelta_pct": 0.0,
+      "E_tot": 3.976,
+      "converged": true
+    },
+    {
+      "R_Y_bare": 0.01,
+      "uA_wall_mean": 0.46565,
+      "uA_min": 0.16241,
+      "Delta_ratio": 0.922529,
+      "dDelta_pct": -7.747,
+      "E_tot": 4.0142,
+      "converged": true
+    },
+    {
+      "R_Y_bare": 0.05,
+      "uA_wall_mean": 0.5079,
+      "uA_min": 0.18278,
+      "Delta_ratio": 0.733114,
+      "dDelta_pct": -26.689,
+      "E_tot": 4.1441,
+      "converged": true
+    },
+    {
+      "R_Y_bare": 0.2,
+      "uA_wall_mean": 0.58655,
+      "uA_min": 0.2203,
+      "Delta_ratio": 0.475795,
+      "dDelta_pct": -52.42,
+      "E_tot": 4.4884,
+      "converged": true
+    },
+    {
+      "R_Y_bare": 0.5,
+      "uA_wall_mean": 0.65789,
+      "uA_min": 0.25356,
+      "Delta_ratio": 0.322147,
+      "dDelta_pct": -67.785,
+      "E_tot": 4.947,
+      "converged": true
+    },
+    {
+      "R_Y_bare": 1.0,
+      "uA_wall_mean": 0.71879,
+      "uA_min": 0.28107,
+      "Delta_ratio": 0.232445,
+      "dDelta_pct": -76.756,
+      "E_tot": 5.4841,
+      "converged": true
+    },
+    {
+      "R_Y_bare": 2.0,
+      "uA_wall_mean": 0.78396,
+      "uA_min": 0.30945,
+      "Delta_ratio": 0.165015,
+      "dDelta_pct": -83.498,
+      "E_tot": 6.2523,
+      "converged": true
+    },
+    {
+      "R_Y_bare": 5.0,
+      "uA_wall_mean": 0.87543,
+      "uA_min": 0.34739,
+      "Delta_ratio": 0.102188,
+      "dDelta_pct": -89.781,
+      "E_tot": 7.7646,
+      "converged": true
+    }
+  ],
+  "channel_2_scalar_density_feedback": [
+    {
+      "chi0_bare": 0.0,
+      "uA_min": 0.15518,
+      "uA_wall_mean": 0.45069,
+      "Delta_ratio": 1.0,
+      "dDelta_pct": 0.0,
+      "n_iter": 1,
+      "converged": true
+    },
+    {
+      "chi0_bare": 0.05,
+      "uA_min": 0.13841,
+      "uA_wall_mean": 0.42264,
+      "Delta_ratio": 1.13706,
+      "dDelta_pct": 13.71,
+      "n_iter": 16,
+      "converged": true
+    },
+    {
+      "chi0_bare": 0.1,
+      "uA_min": 0.11795,
+      "uA_wall_mean": 0.38585,
+      "Delta_ratio": 1.34411,
+      "dDelta_pct": 34.41,
+      "n_iter": 23,
+      "converged": true
+    },
+    {
+      "chi0_bare": 0.2,
+      "uA_min": 0.05421,
+      "uA_wall_mean": 0.24467,
+      "Delta_ratio": 2.48976,
+      "dDelta_pct": 148.98,
+      "n_iter": 49,
+      "converged": true
+    },
+    {
+      "chi0_bare": 0.3,
+      "uA_min": 0.02,
+      "uA_wall_mean": 0.10583,
+      "Delta_ratio": 4.17742,
+      "dDelta_pct": 317.74,
+      "n_iter": 36,
+      "converged": true
+    },
+    {
+      "chi0_bare": 0.4,
+      "uA_min": 0.02,
+      "uA_wall_mean": 0.06249,
+      "Delta_ratio": 4.73121,
+      "dDelta_pct": 373.12,
+      "n_iter": 32,
+      "converged": true
+    },
+    {
+      "chi0_bare": 0.5,
+      "uA_min": 0.02,
+      "uA_wall_mean": 0.0438,
+      "Delta_ratio": 4.91968,
+      "dDelta_pct": 391.97,
+      "n_iter": 30,
+      "converged": true
+    },
+    {
+      "chi0_bare": 0.6,
+      "uA_min": 0.02,
+      "uA_wall_mean": 0.03412,
+      "Delta_ratio": 4.97555,
+      "dDelta_pct": 397.56,
+      "n_iter": 31,
+      "converged": true
+    },
+    {
+      "chi0_bare": 0.8,
+      "uA_min": 0.02,
+      "uA_wall_mean": 0.02514,
+      "Delta_ratio": 4.96461,
+      "dDelta_pct": 396.46,
+      "n_iter": 33,
+      "converged": true
+    },
+    {
+      "chi0_bare": 1.0,
+      "uA_min": 0.02,
+      "uA_wall_mean": 0.02165,
+      "Delta_ratio": 4.93343,
+      "dDelta_pct": 393.34,
+      "n_iter": 41,
+      "converged": true
+    },
+    {
+      "chi0_bare": 1.5,
+      "uA_min": 0.02,
+      "uA_wall_mean": 0.02,
+      "Delta_ratio": 5.94632,
+      "dDelta_pct": 494.63,
+      "n_iter": 64,
+      "converged": true
+    },
+    {
+      "chi0_bare": 2.0,
+      "uA_min": 0.02,
+      "uA_wall_mean": 0.02,
+      "Delta_ratio": 6.52539,
+      "dDelta_pct": 552.54,
+      "n_iter": 37,
+      "converged": true
+    }
+  ],
+  "passed": true,
+  "elapsed_sec": 28.59
+}

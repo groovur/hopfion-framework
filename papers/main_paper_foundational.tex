@@ -18,6 +18,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{physid}[theorem]{Physical Identification}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -33,7 +34,11 @@
 \newcommand{\SUtwo}{\mathrm{SU}(2)}
 \newcommand{\SUtwok}{\mathrm{SU}(2)_3}
 \newcommand{\twoI}{2I}
+\newcommand{\twoT}{2T}
 \newcommand{\Ehat}{\hat{E}_8}
+\newcommand{\Qgrp}{Q_{\mathrm{group}}}
+\newcommand{\QH}{Q_H}
+\newcommand{\QDFH}{Q_{\mathrm{DFH}}}
 \providecommand{\keywords}[1]{\noindent\textbf{Keywords:} #1}
 
 %─── Colours ──────────────────────────────────────────────────────────────────
@@ -62,8 +67,11 @@ of Three Routes to the WZW Level}
 \paragraph*{Status.}
 This paper assembles proofs that are distributed across Papers~I--VI of the
 series~\cite{Paper1,Paper2,Paper3,Paper4,Paper5,Paper6} into a single
-self-contained theorem, and connects the result to the Hurwitz algebra
-structure established in Paper~IX~\cite{Paper9}.
+self-contained theorem, connects the result to the Hurwitz algebra
+structure established in Paper~IX~\cite{Paper9}, and records the
+quark-sector contrast refined in Papers~XV and~XX~\cite{Paper15,Paper20}.
+Mathematical theorems are strictly separated from
+\emph{Physical Identifications} mapping condensate sectors to particles.
 No new physics is claimed; the contribution is the explicit logical
 structure.
 
@@ -81,48 +89,56 @@ We show here that all three routes reduce to the single equation
   k + 2 = 5,
   \label{F:eq:k_plus_2}
 \end{equation}
-where $k=3$ is the WZW level and $5$ is the number of faces of the regular
-pentagon --- the face of the icosahedron.
+where $k=3$ is the WZW level and $5$ is the number of sides of a regular
+pentagon --- the number of triangular faces meeting at each vertex of the
+regular icosahedron.
 
-The proof is:
+Under the series' $\mathrm{SU}(2)_k$ generation assignment
+(Physical Identification~\ref{F:physid:generations}), the unified result is:
 
 \noindent\textbf{Theorem~\ref{F:thm:main} (The Pentagon Theorem):}
 \textit{$k=3$ is the unique positive integer consistent with the condensate
 framework.
-Three generations are the three non-vacuum primaries of $\SUtwok$.
-A fourth generation is algebraically excluded.
-The golden ratio $\vp$ is the quantum dimension of every generation.
-These are consequences of $k+2=5$.}
+Three lepton generations correspond to the three non-vacuum primaries
+$j=\tfrac{1}{2},1,\tfrac{3}{2}$ of $\SUtwok$.
+A fourth generation ($j=2$) is algebraically excluded by unitarity ($2j\le k$).
+The golden ratio $\vp$ is the quantum dimension of the $j=\tfrac{1}{2}$ and
+$j=1$ primaries (while the simple current $j=\tfrac{3}{2}$ has $d_{3/2}=1$).
+All of these are consequences of $k+2=5$.}
 
-The three independent exclusions are:
-(1) $k\neq3$ is excluded by QED at $\sim1.5\times10^7\,\sigma$;
-(2) $k=3$ is the unique level at which the muon primary has quantum
-    dimension $\vp$ (the pentagon diagonal-to-side ratio);
-(3) a fourth generation requires a primary $j=2 > k/2 = 3/2$,
-    which does not exist in $\SUtwok$.
+The three selection routes are:
+(1) in the four-term fine-structure formula
+    $\alpha^{-1}(k) = 360/\vp^2 - k/(2\pi) + 1/(3k\vp^6) - 1/(12\pi k\vp^6)$,
+    $k=3$ matches CODATA~2022 to $-6.91\times 10^{-7}$ ($-5.04\times 10^{-9}$
+    relative), while $k=2,4$ miss by $0.12\%$ ($>2.3\times 10^5$ times the $k=3$ residual);
+(2) given $\vp$ from the icosahedron ($\twoI$), $k=3$ is the unique positive
+    integer level at which the fundamental primary $j=\tfrac{1}{2}$ has
+    quantum dimension $\vp$ (the pentagon diagonal-to-side ratio);
+(3) conversely, $\mathrm{SU}(2)_k$ has exactly $k$ non-vacuum primaries
+    ($2j \le k$), so matching the three observed lepton generations selects
+    $k=3$ and algebraically excludes a fourth generation ($j=2 > 3/2$).
 
-The Hurwitz division algebras $\CC$, $\HH$, $\OO$ and the Hopf charge
-$Q=10$ are both consequences of the binary icosahedral group $\twoI$ and
-its McKay correspondence to $\Ehat$, consistent with but not derivable from
-$k+2=5$ by arithmetic.
+The Hurwitz division algebras $\CC$, $\HH$, $\OO$ and the binary icosahedral
+group-order invariant $\Qgrp(\twoI)=\max_{g\in\twoI}\mathrm{ord}(g)=2(k+2)=10$
+(distinct from the elementary soliton's Faddeev--Niemi Hopf charge $\QH=1$,
+two-tube label $\QDFH=2$) both sit within the $\twoI/\Ehat$ McKay structure.
 
 The Pentagon Theorem is specific to \emph{lepton} generations.
 For \emph{quark} generations, Paper~VI~\cite{Paper6}
-(Remark~\textup{5.6} therein) establishes that the
-quark sector is governed by $E_8$ Coxeter exponent saturation --- a
-structurally different mechanism within the same $\twoI/\Ehat$ structure,
-proved in Paper~V~\cite{Paper5}.
+(Remark~\textup{5.6} therein) and Paper~V~\cite{Paper5} establish an $E_8$
+Coxeter-exponent saturation mechanism, later refined to the McKay-direct
+$\twoT\leftrightarrow(E_6)_1\supset\mathrm{SU}(3)_1^{\times 3}$ structure in
+Papers~XV and~XX~\cite{Paper15,Paper20} --- a structurally distinct mechanism
+within the same $\twoI$ hierarchy.
 The question of whether the Pentagon Theorem applies to quarks via a
 different WZW embedding is therefore answered negatively: it does not.
 \end{abstract}
 
 \footnotesize
-\footnotesize
 \noindent\textbf{Keywords:} lepton generations; WZW model; pentagon number;
 golden ratio; icosahedron; McKay correspondence; Hurwitz algebras;
 fine structure constant; Verlinde formula; $\mathrm{SU}(2)$ at level~3;
 three generations; primary truncation; binary icosahedral group.
-\normalsize
 \normalsize
 
 \tableofcontents
@@ -145,20 +161,21 @@ computations, and the underlying unity has not been made explicit.
 The central observation of this paper is that all three independent routes
 to three generations share a common numerical fact: $k+2=5$.
 Here $k=3$ is the WZW level of the condensate's $\mathrm{SU}(2)_3$
-conformal field theory, and the number $5$ is the order of a face of the
-regular icosahedron, the symmetry group of which ($2I$, the binary
-icosahedral group of order 120) underlies the condensate's exceptional
-structure.
+conformal field theory, and the number $5$ is the vertex valence of the
+regular icosahedron (five triangular faces meeting in a regular pentagon),
+the binary symmetry group of which ($\twoI$, of order $120$) underlies the
+condensate's exceptional structure.
 
 The number $5$ is the \emph{pentagon number}: the number of sides of a
 regular pentagon.
 The golden ratio $\vp = (1+\sqrt{5})/2$ arises as the diagonal-to-side
 ratio of the regular pentagon.
 The fact that $\vp$ pervades the condensate framework --- appearing in the
-Bogomolny parameter $\lam=\vp^6$, the self-consistent coupling
-$\bst\approx\vp^{-2}$, the sound speed $c_s=1/\vp$, the mass tower
-$m_n = m_0\vp^{-2n}$, and the quantum dimensions $d_j=\vp$ --- is not a
-numerical coincidence.
+Bogomolny parameter $\lam=\vp^6$, the continuum virial ratio
+$V(\bst)=\vp$ (at $\bst=0.6944$ for $\varepsilon=0$, or $\bst=0.6855$ at
+the icosahedral lock $\varepsilon^*=1.42\times 10^{-4}$~\cite{Paper1}),
+the mass tower $m_n = m_0\vp^{-2n}$, and the
+quantum dimensions $d_{1/2}=d_1=\vp$ --- is not a numerical coincidence.
 It is the signature of $k+2=5$.
 
 \subsection{What the paper proves and what it does not}
@@ -166,14 +183,15 @@ It is the signature of $k+2=5$.
 This paper assembles and connects.
 It does not prove any individual route to $k=3$ anew; those proofs are in
 Papers~I--VI and are cited precisely.
-It does prove, for the first time as a unified statement:
+It does establish, for the first time as a unified statement:
 \begin{itemize}
-\item that the three routes are logically independent
-  (failure of any one individually would rule out $k=3$);
-\item that they share the common origin $k+2=5$;
-\item that the hard exclusion of a fourth generation
-  (Route~3) is the strongest and most direct,
-  requiring no numerical input.
+\item how the three routes relate logically: Route~1 selects $k=3$ numerically
+  via the four-term $\alpha^{-1}(k)$ formula, Route~2 selects $k=3$
+  algebraically given $\vp$ from $\twoI$, and Route~3 runs backwards from the
+  three observed lepton generations to $k=3$ via unitarity truncation
+  ($k$ non-vacuum primaries in $\mathrm{SU}(2)_k$) while reading forwards at
+  $k=3$ to exclude a fourth generation ($j=2$);
+\item that all three share the common origin $k+2=5$.
 \end{itemize}
 
 \subsection{Paper structure}
@@ -199,17 +217,18 @@ the $\mathrm{SU}(2)_k$ Wess--Zumino--Witten model at level $k$
 The primaries of $\mathrm{SU}(2)_k$ are labelled by spin $j\in\{0,\tfrac{1}{2},1,\ldots,\tfrac{k}{2}\}$,
 and the physical constraint is $j \leq k/2$.
 
-\begin{definition}[Lepton generation primaries]
-The three \emph{lepton} generations correspond to the three non-vacuum primaries
-of $\mathrm{SU}(2)_k$:
+\begin{physid}[Lepton generation primaries]
+\label{F:physid:generations}
+The three \emph{lepton} generations are assigned to the three non-vacuum
+primaries of $\mathrm{SU}(2)_k$:
 \begin{equation}
   j_g = \frac{g}{2}, \qquad g = 1, 2, 3.
   \label{F:eq:generation_primaries}
 \end{equation}
-Generation $g=1$ (electron), $g=2$ (muon), $g=3$ (tau) have
+Generation $g=1$ (electron), $g=2$ (muon), $g=3$ (tau) carry
 $j_1=\tfrac{1}{2}$, $j_2=1$, $j_3=\tfrac{3}{2}$.
 A hypothetical fourth generation would require $j_4 = 2$.
-\end{definition}
+\end{physid}
 
 \begin{definition}[Quantum dimension]
 The quantum dimension of primary $j$ in $\mathrm{SU}(2)_k$ is
@@ -225,75 +244,82 @@ The quantum dimension $d_j$ measures the effective multiplicity of the
 primary under fusion; it reduces to the ordinary spin dimension
 $2j+1$ at $k\to\infty$.
 
-\subsection{The conformal weights and WZW Lagrangian}
+\subsection{Conformal weights and modular $T$-matrix phases}
 
 The conformal weight of primary $j$ at level $k$ is
 \begin{equation}
-  h_j \;=\; \frac{j(j+1)}{k+2}.
+  h_j \;=\; \frac{j(j+1)}{k+2},
   \label{F:eq:conformal_weight}
 \end{equation}
-Paper~VI~\cite{Paper6} identifies $h_{j_g}$ with the fermion mass
-exponent for generation $g$, giving the mass ratios
-$m_g/m_1 = \vp^{-2(h_{j_g}-h_{j_1})}$ that reproduce the observed
-lepton mass hierarchy.
+with central charge $c_k = 3k/(k+2)$ and modular $T$-matrix phase
+$T_j(k) = h_j - c_k/24$.
+Paper~VI~\cite{Paper6} places the three charged-lepton generations on the
+golden-ratio tower using the level-$k_g$ ($k_g=g=1,2,3$) modular $T$-matrix
+phases $T_g = (6-k_g)/[8(k_g+2)]$ (reproducing $m_\mu/m_e$ and $m_\tau/m_e$
+to sub-percent accuracy via the two-clock structure; see Section~\ref{F:sec:scope}),
+whereas the conformal weights~\eqref{F:eq:conformal_weight} at fixed $k=3$
+($h_{1/2}=\tfrac{3}{20}$, $h_1=\tfrac{2}{5}$, $h_{3/2}=\tfrac{3}{4}$) enter
+directly into the modular $T$-matrix and fusion phases.
 
 %──────────────────────────────────────────────────────────────────────────────
-\section{Three Independent Routes to $k=3$}
+\section{Three Routes to $k=3$}
 \label{F:sec:routes}
 %──────────────────────────────────────────────────────────────────────────────
 
 \subsection{Route 1: The Fine Structure Constant}
 \label{F:sec:route1}
 
-Paper~III~\cite{Paper3}, Result~3.4,%\ref{P3:res:alpha}
-derives the formula
+Paper~III~\cite{Paper3} (Section~3) and Paper~IV~\cite{Paper4}
+establish the four-term fine-structure formula
 \begin{equation}
-  \alpha^{-1}
-  \;=\; \frac{360}{\vp^2} - \frac{k}{2\pi} + O(\vp^{-4}),
+  \alpha^{-1}(k)
+  \;=\; \frac{360}{\vp^2} - \frac{k}{2\pi}
+    + \frac{1}{3k\vp^6} - \frac{1}{12\pi k\vp^6},
   \label{F:eq:alpha_formula}
 \end{equation}
 where $\alpha$ is the fine structure constant evaluated at zero momentum
-transfer and $k$ is the WZW level.
+transfer and $k$ is the WZW level (here the third-term weight is written in
+the $k$-dependent form $1/(3k\vp^6)$; Paper~IV also writes the $k=3$ value
+$1/(9\vp^6)$ as $Q/(k\,h(E_8))\,\vp^{-6}$, which coincides with $1/(3k\vp^6)$
+at $k=3$).
 
-\begin{proposition}[Route~1: QED exclusion]
+\begin{proposition}[Route~1: Four-term QED selection of $k=3$]
 \label{F:prop:route1}
-At $k=3$, equation~\eqref{F:eq:alpha_formula} gives
-$\alpha^{-1} = 137.030$, an error of $0.0042\%$ from the experimental
-value $\alpha^{-1}_{\mathrm{QED}} = 137.035999084$.
-At $k=4$, $\alpha^{-1} = 136.871$, an error of $0.120\%$.
-The experimental precision of $\alpha$ is $\delta\alpha/\alpha
-\approx 6\times10^{-11}$~\cite{Morel2020}, giving the exclusion
-\begin{equation}
-  |k=4 \text{ error}| \;\approx\; 1.5\times10^7\,\sigma.
-  \label{F:eq:sigma_exclusion}
-\end{equation}
+Evaluated consistently with the four-term formula~\eqref{F:eq:alpha_formula}
+against CODATA~2022 $\alpha^{-1}_{\mathrm{QED}} = 137.035999177(21)$
+(consistent with Morel et~al.~\cite{Morel2020}, $137.035999206(11)$):
+\begin{align}
+  k=2: &\quad \alpha^{-1}(2) = 137.1980031
+    \quad (\text{residual } +0.16200,\; +0.118\%), \nonumber\\
+  k=3: &\quad \alpha^{-1}(3) = 137.0359985
+    \quad (\text{residual } -6.91\times 10^{-7},\; -5.04\times 10^{-9}), \label{F:eq:sigma_exclusion}\\
+  k=4: &\quad \alpha^{-1}(4) = 136.8754187
+    \quad (\text{residual } -0.16058,\; -0.117\%). \nonumber
+\end{align}
+Every integer $k\neq 3$ misses $\alpha^{-1}_{\mathrm{QED}}$ by at least
+$0.117\%$, exceeding the $k=3$ four-term residual by more than
+$2.3\times 10^5$ times.
 \end{proposition}
 
 \begin{proof}
-Direct substitution of $k=3$ and $k=4$ into~\eqref{F:eq:alpha_formula}
-with $\vp=(1+\sqrt{5})/2$:
-\begin{align*}
-  k=3: &\quad \alpha^{-1} = 360/\vp^2 - 3/(2\pi) = 137.030, \\
-  k=4: &\quad \alpha^{-1} = 360/\vp^2 - 4/(2\pi) = 136.871.
-\end{align*}
-The significance follows from the Morel~\cite{Morel2020} precision
-$\delta\alpha/\alpha = 81\,\mathrm{ppt} = 8.1\times10^{-11}$,
-giving $\delta(\alpha^{-1}) = \alpha^{-1}\cdot\delta\alpha/\alpha
-\approx 1.11\times10^{-8}$:
-\begin{equation*}
-  \sigma = \frac{|136.871 - 137.036|}{1.11\times10^{-8}}
-  = \frac{0.165}{1.11\times10^{-8}}
-  \approx 1.5\times10^7.
-\end{equation*}
+Direct substitution of $k=2,3,4$ into~\eqref{F:eq:alpha_formula} with
+$\vp=(1+\sqrt{5})/2$ yields the values in~\eqref{F:eq:sigma_exclusion}.
+Comparing $|\alpha^{-1}(k) - \alpha^{-1}_{\mathrm{QED}}|$ against the $k=3$
+residual $|r_3| = 6.907\times 10^{-7}$ gives
+$|r_2|/|r_3| = 2.345\times 10^5$ and $|r_4|/|r_3| = 2.325\times 10^5$
+(all other positive integers $k\notin\{2,3,4\}$ lie still farther away).
+Comparing the $k\neq 3$ miss directly against the $k=3$ four-term residual
+avoids the earlier two-term comparison that mixed a two-term truncation error
+with the experimental standard error.
 \qed
 \end{proof}
 
-\subsection{Route 2: The Quantum Dimension of the Muon}
+\subsection{Route 2: The Quantum Dimension of the Fundamental Primary}
 \label{F:sec:route2}
 
 \begin{proposition}[Route~2: Quantum dimension uniqueness]
 \label{F:prop:route2}
-The quantum dimension of the muon primary $j=1/2$ equals the golden ratio,
+The quantum dimension of the fundamental primary $j=1/2$ equals the golden ratio,
 \begin{equation}
   d_{1/2}\big|_{k=3} = \vp,
   \label{F:eq:qdim_phi}
@@ -311,15 +337,15 @@ since $\vp = 2\cos(36^\circ)$) gives $\pi/(k+2) = \pi/5$, hence $k+2=5$,
 i.e.\ $k=3$.
 
 For completeness: $d_{1/2}(k=3) = \sin(2\pi/5)/\sin(\pi/5) =
-\sin(72^\circ)/\sin(36^\circ)$.
-Using $\sin(72^\circ) = \sin(180^\circ-108^\circ) = \sin(108^\circ)$ and
-the pentagon identities:
-$\sin(72^\circ)/\sin(36^\circ) = 2\cos(36^\circ) = \vp$.
+\sin(72^\circ)/\sin(36^\circ) = 2\cos(36^\circ) = \vp$.
 
-At $k=4$: $d_{1/2}=2\cos(\pi/6)=\sqrt{3}\neq\vp$.
-At $k=5$: $d_{1/2}=2\cos(\pi/7)\approx1.802\neq\vp$.
-The function $2\cos(\pi/(k+2))$ is strictly decreasing for $k\geq1$ and
-passes through $\vp\approx1.618$ only at $k=3$.
+As $k$ increases over positive integers, $\pi/(k+2)$ strictly decreases
+within $(0,\pi/3]$, so $d_{1/2}(k) = 2\cos(\pi/(k+2))$ is \emph{strictly
+increasing} for $k\geq 1$:
+$d_{1/2}(1)=1$, $d_{1/2}(2)=\sqrt{2}\approx1.414$,
+$d_{1/2}(3)=\vp\approx1.618$, $d_{1/2}(4)=\sqrt{3}\approx1.732$,
+$d_{1/2}(5)=2\cos(\pi/7)\approx1.802$, tending to $2$ as $k\to\infty$.
+Therefore $d_{1/2}(k)$ passes through $\vp$ uniquely at $k=3$.
 \qed
 \end{proof}
 
@@ -333,12 +359,15 @@ At $k=3$, \emph{both} $j=1/2$ and $j=1$ have quantum dimension $\vp$:
   \label{F:eq:both_phi}
 \end{equation}
 This follows since $\sin(3\pi/5) = \sin(\pi - 2\pi/5) = \sin(2\pi/5)$,
-so $d_1 = \sin(3\pi/5)/\sin(\pi/5) = \sin(2\pi/5)/\sin(\pi/5) = \vp$.
-The tau primary $j=3/2$ has $d_{3/2} = \sin(4\pi/5)/\sin(\pi/5)
-= \sin(\pi/5)/\sin(\pi/5) = 1$: the tau is its own antiparticle
-under fusion (it has unit quantum dimension).
-This is the quantum group analogue of the Majorana condition,
-and it holds at $k=3$ only.
+so $d_1 = \sin(3\pi/5)/\sin(\pi/5) = \sin(2\pi/5)/\sin(\pi/5) = \vp$,
+realising the Fibonacci fusion ring $1\otimes 1 = 0\oplus 1$ uniquely at $k=3$.
+The highest primary $j=3/2$ has
+$d_{3/2} = \sin(4\pi/5)/\sin(\pi/5) = \sin(\pi/5)/\sin(\pi/5) = 1$
+and obeys the simple-current fusion rule $\tfrac{3}{2}\otimes\tfrac{3}{2} = 0$.
+(More generally, in $\mathrm{SU}(2)_k$ at \emph{every} level $k\ge 1$, the top
+primary $j=k/2$ is a self-conjugate simple current with $d_{k/2}=1$ and
+charge-conjugation $j^*=j$ since $S^2=I$; what is unique to $k=3$ is the
+combination of this unit-dimension simple current with $d_{1/2}=d_1=\vp$.)
 \end{remark}
 
 \subsection{Route 3: Primary Truncation (Hard Algebraic Exclusion)}
@@ -346,13 +375,14 @@ and it holds at $k=3$ only.
 
 \begin{proposition}[Route~3: No fourth generation]
 \label{F:prop:route3}
-A fourth lepton generation would require primary $j_4=2$.
+Under Physical Identification~\ref{F:physid:generations}, a fourth lepton
+generation would require primary $j_4=2$.
 This primary does not exist in $\mathrm{SU}(2)_3$:
 \begin{equation}
   j_4 = 2 \;>\; \frac{k}{2} = \frac{3}{2}.
   \label{F:eq:j4_excluded}
 \end{equation}
-This is a hard algebraic exclusion, independent of any numerical input.
+Given $k=3$, this is a hard algebraic exclusion, independent of any numerical input.
 \end{proposition}
 
 \begin{proof}
@@ -369,19 +399,20 @@ There is no algebraic object to ``pair'' with a fourth generation.
 \qed
 \end{proof}
 
-\begin{remark}[Strength of the three routes]
+\begin{remark}[Logical structure of the three routes]
 \label{F:rem:route_strength}
-The three routes are logically independent: each would individually
-exclude $k\neq3$. But they differ in character:
-Route~1 is quantitative (requires the numerical value of $\alpha$);
-Route~2 is algebraic-exact (requires only that $\vp$ be the golden ratio);
-Route~3 is a hard algebraic non-existence statement (requires only the
-Kac--Moody unitarity condition, which is a theorem in mathematics,
-not an empirical input).
-Route~3 is therefore the strongest: even if the fine structure constant
-formula~\eqref{F:eq:alpha_formula} were corrected by higher-order terms,
-and even if the quantum dimension identity~\eqref{F:eq:qdim_phi} were
-modified by quantum corrections, Route~3 would still apply.
+The three routes have distinct logical roles and should not be overstated as
+three completely unconditional proofs of $k=3$:
+Route~1 is quantitative (selecting $k=3$ within the four-term $\alpha^{-1}(k)$
+formula~\eqref{F:eq:alpha_formula} against the measured value of $\alpha$);
+Route~2 is algebraic-exact, taking the golden ratio $\vp$ as input from the
+icosahedral group $\twoI$;
+and Route~3 read \emph{forwards} assumes $k=3$ (so the non-existence of $j=2$
+is a hard algebraic \emph{consequence} of $k=3$, not an independent derivation
+of it).  Read \emph{backwards}, however, unitarity truncation ($2j \le k$)
+gives an independent observational route: since $\mathrm{SU}(2)_k$ has exactly
+$k$ non-vacuum primaries, Physical Identification~\ref{F:physid:generations}
+together with the observed three lepton generations fixes $k=3$ directly.
 \end{remark}
 
 %──────────────────────────────────────────────────────────────────────────────
@@ -391,16 +422,19 @@ modified by quantum corrections, Route~3 would still apply.
 
 \begin{theorem}[The Pentagon Theorem]
 \label{F:thm:main}
-In the density-feedback Faddeev--Niemi Hopfion condensate:
+In the $\mathrm{SU}(2)_k$ WZW sector of the density-feedback Faddeev--Niemi
+Hopfion condensate, under Physical Identification~\ref{F:physid:generations}:
 
 \begin{enumerate}[label=\emph{(\roman*)}]
   \item \emph{(Uniqueness of $k=3$.)}
-    The WZW level is $k=3$, excluded at all other positive integer
-    values by QED at $\sim1.5\times10^7\,\sigma$ (Proposition~\ref{F:prop:route1}).
+    Within the series' four-term $\alpha^{-1}(k)$ formula~\eqref{F:eq:alpha_formula},
+    $k=3$ matches CODATA~2022 to $-6.91\times 10^{-7}$ while every other
+    positive integer misses by $>2.3\times 10^5$ times that residual
+    (Proposition~\ref{F:prop:route1}).
 
   \item \emph{(Three generations from primary truncation.)}
     $\mathrm{SU}(2)_3$ has exactly three non-vacuum primaries
-    $j = \tfrac{1}{2}, 1, \tfrac{3}{2}$, corresponding to the electron,
+    $j = \tfrac{1}{2}, 1, \tfrac{3}{2}$, assigned to the electron,
     muon, and tau.
     A fourth primary $j=2$ does not exist (Proposition~\ref{F:prop:route3}).
 
@@ -413,7 +447,7 @@ In the density-feedback Faddeev--Niemi Hopfion condensate:
     All three results are consequences of the single equation $k+2=5$.
     The connection is:
     \begin{itemize}
-      \item $k+2=5$ $\Rightarrow$ $d_{1/2} = 2\cos(\pi/5) = \vp$
+      \item $k+2=5$ $\Rightarrow$ $d_{1/2} = d_1 = 2\cos(\pi/5) = \vp$
         (pentagon half-angle);
       \item $k+2=5$ $\Rightarrow$ $j_{\max}=k/2=3/2$
         $\Rightarrow$ three non-vacuum primaries;
@@ -445,20 +479,20 @@ at $k+2=5$, giving $2j_{\max}+1 = 4$ primaries including the vacuum,
 i.e.\ three non-vacuum primaries.
 
 For the fine structure constant: equation~\eqref{F:eq:alpha_formula}
-passes through the QED value near $k=3$; the residual $0.004\%$ error
-is the $O(\vp^{-4})$ higher-order term.
+passes through the QED value at $k=3$; the residual $0.0042\%$ error
+is closed to $5\times 10^{-7}\%$ by Paper~IV's $O(\vp^{-6})$ terms.
 
 All three results therefore encode the same fact: the
-WZW denominators $k+2$ equal $5$, the pentagon number.
+WZW denominator $k+2$ equals $5$, the pentagon number.
 \qed
 \end{proof}
 
 \begin{corollary}[The golden ratio is not coincidental]
 \label{F:cor:phi_origin}
 The golden ratio $\vp$ appears throughout the condensate framework
---- in $\lam=\vp^6$, $c_s=1/\vp$, $m_n=m_0\vp^{-2n}$,
-$\det(\mathcal{L}_*)=\vp^{-1/6}$, $d_{1/2}=\vp$ ---
-because it is the half-angle cosine of the pentagon,
+--- in $\lam=\vp^6$, the continuum virial ratio $V(\bst)=\vp$,
+$m_n=m_0\vp^{-2n}$, and $d_{1/2}=d_1=\vp$ ---
+because it is the half-angle cosine $2\cos(\pi/5)$ of the regular pentagon,
 and the condensate's WZW sector is governed by $k+2=5$.
 It is not that $\vp$ was found empirically and then built into the theory;
 it is that $k+2=5$ forces $\vp$ everywhere $\mathrm{SU}(2)_3$
@@ -472,19 +506,22 @@ quantum dimensions appear.
 
 \subsection{Hurwitz algebras as fillers of the three primary slots}
 
-The three non-vacuum primaries $j=\tfrac{1}{2},1,\tfrac{3}{2}$
-of $\SUtwok$ are identified in Paper~IX~\cite{Paper9} with the
-three non-real Hurwitz division algebras:
+The Hurwitz classification~\cite{Hurwitz1898} proves that there are
+exactly four normed division algebras over $\RR$: $\RR$, $\CC$, $\HH$, $\OO$.
+In Paper~IX~\cite{Paper9}, the three non-real division algebras are
+mapped to the three non-vacuum primaries of $\SUtwok$:
+
+\begin{physid}[Hurwitz assignment]
+\label{F:physid:hurwitz}
+The three non-vacuum primaries $j=\tfrac{1}{2},1,\tfrac{3}{2}$ of $\SUtwok$
+are paired with the three non-real Hurwitz division algebras:
 \begin{equation}
   j = \tfrac{1}{2} \;\leftrightarrow\; \CC, \qquad
   j = 1           \;\leftrightarrow\; \HH, \qquad
   j = \tfrac{3}{2} \;\leftrightarrow\; \OO.
   \label{F:eq:hurwitz_assignment}
 \end{equation}
-The Hurwitz classification~\cite{Hurwitz1898} states that there are
-exactly four normed division algebras over $\RR$: $\RR$, $\CC$, $\HH$, $\OO$.
-The identification~\eqref{F:eq:hurwitz_assignment} places $\CC$, $\HH$, $\OO$
-in the three non-vacuum primary slots.
+\end{physid}
 
 \begin{remark}[Three descriptions, one constraint; contrast with quarks]
 \label{F:rem:three_descriptions}
@@ -493,74 +530,93 @@ The following are not three independent reasons why there are three
 \begin{enumerate}[label=(\arabic*)]
   \item Three non-vacuum primaries of $\mathrm{SU}(2)_3$.
   \item Three non-real Hurwitz division algebras $\CC$, $\HH$, $\OO$.
-  \item Sedenions (the $k=4$ Cayley--Dickson algebra) lose the
+  \item Sedenions (the next Cayley--Dickson doubling) lose the
     division property: the Hurwitz tower terminates at $\OO$.
 \end{enumerate}
-The algebraic reason for all three is the same: the sequence
+The algebraic reason for the Hurwitz termination is that the sequence
 $\RR\to\CC\to\HH\to\OO$ loses one algebraic property at each step
-(ordering, commutativity, associativity), and the next step would lose
+(ordering, commutativity, associativity), and the next step loses
 alternativity, destroying the norm identity.
-This is encoded in $k+2=5$ through the Verlinde~\cite{Verlinde1988} formula:
-the fusion ring of $\mathrm{SU}(2)_3$ is the representation ring of
-the quantum group $\mathcal{U}_q(\mathfrak{su}(2))$ at $q=e^{2\pi i/5}$,
-a fifth root of unity, whose truncation at $j=3/2$ mirrors
-the Hurwitz termination.
+On the WZW side, $k+2=5$ acts through the Verlinde~\cite{Verlinde1988} formula:
+the fusion ring of $\mathrm{SU}(2)_3$ is the truncated representation ring of
+the quantum group $\mathcal{U}_q(\mathfrak{su}(2))$ at $q=e^{i\pi/5}$,
+a primitive $10$th root of unity ($\operatorname{ord}(q) = 2(k+2) = \Qgrp(\twoI) = 10$,
+with $q + q^{-1} = \vp$; its square $q^2 = e^{2\pi i/5}$ is the order-$5$
+$\mathrm{SO}(3)$ pentagon rotation angle halved by the spinor double cover $\twoI$),
+whose truncation at $j=3/2$ mirrors the Hurwitz termination.
 
 For \emph{quarks}, the generation count arises from a different mechanism
-within the same $\twoI/\Ehat$ structure: the six SM quarks occupy six of the
-eight $E_8$ Coxeter exponents, with the two unoccupied exponents $\{23,29\}$
-predicting no fourth quark generation (Paper~V~\cite{Paper5},
-Proposition~8 therein).
-This is $E_8$ Coxeter saturation, not $\mathrm{SU}(2)_3$ primary truncation,
-as established in Paper~VI~\cite{Paper6}, Remark~5.6 therein.
+within the same $\twoI$ subgroup hierarchy: Paper~V~\cite{Paper5}
+formulates this via $E_8$ Coxeter-exponent saturation (six of the eight
+$E_8$ exponents occupied, leaving $\{23,29\}$ unoccupied), and
+Papers~XV and~XX~\cite{Paper15,Paper20} refine the quark sector's native
+McKay group to $\twoT\subset\twoI$ ($\widehat{E}_6$, with the six SM quarks
+filling the six $E_6$ Coxeter exponents $\{1,4,5,7,8,11\}$).
+Both are Coxeter-saturation mechanisms, not $\mathrm{SU}(2)_3$ primary
+truncation, as established in Paper~VI~\cite{Paper6} (Remark~5.6 therein).
 \end{remark}
 
-\subsection{The McKay correspondence and $Q=10$}
+\subsection{The McKay correspondence and $\Qgrp(\twoI)=10$}
 
-The binary icosahedral group $\twoI$ of order $120$ has McKay graph
-equal to the affine $\Ehat$ Dynkin diagram (nine nodes,
+The binary icosahedral group $\twoI=\mathrm{SL}(2,5)$ of order $120$ has McKay
+graph equal to the affine $\Ehat$ Dynkin diagram (nine nodes,
 corresponding to the nine irreducible representations of $\twoI$).
+Following the series' Master Charge Dictionary, we distinguish the
+group-order invariant $\Qgrp(\twoI)=10$ from the elementary soliton's true
+Faddeev--Niemi Hopf charge $\QH=1$ (two-tube count $\QDFH=2$ in $S^3$).
 
-\begin{proposition}[$Q=10$ and $k=3$ as McKay invariants]
+\begin{proposition}[$\Qgrp(\twoI)=10$ and $k=3$ as $\twoI/\Ehat$ invariants]
 \label{F:prop:mckay}
-Both $Q=10$ and $k=3$ are invariants of $\twoI/\Ehat$:
+Both $\Qgrp(\twoI)=10$ and $k=3$ are exact invariants of $\twoI/\Ehat$:
 \begin{itemize}
-  \item $k=3$: the WZW level is determined by the embedding
-    $\twoI \hookrightarrow \mathrm{SU}(2)$ and the level-3 truncation
-    that selects the icosahedrally symmetric primary sector.
-  \item $Q=10$: the Hopf charge equals the number of $\twoI$-orbits
-    on the condensate configuration space, fixed by the icosahedral
-    symmetry of the FN functional~\cite{Paper1}.
+  \item $\Qgrp(\twoI) \equiv \max_{g\in\twoI}\mathrm{ord}(g) = 10$:
+    the maximal element order in $\twoI$ (realised by the order-$10$
+    icosahedral generator $q_{\twoI}$, covering the $5$-fold rotation of
+    $I=A_5$ in $\mathrm{SU}(2)\to\mathrm{SO}(3)$).
+  \item $k=3$: fixed via the Hopfion holonomy rule
+    \begin{equation}
+      2(k+2) \;=\; \Qgrp(\twoI) \;=\; 10
+      \quad\Longleftrightarrow\quad
+      k = 3,
+      \label{F:eq:holonomy_rule}
+    \end{equation}
+    which selects $\mathrm{SU}(2)_3$ (Paper~I~\cite{Paper1}).
 \end{itemize}
-The precise algebraic relationship is $Q = 2(k+2)$
-(Paper~I~\cite{Paper1}, Theorem~5.9 of that paper: $\mathrm{ord}(q_{2I})=2(k+2)=10$),
-and $k\,h(E_8) = Q\times 9 = 90$
-(Paper~V~\cite{Paper5}, Theorem~11.8 of that paper: $3\times30=90=Q\times9$).
+With the $E_8$ Coxeter number $h(E_8)=30$ and the $9$ nodes of $\Ehat$,
+these satisfy the exact identity
+$k\,h(E_8) = 3\times 30 = 90 = \Qgrp(\twoI)\times 9$
+(Paper~V~\cite{Paper5}).
 \end{proposition}
 
-\begin{proof}[Proof (Paper~I~\cite{Paper1}, Section~4 and ~5; reproduced for logical completeness)]
-The embedding $\twoI\hookrightarrow\mathrm{SU}(2)$ determines the level $k=3$
-via the level-3 truncation of the $\mathrm{SU}(2)_k$ primary spectrum that
-selects the icosahedrally symmetric sector.
-The Hopf charge $Q=10$ equals the number of $\twoI$-orbits on the condensate
-configuration space, a topological invariant of the FN functional fixed by
-the icosahedral symmetry.
-Both identifications are proved in Paper~I~\cite{Paper1}, Section~4 and~5.
+\begin{proof}
+In $I\cong A_5$, the maximal element order is $5$ (a $5$-cycle around an
+icosahedral vertex).
+Under the double cover $\twoI\to I$ in $\mathrm{SU}(2)$, a $5$-fold rotation
+lifts to an element $q_{\twoI}\in\twoI$ of order $2\times 5 = 10$, while
+the lifts of $2$- and $3$-fold rotations have orders $4$ and $6$.
+Hence $\Qgrp(\twoI)=\max_{g\in\twoI}\mathrm{ord}(g)=10$.
+The holonomy relation $2(k+2)=\Qgrp(\twoI)$ then uniquely gives $k+2=5$,
+i.e.\ $k=3$, and $k\,h(E_8)=3\times 30 = 90 = 10\times 9$.
 \qed
 \end{proof}
 
-The connection between $\twoI$, $\Ehat$, and level-$k$ WZW theories
-is the McKay--Slodowy correspondence~\cite{McKay1980}: for each Dynkin
-diagram of ADE type, there is a corresponding WZW level and a finite
-subgroup of $\mathrm{SU}(2)$.
-For $\twoI$: the McKay graph is $\Ehat$ (affine $E_8$, nine nodes),
-corresponding to the nine irreducible representations of $\twoI$.
-The precise identification of $k=3$ as the corresponding WZW level
-is established in Paper~I~\cite{Paper1}, Section~4.
-The exact relation $k\,h(E_8) = 3\times30 = 90 = Q\times9$
-connecting the Coxeter number of $\Ehat$, the WZW level, and the
-condensate charge is proved in Paper~V~\cite{Paper5},
-Theorem~11.8 of that paper ($k\,h(E_8) = 90 = Q\times9$).
+\begin{remark}[Master McKay-to-CFT dictionary across subgroups of $\twoI$]
+\label{F:rem:master_mckay}
+The McKay correspondence~\cite{McKay1980} pairs every finite subgroup
+$G\subset\mathrm{SU}(2)$ with an affine ADE Dynkin diagram
+$\widehat{\mathfrak{g}}(G)$.
+Across the full series (Papers~I--XXIII), every proper matter subgroup
+$G\subset\twoI$ carries its canonical level-$1$ McKay WZW algebra
+$\mathfrak{g}(G)_1$: $\ZZ_2\to\mathrm{SU}(2)_1$ (neutrino),
+$\twoT\to(E_6)_1\supset\mathrm{SU}(3)_1^{\times 3}$ (quark/baryon),
+and $2D_3,2D_5\to\mathrm{SO}(10)_1,\mathrm{SO}(14)_1$ (dark sector).
+For $\twoI$ itself ($\widehat{E}_8$), however, $(E_8)_1$ has only $1$ primary
+(it is modularly trivial, with $c=8$), so the charged-lepton sector uses
+the Hopfion holonomy rule~\eqref{F:eq:holonomy_rule},
+$2(k+2)=\Qgrp(\twoI)=10\implies\mathrm{SU}(2)_3$.
+(In particular, the Cappelli--Itzykson--Zuber ADE modular-invariant levels
+$k_{\mathrm{CIZ}}=h(\mathfrak{g})-2$ are \emph{not} used anywhere in the series.)
+\end{remark}
 
 %──────────────────────────────────────────────────────────────────────────────
 \section{Discussion}
@@ -571,12 +627,13 @@ Theorem~11.8 of that paper ($k\,h(E_8) = 90 = Q\times9$).
 
 Papers~I--VI establish, separately:
 (a) the fine structure constant formula selecting $k=3$;
-(b) the Verlinde~\cite{Verlinde1988} fusion rule $N_{\tau\to\mu} = \vp$ at $k=3$;
+(b) the Verlinde~\cite{Verlinde1988} Fibonacci fusion rule $1\otimes 1 = 0\oplus 1$
+    and quantum dimensions $d_{1/2}=d_1=\vp$ at $k=3$;
 (c) three non-vacuum primaries filling three lepton slots;
 (d) Hurwitz algebras labelling the three primaries;
-(e) the quark generation count via $E_8$ Coxeter exponent saturation
-  (Paper~V~\cite{Paper5}, Proposition~7.9; Paper~VI~\cite{Paper6},
-  Remark~5.6).
+(e) the quark generation count via Coxeter-exponent saturation
+  (Paper~V~\cite{Paper5}; Paper~VI~\cite{Paper6}, Remark~5.6; refined to
+  $\twoT\leftrightarrow(E_6)_1$ in Papers~XV and~XX~\cite{Paper15,Paper20}).
 
 The Pentagon Theorem adds the logical statement that (a)--(d) all
 follow from $k+2=5$, and that (c)/(d) constitute a hard algebraic
@@ -585,14 +642,12 @@ numerical result.
 Item~(e) establishes that the analogous quark result uses a different
 mechanism (see Section~\ref{F:sec:scope}).
 
-This matters for the robustness of the framework's generation prediction:
-if future measurements were to shift $\alpha^{-1}$ by $0.1\%$
-(hypothetically ruling out Route~1), Routes~2 and~3 would remain.
-If the quantum group structure were modified at higher loop order
-(hypothetically modifying Route~2), Route~3 would remain.
-Route~3 can only be broken by changing the WZW level, which is fixed
-by the icosahedral symmetry of the condensate, not by any numerical
-parameter.
+This matters for the robustness of the framework's generation count:
+the algebraic exclusion of a fourth lepton generation ($j_4 = 2 > 3/2$) rests
+directly on the WZW level $k=3$ fixed by the icosahedral group structure
+($\Qgrp(\twoI) = 2(k+2) = 10$, and independently consistent with both the
+four-term $\alpha^{-1}(k)$ formula and the observed count of three non-vacuum
+primaries), rather than on a tuned continuous parameter.
 
 \subsection{Why ``pentagon number'' and not ``level 3''}
 
@@ -622,8 +677,9 @@ then excludes $j=2$, ruling out a fourth lepton generation.
 The question of whether the same mechanism --- $k+2=5$ primary truncation
 of $\mathrm{SU}(2)_3$ --- also governs quark generations is answered
 \textbf{negatively} by Paper~VI~\cite{Paper6}
-(Remark~5.6 therein) and Paper~V~\cite{Paper5}
-(Proposition~7.9 therein).
+(Remark~5.6 therein) and by the quark-sector analyses of Papers~XV,
+XVI, and~XX~\cite{Paper15,Paper16,Paper20} (superseding Paper~V's~\cite{Paper5}
+retired $E_8$-tower quark phenomenology).
 
 Paper~VI, Remark~5.6 establishes a structural contrast:
 \begin{itemize}
@@ -633,24 +689,24 @@ Paper~VI, Remark~5.6 establishes a structural contrast:
   These are incommensurable with the tower spacing $\ln\vp$
   (because $\pi/\ln\vp\notin\mathbb{Q}$), so lepton masses land at
   irrational, non-integer tower levels.
-\item \emph{Quarks}: quark-to-lepton mass ratios satisfy
-  $m_q/m_{\ell(g)} = e^{n_q\pi/9}$ with \emph{integer} $n_q$
-  (Paper~V~\cite{Paper5}, Theorem~7.11 therein).
-  The $\ln\vp$ incommensurability cancels in the ratio because of the
-  combined $E_8$ Coxeter phase $\pi/9 = \pi Q/(k\,h(E_8))$.
-  The quark generation count follows from $E_8$ Coxeter exponent
-  saturation: six of eight $E_8$ Coxeter exponents are occupied
-  by SM quarks; the two unoccupied exponents $\{23,29\}$ correspond to
-  masses far below any observable quark, excluding a fourth
-  quark generation (Paper~V~\cite{Paper5}, Remark~7.10 therein).
+\item \emph{Quarks}: an earlier phenomenological edition of
+  Paper~V~\cite{Paper5} (since retired and removed from Paper~V) explored
+  integer $E_8$-Coxeter quark-to-lepton ratios
+  $m_q/m_{\ell(g)} = e^{n_q\pi/9}$ occupying six of the eight $E_8$
+  Coxeter exponents with $\{23,29\}$ unoccupied; Papers~XV, XVI,
+  and~XX~\cite{Paper15,Paper16,Paper20} supersede that construction with
+  the quark sector's native McKay group $\twoT\subset\twoI$ ($\widehat{E}_6$,
+  conformal embedding $(E_6)_1\supset\mathrm{SU}(3)_1^{\times 3}$), where
+  the six SM quarks saturate all six $E_6$ Coxeter exponents
+  $\{1,4,5,7,8,11\}$.
 \end{itemize}
 
-Both mechanisms --- the lepton Pentagon Theorem and the quark $E_8$ Coxeter
-saturation --- are rooted in the same binary icosahedral group $\twoI$ and
-$\Ehat$ structure, but they are structurally distinct.
+Both mechanisms --- the lepton Pentagon Theorem and the quark Coxeter
+saturation --- are rooted in the same binary icosahedral group $\twoI$
+hierarchy, but they are structurally distinct.
 The Pentagon Theorem ($k+2=5$ primary truncation) is a lepton result;
-for quarks the analogous exclusion of a fourth generation is an $E_8$
-Coxeter completeness result.
+for quarks the analogous exclusion of a fourth generation is a Coxeter
+completeness result ($E_8$-bridge / $E_6$-native).
 The two mechanisms are complementary, not competing.
 
 %──────────────────────────────────────────────────────────────────────────────
@@ -658,39 +714,41 @@ The two mechanisms are complementary, not competing.
 \label{F:sec:conclusion}
 %──────────────────────────────────────────────────────────────────────────────
 
-The condensate has exactly three lepton generations because $k+2=5$.
+Under Physical Identification~\ref{F:physid:generations}, the condensate has
+exactly three lepton generations because $k+2=5$.
 
 This single equation:
-makes $\vp$ the quantum dimension of every non-vacuum primary
-(the pentagon diagonal-to-side ratio);
+makes $\vp$ the quantum dimension of the $j=\tfrac{1}{2}$ and $j=1$ primaries
+(the pentagon diagonal-to-side ratio, alongside the simple current $d_{3/2}=1$);
 limits the number of non-vacuum primaries to exactly three
 ($j_{\max}=3/2$, so $j=0,\tfrac{1}{2},1,\tfrac{3}{2}$);
-selects the unique integer $k$ consistent with the fine structure
-constant at $\sim1.5\times10^7\,\sigma$.
+selects the unique positive integer $k$ matching the fine structure
+constant in the four-term formula (with all $k\neq 3$ off by $>2.3\times 10^5$
+times the $k=3$ residual).
 
 A fourth \emph{lepton} generation would require primary $j=2>k/2=3/2$,
 which does not exist in $\mathrm{SU}(2)_3$.
-This is a hard algebraic non-existence statement, independent of
+Given $k=3$, this is a hard algebraic non-existence statement, independent of
 all numerical inputs.
 
-The three non-vacuum primaries are filled by the three non-real
+The three non-vacuum primaries are paired with the three non-real
 Hurwitz division algebras $\CC$, $\HH$, $\OO$, and the whole
 structure is anchored in the binary icosahedral group $\twoI$
 and its McKay correspondence to the affine $\Ehat$ Dynkin diagram.
-The Hopf charge $Q=10$ is a separate invariant of the same group,
-consistent with $k=3$ but not derivable from it by arithmetic.
+The group-order invariant $\Qgrp(\twoI)=2(k+2)=10$ fixes $k=3$ via the
+holonomy rule (distinct from the elementary soliton's Faddeev--Niemi Hopf
+charge $\QH=1$, two-tube label $\QDFH=2$).
 
 For \emph{quark} generations, Paper~VI~\cite{Paper6}
 (Remark~5.6) establishes that the mechanism
-is structurally different: the quark-to-lepton mass ratios are
-integer multiples of the $E_8$ Coxeter phase $\pi/9$, and three
-quark generations arise because six of the eight $E_8$ Coxeter
-exponents are occupied, with the unoccupied pair $\{23,29\}$
-predicting masses far below observation (Paper~V~\cite{Paper5},
-Remark~7.10).
+is structurally different: quark-to-lepton mass ratios carry multiples of the
+$E_8$ Coxeter phase $\pi/9$, and three quark generations follow from Coxeter
+exponent saturation --- via $E_8$ in Paper~V~\cite{Paper5} and refined to
+the McKay-direct $\twoT\leftrightarrow(E_6)_1\supset\mathrm{SU}(3)_1^{\times 3}$
+sector in Papers~XV and~XX~\cite{Paper15,Paper20}.
 The Pentagon Theorem is therefore a complete and closed statement
 about lepton generations, with the quark analogue resolved by
-a complementary $E_8$ mechanism in the same series.
+a complementary Coxeter mechanism in the same series.
 
 \bibliographystyle{ieeetr}
 \begin{thebibliography}{99}
@@ -724,8 +782,8 @@ Zenodo (2026).
 
 \bibitem{Paper5}
 F.~Manfredi,
-\textit{Colour Confinement, the QCD Scale, and Hadronic Structure
-from the Density-Feedback Hopfion},
+\textit{Colour Confinement, the QCD Scale, Strong CP, and the $2I$ Orbifold Spectrum
+  from the Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19638857}{doi:10.5281/zenodo.19638857}
 
@@ -740,6 +798,24 @@ F.~Manfredi,
 \textit{Division Algebras, the Born Rule, and the Tsirelson Bound from the Density-Feedback Hopfion},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.20075227}{doi:10.5281/zenodo.20075227}
+
+\bibitem{Paper15}
+F.~Manfredi,
+\textit{The $Q_H=3$ Sector of the Density-Feedback Hopfion},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.20691001}{doi:10.5281/zenodo.20691001}
+
+\bibitem{Paper16}
+F.~Manfredi,
+\textit{Quark Generation Masses in the Density-Feedback Hopfion: A Survey of Ruled-Out Mechanisms and the $Q_H=3$ Gradient-Flow Landscape},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.21012650}{doi:10.5281/zenodo.21012650}
+
+\bibitem{Paper20}
+F.~Manfredi,
+\textit{The Dynamical Layer of the Quark Sector: $E_6$-Native Generations, the Isospin Mass-Scale, and Static Residuals as Strong Dynamics},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.23047960}{doi:10.5281/zenodo.23047960}
 
 \bibitem{Hurwitz1898}
 A.~Hurwitz,

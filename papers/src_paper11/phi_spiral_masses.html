@@ -598,7 +598,7 @@ const nMe  = N(0.51099895e6);
 const nMmu = N(105.6583755e6);
 const nMtau= N(1776.86e6);
 const sMe  = addSphere(nMe,   0xFF6B9D, 0.048,
-  'mₑ = 0.511 MeV (PDG exact)\nElectron — Q_H=2 torus sector\nO(R₀⁻²) Shafranov correction: −0.013%\nPaper XIV: closes residual to 0.012%', 1.2, 'leptons');
+  'mₑ = 0.511 MeV (PDG exact)\nElectron — Q_H=1 (Q_DFH=2) 2I / SU(2)_3 torus sector\n+0.22% bare residual vs Λ_cond spoke (open; Paper IV)', 1.2, 'leptons');
 makeLabel(nMe, 'mₑ','#FF6B9D',1.0,0.18,0.10,'leptons', sMe);
 const sMmu = addSphere(nMmu,  0xFF6B9D, 0.044,
   'mμ = 105.66 MeV (PDG exact)\nMuon — WZW T-matrix spoke\nLeading WZW: −9.5% residual\nT-matrix correction (Paper IV) closes to <1%', 1.1, 'leptons');
@@ -614,7 +614,7 @@ registerTube(nMmu, nMtau, 0xFF6B9D, 0.55, 0.010);
 //  isospin mass-scale + generation-1 EM flip; top sits at v/√2 by incomplete formation).
 [[2.16e6, 'u', 'PDG 2024: 2.16 MeV\nUp — 1st gen, E₆-native up-tower (m_u/m_c = e^(−2π))\nAbsolute scale: completion energy ≈4.5 MeV/quark (Paper XX)\nGeneration-1 EM flip gives u < d'],
  [4.67e6, 'd', 'PDG 2024: 4.67 MeV\nDown — 1st gen, E₈-bridge (d = m_e·e^(7π/9))\nGeneration-1 EM flip gives u < d (Paper XX)'],
- [93.4e6, 's', 'PDG 2024: 93.4 MeV\nStrange — 2nd gen, E₈-bridge: strange = muon\nm_s/m_d = √(k/2)·e^(8π/9) ≈ 20 = n_e (Paper XIX)'],
+ [93.4e6, 's', 'PDG 2024: 93.4 MeV\nStrange — 2nd gen, E₈-bridge: strange = muon\nm_s/m_d ≈ √(k/2)·e^(8π/9) ≈ 20.004 (transcendental ansatz; Paper XIX)'],
  [1.273e9,'c', 'PDG 2024: 1.273 GeV\nCharm — 2nd gen, E₆-native up-tower; m_u/m_c = e^(−2π) (Paper XX)'],
  [4.183e9,'b', 'PDG 2024: 4.183 GeV\nBottom — 3rd gen, E₈-bridge (b = m_τ·e^(π/3))\n√φ mass ladder → m_b to 0.7% (Paper XIX)'],
  [172.57e9,'t','PDG 2024: 172.57 GeV\nTop — 3rd gen; incomplete formation at v/√2\n(decays before hadronising — not a confined-tower rung, Paper XX)']

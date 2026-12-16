@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Derivation Graph{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>{% endblock %}
+{% block body %}
+<h1>Derivation Graph</h1>
+<p class="lead">{{ total }} nodes in {{ layers|length }} layers, built from the Faddeev–Niemi root. Every node is a published
+result (CITED), a definition (DEFINITION / AUTHOR-DEFINITION), or a derivation that passed an exact check (PROVEN).
+<a href="open.html">{{ n_open }} nodes</a> rest on an open question.</p>
+
+<input id="q" type="search" placeholder="Search nodes (name or statement)…" autocomplete="off">
+<ul id="hits"></ul>
+
+<h2>Layers by track</h2>
+<p class="lead">Layers are numbered in dependency order (each builds only on earlier ones); the tracks group them by theme.</p>
+{% for tr in tracks %}
+<h3 class="track tk-{{ tr.key }}">{{ tr.name }}</h3>
+<table class="layers-table">
+  <thead><tr><th></th><th>Layer</th><th>Nodes</th><th>Status</th><th>Builds on</th></tr></thead>
+  <tbody>
+  {% for ly in tr.layers %}
+  <tr><td class="num">{{ 'R' if ly.index == 0 else ly.index }}</td><td><a href="{{ ly.file }}">{{ ly.title }}</a></td>
+      <td class="num">{{ ly.nodes|length }}</td>
+      <td>{% for s, c in ly.counts.items() if c %}<span class="pill st-{{ s|lower }}">{{ c }} {{ s }}</span>{% endfor %}</td>
+      <td>{% for d in ly.builds_on %}<a href="{{ d.file }}">{{ 'R' if d.index == 0 else d.index }}</a>{% if not loop.last %} {% endif %}{% endfor %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endfor %}
+
+<h2>Layer dependencies</h2>
+<pre class="mermaid">
+graph BT
+{% for ly in layers %}  L{{ ly.index }}["{{ 'Root' if ly.index == 0 else ly.index }}: {{ ly.title|replace('"', "'") }}"]
+{% endfor %}{% for a, b in edges %}  L{{ b }} --> L{{ a }}
+{% endfor %}{% for ly in layers %}  click L{{ ly.index }} "{{ ly.file }}"
+{% endfor %}  classDef root fill:#5a5a66,stroke:#5a5a66,color:#fff
+  classDef feedback fill:#9a6400,stroke:#9a6400,color:#fff
+  classDef vortex fill:#1b7a8a,stroke:#1b7a8a,color:#fff
+  classDef group fill:#6a3fa0,stroke:#6a3fa0,color:#fff
+  classDef smoke fill:#b3541e,stroke:#b3541e,color:#fff
+  classDef papers fill:#237a4b,stroke:#237a4b,color:#fff
+{% for ly in layers %}  class L{{ ly.index }} {{ ly.track }}
+{% endfor %}</pre>
+
+<script>
+mermaid.initialize({startOnLoad: true, securityLevel: 'loose', theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'neutral'});
+const DATA = {{ search|safe }};
+const q = document.getElementById('q'), hits = document.getElementById('hits');
+q.addEventListener('input', () => {
+  const t = q.value.trim().toLowerCase(); hits.innerHTML = '';
+  if (t.length < 2) return;
+  DATA.filter(d => d.n.toLowerCase().includes(t) || d.s.toLowerCase().includes(t)).slice(0, 40).forEach(d => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="${d.f}#${d.n}">${d.n}</a> <span class="lay">${d.l}</span> <span class="mini st-${d.st.toLowerCase()}">${d.st}</span><div class="snip"></div>`;
+    li.querySelector('.snip').textContent = d.s; hits.appendChild(li);
+  });
+});
+</script>
+{% endblock %}

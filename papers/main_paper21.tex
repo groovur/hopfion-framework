@@ -11,7 +11,9 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{physid}[theorem]{Physical Identification}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{conjecture}[theorem]{Conjecture}
@@ -27,7 +29,9 @@
 \newcommand{\twoO}{2O}
 \newcommand{\twoD}{2D}
 \newcommand{\QH}{Q_H}
+\newcommand{\QDFH}{Q_{\mathrm{DFH}}}
 \newcommand{\Qgr}{Q_{\mathrm{group}}}
+\newcommand{\Qem}{Q_{\mathrm{em}}}
 \newcommand{\Ztwo}{\mathbb{Z}_2}
 \newcommand{\Zthree}{\mathbb{Z}_3}
 \newcommand{\Zfour}{\mathbb{Z}_4}
@@ -44,42 +48,40 @@ Density-Feedback Hopfion:\\ A Sterile, Dirac Dark-Matter Candidate}}
 \maketitle
 
 \begin{abstract}
-The matter sectors of the density-feedback Hopfion are the finite
-subgroups of the binary icosahedral vacuum group $\twoI$: the neutrino
-($\QH=1$, cyclic $\Ztwo$, A-type), the charged lepton ($\QH=2$, $\twoI$
-itself, $\widehat{E}_8$), and the quark/baryon ($\QH=3$, binary
-tetrahedral $\twoT\subset\twoI$ at pentagon index $5$, $\widehat{E}_6$).
-We make two structural observations and then develop, honestly and
-conditionally, their dark-matter consequence. \emph{(i)~ADE completion.}
-Reading the Standard-Model matter content as subgroups of $\twoI$ forces
-a definite exclusion at the top of the ADE tier: the binary octahedral
-group $\twoO$ ($\widehat{E}_7$) cannot carry a matter sector, since
-$|\twoO|=48$ does not divide $|\twoI|=120$. The framework predicts no
-$E_7$-type matter. The binary dihedral (D-type) groups, by contrast, are
-subgroups of $\twoI$ that carry their own $\Ztwo$ rather than the colour
-$\Zthree$, and are the natural home of any beyond--Standard-Model state.
-\emph{(ii)~A sterile Dirac sector.} The D-type candidates $\twoD_3$ and
-$\twoD_5$ (McKay algebras $\SO(10)$ and $\SO(14)$) fail the T-matrix
-closure that defines a quantised sector charge $\Qgr$, by both natural
-WZW assignments; the obstruction is the odd-rank spinor, which also makes
-the spinor \emph{complex}. The same object therefore renders the sector
-both \emph{sterile} (no quantised Standard-Model charge) and
-\emph{Dirac} (a conserved dark-number $U(1)$). \emph{(iii)~Dark matter,
-as a developed conditional scenario.} Such a sector supplies a
-gravitating, electromagnetically dark, cold ($a^{-3}$) relic, with an
-abundance that an asymmetric-dark-matter co-genesis---one chiral,
-CP-violating reconnection in the shared $\twoI$ vacuum seeding correlated
-baryon and dark asymmetries---would set to $\Odm/\Ob\approx5$, i.e.\
-$m_{\mathrm{dark}}\approx5$~GeV. We state precisely the four conditions
-this scenario requires and which remain unestablished (the baryogenesis
-magnitude $\eta$; the dark/baryon branching; the annihilation efficiency;
-the soliton's \emph{existence}---its \emph{stability}, by contrast, is
-topological against unwinding and protected against decay both by a
-reconnection barrier and by the conserved dark number (the $\SO(10)$-centre
-charge that also carries the asymmetry, its $\Ztwo$ matter parity the
-discrete remnant), conditional only on dark-number conservation). Results
-(i)--(ii) are firm; the dark-matter application (iii) is a structured,
-falsifiable, but conditional proposal, not a derivation of $\Odm$.
+Under the framework's binary-icosahedral vacuum identification, the matter
+sectors of the density-feedback Hopfion correspond to finite subgroups of
+$\twoI$: the neutrino ($\Ztwo$, $\widehat{A}_1$, $\SU(2)_1$), the charged
+lepton ($\twoI$ itself, $\widehat{E}_8$, $\SU(2)_3$; true Hopf charge
+$\QH=1$, two-tube count $\QDFH=2$), and the quark/baryon ($\twoT\subset\twoI$
+at index $5$, $\widehat{E}_6$, $(E_6)_1$, true $\QH=3$). We separate
+unconditional group-theoretic/CFT theorems from Math$\to$Physical
+identifications and conditional dark-matter scenarios.
+\emph{(i)~ADE completion.} Reading matter sectors as subgroups of $\twoI$
+forces a definite exclusion at the top of the ADE tier: the binary octahedral
+group $\twoO$ ($\widehat{E}_7$, order $48\nmid120$) cannot embed in $\twoI$,
+so no $E_7$-type matter sector exists. The binary dihedral subgroups of
+$\twoI$ are precisely $\twoD_2=Q_8\subset\twoT$ (non-sideways), $\twoD_3$
+($\widehat{D}_5$, order $12$), and $\twoD_5$ ($\widehat{D}_7$, order $20$);
+the sideways branches $\twoD_3,\twoD_5$ carry no colour $\Zthree$ and are
+the natural home for beyond--Standard-Model states.
+\emph{(ii)~A sterile Dirac sector.} Under the master level-1 McKay WZW
+assignment $\twoD_3\to\SO(10)_1$ ($r=5$) and $\twoD_5\to\SO(14)_1$ ($r=7$),
+the spinor primary $h_s=r/8$ obstructs the T-matrix closure condition that
+defines a quantised sector charge $\Qgr$ (for all $r\ge1$). For odd $r$,
+the spinor is moreover \emph{complex} ($s^*=c\neq s$), endowing the sector
+with a discrete $\Zfour$ dark-number fusion symmetry ($s^4=1$, containing
+the $\Ztwo$ matter parity) and distinct antiparticles. The same object thus
+renders the sector both \emph{sterile} and \emph{Dirac}.
+\emph{(iii)~Dark matter, as a conditional scenario.} Such a sector supplies a
+gravitating, electromagnetically sterile, cold ($a^{-3}$) relic whose
+asymmetric-dark-matter co-genesis in the shared $\twoI$ vacuum gives
+$\Odm/\Ob\approx5$ for $m_{\mathrm{dark}}\approx5$~GeV. We enumerate the
+four open conditions required (the baryogenesis magnitude $\eta$; the
+dark/baryon branching; annihilation efficiency; and the soliton's
+\emph{existence}, which remains open for both the trefoil and D-type sectors
+on the additive unweighted-$J_4$ functional). Results (i)--(ii) are firm
+mathematics conditional only on the $\twoI$ vacuum identification; (iii) is
+a structured, conditional proposal, not a derivation of $\Odm$.
 \end{abstract}
 
 \tableofcontents
@@ -90,174 +92,224 @@ falsifiable, but conditional proposal, not a derivation of $\Odm$.
 The density-feedback Hopfion~\cite{Paper1} organises the Standard-Model
 matter content as topological excitations of a binary-icosahedral vacuum
 condensate; Papers~XV--XX~\cite{Paper15,Paper16,Paper17,Paper18,Paper19,Paper20}
-develop its three matter sectors. These are identified with
-three finite subgroups of the binary icosahedral group $\twoI$ via the
-McKay correspondence~\cite{CIZ1987}:
-$\QH=1$ (neutrino, $\Ztwo$, $\widehat{A}_1$, $\SU(2)_1$), $\QH=2$
-(charged lepton, $\twoI$, $\widehat{E}_8$, $\SU(2)_3$), and $\QH=3$
-(quark/baryon, $\twoT$, $\widehat{E}_6$, $(E_6)_1\supset\SU(3)_1^{\times3}$).
-The companion gravity paper~VII~\cite{Paper7} reproduces the galactic
-dark-matter phenomenology (flat rotation curves, the radial-acceleration
-relation) from director strain, but leaves the recombination-epoch
-cold-dark-matter budget as an input. This paper asks whether the
-framework's own group-theoretic ladder contains a candidate for that
+develop its three matter sectors. The companion gravity paper~VII~\cite{Paper7}
+reproduces galactic dark-matter phenomenology (flat rotation curves, the
+radial-acceleration relation) from director strain, but leaves the
+recombination-epoch cold-dark-matter budget as an input. This paper asks
+whether the framework's group-theoretic ladder contains a candidate for that
 budget.
 
-\paragraph{Epistemic scope (stated up front).} We separate firm results
-from a conditional proposal. Sections~\ref{P21:sec:ade}--\ref{P21:sec:dirac}
-(the ADE completion, the no-$E_7$ exclusion, and the sterile-Dirac
-character of the D-type sector) are firm: they are group theory and
-rational conformal-field-theory arithmetic. Sections~\ref{P21:sec:dm}--%
-\ref{P21:sec:abundance} (the dark-matter interpretation and its abundance)
-are a \emph{developed conditional scenario}: every link is
-framework-native, but the chain rests on quantities not yet derived,
-which we enumerate explicitly in Section~\ref{P21:sec:open}. We flag the
-status of each claim in place.
+\begin{physid}[Master McKay-to-CFT and topological-charge dictionary]
+\label{P21:physid:master}
+We separate the physical premises from the mathematical theorems that follow
+from them. Throughout Papers~XV--XXIII:
+\begin{enumerate}[noitemsep,label=(\arabic*)]
+  \item \emph{Vacuum and subgroup-to-sector assignment:} The condensate
+    vacuum carries symmetry $\twoI\subset\SU(2)$ (order $120$), and matter
+    sectors correspond to finite subgroups $G\subset\twoI$ via the McKay
+    correspondence~\cite{McKay1980}: $\Ztwo\leftrightarrow\widehat{A}_1$
+    (neutrino), $\twoI\leftrightarrow\widehat{E}_8$ (charged lepton), and
+    $\twoT\leftrightarrow\widehat{E}_6$ (quark/baryon).
+  \item \emph{Master McKay-to-CFT rule:} Each non-$\twoI$ subgroup carries
+    its canonical level-$1$ McKay WZW chiral algebra $\mathfrak{g}(G)_1$:
+    $\Ztwo\to(A_1)_1=\SU(2)_1$, $\twoT\to(E_6)_1\supset\SU(3)_1^{\times3}$,
+    $\twoD_3\to\SO(10)_1$, $\twoD_5\to\SO(14)_1$. Because $(E_8)_1$ has only
+    one primary (modularly trivial), the $\twoI$ charged-lepton sector uses
+    the Hopfion holonomy rule $2(k+2)=\Qgr(\twoI)=10\implies\SU(2)_3$
+    (distinct from the Cappelli--Itzykson--Zuber (CIZ)~\cite{CIZ1987}
+    $\SU(2)_k$ ADE level $k_{\mathrm{CIZ}}=h(\mathfrak{g})-2$, which sits
+    at $k=28$ for $E_8$ and is not used by the lepton).
+  \item \emph{Topological charge convention:} We distinguish the true
+    additive Faddeev--Niemi Hopf invariant $\QH\in\pi_3(S^2)=\mathbb{Z}$
+    from the two-tube count $\QDFH$: Papers~I--XIV's elementary charged
+    lepton is a single-component axisymmetric torus with true $\QH=1$ and
+    $\QDFH=2$ (core tube plus complementary vacuum tube in $S^3$), whereas
+    the trefoil baryon has true $\QH=3$ and the two-component Hopf link
+    $T_{2,2}$ has true $\QH=2$. The neutrino ($\Ztwo,\SU(2)_1$) is
+    distinguished from the charged lepton by its $\Ztwo$ single-tube
+    symmetry rather than a Hopf charge below unity.
+\end{enumerate}
+\end{physid}
+
+\paragraph{Epistemic scope (stated up front).} We separate firm mathematical
+results (Sections~\ref{P21:sec:ade}--\ref{P21:sec:dirac}: unconditional group
+theory and rational CFT arithmetic, applied downstream of Physical
+Identification~\ref{P21:physid:master}) from a \emph{developed conditional
+scenario} (Sections~\ref{P21:sec:dm}--\ref{P21:sec:abundance}), whose open
+conditions are enumerated explicitly in Section~\ref{P21:sec:open}.
 
 %══════════════════════════════════════════════════════════════════════
 \section{The ADE completion and the exclusion of $E_7$}
 \label{P21:sec:ade}
 %══════════════════════════════════════════════════════════════════════
-The matter sectors are not free McKay labels: they are \emph{subgroups}
-of the vacuum group $\twoI$. Paper~XV~\cite{Paper15}, Theorem~9.1
-%\ref{P15:thm:subgroup}
-proves $\twoT\subset\twoI$ (orders $24\mid120$), with index
-$[\twoI:\twoT]=5$ equal to the pentagon $k+2$ at $k=3$, the five cosets
-being the five lepton primaries; the restriction $\twoI\to\twoT$ is the
-algebraic content of passing from the lepton to the quark sector.
-The neutrino group $\Ztwo=\{\pm1\}$ is the centre of $\SU(2)$ and lies
-in every binary polyhedral group, $\Ztwo\subset\twoI$. Thus all three
-matter sectors are $\twoI$ or subgroups of it.
+Under Physical Identification~\ref{P21:physid:master}, matter sectors are
+not free McKay labels: they are \emph{subgroups} of the vacuum group $\twoI$.
+Paper~XV~\cite{Paper15} establishes $\twoT\subset\twoI$ (orders $24\mid120$),
+with index $[\twoI:\twoT]=5$ equal to $k+2$ at $k=3$; the restriction
+$\twoI\to\twoT$ is the algebraic content of passing from the lepton to the
+quark sector. The neutrino group $\Ztwo=\{\pm1\}$ is the centre of $\SU(2)$
+and lies in every binary polyhedral group, $\Ztwo\subset\twoI$.
 
 \begin{theorem}[No $E_7$-type matter sector]
 \label{P21:thm:noE7}
-If matter sectors are realised as finite subgroups of the vacuum group
-$\twoI$, then the binary octahedral group $\twoO$ (McKay $\widehat{E}_7$)
-carries no matter sector.
+Under Physical Identification~\ref{P21:physid:master}(1) (matter sectors
+realised as finite subgroups of $\twoI$), the binary octahedral group $\twoO$
+(McKay $\widehat{E}_7$) carries no matter sector.
 \end{theorem}
 \begin{proof}
 $|\twoO|=48$ and $|\twoI|=120$. Since $48\nmid120$, Lagrange's theorem
-forbids $\twoO\subset\twoI$. Equivalently, the octahedral group
-$O\cong S_4$ (order $24$) is not a subgroup of the icosahedral group
-$I\cong A_5$ (order $60$, with $24\nmid60$), so no lift to the binary
-cover exists. Hence no $\widehat{E}_7$ matter sector is available.
+forbids $\twoO\subset\twoI$. Equivalently, $O\cong S_4$ (order $24$) is not
+a subgroup of $I\cong A_5$ (order $60$, $24\nmid60$), so no lift to the
+binary cover exists. Hence no $\widehat{E}_7$ subgroup embeds in $\twoI$.
 \end{proof}
 
-\noindent This is a definite, falsifiable prediction, independent of the
-dark-matter discussion below: the Hopfion ladder admits A-type, $E_6$,
-and $E_8$ matter, but never $E_7$.
+\noindent This is a definite structural exclusion downstream of the $\twoI$
+vacuum identification, independent of the dark-matter scenario below.
 
-\begin{remark}[The D-type slot is available and colourless]
+\begin{proposition}[Exact binary dihedral subgroups of $\twoI$]
 \label{P21:rem:dtype_slot}
-The binary dihedral (dicyclic) groups $\twoD_n$ of order $4n$ are
-subgroups of $\twoI$ whenever $4n\mid120$ after the appropriate lift;
-in particular $\twoD_3$ (order $12$, $\widehat{D}_5$) and $\twoD_5$
-(order $20$, $\widehat{D}_7$) lie in $\twoI$ but \emph{not} in $\twoT$
-(since $A_4$ has no subgroup of order $6$, neither dicyclic lifts into
-$\twoT$). They are ``sideways branches'' of the vacuum. Crucially,
-D-type groups carry their own $\Ztwo$ outer automorphism and not the
-colour $\Zthree$ (Paper~XVII~\cite{Paper17}, A-type versus E-type McKay
-chains): they are colourless, non-baryonic, and
-reserved for beyond--Standard-Model physics. We take $\twoD_3,\twoD_5$
-as the candidate dark sectors.
-\end{remark}
+The binary dihedral (dicyclic) subgroups $\twoD_n$ (order $4n$) of $\twoI$
+are precisely $\twoD_2=Q_8$ (order $8$, $\widehat{D}_4$), $\twoD_3$
+(order $12$, $\widehat{D}_5$), and $\twoD_5$ (order $20$, $\widehat{D}_7$).
+No $\twoD_n$ with $n\in\{6,10,15,30\}$ embeds in $\twoI$ despite
+$4n\mid120$. Moreover, $Q_8\subset\twoT$, whereas $\twoD_3$ and $\twoD_5$ do
+\emph{not} embed in $\twoT$. Both $\twoD_3$ and $\twoD_5$ have abelianisation
+$\operatorname{Hom}(\twoD_n,U(1))\cong\Zfour$ (order $4$, coprime to $3$)
+and Dynkin diagram outer automorphism $\operatorname{Out}(D_r)\cong\Ztwo$
+($r=5,7$), carrying no colour $\Zthree$.
+\end{proposition}
+\begin{proof}
+Projecting to $I\cong A_5=\twoI/\{\pm1\}$, a subgroup $\twoD_n\subset\twoI$
+corresponds to a dihedral subgroup $D_n\subset A_5$ (order $2n$, containing
+an element of order $n$). Since the element orders of $A_5$ are strictly
+$\{1,2,3,5\}$, only $n\in\{2,3,5\}$ can occur (ruling out $n=6,10,15,30$
+despite $4n\mid120$), and $A_5$ indeed contains $D_2\cong V_4$, $D_3\cong S_3$,
+and $D_5$, lifting to $Q_8,\twoD_3,\twoD_5\subset\twoI$. Since
+$\twoT/\{\pm1\}\cong A_4$ contains $V_4$ (lifting to $Q_8\subset\twoT$) but
+has no subgroup of order $6$ and $5\nmid 12$, neither $\twoD_3$ nor $\twoD_5$
+embeds in $\twoT$. For odd $n$, $[\twoD_n,\twoD_n]\cong\mathbb{Z}_n$ has
+index $4$ with cyclic quotient $\Zfour$, so $\operatorname{Hom}(\twoD_n,U(1))
+\cong\Zfour$ has no order-$3$ characters (note also that the finite-group
+outer automorphism groups are $\operatorname{Out}(\twoD_3)\cong\Ztwo$,
+$\operatorname{Out}(\twoD_5)\cong\Ztwo\times\Ztwo$ of order $4$, and
+$\operatorname{Out}(Q_8)\cong S_3$; colour $\Zthree$ on $\twoT$ acts via
+$\operatorname{Hom}(\twoT,U(1))\cong\Zthree$ and
+$\operatorname{Aut}(\widehat{E}_6)\supset\Zthree$, not via
+$\operatorname{Out}(\twoT)\cong\Ztwo$, Paper~XV~\cite{Paper15}).
+\end{proof}
+
+\noindent Because $Q_8\subset\twoT$ lies inside the quark subgroup, only
+$\twoD_3$ and $\twoD_5$ are ``sideways branches'' of $\twoI$; under Physical
+Identification~\ref{P21:physid:master}, they are colourless, non-baryonic,
+and reserved as candidate beyond--Standard-Model dark sectors.
 
 %══════════════════════════════════════════════════════════════════════
 \section{The D-type sector is sterile}
 \label{P21:sec:sterile}
 %══════════════════════════════════════════════════════════════════════
 A sector carries a quantised charge iff its WZW T-matrix \emph{closes}:
-following Paper~XV~\cite{Paper15} (Definition of T-matrix closure), an
-integer $Q\geq1$ closes the T-matrix if $Q\,T_j$ is an odd multiple of
-$\tfrac14$ for every primary $j$, where $T_j=h_j-c/24$; the minimal such
-$Q$ is $\Qgr$. The Standard-Model sectors close: $(E_6)_1\to\Qgr=3$,
-$\SU(2)_1\to\Qgr=6$, $\SU(2)_3\to\Qgr=10$ (reproduced by the engine of
-Appendix~\ref{P21:app:engine}).
+following Paper~XV~\cite{Paper15}, an integer $n_{\mathrm{cl}}\geq1$ closes
+the T-matrix if $n_{\mathrm{cl}}\,T_j$ is an odd multiple of $\tfrac14$ for
+every primary $j$, where $T_j=h_j-c/24$; the minimal such $n_{\mathrm{cl}}$
+is $\Qgr$. The Standard-Model sectors close under Physical
+Identification~\ref{P21:physid:master}(2): $(E_6)_1\to\Qgr=3$,
+$\SU(2)_1\to\Qgr=6$, $\SU(2)_3\to\Qgr=10$ (Appendix~\ref{P21:app:engine}).
 
 \begin{proposition}[No closing charge for the D-type sector]
 \label{P21:prop:noclosure}
-Neither natural WZW assignment of the D-type sector admits a closing
-integer:
 \begin{enumerate}[noitemsep,label=(\alph*)]
-\item $(D_{n+2})_1=\SO(2r)_1$ (the McKay-algebra convention, as the quark
-uses $(E_6)_1$): for $\twoD_3\to\SO(10)_1$ ($r=5$) and
-$\twoD_5\to\SO(14)_1$ ($r=7$), the spinor primary has $h_s=r/8$, forcing
-$Q\,r$ odd, while the vacuum $T_1=-r/24$ forces $Q\,r$ even. No integer
-$Q$ satisfies both.
-\item $\SU(2)_k$ with the D-type modular invariant (the convention the
-lepton uses, $k=2n$): all even levels $k$ fail closure, while only odd
-$k$ close; the D-type invariants sit at $k=6$ ($\twoD_3$) and $k=10$
-($\twoD_5$), both even.
+\item \emph{Master level-$1$ McKay assignment ($(D_r)_1=\SO(2r)_1$):} For
+\emph{every} integer rank $r\geq1$ (and in particular $\twoD_3\to\SO(10)_1$
+at $r=5$ and $\twoD_5\to\SO(14)_1$ at $r=7$), the vacuum phase
+$T_1=-r/24$ and spinor phase $T_s=h_s-c/24=r/8-r/24=r/12=-2T_1$ cannot
+simultaneously satisfy $4n_{\mathrm{cl}}T_j\equiv 1\pmod 2$: the ratio
+$T_s/T_1=-2$ is even, so $4n_{\mathrm{cl}}T_1$ odd forces
+$4n_{\mathrm{cl}}T_s=-8n_{\mathrm{cl}}T_1$ even. No closing integer
+$n_{\mathrm{cl}}\geq1$ exists.
+\item \emph{Comparison with CIZ $\SU(2)_k$ ADE invariants (not the lepton
+convention):} On the full (diagonal A-type) $\SU(2)_k$ spectrum, closure
+fails for every even $k$, and likewise fails for the D-type permutation
+modular invariants $D_{2\rho+1}$ at $k=4\rho+2$ (including $D_5$ at $k=6$ and
+$D_7$ at $k=10$, where all spins $\ell=0,\dots,k$ appear). (By contrast, the
+extended chiral algebra $D_4$ at $k=4$, retaining only even $\ell$ and
+isomorphic to $\SU(3)_1$, does close at $n_{\mathrm{cl}}=3$; moreover, the
+CIZ pairing $k_{\mathrm{CIZ}}=h-2$ is distinct from the lepton's holonomy
+rule $2(k+2)=\Qgr$, under which $\twoD_3$ and $\twoD_5$ would have odd levels
+$k=1,3$.)
 \end{enumerate}
-Hence $\Qgr$ does not exist for the D-type sector.
+Hence under Physical Identification~\ref{P21:physid:master}(2), $\Qgr$ does
+not exist for the D-type sectors $\twoD_3,\twoD_5$.
 \end{proposition}
 \begin{proof}
-Direct computation of the closure condition on the SO$(2r)_1$ primaries
-$\{1,v,s,c\}$ with $(h_1,h_v,h_s)=(0,\tfrac12,\tfrac r8)$ and on the
-$\SU(2)_k$ primaries $h_\ell=\ell(\ell+2)/4(k+2)$; see
-Appendix~\ref{P21:app:engine}, which validates against the three
-Standard-Model values before reporting the null results.
+For $\SO(2r)_1$, $c=r$ and the four primaries $\{1,v,s,c\}$ have conformal
+weights $(0,\tfrac12,\tfrac r8,\tfrac r8)$, giving $T_1=-r/24$ and
+$T_s=r/12=-2T_1$. Any integer $n_{\mathrm{cl}}$ making $4n_{\mathrm{cl}}T_1$
+an odd integer makes $4n_{\mathrm{cl}}T_s=-2(4n_{\mathrm{cl}}T_1)$ an even
+integer, contradiction. For $\SU(2)_k$ with $h_\ell=\ell(\ell+2)/(4(k+2))$
+and $c=3k/(k+2)$, $4(k+2)(T_\ell-T_0)=\ell(\ell+2)$, which is odd whenever
+$\ell$ is odd; for even $k$, $4T_0=-k/(2(k+2))$ and $4T_1=(6-k)/(2(k+2))$
+differ by $3/(k+2)$, forcing incompatible parity whenever $\ell=1$ is present
+(all diagonal A-type and $D_{2\rho+1}$ invariants), whereas at $D_4$ ($k=4$,
+even $\ell\in\{0,2,4\}$ only), $4\cdot 3\cdot T_\ell=(-1,3,11)$ are all odd.
 \end{proof}
 
 \begin{corollary}[Sterility]
 \label{P21:cor:sterile}
-T-matrix closure is the charge-quantisation condition; its failure means
-the D-type sector carries \emph{no} quantised Standard-Model charge.
-Equivalently, electric charge is the $\SU(3)_L$ generator
-$Q=T_{3L}+T_{8L}/\sqrt3$ of the $E_6$ trinification
+Under Physical Identification~\ref{P21:physid:master}, T-matrix closure is
+the charge-quantisation condition; its failure means the $\twoD_3,\twoD_5$
+sectors carry \emph{no} quantised Standard-Model charge. Equivalently,
+electric charge is the $\SU(3)_L$ generator
+$\Qem=T_{3L}+T_{8L}/\sqrt3$ of the $E_6$ trinification
 (Paper~XV~\cite{Paper15}), quantised in units of $\tfrac13$ by the
-$\Zthree$ centre of $\SU(3)_L$; a D-type group carries only its own
-$\Ztwo$ and no $\Zthree$, so it admits no $\SU(3)_L$ representation for
-$Q$ to act on. Being a separate McKay branch, it has no Standard-Model
-doublet partner and hence no weak charge either. The D-type sector is a
-full Standard-Model singlet: \emph{sterile}, interacting only
-gravitationally and through its own $\Ztwo$.
+$\Zthree$ centre of $\SU(3)_L$; since $\operatorname{Hom}(\twoD_n,U(1))\cong\Zfour$
+has no $\Zthree$ factor, $\twoD_3,\twoD_5$ admit no $\SU(3)_L$
+representation for $\Qem$ to act on, nor any Standard-Model weak doublet
+partner. The D-type sector is a full Standard-Model singlet: \emph{sterile},
+interacting only gravitationally and through its own $\Zfour/\Ztwo$ sector
+symmetry.
 \end{corollary}
 
 %══════════════════════════════════════════════════════════════════════
 \section{The same spinor makes the sector Dirac}
 \label{P21:sec:dirac}
 %══════════════════════════════════════════════════════════════════════
-The obstruction in Proposition~\ref{P21:prop:noclosure}(a) is the odd-rank
-spinor $h_s=r/8$. The reality of SO$(2r)$ spinors is classical: for $r$
-odd the two Weyl spinors are \emph{complex} conjugates of one another
-($s^{*}=c\neq s$); for $r\equiv0\ (\mathrm{mod}\ 4)$ real, for
-$r\equiv2\ (\mathrm{mod}\ 4)$ pseudoreal. Both candidates have $r$ odd
-($\SO(10):r=5$, $\SO(14):r=7$), so both carry a \emph{complex} spinor.
-This is the same fact that makes the $\SO(10)$ \textbf{16} complex and
-chiral, i.e.\ that makes $\SO(10)$ a viable grand-unified group.
+While Proposition~\ref{P21:prop:noclosure}(a) obstructs T-matrix closure for
+\emph{all} ranks $r$, the \emph{oddness} of $r$ determines the spinor
+reality: for $r$ odd the two Weyl spinors of $\SO(2r)$ are \emph{complex}
+conjugates of one another ($s^{*}=c\neq s$); for $r\equiv0\pmod 4$ they are
+real, and for $r\equiv2\pmod 4$ pseudoreal. Both sideways subgroups have $r$
+odd ($\twoD_3\to\SO(10)_1$: $r=5$; $\twoD_5\to\SO(14)_1$: $r=7$), so both
+carry a \emph{complex} spinor. This is the same algebraic fact that makes
+the $\SO(10)$ $\mathbf{16}$ complex and chiral.
 
 \begin{proposition}[Sterile and Dirac share one origin]
 \label{P21:prop:sterile_dirac}
-The odd-rank spinor $h_s=r/8$ is simultaneously (i) the primary whose
-T-matrix phase obstructs closure (Proposition~\ref{P21:prop:noclosure}a),
-making the sector sterile, and (ii) complex ($s^{*}=c$), endowing the
-sector with a conserved dark-number $U(1)$ and hence a distinct
-antiparticle. A complex (Dirac) sector can carry a particle--antiparticle
-asymmetry; contrast the neutrino sector $\SU(2)_1$, whose $j=\tfrac12$
-primary is self-conjugate ($j^{*}=k-j=\tfrac12$), i.e.\ Majorana
-(Paper~XVII~\cite{Paper17}), and which therefore cannot.
+In $\SO(2r)_1$ for odd $r$ ($r=5,7$), the spinor primary $h_s=r/8$ is
+simultaneously (i) the primary whose T-matrix phase $T_s=-2T_1$ obstructs
+closure (Proposition~\ref{P21:prop:noclosure}a), making the sector sterile,
+and (ii) complex ($s^{*}=c\neq s$), generating the discrete $\Zfour$ fusion
+ring ($s\times s=v$, $s^4=1$, containing the $\Ztwo$ matter parity) under
+which $s$ ($+1\bmod 4$) and $c$ ($-1\bmod 4$) are distinct conjugate states.
+A complex (Dirac) sector can carry a particle--antiparticle asymmetry
+(with any continuous $U(1)$ dark number emerging only as an accidental
+low-energy symmetry if $\Delta N_D=4$, or $\Delta N_D=2$ via $v$, operators
+are suppressed); contrast the neutrino sector $\SU(2)_1$, whose
+$j=\tfrac12$ primary is self-conjugate ($j^{*}=j=\tfrac12$, $C=S^2=I$),
+i.e.\ Majorana (Paper~XVII~\cite{Paper17}), and which therefore cannot.
 \end{proposition}
 
 \noindent The D-type sector is thus a \emph{sterile Dirac} sector carrying
-its own $\Ztwo$ dark parity and a complex-spinor $U(1)$ (a dark number,
-admitting an asymmetry). That $\Ztwo$ is moreover \emph{dynamical}, not a
-mere outer automorphism: in the $\SO(2r)_1$ chiral algebra the vector is an
+its own $\Zfour$ fusion symmetry and $\Ztwo$ matter parity. That $\Ztwo$ is
+\emph{dynamical}: in the $\SO(2r)_1$ chiral algebra the vector $v$ is an
 order-two simple current whose monodromy grading leaves the vacuum and
 vector even but the spinors $s,c$ \emph{odd}---a conserved fusion selection
-rule, of the same kind as the neutrino's Majorana parity
-(Paper~XVII~\cite{Paper17}). It is precisely the $\SO(10)$ \emph{matter
-parity}, the $\Ztwo$ of the $\mathrm{Spin}(10)$ centre under which the
-matter spinor $\mathbf{16}$ is odd and the gauge and Higgs tensors even---
-the standard origin of a stable grand-unified dark state~\cite{Martin1992}.
-The D-type dark state, being the spinor, is thus the lightest parity-odd
-state and cannot decay into the parity-even Standard-Model sectors; the one
-odd-rank complex spinor $h_s=r/8$ therefore both darkens the sector (no
-charge closure) and stabilises it (parity-odd). Its McKay
-algebra for $\twoD_3$ is $\SO(10)$---the archetypal grand-unified group,
-the home of baryon-number violation---a point we return to in
-Section~\ref{P21:sec:abundance}. (We use $\SO(10)$ here as the
-McKay-correspondent algebra, not as a gauged grand-unified theory.)
+rule, precisely the $\SO(10)$ \emph{matter parity} of $\mathrm{Spin}(10)$
+under which $\mathbf{16}$ is odd and tensors even~\cite{Martin1992}. The
+spinor is thus the lightest parity-odd state and cannot decay into
+parity-even Standard-Model sectors; the single odd-rank spinor $h_s=r/8$
+both darkens the sector (no charge closure) and stabilises it (parity-odd,
+with distinct antiparticle $c=s^*$). (We use $\SO(10)_1$ here as the
+McKay-correspondent chiral algebra, not as a gauged grand-unified theory.)
 
 %══════════════════════════════════════════════════════════════════════
 \section{Dark-matter candidacy: coldness and equation of state}
@@ -308,26 +360,34 @@ which serves as the bridge from the quark sector to this dark sector. The
 observed coincidence is $\Odm/\Ob\approx5.4$.
 
 \paragraph{Baryogenesis as chiral reconnection.} In the framework a
-baryon is a chiral wound state: the trefoil $T_{2,3}$ (writhe $+3$)
-differs from its mirror (writhe $-3$), and is assembled by a chiral
-threading process (Paper~XVIII~\cite{Paper18}). The three Sakharov
-conditions map onto knot dynamics: (i)~baryon-number violation is the
-reconnection $\QH{=}2+\QH{=}2\to\QH{=}3+\QH{=}1$ and its reverse (baryons
-form from leptons by threading; $B$ is a knot-sector count changed by
-reconnection, Paper~XVIII); (ii)~C and CP violation are supplied by the
-derived WZW phase $\delta_{\mathrm{CP}}$ (Paper~V~\cite{Paper5}) together
-with the chiral writhe, which bias the threading handedness; (iii)~the
-departure from equilibrium is the confinement transition, which freezes
-the reversible reconnections (``confinement as threading
-irreversibility,'' Paper~XVIII). Because the $B$-violation here is
-topological reconnection at the confinement scale and not an electroweak
-sphaleron, the mechanism is not bound by the standard objection that the
-Cabibbo--Kobayashi--Maskawa phase is too small for electroweak
-baryogenesis.
+baryon is a chiral wound state: the trefoil $T_{2,3}$ (true $\QH=3$)
+differs from its mirror, and is assembled by a chiral threading process
+(Paper~XVIII~\cite{Paper18}). The three Sakharov conditions map onto knot
+dynamics: (i)~baryon-number violation is the composite topological
+reconnection $T_{2,2}+T_{2,2}\to T_{2,3}+U$ ($\QH{=}2+2\to 3+1$, where
+$T_{2,2}$ is the composite two-component Hopf link of true $\QH=2$,
+distinct from the single $\QH=1,\QDFH=2$ charged lepton, and $U$ is an
+unknotted $\QH=1$ topological byproduct; Paper~XVIII~\cite{Paper18});
+(ii)~C and CP violation are supplied by an $\mathcal{O}(1)$ CP-violating
+phase ($\delta_{\mathrm{CP}}\approx 65.4^\circ\pm 3.3^\circ$ empirically,
+with Paper~V's retired Section~8 $E_8$-tower ansatz removed and a
+first-principles $2T$/trefoil CKM derivation still open, while the shared
+$\twoI$/$\twoT$ topological sectors carry $\mathcal{O}(1)$ Chern--Simons
+phases; Paper~XV~\cite{Paper15}) together with the chiral
+writhe, which bias the threading handedness; (iii)~the departure from
+equilibrium is the confinement transition, which freezes the reversible
+reconnections (``confinement as threading irreversibility,'' Paper~XVIII).
+Because the $B$-violation here is topological reconnection at the confinement
+scale and not an electroweak sphaleron, the mechanism is not bound by the
+standard objection that the Cabibbo--Kobayashi--Maskawa phase is too small
+for electroweak baryogenesis.
 
-\paragraph{The connector.} The phase $\delta_{\mathrm{CP}}$ is a property
-of the $\twoI$ WZW T-matrix, common to the whole vacuum. The same chiral,
-CP-violating reconnection event therefore biases both the $\twoT$ (baryon)
+\paragraph{The connector.} In the co-genesis ansatz, the CP-violating phase
+$\delta_{\mathrm{CP}}$ is treated as a property of the shared $\twoI$
+vacuum (which carries $\mathcal{O}(1)$ topological phases, though deriving
+the observed CKM angle $\delta_{\mathrm{CP}}\approx 65.4^\circ$ from first
+principles remains open). The same chiral, CP-violating reconnection event
+therefore biases both the $\twoT$ (baryon)
 and the $\twoD_3$ (dark) freeze-outs that occur in the shared vacuum,
 seeding \emph{correlated} asymmetries---a co-genesis. The D-type sector
 can carry the dark asymmetry because it is Dirac
@@ -388,95 +448,98 @@ in decreasing order of difficulty.
 \item \textbf{The baryogenesis magnitude $\eta$.} The Sakharov structure
 is in place but $\eta\approx6\times10^{-10}$ is not derived. Paper~XXII%
 ~\cite{Paper22} develops this: the CP interference and the departure from
-equilibrium are both $O(1)$, so the efficient reconnection
-\emph{overproduces}, and the required suppression is carried by the
-heavy-band anisotropy $S_{\mathrm{eff}}\propto\sin^4\theta/\vp^6$ of the
-baryon channel, set by the same density-feedback strength $\beta_*\rho$
-that drives the first-order transition. A self-consistent value inside the
-first-order window reproduces $\eta$ but is not forced; what remains open
-is the window's location in physical units and the heavy-band power. This
-is the single lynchpin: with it the scenario becomes a prediction, without
-it it stays conditional.
+equilibrium are both $O(1)$, so efficient reconnection \emph{overproduces},
+and the required suppression is carried by the heavy-band anisotropy
+$S_{\mathrm{eff}}\propto\sin^4\theta/\vp^6$ of the baryon channel, controlled
+by the QCD-epoch environment feedback $\beta_*\rho_{\mathrm{cond}}$. A
+self-consistent value inside the first-order window reproduces $\eta$ but is
+not forced; both the window's physical location and the heuristic heavy-band
+power $p=2$ (Paper~XXII~\cite{Paper22}) remain open. This is the single
+lynchpin: with it the scenario becomes a prediction, without it it stays
+conditional.
 \item \textbf{The soliton's existence} (not its stability). The $a^{-3}$
 and asymmetric-residue pictures require a localised D-type configuration
-that is an energy minimiser in its sector. This \emph{existence} question
-is open: coarse free-flow relaxation cannot settle it, because it does
-not conserve the Hopf charge on a lattice---it fails even for the known
-trefoil---so a charge-conserving relaxation is required. \emph{Stability},
-a separate matter, splits into two questions of different strength. Against
-\emph{unwinding} ($\QH\to0$) the configuration is protected topologically
-by Hopf-charge conservation, exactly as the trefoil is; the charge loss
-seen in free-flow relaxation is a lattice artefact of the non-conserving
-scheme, not a dynamical unwinding. Against \emph{decay into
-Standard-Model sectors} the firm argument is geometric: $\twoD_3$ and
-$\twoD_5$ are sideways branches---subgroups of $\twoI$ but not of $\twoT$
-(Remark~\ref{P21:rem:dtype_slot})---so a decay into the quark or lepton
+that is an energy minimiser (or long-lived metastable soliton) of the
+physical additive, unweighted-$J_4$ density-feedback functional
+(Paper~I~\cite{Paper1}). This \emph{existence} question is open for both the
+D-type sector and the $\QH=3$ trefoil: coarse free-flow relaxation does not
+conserve Hopf charge on a lattice, and Paper~XXIII~\cite{Paper23} retracts
+an earlier mountain-pass existence proof for the trefoil (whose reaction
+coordinate crossed a singularity at spatial infinity at $s_c=1/4$ and relied
+on the retired product functional $E=K\,J_4$). \emph{Stability}, a separate
+matter, splits into two questions of different strength. Against
+\emph{unwinding} ($\QH\to0$) a non-trivial Hopfion is protected topologically
+by Hopf-charge conservation. Against \emph{decay into Standard-Model sectors}
+the firm argument is geometric: $\twoD_3$ and $\twoD_5$ are sideways
+branches---subgroups of $\twoI$ but not of $\twoT$
+(Proposition~\ref{P21:rem:dtype_slot})---so a decay into the quark or lepton
 sector cannot proceed by continuous relaxation but requires a barriered
-reconnection (the $T_{2,2}\!\to\!T_{2,3}$ threading wall of
-Paper~XVIII~\cite{Paper18}); the relic is therefore at least
-\emph{metastable}. Its own charge renders it \emph{absolutely} stable
-as the lightest charged state, and the charge is dynamical and conserved: the
-$\SO(10)$ spinor sits in the $\Ztwo\subset\mathbb{Z}_4$ centre of
-$\mathrm{Spin}(10)$ (Section~\ref{P21:sec:dirac}), carrying dark-number $1$
-under that $\mathbb{Z}_4$ --- which is the complex-spinor $U(1)$ (the Dirac
-property) reduced by the fusion ring, \emph{the same} dark number the
-co-genesis of Paper~XXII~\cite{Paper22} needs to carry the asymmetry. The
-Standard-Model sectors live in different chiral algebras
-($\SU(2)_1$, $\SU(2)_3$, $(E_6)_1$) and so carry $\mathbb{Z}_4$ charge $0$;
-a decay $D\to\mathrm{SM}$ would change the dark number by one and is
-forbidden by its conservation. Stability and the asymmetry are therefore one
-conserved charge, not two assumptions (the $\Ztwo$ matter parity is its
-order-two remnant), and the cross-sector residual reduces to the single
-condition that the combined theory conserve the dark number --- which the
-asymmetric-dark-matter scenario assumes in any case. Stability is thus firm
-against unwinding, barrier-protected against decay, and charge-protected by
-the conserved dark number, leaving only the soliton's \emph{existence} open.
-A charge-conserving construction that avoids the lattice artefact above, with
-an existence demonstration for the trefoil reference case, is given in the
-companion Paper~XXIII~\cite{Paper23}: there the $\QH=3$ configuration is found
-to exist not as an energy minimiser but as the index-1 \emph{transition state}
-of pion emission (an interior feedback-energy barrier along the
-$T_{2,2}\!\to\!T_{2,3}$ reaction coordinate, consistent with the object being a
-saddle rather than a minimum, Paper~XX~\cite{Paper20}). The same construction
-applied to the D-type sector would settle its existence and remains to be
-carried out.
-\item \textbf{The branching ratio $r$.} The bookkeeping of
-Paper~XVIII~\cite{Paper18} shows a dihedral object is \emph{not} a
-\emph{forced} per-baryon byproduct (the pion saturates the Hopf-charge and
-component books), so $r$ comes from the collective freeze-out branching, not
-a forced-byproduct count. At the shared freeze-out that branching weights
-each sector by its thermal degrees of freedom --- the Wess--Zumino--Witten
-central charge $c$ --- so with the common CP bias cancelling,
+reconnection. Moreover, the $\SO(10)_1$ spinor carries charge $+1\bmod 4$
+under the $\Zfour$ fusion symmetry (Section~\ref{P21:sec:dirac}, containing
+the $\Ztwo$ matter parity as its order-two remnant), while Standard-Model
+sectors in $\SU(2)_1$, $\SU(2)_3$, $(E_6)_1$ carry $\Zfour$ charge $0$; thus
+$D\to\mathrm{SM}$ is forbidden conditional on dark-number conservation.
+Stability is therefore structurally protected against decay once a localised
+D-type soliton exists; establishing \emph{existence} on the additive
+unweighted-$J_4$ functional remains open for both $\QH=3$ and the D-type
+sector.
+\item \textbf{The branching ratio $r$.} The topological bookkeeping of
+Paper~XVIII~\cite{Paper18} shows a dihedral object is \emph{not} a forced
+per-baryon byproduct, so $r$ comes from collective freeze-out branching.
+Weighting each sector by its WZW central charge $c$ gives
 $r\simeq c_{\mathrm{dark}}/c_{\mathrm{baryon}}=c(\SO(10)_1)/c((E_6)_1)=5/6
-\approx0.83$ (and $7/6$ for $\twoD_5$), consistent with the cruder
-subgroup-order and irrep counts and so robustly $O(1)$. What remains
-uncomputed is the per-channel CP-asymmetry (reconnection-amplitude) ratio,
-taken as unity here; a full dynamical rate, not a thermal-DOF weight, is the
-residual (Paper~XXII~\cite{Paper22}).
+\approx0.83$ (and $7/6$ for $\twoD_5$), assuming the dark and baryon channels
+share the same heavy-band suppression factor $S_{\mathrm{eff}}^p$ and
+order-unity reconnection-amplitude ratio (both uncomputed;
+Paper~XXII~\cite{Paper22}).
 \item \textbf{The annihilation efficiency $f$ and the coldness threshold}
 on $\cdir$ (Section~\ref{P21:sec:dm}), both taken order unity/plausible.
 \end{enumerate}
 Until (i) is settled, the abundance is a scenario, not a result, and the
 recombination cold-dark-matter budget remains an input
-(Paper~VII~\cite{Paper7}). Results~\ref{P21:thm:noE7} and the sterile-Dirac
-character of the D-type sector stand independently of all of the above.
+(Paper~VII~\cite{Paper7}). Theorem~\ref{P21:thm:noE7},
+Proposition~\ref{P21:rem:dtype_slot}, Proposition~\ref{P21:prop:noclosure},
+and Proposition~\ref{P21:prop:sterile_dirac} stand independently of all of
+the above.
+
+\begin{remark}[Dual-condensate $E_8$ subgroup orbits, $r=5/6$ invariance, and heavy $Q_B=1$ scaling]
+\label{P21:rem:dual_condensate_dark_split}
+In the $E_8$ two-600-cell dual-condensate UV completion
+(Paper~III~\cite{Paper3}), where $2I_A\cap 2I_B = \operatorname{Fix}(\sigma) = 2T$
+and the $5$ global minima of the unique cubic invariant $I_3(H_{\mathrm{rel}})$
+form an exact regular $4$-simplex on $S^3$ (stabilised by the $5$ copies of
+$2T$, geodesic midpoint barrier $\Delta I_3 = 1-\sqrt{6}/9$), the binary
+dihedral dark subgroups exhibit exact algebraic structure:
+(i)~by Lagrange's theorem and the absence of an order-$12$ subgroup in $2T$,
+$0/6$ copies of $\twoD_5$ and $0/10$ copies of $\twoD_3$ lie in $2I_A\cap 2I_B$;
+(ii)~all $6$ copies of $\twoD_5$ intersect $2T_{\mathrm{fixed}}$ in $\Zfour$
+and act transitively ($5/5$) on the $5$ vacua, whereas the $10$ copies of
+$\twoD_3$ split cleanly as $6+4$ ($6$ $\Zfour$-aligned copies jumping across
+$3/5$ vacua, plus $4$ $\mathbb{Z}_6$-aligned copies jumping across $2/5$ vacua
+whose order-$4$ dark generator lies outside $2T_{\mathrm{fixed}}$);
+(iii)~because the co-genesis estimate $r\simeq c(\SO(10)_1)/c((E_6)_1)=5/6$
+depends on WZW central charges rather than subgroup copy counts, it is
+strictly invariant under the dual-condensate embedding;
+(iv)~any heavy second-condensate knot ($Q_B=1$) scales by Derrick balance as
+$M(Q_B)/M(Q_A)=\sqrt{\alpha_B}$ with geometric self-interaction cross-section
+suppressed as $\sigma/m\propto\alpha_B^{-3/2}$ ($\sim 5800\times$ smaller at
+$\alpha_B=\varphi^{12}\approx 322$). Avoiding cosmological domain walls among
+the $5$ degenerate $I_3$ vacua requires $2I$ orbifold identification,
+pre-inflationary breaking, or a tiny vacuum bias.
+\end{remark}
 
 %══════════════════════════════════════════════════════════════════════
 \appendix
-\section{T-matrix closure engine}
+\section{T-matrix closure verification}
 \label{P21:app:engine}
 %══════════════════════════════════════════════════════════════════════
-The closure computation (Proposition~\ref{P21:prop:noclosure}) is performed
-by an exact rational engine
-(\path{src_paper21/dtype_cft_tower_engine.py}) that first validates
-against the three Standard-Model sectors
-($(E_6)_1\to3$, $\SU(2)_1\to6$, $\SU(2)_3\to10$) and then reports no
-closing integer for $\SO(10)_1$, $\SO(14)_1$, and all even-level
-$\SU(2)_k$. The $a^{-3}$ freeze test (Section~\ref{P21:sec:dm}) uses the
-inertial director-network simulation
-(\path{src_paper7/dm_polarization/defect_network_sim_3d.py}); the
-abundance arithmetic~\eqref{P21:eq:adm} is
-\path{src_paper21/adm_abundance.py}.
+The rational closure arithmetic of Proposition~\ref{P21:prop:noclosure}
+validates against the three Standard-Model sectors under Physical
+Identification~\ref{P21:physid:master}(2) ($(E_6)_1\to3$, $\SU(2)_1\to6$,
+$\SU(2)_3\to10$) and confirms the absence of any closing integer for
+$\SO(2r)_1$ (all $r\ge1$, in particular $\SO(10)_1$ and $\SO(14)_1$) and for
+all full-spectrum even-level and $D_{2\rho+1}$ $\SU(2)_k$ invariants (while
+verifying $D_4$ at $k=4$ closes at $n_{\mathrm{cl}}=3$).
 
 %══════════════════════════════════════════════════════════════════════
 \begin{thebibliography}{99}
@@ -488,17 +551,24 @@ F.~Manfredi,
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19342027}{doi:10.5281/zenodo.19342027}
 
+\bibitem{Paper3}
+F.~Manfredi,
+\textit{Two Constants from One Knot: The Fine Structure Constant and
+  the Linking Scale as Exact Predictions of the Icosahedral WZW Condensate},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.19478629}{doi:10.5281/zenodo.19478629}
+
 \bibitem{Paper5}
 F.~Manfredi,
-\textit{Colour Confinement, the QCD Scale, and Hadronic Structure
-  from the Density-Feedback Hopfion},
+\textit{Colour Confinement, the QCD Scale, Strong CP, and the $2I$ Orbifold Spectrum
+  from the Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19638857}{doi:10.5281/zenodo.19638857}
 
 \bibitem{Paper7}
 F.~Manfredi,
-\textit{Emergent Gravity, Inflation, Dark Energy, and the Weak
-  Equivalence Principle from the Density-Feedback Hopfion Condensate},
+\textit{Emergent Gravity, Director-Strain Dark Matter, and Cosmological
+  Constraints from the Density-Feedback Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19646953}{doi:10.5281/zenodo.19646953}
 
@@ -512,7 +582,7 @@ Zenodo (2026).
 F.~Manfredi,
 \textit{Quark Generation Masses in the Density-Feedback Hopfion:
 A Survey of Ruled-Out Mechanisms and the $Q_H=3$ Gradient-Flow Landscape},
-Preprint (2026).
+Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.21012650}{doi:10.5281/zenodo.21012650}
 
 \bibitem{Paper17}
@@ -552,10 +622,15 @@ Zenodo (2026).
 
 \bibitem{Paper23}
 F.~Manfredi,
-\textit{The Pion-Emission Barrier of the $Q_H=3$ Trefoil: Writhe--Twist Bookkeeping,
-Torsion Energetics, and the Density-Feedback Saturation of the Density-Feedback Hopfion},
+\textit{Writhe--Twist Bookkeeping, Torsion Energetics, and Field-Level
+Diagnostics of the $Q_H=3$ Trefoil},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.23427691}{doi:10.5281/zenodo.23427691}
+
+\bibitem{McKay1980}
+J.~McKay,
+\textit{Graphs, singularities, and finite groups},
+Proc.\ Symp.\ Pure Math.\ \textbf{37}, 183--186 (1980).
 
 \bibitem{CIZ1987}
 A.~Cappelli, C.~Itzykson and J.-B.~Zuber,

@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "N": 96,
+    "L": 5.0,
+    "beta": 0.452,
+    "pion_construction": "a^2+b (Brieskorn n=1)",
+    "note": "prescribed Brieskorn family; E_fb product so additivity approximate; magnitude solver-units/calibration-gated; ratios are the robust output"
+  },
+  "configs": {
+    "pion": {
+      "QH": 0.965450978659252,
+      "E_fb": 305385.6948368563,
+      "V": 0.8863451018077588,
+      "J4_over_J2a": 5.213573588700953
+    },
+    "hopf": {
+      "QH": 1.897605509649935,
+      "E_fb": 752521.0964336628,
+      "V": 0.8043834385875412,
+      "J4_over_J2a": 6.4202416585427615
+    },
+    "throat": {
+      "QH": 2.757237013550533,
+      "E_fb": 1873719.5154402338,
+      "V": 0.8437835615201932,
+      "J4_over_J2a": 5.810036783414563
+    },
+    "trefoil": {
+      "QH": 2.769600283853523,
+      "E_fb": 1501077.384281344,
+      "V": 0.46672265894203985,
+      "J4_over_J2a": 13.66253308729483
+    }
+  },
+  "decomposition": {
+    "throat": 1873719.5154402338,
+    "trefoil": 1501077.384281344,
+    "pion": 305385.6948368563,
+    "trefoil_plus_pion": 1806463.0791182003,
+    "residual": 67256.4363220334,
+    "pion_share_of_throat": 0.16298367622280188
+  },
+  "balance": {
+    "absorption_dE": 443170.5930108249,
+    "emission_dE": 301420.8862508747,
+    "barrier_over_trefoil": 372642.13115888974
+  },
+  "pion_construction_spread": {
+    "brieskorn_a2_3b": 208323.39862867678,
+    "rational_A11": 93241.79242504913
+  }
+}

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root: Faddeev &amp; Niemi (root)</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root here">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Root</p>
+  <h1>Root: Faddeev &amp; Niemi (root)</h1>
+<p class="trackline"><span class="track-pill tk-root">Faddeev–Niemi root &amp; density feedback</span></p>  <p class="counts">12 nodes —
+<span class="pill st-proven">4 PROVEN</span><span class="pill st-cited">8 CITED</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> — (root)</div>
+    <div><b>Used by</b> <a href="layer01.html">Layer 1</a> <a href="layer02.html">Layer 2</a> <a href="layer04.html">Layer 4</a> <a href="layer11.html">Layer 11</a> <a href="layer12.html">Layer 12</a> <a href="layer13.html">Layer 13</a> <a href="layer14.html">Layer 14</a> <a href="layer17.html">Layer 17</a></div>
+  </div>
+  <ol class="toc"><li><a href="#FN_field_and_hopf_invariant">FN_field_and_hopf_invariant</a> <span class="mini st-cited">CITED</span></li><li><a href="#FN_hamiltonian">FN_hamiltonian</a> <span class="mini st-cited">CITED</span></li><li><a href="#FN_energy_bound">FN_energy_bound</a> <span class="mini st-cited">CITED</span></li><li><a href="#FN_scaling_virial">FN_scaling_virial</a> <span class="mini st-cited">CITED</span></li><li><a href="#FN_parametrization">FN_parametrization</a> <span class="mini st-cited">CITED</span></li><li><a href="#FN_vortex_structure">FN_vortex_structure</a> <span class="mini st-cited">CITED</span></li><li><a href="#FN_unknot">FN_unknot</a> <span class="mini st-cited">CITED</span></li><li><a href="#FN_trefoil">FN_trefoil</a> <span class="mini st-cited">CITED</span></li><li><a href="#FN_parametrization_rational_form">FN_parametrization_rational_form</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#FN_E2_in_UV">FN_E2_in_UV</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#FN_E4_in_UV">FN_E4_in_UV</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#FN_scaling_from_derivative_count">FN_scaling_from_derivative_count</a> <span class="mini st-proven">PROVEN</span></li></ol>
+</div>
+<section class="node kind-cited st-cited" id="FN_field_and_hopf_invariant">
+  <div class="nhead">
+    <a class="nname" href="#FN_field_and_hopf_invariant">FN_field_and_hopf_invariant</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">e27a281e135a</span>
+  </div>
+  <div class="tex">$\mathbf n(x)$ is a unit 3-vector, $\mathbf n\to\mathbf n_0$ at large distance, so $\mathbf n$ maps compactified $\mathbb R^3\simeq S^3\to S^2$; these maps fall into classes $\pi_3(S^2)=\mathbb Z$ labelled by the Hopf invariant $Q_{H}=\int F\wedge A$, with $F=(d\mathbf n\wedge d\mathbf n,\mathbf n)$ and its preimage $F^*=dA^*$ exact (eq. hopf).</div>
+  <details class="plain"><summary>plain statement</summary><p>n(x) is a unit 3-vector, n -&gt; n0 at large distance, so n maps compactified R^3 ~ S^3 -&gt; S^2; these maps fall into classes pi_3(S^2) = Z labelled by the Hopf invariant Q_H = int F ^ A, with F = (dn ^ dn, n) and its preimage F* = dA* exact (eq. hopf)</p></details>
+  <dl class="meta">
+<dt>Used by</dt><dd><a href="root.html#FN_hamiltonian">FN_hamiltonian</a><span class="lay">Root</span>, <a href="layer13.html#F_under_gamma_field">F_under_gamma_field</a><span class="lay">Layer 13</span>, <a href="layer04.html#Q_DFH_label">Q_DFH_label</a><span class="lay">Layer 4</span>, <a href="layer14.html#Q_group_is_holonomy_order">Q_group_is_holonomy_order</a><span class="lay">Layer 14</span></dd><dt>Source</dt><dd>L. D. Faddeev and A. J. Niemi, Stable knot-like structures in classical field theory, Nature 387, 58 (1997), doi:10.1038/387058a0; preprint arXiv:hep-th/9610193; proof/sources/faddeev_niemi_hep-th-9610193.tex l.252-289</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-cited st-cited" id="FN_hamiltonian">
+  <div class="nhead">
+    <a class="nname" href="#FN_hamiltonian">FN_hamiltonian</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">3ecd688f267c</span>
+  </div>
+  <div class="tex">\[H=E_2+E_4=\int d^3x\,\bigl[\,g^2(\partial_\mu\mathbf n)^2+e^2F^2\,\bigr]\] (eq. ham)</div>
+  <details class="plain"><summary>plain statement</summary><p>H = E2 + E4 = int d^3x [ g^2 (d_mu n)^2 + e^2 F^2 ] (eq. ham)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_field_and_hopf_invariant">FN_field_and_hopf_invariant</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer13.html#E2_under_gamma_field">E2_under_gamma_field</a><span class="lay">Layer 13</span>, <a href="root.html#FN_energy_bound">FN_energy_bound</a><span class="lay">Root</span>, <a href="root.html#FN_parametrization">FN_parametrization</a><span class="lay">Root</span>, <a href="root.html#FN_scaling_virial">FN_scaling_virial</a><span class="lay">Root</span>, <a href="layer01.html#density_feedback">density_feedback</a><span class="lay">Layer 1</span></dd><dt>Source</dt><dd>proof/sources/faddeev_niemi_hep-th-9610193.tex l.291-298</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-cited st-cited" id="FN_energy_bound">
+  <div class="nhead">
+    <a class="nname" href="#FN_energy_bound">FN_energy_bound</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">de100396248d</span>
+  </div>
+  <div class="tex">$H\ge c\,|Q_{H}|^{3/4}$ (Vakulenko–Kapitanski, Dokl. Akad. Nauk USSR 248 (1979) 810; constant $c$ not given).</div>
+  <details class="plain"><summary>plain statement</summary><p>H &gt;= c |Q_H|^(3/4) (Vakulenko-Kapitanski, Dokl. Akad. Nauk USSR 248 (1979) 810; constant c not given)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_hamiltonian">FN_hamiltonian</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer17.html#VK_product_scaling_bound">VK_product_scaling_bound</a><span class="lay">Layer 17</span></dd><dt>Source</dt><dd>proof/sources/faddeev_niemi_hep-th-9610193.tex l.305-307, 702-703</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-cited st-cited" id="FN_scaling_virial">
+  <div class="nhead">
+    <a class="nname" href="#FN_scaling_virial">FN_scaling_virial</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">f57d3961002a</span>
+  </div>
+  <div class="tex">Under $x\to\rho x$, $E_2\to\rho E_2$ and $E_4\to\rho^{-1}E_4$, so finite-energy solutions obey $E_2=E_4$ (eq. virial).</div>
+  <details class="plain"><summary>plain statement</summary><p>under x -&gt; rho x, E2 -&gt; rho E2 and E4 -&gt; rho^-1 E4, so finite-energy solutions obey E2 = E4 (eq. virial)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_hamiltonian">FN_hamiltonian</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="root.html#FN_scaling_from_derivative_count">FN_scaling_from_derivative_count</a><span class="lay">Root</span>, <a href="layer01.html#fb_virial">fb_virial</a><span class="lay">Layer 1</span></dd><dt>Source</dt><dd>proof/sources/faddeev_niemi_hep-th-9610193.tex l.309-324</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-cited st-cited" id="FN_parametrization">
+  <div class="nhead">
+    <a class="nname" href="#FN_parametrization">FN_parametrization</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">74829822f89f</span>
+  </div>
+  <div class="tex">$\mathbf n=(\cos\varphi\sin\theta,\ \sin\varphi\sin\theta,\ \cos\theta)$, $\varphi=-\arctan(V/U)$, $\theta=2\arctan\sqrt{U^2+V^2}$; then
+\[H=\int\frac{4g^2}{(1+U^2+V^2)^2}\,(dU^2+dV^2)+\frac{16\,e^2}{(1+U^2+V^2)^4}\,(\partial_\mu U\,\partial_\nu V-\partial_\nu U\,\partial_\mu V)^2\] (eq. ham2)</div>
+  <details class="plain"><summary>plain statement</summary><p>n = (cos varphi sin theta, sin varphi sin theta, cos theta), varphi = -arctan(V/U), theta = 2 arctan sqrt(U^2+V^2); then H = int 4g^2/(1+U^2+V^2)^2 (dU^2 + dV^2) + 16 e^2/(1+U^2+V^2)^4 (d_mu U d_nu V - d_nu U d_mu V)^2 (eq. ham2)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_hamiltonian">FN_hamiltonian</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="root.html#FN_parametrization_rational_form">FN_parametrization_rational_form</a><span class="lay">Root</span>, <a href="root.html#FN_vortex_structure">FN_vortex_structure</a><span class="lay">Root</span>, <a href="layer02.html#energy_density_sin2">energy_density_sin2</a><span class="lay">Layer 2</span>, <a href="layer04.html#hopf_map_is_FN_field">hopf_map_is_FN_field</a><span class="lay">Layer 4</span></dd><dt>Source</dt><dd>proof/sources/faddeev_niemi_hep-th-9610193.tex l.365-383</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-cited st-cited" id="FN_vortex_structure">
+  <div class="nhead">
+    <a class="nname" href="#FN_vortex_structure">FN_vortex_structure</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">bc842d270380</span>
+  </div>
+  <div class="tex">Vacuum $\mathbf n_0$ at the north pole ($\theta\approx0$) outside the vortex, the core at the south pole ($\theta=\pi$); on a cross-sectional plane $\varphi$ winds by $2\pi$ around the core (footnote: more generally $2\pi n$, only $n=\pm1$ considered); vortex $\leftrightarrow$ antivortex by $\varphi\to-\varphi$ or by north $\leftrightarrow$ south pole ($Z\to1/Z$), $Q_{H}\to-Q_{H}$.</div>
+  <details class="plain"><summary>plain statement</summary><p>vacuum n0 at the north pole (theta ~ 0) outside the vortex, the core at the south pole (theta = pi); on a cross-sectional plane varphi winds by 2 pi around the core (footnote: more generally 2 pi n, only n = +-1 considered); vortex &lt;-&gt; antivortex by varphi -&gt; -varphi or by north &lt;-&gt; south pole (Z -&gt; 1/Z), Q_H -&gt; -Q_H</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_parametrization">FN_parametrization</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="root.html#FN_trefoil">FN_trefoil</a><span class="lay">Root</span>, <a href="root.html#FN_unknot">FN_unknot</a><span class="lay">Root</span>, <a href="layer11.html#boundary_conditions">boundary_conditions</a><span class="lay">Layer 11</span></dd><dt>Source</dt><dd>proof/sources/faddeev_niemi_hep-th-9610193.tex l.385-447</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-cited st-cited" id="FN_unknot">
+  <div class="nhead">
+    <a class="nname" href="#FN_unknot">FN_unknot</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">876b3434d431</span>
+  </div>
+  <div class="tex">Unknot vortex $Q_{H}=\pm1$: axisymmetric ansatz $\varphi=\varphi(r,z)+\phi$, $\theta=\theta(r,z)$ on the half-plane $r\ge0$; solution even in $z$; numerical Hopf invariant $0.999996$; $g^*\approx0.24$ at $e=1$.</div>
+  <details class="plain"><summary>plain statement</summary><p>unknot vortex Q_H = +-1: axisymmetric ansatz varphi = varphi(r, z) + phi, theta = theta(r, z) on the half-plane r &gt;= 0; solution even in z; numerical Hopf invariant 0.999996; g* ~ 0.24 at e = 1</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_vortex_structure">FN_vortex_structure</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer11.html#equivariant_axisymmetric_reduction">equivariant_axisymmetric_reduction</a><span class="lay">Layer 11</span>, <a href="layer12.html#feedback_derrick_is_a_minimum_in_scale">feedback_derrick_is_a_minimum_in_scale</a><span class="lay">Layer 12</span></dd><dt>Source</dt><dd>proof/sources/faddeev_niemi_hep-th-9610193.tex l.511-551, 719-724</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-cited st-cited" id="FN_trefoil">
+  <div class="nhead">
+    <a class="nname" href="#FN_trefoil">FN_trefoil</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">fe47a3c8dffd</span>
+  </div>
+  <div class="tex">Trefoil vortex $Q_{H}=\pm3$ on a $21^3$ lattice; tentative (lattice too coarse, stated by the authors); $g^*\approx1.3$.</div>
+  <details class="plain"><summary>plain statement</summary><p>trefoil vortex Q_H = +-3 on a 21^3 lattice; tentative (lattice too coarse, stated by the authors); g* ~ 1.3</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_vortex_structure">FN_vortex_structure</a><span class="lay">Root</span></dd><dt>Source</dt><dd>proof/sources/faddeev_niemi_hep-th-9610193.tex l.554-595, 747-748</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="FN_parametrization_rational_form">
+  <div class="nhead">
+    <a class="nname" href="#FN_parametrization_rational_form">FN_parametrization_rational_form</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">90ec95e6ef3a</span>
+  </div>
+  <div class="tex">The stated parametrization is $\mathbf n=(2U,\,-2V,\,1-U^2-V^2)/(1+U^2+V^2)$, a unit vector (inverse stereographic map, valid where $U&gt;0$ for the $\arctan$ branch).</div>
+  <details class="plain"><summary>plain statement</summary><p>the stated parametrization is n = (2U, -2V, 1-U^2-V^2)/(1+U^2+V^2), a unit vector (inverse stereographic map, valid where U &gt; 0 for the arctan branch)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_parametrization">FN_parametrization</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="root.html#FN_E2_in_UV">FN_E2_in_UV</a><span class="lay">Root</span>, <a href="root.html#FN_E4_in_UV">FN_E4_in_UV</a><span class="lay">Root</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/root.py:78</code> · <code>chk_n()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_n():
+    return zero((n_param - n_point).norm() ** 2 + (n_point.dot(n_point) - 1) ** 2)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="FN_E2_in_UV">
+  <div class="nhead">
+    <a class="nname" href="#FN_E2_in_UV">FN_E2_in_UV</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">fee90b74816c</span>
+  </div>
+  <div class="tex">$(\partial\mathbf n)^2=4\,(dU^2+dV^2)/(1+U^2+V^2)^2$: the $E_2$ term of eq. ham2 follows from eq. ham.</div>
+  <details class="plain"><summary>plain statement</summary><p>(d n)^2 = 4 (dU^2 + dV^2)/(1+U^2+V^2)^2: the E2 term of eq. ham2 follows from eq. ham</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$\mathbf n=\dfrac{(2U,\,-2V,\,1-w)}{1+w}$, $w=U^2+V^2$. Quotient rule, e.g. $\partial_xn_1=\dfrac{2\big[U_x(1+w)-U\,w_x\big]}{(1+w)^2}$, $w_x=2(UU_x+VV_x)$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Collecting the three components: $|\partial_x\mathbf n|^2=\dfrac{4\,(U_x^2+V_x^2)}{(1+w)^2}$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>Summing the three directions: $(\partial\mathbf n)^2=\dfrac{4\,(\partial U^2+\partial V^2)}{(1+U^2+V^2)^2}$, the $E_2$ term of eq. ham2.</li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_parametrization_rational_form">FN_parametrization_rational_form</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="root.html#FN_scaling_from_derivative_count">FN_scaling_from_derivative_count</a><span class="lay">Root</span>, <a href="layer01.html#density_feedback">density_feedback</a><span class="lay">Layer 1</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/root.py:91</code>      <details class="code"><summary>show the check code</summary><pre>            [N_rat], check=lambda: zero(E2_dens - 4 * sum(a ** 2 + b ** 2 for a, b in zip(dU, dV)) / (1 + w2) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="FN_E4_in_UV">
+  <div class="nhead">
+    <a class="nname" href="#FN_E4_in_UV">FN_E4_in_UV</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">7d8184c44897</span>
+  </div>
+  <div class="tex">$F_{mn}=(\partial_m\mathbf n\times\partial_n\mathbf n,\mathbf n)=\pm4\,(\partial_mU\,\partial_nV-\partial_nU\,\partial_mV)/(1+U^2+V^2)^2$, so $F^2$ carries $16/(1+U^2+V^2)^4$: the $E_4$ term of eq. ham2 follows from eq. ham (same pair counting on both sides).</div>
+  <details class="plain"><summary>plain statement</summary><p>F_mn = (d_m n x d_n n, n) = +-4 (d_m U d_n V - d_n U d_m V)/(1+U^2+V^2)^2, so F^2 carries 16/(1+U^2+V^2)^4: the E4 term of eq. ham2 follows from eq. ham (same pair counting on both sides)</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$F_{xy}=\mathbf n\cdot(\partial_x\mathbf n\times\partial_y\mathbf n)=-\dfrac{4\,(U_xV_y-U_yV_x)}{(1+U^2+V^2)^2}$ (the sign is the orientation of the map) <span class="ok" title="checked by the build (exact)">✓</span></li><li>The same holds for $(x,z)$ and $(y,z)$, so $F_{mn}^2=\dfrac{16\,(\partial_mU\,\partial_nV-\partial_nU\,\partial_mV)^2}{(1+U^2+V^2)^4}$, the $E_4$ term of eq. ham2. <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_parametrization_rational_form">FN_parametrization_rational_form</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="root.html#FN_scaling_from_derivative_count">FN_scaling_from_derivative_count</a><span class="lay">Root</span>, <a href="layer11.html#J4_is_FN_E4">J4_is_FN_E4</a><span class="lay">Layer 11</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/root.py:99</code>      <details class="code"><summary>show the check code</summary><pre>            [N_rat], check=lambda: zero(sum((Fmn[p] ** 2 - 16 * J[p] ** 2 / (1 + w2) ** 4) ** 2 for p in pairs)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="FN_scaling_from_derivative_count">
+  <div class="nhead">
+    <a class="nname" href="#FN_scaling_from_derivative_count">FN_scaling_from_derivative_count</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">b4759ee63308</span>
+  </div>
+  <div class="tex">Derivative count: $(\partial\mathbf n)^2$ has 2 derivatives, $F^2$ has 4; with $d^3x\sim\rho^3$ and $\partial\sim\rho^{-1}$, $E_2\sim\rho^{3-2}=\rho$ and $E_4\sim\rho^{3-4}=\rho^{-1}$; $E(\rho)=\rho E_2+E_4/\rho$ is stationary at $\rho=1$ iff $E_2=E_4$.</div>
+  <details class="plain"><summary>plain statement</summary><p>derivative count: (d n)^2 has 2 derivatives, F^2 has 4; with d^3x ~ rho^3 and d ~ rho^-1, E2 ~ rho^(3-2) = rho and E4 ~ rho^(3-4) = rho^-1; E(rho) = rho E2 + E4/rho is stationary at rho = 1 iff E2 = E4</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Substitute $x=\rho x&#39;$: $d^3x=\rho^3d^3x&#39;$ and $\partial=\rho^{-1}\partial&#39;$. $(\partial\mathbf n)^2$ has two derivatives: $E_2\to\rho^{3}\rho^{-2}E_2=\rho E_2$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$F^2$ has four: $E_4\to\rho^{3}\rho^{-4}E_4=E_4/\rho$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\dfrac{d}{d\rho}\Big(\rho E_2+\dfrac{E_4}{\rho}\Big)\Big|_{\rho=1}=E_2-E_4$: stationary iff $E_2=E_4$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_scaling_virial">FN_scaling_virial</a><span class="lay">Root</span>, <a href="root.html#FN_E2_in_UV">FN_E2_in_UV</a><span class="lay">Root</span>, <a href="root.html#FN_E4_in_UV">FN_E4_in_UV</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer01.html#fb_scaling">fb_scaling</a><span class="lay">Layer 1</span>, <a href="layer11.html#functional_scaling">functional_scaling</a><span class="lay">Layer 11</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/root.py:106</code>      <details class="code"><summary>show the check code</summary><pre>             check=lambda: zero((s ** 3 * s ** -2 - s) ** 2 + (s ** 3 * s ** -4 - 1 / s) ** 2
+                                + (sp.diff(s * sp.Symbol(&#39;E2&#39;) + sp.Symbol(&#39;E4&#39;) / s, s).subs(s, 1)
+                                   - (sp.Symbol(&#39;E2&#39;) - sp.Symbol(&#39;E4&#39;))) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<p class="pager"><a class="right" href="layer01.html">Layer 1: Density feedback →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rotate-and-shrink circle</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#03030e;font-family:Georgia,serif;overflow:hidden;color:#e0e0f0}
+canvas{display:block}
+#ui{position:absolute;top:14px;left:14px;z-index:10;display:flex;flex-direction:column;gap:8px;max-width:300px;
+  max-height:calc(100vh - 28px);overflow-y:auto}
+.panel{background:rgba(4,4,18,0.88);border:1px solid #ffffff1a;border-radius:9px;padding:11px 14px;font-size:11.5px;line-height:1.7}
+.panel h2{font-size:13px;color:#F5E642;margin-bottom:4px;font-weight:normal}
+.panel .sub{color:#8888aa;font-size:10.5px;line-height:1.5}
+.stat{display:flex;justify-content:space-between;color:#aaaacc;gap:10px}.stat span{color:#F5E642}
+.divider{border-top:1px solid #ffffff18;margin:6px 0}
+.row{display:flex;align-items:center;gap:8px;margin:2px 0}.lb{color:#aaaacc;font-size:11px;flex:1}
+.vl{color:#F5E642;font-size:11px;min-width:40px;text-align:right}
+input[type=range]{width:100%;accent-color:#F5E642}
+label.tg{display:flex;align-items:center;gap:7px;color:#aaaacc;font-size:11px;cursor:pointer}
+button,select{background:rgba(4,4,18,0.9);border:1px solid #F5E64255;color:#F5E642;border-radius:6px;padding:3px 9px;
+  font-family:inherit;font-size:11px;cursor:pointer}
+a{color:#9fc4ff}
+#hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:10.5px;color:#777799;
+  background:rgba(4,4,18,0.8);padding:4px 12px;border-radius:6px}
+@media (max-width:640px){#ui{max-width:calc(100vw - 28px)}}
+</style></head><body>
+
+<div id="ui">
+ <div class="panel"><h2>The rotate-and-shrink circle</h2>
+  <div class="sub">Layer 14, <code>circle_locus_selects_inverse_phi</code>. Each square is the previous one scaled by r and rotated
+  by θ; the chain ends at P = d₀/(1 − r e^{iθ}). As θ varies, P traces the circle with centre d₀/(1 − r²) and radius
+  |d₀| r/(1 − r²). The radius equals the first step |d₀| iff r² + r = 1, i.e. r = 1/φ, and then the centre is φ d₀.
+  <a href="../layer14.html">← layer 14</a></div>
+  <div class="divider"></div>
+  <div class="row"><span class="lb">ratio r</span><span class="vl" id="rv"></span></div>
+  <input type="range" id="r" min="0.2" max="0.9" step="0.0005" value="0.618034"/>
+  <div class="row"><span class="lb">rotation θ</span><span class="vl" id="tv"></span></div>
+  <input type="range" id="t" min="0" max="6.2832" step="0.001" value="0.9"/>
+  <div class="row"><button id="g">r = 1/φ</button><button id="gt">θ = π/5: golden triangle</button><button id="play">animate θ</button></div>
+  <div class="divider"></div>
+  <div class="stat">centre / d₀ = 1/(1 − r²) <span id="cv"></span></div>
+  <div class="stat">radius / |d₀| = r/(1 − r²) <span id="Rv"></span></div>
+  <div class="stat">start → centre / radius <span id="sv"></span></div>
+  <div class="sub" id="gn"></div>
+  <label class="tg"><input type="checkbox" id="tri" checked> triangle start–centre–endpoint</label>
+  <div class="stat">start → endpoint |P| / |d₀| <span id="pv"></span></div>
+  <label class="tg"><input type="checkbox" id="comp" checked> companion circle about the centre through the start (radius φ|d₀| at r = 1/φ)</label>
+ </div>
+</div>
+<canvas id="c"></canvas>
+<script>
+const PHI=(1+Math.sqrt(5))/2, cv=document.getElementById('c'), ctx=cv.getContext('2d'); let play=false;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';}
+addEventListener('resize',()=>{size();draw();}); size();
+function draw(){
+ const r=+document.getElementById('r').value, th=+document.getElementById('t').value, W=cv.width, H=cv.height;
+ const S=Math.min(W,H)/ (2.2*(1/(1-r*r)+r/(1-r*r))+1.5), ox=W*0.42-S*0.5, oy=H*0.62;
+ const X=x=>ox+S*x, Y=y=>oy-S*y;
+ ctx.fillStyle='#03030e';ctx.fillRect(0,0,W,H);
+ const d0x=1,d0y=1, cx=d0x/(1-r*r), cy=d0y/(1-r*r), R=Math.hypot(d0x,d0y)*r/(1-r*r);
+ ctx.strokeStyle='#cfd2e8';ctx.lineWidth=1.2*devicePixelRatio;ctx.beginPath();ctx.arc(X(cx),Y(cy),R*S,0,2*Math.PI);ctx.stroke();
+ if(document.getElementById('comp').checked){ctx.strokeStyle='#F5E64266';ctx.setLineDash([6,6]);ctx.beginPath();
+  ctx.arc(X(cx),Y(cy),Math.hypot(cx,cy)*S,0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);}
+ ctx.strokeStyle='#7788aa';ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(cx),Y(cy));ctx.stroke();ctx.setLineDash([]);
+ // chain of squares: side vector s_k = d0 rotated -45deg scaled, each next = previous * r e^{i th}
+ let px=0,py=0, sx=1, sy=0;  // square side so that its diagonal is d0 = (1,1)
+ for(let k=0;k<40;k++){const qx=-sy,qy=sx; const pts=[[px,py],[px+sx,py+sy],[px+sx+qx,py+sy+qy],[px+qx,py+qy]];
+  const a=Math.max(0.08,1-k/14); ctx.fillStyle=k==0?'rgba(200,160,60,0.30)':`rgba(110,170,190,${0.25*a})`;
+  ctx.strokeStyle=k==0?'#d8b04a':`rgba(170,220,230,${a})`; ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  const nx=px+sx+qx, ny=py+sy+qy; const c=Math.cos(th)*r, s=Math.sin(th)*r; const tx=sx*c-sy*s, ty=sx*s+sy*c; px=nx;py=ny;sx=tx;sy=ty;
+  if(Math.hypot(sx,sy)*S<0.3)break;}
+ const den=(1-r*Math.cos(th))**2+(r*Math.sin(th))**2, Px=(d0x*(1-r*Math.cos(th))-d0y*r*Math.sin(th))/den, Py=(d0y*(1-r*Math.cos(th))+d0x*r*Math.sin(th))/den;
+ if(document.getElementById('tri').checked){const gold=Math.abs(r-1/PHI)<1e-3&&Math.abs(th-Math.PI/5)<2e-3;
+  ctx.strokeStyle=gold?'#F5E642':'#ff8833aa';ctx.fillStyle=gold?'rgba(245,230,66,0.10)':'rgba(255,136,51,0.06)';ctx.lineWidth=(gold?2:1.2)*devicePixelRatio;
+  ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(cx),Y(cy));ctx.lineTo(X(Px),Y(Py));ctx.closePath();ctx.fill();ctx.stroke();ctx.lineWidth=1.2*devicePixelRatio;}
+ ctx.fillStyle='#F5E642';ctx.beginPath();ctx.arc(X(Px),Y(Py),6*devicePixelRatio,0,2*Math.PI);ctx.fill();
+ ctx.fillStyle='#9aa';ctx.beginPath();ctx.arc(X(0),Y(0),4*devicePixelRatio,0,2*Math.PI);ctx.fill();
+ document.getElementById('rv').textContent=r.toFixed(5); document.getElementById('tv').textContent=th.toFixed(3);
+ document.getElementById('cv').textContent=(1/(1-r*r)).toFixed(5); document.getElementById('Rv').textContent=(r/(1-r*r)).toFixed(5);
+ document.getElementById('sv').textContent=(1/r).toFixed(5);
+ const Pm=Math.hypot(Px,Py)/Math.SQRT2; document.getElementById('pv').textContent=Pm.toFixed(5);
+ if(Math.abs(r-1/PHI)<1e-3&&Math.abs(th-Math.PI/5)<2e-3){document.getElementById('gn').textContent='θ = π/5, r = 1/φ (step w = q/φ, q = e^{iπ/5}): |P| = φ|d₀|, so start, centre and endpoint form the golden triangle (sides φ, φ, 1; apex π/5 at the start); the chain turns once in exactly 10 steps, w¹⁰ = φ⁻¹⁰.';return;}
+ document.getElementById('gn').textContent=Math.abs(r-1/PHI)<1e-3?'r = 1/φ: centre = φ d₀ = 1.61803 d₀, radius = |d₀|; nearest and farthest points of the circle from the start are |d₀|/φ and φ²|d₀|.':'';}
+for(const id of ['r','t','comp','tri'])document.getElementById(id).addEventListener('input',draw);
+document.getElementById('gt').onclick=()=>{document.getElementById('r').value=1/PHI;document.getElementById('t').value=Math.PI/5;play=false;draw();};
+document.getElementById('g').onclick=()=>{document.getElementById('r').value=1/PHI;draw();};
+document.getElementById('play').onclick=()=>{play=!play;};
+(function loop(){if(play){const t=document.getElementById('t');t.value=((+t.value+0.006)%6.2832).toFixed(4);draw();}requestAnimationFrame(loop);})();
+draw();
+</script></body></html>

@@ -1,0 +1,158 @@
+{
+  "gates_passed": 8,
+  "gates_total": 8,
+  "all_passed": true,
+  "elapsed_sec": 32.62,
+  "results": {
+    "4A-1_composite_fn_helical_exact": {
+      "norm_err": "0",
+      "dir_err": "0",
+      "dH_0z": "-k*Derivative(c(t, x, y, z), t)",
+      "dH_xz": "-k*Derivative(c(t, x, y, z), x)",
+      "dH_yz": "-k*Derivative(c(t, x, y, z), y)",
+      "skyrme_err": "0",
+      "w2_c": "(2*mu*q_z**2 - 2*mu*(k**2 - m_dir**2) + q_perp**2*(k**2*lam + 2*mu))/(k**2*lam + 2*mu)",
+      "v_parallel_massless": "1/sqrt(chi + 1)",
+      "M_gamma_eff_sq_audit": "(m_dir^2 - k^2)/(1 + lam*k^2/(2*mu))",
+      "passed": true
+    },
+    "4A-2_composite_fn_3d_texture_electric_magnetic": {
+      "dA": [
+        "k1*w(t, x, y, z)/2",
+        "0",
+        "-k2*u(t, x, y, z)*sin(k1*x)/2"
+      ],
+      "elec_err_F0i_minus_dt_dAi": [
+        "0",
+        "0",
+        "0"
+      ],
+      "mag_err_curl_dA_minus_B": [
+        "0",
+        "0",
+        "0"
+      ],
+      "passed": true
+    },
+    "4A-3_gauge_invariant_hopfield_polariton": {
+      "det_err": "0",
+      "w_minus_0": "0",
+      "w_plus_0": "sqrt(g**2 + w0**2)",
+      "c_tilde": "c/sqrt(g**2/w0**2 + 1)",
+      "coeff_q2_linear_LIV": "0",
+      "dvg_over_ctilde": "-3*eta*x**2/(2*(eta + 1))",
+      "supremum_quadratic_LIV_prefactor": "3/2",
+      "eta1_quadratic_LIV_prefactor": "3/4",
+      "stopped_light_w_uv": "w0 - g**2*w0/(2*c**2*q**2)",
+      "stopped_light_vg_uv": "g**2*w0/(c**2*q**3)",
+      "upper_mstar_over_E_c2": "1 + w0**2/g**2",
+      "upper_beltrami_limit_ratio": "1",
+      "q3_gen_at_cs_eq_c": "c**3*g**4/(2*w0*sqrt(g**2 + w0**2)*(g**4 + 2*g**2*w0**2 + w0**4))",
+      "passed": true
+    },
+    "4A-4_dark_state_polariton_and_axion_helicity": {
+      "relativistic_3mode_v_g_sq": "(Omega_c**2 + w0**2)/(Omega_c**2 + g**2 + w0**2)",
+      "relativistic_3mode_w0_to_0_v_g": "c / sqrt(1 + g^2/Omega_c^2) = c*cos(theta)",
+      "eit_slow_envelope_v_g": "Omega_c**2*c/(Omega_c**2 + g**2) = c*cos^2(theta)",
+      "dark_eigenvector_E_P_S": [
+        "Omega_c",
+        "0",
+        "-g"
+      ],
+      "axion_parallel_c_sq": "c**2*m_phi**2/(Omega_B**2 + m_phi**2)",
+      "2I_vector_average_B0": [
+        "0",
+        "0",
+        "0"
+      ],
+      "passed": true
+    },
+    "4A-5_grb_lorentz_safety_audit": {
+      "Lambda_UV_GeV": 6.803786780112701e+17,
+      "m_dir_keV": 70.81958225033976,
+      "E_QG2_Fermi_GeV": 130000000000.0,
+      "E_QG2_LHAASO_GeV": 600000000000.0,
+      "scenarios": {
+        "UV_cutoff_MPl_phi6": {
+          "E0_GeV": 6.803786780112701e+17,
+          "E_QG2_eff_GeV_at_eta1": 9.622007539930154e+17,
+          "E_QG2_worst_case_GeV_eta_inf": 6.803786780112701e+17,
+          "dvg_over_c_optical_2eV": 6.480669360707899e-54,
+          "dvg_over_c_GRB_31GeV": 1.5569808139100726e-33,
+          "dvg_over_c_LHAASO_10TeV": 1.6201673401769747e-28,
+          "passes_LHAASO_at_O1_mixing": true,
+          "max_vacuum_eta_if_below_LHAASO": null
+        },
+        "Stage0_mHB_phi12": {
+          "E0_GeV": 2244.828415940895,
+          "E_QG2_eff_GeV_at_eta1": 3174.6667910241254,
+          "E_QG2_worst_case_GeV_eta_inf": 2244.828415940895,
+          "dvg_over_c_optical_2eV": 5.953261400743882e-25,
+          "dvg_over_c_GRB_31GeV": 0.00014302710515287176,
+          "dvg_over_c_LHAASO_10TeV": 14.883153501859699,
+          "passes_LHAASO_at_O1_mixing": false,
+          "max_vacuum_eta_if_below_LHAASO": 1.3997929491710297e-17
+        },
+        "EW_Higgs_mH": {
+          "E0_GeV": 125.1,
+          "E_QG2_eff_GeV_at_eta1": 176.9181166528742,
+          "E_QG2_worst_case_GeV_eta_inf": 125.1,
+          "dvg_over_c_optical_2eV": 1.9169316824717685e-22,
+          "dvg_over_c_GRB_31GeV": 0.046054283671384234,
+          "dvg_over_c_LHAASO_10TeV": 4792.329206179422,
+          "passes_LHAASO_at_O1_mixing": false,
+          "max_vacuum_eta_if_below_LHAASO": 4.3472249999999993e-20
+        },
+        "Paper1_director_mdir": {
+          "E0_GeV": 7.081958225033977e-05,
+          "E_QG2_eff_GeV_at_eta1": 0.00010015401370002742,
+          "E_QG2_worst_case_GeV_eta_inf": 7.081958225033977e-05,
+          "dvg_over_c_optical_2eV": 5.981560964883097e-10,
+          "dvg_over_c_GRB_31GeV": 143707002181.31635,
+          "dvg_over_c_LHAASO_10TeV": 1.495390241220774e+16,
+          "passes_LHAASO_at_O1_mixing": false,
+          "max_vacuum_eta_if_below_LHAASO": 1.3931703416979556e-32
+        }
+      },
+      "composite_FN_ungauged_m_gamma_eV": {
+        "f_eq_me": 1.7757210802528513e-17,
+        "f_eq_vEW": 8.556143694225926e-12,
+        "PDG_limit_eV": 1e-18,
+        "violates_PDG_if_f_eq_vEW_without_U1_gauge_protection": true
+      },
+      "passed": true
+    },
+    "4B-1_canonical_quantization_fock_and_helicity": {
+      "H_fock": "c*hbar*k*(n_m + n_p + 1)",
+      "H_opt_fock": "hbar*(-n_m + n_p)",
+      "zero_point_cancels_in_helicity": true,
+      "QH_geom_per_single_photon_exact": "alpha/pi",
+      "QH_geom_per_single_photon_num": 0.002322819465771719,
+      "N_photons_for_classical_QH1_Ranada_knot": 430.511287999632,
+      "passed": true
+    },
+    "4B-2_mach_zehnder_interference_and_g2": {
+      "P_plus_fock": "cos(phi/2)**2",
+      "P_minus_fock": "1/2 - cos(phi)/2",
+      "G2_coincidence_fock": "0",
+      "G2_same_port_fock": "0",
+      "g2_coincidence_classical_coherent": "1",
+      "passed": true
+    },
+    "4B-3_ranada_hopfion_null_maxwell_exact": {
+      "F_dot_F_null": "0",
+      "div_F": "0",
+      "maxwell_equation": "d_t F = -i * curl(F)  [F = E + i*B]",
+      "F0_sq_spherical": "32/(r**8 + 4*r**6 + 6*r**4 + 4*r**2 + 1)",
+      "Sz_spherical": "(-32*r**2*cos(theta)**2 + 16*r**2 - 16)/(r**10 + 5*r**8 + 10*r**6 + 10*r**4 + 5*r**2 + 1)",
+      "E_int_unnorm": "2*pi**2",
+      "Pz_int_unnorm": "-pi**2",
+      "v_CM_over_c": "-1/2",
+      "M_inv_over_E": "sqrt(3)/2",
+      "fft_helicity_frac_plus": 0.9999829970051073,
+      "fft_helicity_frac_minus": 1.2192024127829654e-05,
+      "fft_helicity_purity": 0.9999829970051073,
+      "passed": true
+    }
+  }
+}

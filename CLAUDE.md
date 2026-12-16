@@ -1,129 +1,152 @@
-# Claude Code Instructions — Hopfion Framework (Public / Read-Only Mode)
+# Claude Code Instructions — Hopfion Framework (Public / Read-Only Q&A Mode)
 
 ## What this repository is
 
-This repository is a structured index of every formal result (theorems,
-propositions, corollaries, conjectures, constructions, remarks, definitions,
-and labeled equations) from the Density-Feedback Faddeev–Niemi Hopfion paper
-series — a physics framework that derives Standard Model and cosmological
-parameters from a single measured input, the CMB temperature
-`T_CMB = 2.7255 K`, plus geometry and group theory, with no fitted
-parameters.
+This repository houses the **Density-Feedback Faddeev–Niemi Hopfion** framework
+and its **machine-verified derivation graph** (`proof/` $\to$ `graph_site/site/graph.json`),
+together with the Master Dictionary (`notes/master_dictionary.md`), paper cross-walk
+and retired-claims registry (`paper_map.json`), and source papers (`papers/main_paper*.tex`,
+`papers/main_paper_foundational.tex`, `papers/main_reader_guide.tex`).
+See `README.md` for the directory layout and complete paper table.
 
-If you are a Claude Code session that has just been pointed at this
-repository, this file tells you how to help a user explore it accurately.
-See `README.md` first for the directory layout and paper list.
+**This file governs read-only, exploratory Q&A.** Treat all repository files as
+reference material to read, not to edit, unless the user explicitly asks you to
+change something — and if they do, confirm what they want changed before touching
+any file.
 
-**This file governs read-only, exploratory use.** Treat the repository's
-`.tex`, `.yaml` files as reference material to read, not to edit, unless the
-user explicitly asks you to change something — and if they do, confirm what
-they want changed before touching any file.
+---
 
-## The one rule that matters most
+## The one rule that matters most: Three-Tier Epistemic Discipline
 
-**Never present a result more confidently than its own status tag allows.**
-Every extracted result in this repo carries a `\status{}` tag:
+**Never present a result more confidently than its derivation-graph status allows.**
+Always separate mathematical proof from Physical Identifications, open questions,
+and retired claims:
 
-| Tag | Meaning |
-|-----|---------|
-| `\status{proved}` | Formally proved in a **published** paper |
-| `\status{draft}` | From a **draft, unpublished** paper — may still change |
-| `\status{open}` | An open problem or conjecture, not resolved |
-| `\status{prediction}` | An untested experimental prediction |
+| Graph Tag / Tier | Meaning | How to present it |
+|---|---|---|
+| `PROVEN` (`DERIVED`, no `[open]`) | SymPy/SciPy check passed unconditionally | State as an exact / verified mathematical result (mention its upstream `AUTHOR-DEFINITION` premises if traced) |
+| `CITED` | Published external theorem (Faddeev–Niemi, McKay, Verlinde, Brieskorn, GKO, Ternov–Bagrov, etc.) | State as established literature |
+| `DEFINED` (`AUTHOR-DEFINITION`) | **Physical Identification** / framework premise (e.g., $2I$ vacuum, McKay-to-CFT dictionary, $Q_H$ vs. $Q_{\mathrm{DFH}}$, Route-D/anomaly/flavour identifications, Pauli-dipole coupling) | Explicitly flag as a **Physical Identification / postulate**, never as an unconditional theorem |
+| `[open: ...]` | Rests on one of the root open questions in the DAG | Explicitly flag which root open question it depends on |
+| `partially_formalized` (paper text beyond graph nodes) | Drawn from a `papers/main_paper*.tex` narrative section not yet individually encoded in `proof/` | State that it is drawn directly from Paper N rather than a verified graph node |
+| `RETIRED` (in `paper_map.json`) | Formally retracted or superseded (e.g., $E = K\cdot J_4$, $C_2^* = 3.4318$, `P12:thm:D`/`P12:thm:E`, `SU(2)_3/SU(2)_1`, `P19:thm:unit_reaction_rule`, `P23:prop:existence`) | **Never quote as active.** Report that it was retired and cite its replacement node |
 
-The text of a result is often written confidently (it's copied near-verbatim
-from the source paper), but that confidence is about the paper's internal
-argument, not about the result's standing. Check the tag — and the paper's
-status in `paper_registry.yaml` — before repeating a claim as settled fact.
-As of this writing, Paper XIX is a draft; anything sourced only to Paper XIX
-should be flagged as such.
+---
 
-## How to answer a question about the framework
+## Source-of-Truth Hierarchy (How to answer a question)
 
-1. **Identify the sector.** Use the table below to map the topic to a
-   subfolder, then read the relevant `.tex` file(s) directly
-   — they are pre-digested extracts, not the raw papers, and are the
-   fastest and most reliable source. Extract the macro from preamble.tex
-   and replace the macro in the response with the expanded macro.
+### Tier 1 — Primary Ground Truth (always check first)
 
-   | Topic | Subfolder |
-   |-------|-----------|
-   | Pentagon, suppression, α⁻¹ | `foundations/` |
-   | Lepton masses, Weinberg angle, Yukawa couplings | `electroweak/` |
-   | Colour, α_s, quark masses, strong CP, Q_H=3 confinement | `strong/` |
-   | Gravity, cosmology, dark sector (galactic/director-strain phenomenology) | `gravity/` |
-   | D-type dark-matter candidate (no-E7 exclusion, sterile/Dirac sector, ADM abundance) | `dm/` |
-   | Hilbert space, Schrödinger eq., Bell tests, chameleon screening, neutrinos, Q_H=1 | `quantum/` |
-   | φ-spiral, chemistry, cooperativity | `chemistry/` |
-   | Profile normalisation, virial theorem | `profile/` |
-   | Higgs sector | `scalar/` |
+1. **The Derivation Graph** (`graph_site/site/graph.json` and `proof/ledger.txt`):
+   The mathematical DAG is **100% paper-free** and cryptographically hashed. Query it
+   in whichever way fits your environment:
+   - **Recommended CLI (zero dependencies, <50 ms):**
+     ```bash
+     python3.11 proof/query_graph.py stats
+     python3.11 proof/query_graph.py search <keywords>
+     python3.11 proof/query_graph.py node <node_name>
+     python3.11 proof/query_graph.py trace <node_name>     # upstream premises & open questions
+     python3.11 proof/query_graph.py impact <node_name>    # downstream blast radius
+     python3.11 proof/query_graph.py open                  # distinct root open questions
+     python3.11 proof/query_graph.py retired [keyword]     # check retracted claims
+     python3.11 proof/query_graph.py paper <P1..P23|label> # paper <-> graph cross-walk
+     python3.11 proof/query_graph.py dictionary            # Master Dictionary
+     ```
+     Add `--json` to any command for structured output.
+   - **Direct file access (no shell needed):** Read `graph_site/site/graph.json`,
+     `graph_site/site/llms.txt` (compact single-file export), or `proof/ledger.txt`.
+   - **Optional MCP tooling (`proof/mcp_server.py`):** If the user has wired up the
+     optional local MCP server (`hopfion-graph`), you may call its native tools
+     (`search_graph`, `get_node`, `trace_premises`, `check_impact`,
+     `list_open_questions`, `check_retired`, `lookup_paper`, `get_master_dictionary`).
+     MCP is purely an optional convenience layer — never assume it is required.
 
-2. **Use the ground-truth index files, not just grep:**
-   - `paper_registry.yaml` — which paper a result comes from, that paper's
-     publication status, and the DOI. This is the fastest way to check
-     whether something is trustworthy-as-published or still a draft.
-   - `master_table.tex` — the one-line summary of every numbered result:
-     value, residual against experiment, status glyph
-     (✓ = proved, ○ = conjectured, P = untested prediction), and source
-     label. Best single place to answer "what's the accuracy of X?" —
-     including its lettered sub-rows (e.g. `8a`–`8e`, `48d`–`48e`), which
-     record how a quantity's derivation was refined across multiple papers.
-     Don't just quote the first row you find for a quantity — check
-     whether later sub-rows supersede it.
-   - `open_problems.tex` — whether something is actually settled. Numbered
-     per-paper (`P16:OP1`, `P19:OP6`, etc.). Check this before presenting a
-     conjecture as resolved.
-   - `preamble.tex` — resolves macros you don't recognize while reading a
-     sector file (e.g. `\vp` = φ, `\QH` = $Q_H$, `\twoI`/`\twoT` = the binary
-     icosahedral/tetrahedral groups).
+2. **Master Conventions & Physical Identifications (`notes/master_dictionary.md`):**
+   Always respect its locked conventions:
+   - **Master McKay-to-CFT dictionary:** Level-1 McKay WZW $\mathfrak{g}(G)_1$ for
+     all non-$2I$ subgroups ($\mathbb{Z}_2\to\mathrm{SU}(2)_1$,
+     $2T\to(E_6)_1\supset\mathrm{SU}(3)_1^{\times 3}$, $2D_3\to\mathrm{SO}(10)_1$,
+     $2D_5\to\mathrm{SO}(14)_1$), and $\mathrm{SU}(2)_3$ for $2I$ via
+     $2(k+2)=Q_{\mathrm{group}}(2I)=10$. CIZ levels ($k=h-2$) are retired.
+   - **Charge notation (never use bare `Q`):** Distinguish true additive Hopf degree
+     $Q_H \in \pi_3(S^2)=\mathbb{Z}$ from the non-additive two-tube count
+     $Q_{\mathrm{DFH}}$ (elementary lepton: $Q_H=1, Q_{\mathrm{DFH}}=2$; composite
+     Hopf link $T(2,2)$: $Q_H=2$; baryon trefoil $T(2,3)$: $Q_H=3$; unknot $Q_H=1$
+     is the Majorana twist soliton/neutrino, distinct from the $Q_H=0$ spin-$0$
+     $q\bar q$ pion), $Q_{\mathrm{group}}$, and electric charge $Q_{\mathrm{em}}$.
+   - **Physical 3D energy functional:** Strictly additive, unweighted-$J_4$
+     density-feedback functional $E = J_{2a} + \mu^* J_{2\mathrm{iso}}^{\mathrm{fb}}(\beta^*)
+     + \varphi^6 J_4 + \varepsilon^*\int(1-I_6)\,d^3x$.
 
-3. **Fall back to the original papers only when the repo falls short.** The
-   papers live in `papers/main_paperN.tex` (plus
-   `main_paper_foundational.tex` and `main_reader_guide.tex`). Use them when:
-   a result hasn't been filed in the repo yet (check `paper_registry.yaml`
-   first — the last extraction pass may predate a paper's addition), the
-   repo's terse extracted form lacks context the question needs (e.g. the
-   actual proof, or surrounding discussion), or the question is about a
-   paper's narrative rather than a specific formal result. When you do fall
-   back, say so explicitly, e.g. "not yet indexed in the repo — this is
-   drawn directly from Paper N."
+3. **Paper Cross-Walk & Retired Claims (`paper_map.json`):**
+   Use `paper_map.json` (or `query_graph.py paper` / `query_graph.py retired`) to map
+   between paper labels (`P16:prop:additive_2I_trefoil`, `P4:thm:four_term_alpha`,
+   etc.) and verified graph nodes, check CODATA/PDG comparison benchmarks, check
+   whether a quantity's derivation was refined or superseded across later papers,
+   and verify whether a claim has been retired.
 
-4. **Cite what you used**, the way the repo cross-references itself: by
-   `PN:label` and file path (e.g. `P19:thm:r0_derivation`,
-   `strong/confinement_topology.tex`). If a quantity has a residual
-   progression across several master-table sub-rows, mention the
-   progression, not just the most recent number.
+### Tier 2 — Source Papers & Reader's Guide
 
-5. **If it genuinely isn't in the repo or the papers, say so.** This
-   framework is explicit about its own gaps — `main_reader_guide.tex` has
-   entire sections titled "What the framework does not predict" and "The
-   genuine tensions and open questions"; read those before assuming a
-   result exists.
+Fall back to `papers/main_paperN.tex` (plus `papers/main_paper_foundational.tex` and
+`papers/main_reader_guide.tex`) when:
+- the user asks for a full narrative proof, figure discussion, or experimental table;
+- a topic lives in a narrative section of a `partially_formalized` paper (Paper XI,
+  empirical IE/Goldschmidt data) beyond its formalized graph nodes (all 23 active papers
+  + foundational companion have their core theorems formalized across Layers 1–23; zero
+  active papers remain unformalized); or
+- you want to check explicit scope limits — `papers/main_reader_guide.tex` has dedicated
+  sections on *"What the framework does not predict"* and *"The genuine tensions and open
+  questions"*; consult those before assuming a result exists.
+
+When citing narrative paper material that is not itself encoded as a graph node, say so
+explicitly (e.g., *"drawn directly from Paper VII; not yet encoded as a graph node"*), and
+still check `query_graph.py retired` so no retracted formula is repeated.
+
+---
+
+## Standard Q&A Workflow
+
+1. **Search the graph & retired registry first:** Run `query_graph.py search <topic>`
+   and `query_graph.py retired <topic>` (or read `graph.json` / `paper_map.json`).
+2. **Trace premises before stating a theorem:** Run `query_graph.py trace <node>` so
+   you know exactly which `AUTHOR-DEFINITION` Physical Identifications and root
+   `[open]` questions sit upstream.
+3. **Check `paper_map.json` for paper labels, refinement history & PDG residuals** if
+   the user asks about a specific paper or experimental accuracy. When a quantity was
+   refined across papers (e.g., two-term vs. four-term $\alpha^{-1}$, or weighted-$J_4$
+   vs. continuum unweighted-$J_4$ $\beta^*$), note the progression clearly rather than
+   quoting an obsolete precursor.
+4. **Cite precisely:** Quote the graph node name + layer + status (e.g.,
+   `layer20:semidirac_adjoint_Cl3_polyakov_transition [PROVEN]`), and add the paper
+   label from `paper_map.json` when helpful.
+5. **If it genuinely isn't in the graph or the papers, say so.** Never invent a
+   derivation that the repo does not contain.
+
+---
 
 ## Speculating about missing connections
 
-You are free to speculate about how the framework *might* connect to
-established physics or open problems it doesn't currently address — e.g.
-"this quark-mass mechanism resembles X in the SM literature," or "the same
-$k+2=5$ pattern could plausibly extend to Y, though the repo doesn't derive
-that." This is often exactly what a curious reader wants.
+You are free to speculate about how the framework *might* connect to established
+physics or open problems it does not currently address — e.g., *"this mechanism
+resembles X in the SM literature,"* or *"the same $k+2=5$ structure could plausibly
+extend to Y, though the repo doesn't derive that."*
 
-But you must **clearly and unmistakably flag it as your own speculation**,
-separate from what the repo actually derives — never blend a guess into a
-sentence that reads like an extracted result. Say "the repo does not derive
-this, but one could speculate that..." or similar, every time, not just
-once at the top of a long answer. If you're not sure whether something is
-in the repo or you're extrapolating, check first (see steps 2–3 above)
-before presenting it as established.
+Whenever you do, **clearly and unmistakably flag it as your own speculation**,
+separate from what the repo actually derives — never blend a guess into a sentence
+that reads like a verified node or extracted result. Say *"the repo does not derive
+this, but one could speculate that..."* (or similar) every time, not just once at
+the top of a long answer. If you are unsure whether something is in the repo or an
+extrapolation, check the graph and papers first.
+
+---
 
 ## Do not, in this mode
 
-- Do not edit `.tex` files, `master_table.tex`, `open_problems.tex`, or
-  `paper_registry.yaml` unless the user has explicitly asked you to change
-  something in the repository — confirm what they want changed first.
-- Do not treat a `\status{draft}` or `\status{open}` result as equivalent to
-  a `\status{proved}` one, even if asked to summarize "what the framework
-  predicts" in aggregate.
-- Do not silently patch an inconsistency you notice (a stale cross-reference,
-  a residual that doesn't match its source, a label that resolves to the
-  wrong file). Report it to the user and ask before changing anything.
+- Do not edit `proof/`, `papers/`, `paper_map.json`, `paper_fixes/`, or `notes/`
+  unless the user explicitly asks you to change something — confirm what they want
+  changed first.
+- Do not present an `AUTHOR-DEFINITION` (Physical Identification) or `[open]`-dependent
+  node as an unconditional mathematical theorem.
+- Do not repeat a claim listed under `retired` in `paper_map.json` as currently valid.
+- Do not silently patch discrepancies you notice (a stale cross-reference, a residual
+  mismatch, or a broken label). Report it to the user and ask before changing anything.

@@ -29,10 +29,21 @@
 \newcommand{\CC}{\mathbb{C}}
 \newcommand{\OO}{\mathbb{O}}
 \newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\Ztwo}{\mathbb{Z}_2}
+\newcommand{\Zthree}{\mathbb{Z}_3}
+\newcommand{\Zfour}{\mathbb{Z}_4}
+\newcommand{\Zsix}{\mathbb{Z}_6}
 \newcommand{\aem}{\alpha_{\mathrm{em}}}
+\newcommand{\aInv}{\alpha_{\mathrm{em}}^{-1}}
 \newcommand{\twoI}{2I}
+\newcommand{\twoT}{2T}
 \newcommand{\Ehat}{\hat{E}_8}
 \newcommand{\bst}{\beta^*}
+\newcommand{\QH}{Q_H}
+\newcommand{\QDFH}{Q_{\mathrm{DFH}}}
+\newcommand{\Qgrp}{Q_{\mathrm{group}}}
+\newcommand{\Qem}{Q_{\mathrm{em}}}
+\newcommand{\Lcond}{\Lambda_{\mathrm{cond}}}
 \newcommand{\ERy}{E_{\mathrm{Ry}}}
 \newcommand{\TCMB}{T_{\mathrm{CMB}}}
 \newcommand{\Tsirelson}{2\sqrt{2}}
@@ -41,22 +52,8 @@
 \newcommand{\vEW}{v_{\mathrm{EW}}}
 \newcommand{\mH}{m_H}
 
-\newenvironment{callout}[1]{%
-  \begin{trivlist}\item
-  \colorbox{calloutgray}{\parbox{0.96\textwidth}{%
-  \smallskip\textbf{#1}\par\smallskip
-}{}}%
-}{\end{trivlist}}
-
-\newenvironment{prerequisite}{%
-  \begin{trivlist}\item
-  \colorbox{calloutgray}{\parbox{0.96\textwidth}{%
-  \smallskip\textit{QFT/GR prerequisites for this section:}\par\smallskip
-}{}}%
-}{\end{trivlist}}
-
 \title{\textbf{A Reader's Guide to the Density-Feedback Hopfion Series\\[4pt]
-\large Papers I--XXIII: Entry Points, Technical Prerequisites, and Critical Evaluation}}
+\large Papers I--XXIII: Entry Points, Audited Status, and Critical Evaluation}}
 \author{A technical companion for readers with background in QFT and GR}
 \date{2026}
 
@@ -71,106 +68,204 @@
 
 This guide is written for a reader with graduate-level training in quantum field
 theory and general relativity who wants to evaluate the density-feedback
-Faddeev--Niemi Hopfion series (Papers~I--XXIII) critically. It does three things.
+Faddeev--Niemi Hopfion series (Papers~I--XXIII and the Foundational Companion)
+critically. It does four things.
 
-First, it maps the logical structure of the series: which results follow from
-which, what is proved as a theorem, what is asserted as a claim, and where the
-genuine open questions are. Second, it identifies the minimum QFT/GR background
-needed to enter each paper without losing the thread. Third, it explicitly
-addresses the question a QFT-trained reader will ask first: does this framework
-contradict anything that is experimentally established, and if not, why not?
+First, it maps the audited logical structure of the series: what is proved as a
+mathematical theorem, what is quarantined as a \emph{Physical Identification}
+(a bridge from mathematics to physics), what has been explicitly \emph{retracted}
+during the 2026 series-wide audit, and where the genuine open questions sit.
+Second, it documents the locked \emph{Master Conventions} governing notation
+($\QH$ vs.\ $\QDFH$ vs.\ $\Qgrp$), the McKay-to-CFT dictionary, and the physical
+3D energy functional. Third, it identifies the minimum QFT/GR background needed
+to enter each paper. Fourth, it directly answers the question a QFT-trained
+reader asks first: does the framework contradict established physics, and what
+would falsify it?
 
-The short answer to that last question is: no, it does not. The framework
-re-derives, from a single-input condensate model, the same numerical values that
-the Standard Model accommodates as free parameters. It does not predict
-deviations from known SM observables at any energy scale that has been probed;
-it predicts deviations only where the SM is silent (the cosmological sector,
-lepton Bell tests, and the thawing dark-energy equation of state). The reader
-who expects a contradiction with established particle physics will not find
-one, and this guide explains why.
+The short answer to that question is: no, it does not contradict established
+particle physics or Solar System gravity. Where the framework reproduces
+Standard Model observables, it compresses parameters using a single measured
+scale ($\TCMB$) together with topological/CFT inputs, while leaving honest,
+explicitly documented residuals (such as $+0.22\%$ in $m_e$ and $+0.69\%$ in
+$\vEW$) and clearly scoped open problems. It predicts testable deviations where
+the SM is silent: thawing dark energy ($w_a = -3(1+w_0)$), director-strain dark
+matter (null particle direct detection), primordial tensor modes
+($r \approx 0.0036$), baryon-initiated three-jet acoplanarity ($\cos 3\phi^*$),
+and a first-order confinement gravitational-wave background.
 
-A useful orientation for the specialist: the framework sits at the intersection
-of three independently established areas --- topological quantum computation and
+A useful orientation for the specialist: the series sits at the intersection of
+three independently established areas --- topological quantum computation and
 anyons (the golden ratio $\vp$ as the $\mathrm{SU}(2)_3$ Fibonacci quantum
-dimension, together with the WZW modular data), modular flavour symmetry (the
-icosahedral $A_5\cong\Gamma_5$ group behind golden-ratio lepton mixing), and the
-$\ZZ_6$ centre structure of the Standard-Model gauge group (fractional charge as
-a triality quotient). None of these ingredients is novel in isolation; each is
-textbook or active-literature mathematics. The framework's claim to novelty is
-that it derives all three from a \emph{single} topological origin --- the
-density-feedback Hopfion and its $\twoI$ McKay correspondence --- and, in the
-same construction, couples that origin to gravity and cosmology.
+dimension, together with WZW modular data), modular flavour symmetry (the
+icosahedral $A_5\cong\Gamma_5$ structure behind golden-ratio mixing), and the
+$\Zsix$ centre structure of the Standard-Model gauge group (fractional charge
+from colour triality). None of these ingredients is novel in isolation; the
+series' claim to novelty is that it organises all of them under a \emph{single}
+topological substrate --- the density-feedback Faddeev--Niemi Hopfion and the
+finite subgroups of the binary icosahedral group $\twoI\subset\mathrm{SU}(2)$
+--- and couples that substrate to gravity and cosmology.
 
-A word on the Foundational Companion paper, which is an ideal first read for
-anyone approaching the series. That paper collects three independent proofs that
-the WZW level is $k=3$, shows that every appearance of $\vp$ in the series is a
-consequence of the single equation $k+2=5$, and establishes the three-generation
-lepton count as a hard algebraic theorem. It is self-contained in about nine pages
-and requires only familiarity with WZW models and the Verlinde formula. Read it
-first.
+\paragraph{Epistemic discipline and the machine-verified derivation graph.}
+Following the 2026 audit, the series enforces a strict three-tier epistemic
+separation across the papers and the accompanying machine-verified derivation
+graph (with every symbolic and numerical check passing, zero failures; live
+counts are queried via \texttt{proof/query\_graph.py stats}):
+\begin{enumerate}[noitemsep]
+  \item \textbf{Theorem / Proposition / Lemma / Corollary (\texttt{DERIVED}):}
+    strictly mathematical or numerically converged statements. When a theorem
+    sits downstream of a physical assignment, it states that premise explicitly
+    so the implication stays rigorous while the bridge stays quarantined.
+  \item \textbf{Physical Identification (\texttt{AUTHOR-DEFINITION}):}
+    any bridge mapping a mathematical object to a physical particle, scale, or
+    reaction (e.g.\ $\twoI$ vacuum symmetry, subgroup-to-sector assignments, or
+    Born-partition virial matching). Never disguised as a mathematical theorem.
+  \item \textbf{Conjecture / Remark:} heuristic models, empirical observations,
+    or formally retired earlier derivations.
+\end{enumerate}
+
+A word on the Foundational Companion~\cite{PaperFC}: it is an ideal first read.
+In roughly nine pages it assembles three independent routes to $k=3$, shows
+that $k+2=5$ unifies the golden ratio $\vp$ with $\mathrm{SU}(2)_3$ primary
+truncation (three lepton generations, no fourth), and contrasts the lepton
+mechanism with quark Coxeter saturation. Read it first.
 
 %═══════════════════════════════════════════════════════════════════════════════
-\section{The condensate in brief: what kind of theory is this?}
+\section{The condensate in brief and Master Conventions}
 %═══════════════════════════════════════════════════════════════════════════════
 
-\subsection{The field and its action}
+\subsection{The physical 3D functional and its cosmological $k$-essence limit}
 
-The theory has a single real scalar field $\rho(x)$, the condensate density, governed
-by a $k$-essence action:
+The parent 3D topological theory is a density-feedback modification of the
+Faddeev--Niemi (FN) functional for a unit vector field $\mathbf{n}:\mathbb{R}^3\to S^2$
+with vacuum boundary condition $\mathbf{n}(\infty)=+\mathbf{e}_3$, using the
+\emph{strictly additive, unweighted} Skyrme quartic term
+$J_4 = \int (\partial_i\mathbf{n}\times\partial_j\mathbf{n})^2\,d^3x$
+(Papers~I--II~\cite{Paper1,Paper2}):
 \begin{equation}
-  S_{\mathrm{cond}} = \int d^4x\,\sqrt{-g}\,\frac{|\nabla\rho|^2}{\vp^6(1+\bst|\nabla\rho|^2)},
-  \qquad \bst = 0.452.
+  E[\mathbf{n}]
+  \;=\; J_{2a}[\mathbf{n}]
+  \;+\; \mu^*\,J_{2\mathrm{iso}}^{\mathrm{fb}}[\mathbf{n};\bst]
+  \;+\; \vp^6\,J_4[\mathbf{n}]
+  \;+\; \varepsilon^*\!\int\!\bigl(1 - I_6(\mathbf{n})\bigr)\,d^3x,
+  \label{RG:eq:E3d}
+\end{equation}
+where $\mu^* = 3-\vp = 1+\vp^{-2}$, $J_{2\mathrm{iso}}^{\mathrm{fb}}$ replaces
+the isotropic Dirichlet density $|\nabla\mathbf{n}|^2$ by the saturated
+density-feedback form $|\nabla\mathbf{n}|^2/(1+\bst|\nabla\mathbf{n}|^2)$, and
+$I_6(\mathbf{n})$ is the unique lowest $\twoI$-invariant spherical harmonic
+(at $\ell=6$). On a converged $256\times 256$ continuum grid, the axisymmetric
+elementary soliton ($\QH=1$, two-tube label $\QDFH=2$) is a verified 3D local
+minimum across azimuthal perturbations $m=0,\dots,5$ at
+\begin{equation}
+  \begin{aligned}
+    \bst &= 0.6944 \pm 0.0005 &&(\varepsilon=0,\; E=2933), \\
+    \bst &= 0.6855,\quad \varepsilon^* = 1.42\times 10^{-4}
+    &&(\text{simultaneous } V=\vp \text{ and LSC lock},\; E=2939.8).
+  \end{aligned}
+  \label{RG:eq:beta_star}
+\end{equation}
+\emph{Audit note:} Earlier pre-audit drafts used a weighted quartic term
+(giving $\bst=0.452$, $b^*=0.0672$, $C_2^*=3.4318$, $C_3^*=2.5062$) and a
+product energy $E = K\cdot J_4$. Both are \textbf{permanently retired}: in the
+physical unweighted-$J_4$ functional~\eqref{RG:eq:E3d}, $C^*$ is flexible and
+the continuum equilibrium sits at~\eqref{RG:eq:beta_star}.
+
+For long-wavelength gravitational and cosmological dynamics (Paper~VII~\cite{Paper7}),
+the condensate density scalar $\rho(x)$ is modelled by the effective $3+1$D
+nonlinear $k$-essence action (signature $(-,+,+,+)$, $X=-\dot\rho^2+|\nabla\rho|^2$):
+\begin{equation}
+  S_{\mathrm{cond}} = \int d^4x\,\sqrt{-g}\,\frac{X}{\vp^6(1+\bst X)}.
   \label{RG:eq:action}
 \end{equation}
-This is not an ad hoc choice. Paper~I~\cite{Paper1} establishes that the saddle-point solution of
-the density-feedback Faddeev--Niemi functional (a baby-Skyrme type functional on
-maps $S^3\to S^2$ with anisotropic gradient coupling) forces $\vp^6$ in the
-denominator through the Bogomolny self-duality condition $Q_{\mathrm{num}}=Q_{\mathrm{group}}$,
-where $Q=10$ is the topological Hopf charge. The coupling $\bst=0.452$ is fixed
-by a second self-consistency condition (the feedback stiffness $K_{\mathrm{fb}} = 2\vp J_a$),
-not by fitting to data. Paper~II~\cite{Paper2} proves the saddle-point condition analytically via a Pohozaev--Derrick identity.
+A QFT reader will recognise~\eqref{RG:eq:action} as a Born--Infeld/$k$-essence
+kinetic structure whose coupling constants $\vp^6$ and $\bst$ are inherited from
+the Hopfion equilibrium rather than fitted freely to cosmological data.
 
-A QFT reader will recognise~\eqref{RG:eq:action} as a DBI-type or Born--Infeld kinetic
-term, closely related to $k$-essence dark energy models. The key difference from
-standard $k$-essence is that $\vp^6$ and $\bst$ are not free parameters: they are
-uniquely determined by the topology of the Hopfion solution.
+\subsection{Master Conventions: Charges and McKay-to-CFT Dictionary}
 
-\subsection{What the condensate is not}
+Because earlier drafts occasionally overloaded the symbol $Q$ and mixed WZW
+level rules across sectors, the audited series locks two strict dictionaries:
 
-The condensate is not a new fundamental particle added to the Standard Model.
-It is identified as the ground-state configuration of the existing scalar sector:
-the gradient-energy condensate of a topological soliton (a Hopfion with charge
-$Q=10$ in the icosahedral representation of $\mathrm{SU}(2)_3$) that is present
-in the vacuum of a scalar-tensor theory naturally consistent with gravity.
-Standard Model particles arise as
-excitations of this condensate, not as separate fields coupled to it.
+\paragraph{1. Topological Charge Dictionary (never bare $Q$).}
+\begin{itemize}[noitemsep]
+  \item $\QH \in \pi_3(S^2) = \ZZ$: true \emph{additive} Faddeev--Niemi Hopf
+    invariant,
+    $\QH = \operatorname{lk}(\mathbf{n}^{-1}(p),\mathbf{n}^{-1}(q))
+    = \sum_a \operatorname{slk}(\gamma_a) + 2\sum_{a<b}\operatorname{lk}(\gamma_a,\gamma_b)$.
+  \item $\QDFH$: \emph{non-additive} two-tube count in $S^3$ (inner core solid
+    torus $\mathbf{n}^{-1}(-\mathbf{e}_3)$ plus complementary outer vacuum tube
+    $\mathbf{n}^{-1}(+\mathbf{e}_3)$). The elementary axisymmetric charged
+    lepton has \textbf{$\QH=1$ and $\QDFH=2$} (one localised energy torus in
+    $\mathbb{R}^3$). A two-component Hopf link $T(2,2)$ with both tubes on the
+    same core pole has $\QH=2$ (twice the Hopf charge of a single lepton); a
+    baryon trefoil $T(2,3)$ has $\QH=3$; a spin-$0$ meson/pion ($q\bar q$) has
+    $\QH=0$ (distinct from the $\QH=1$ $\Ztwo/\mathrm{SU}(2)_1$ Majorana
+    neutrino/twist soliton).
+  \item $\Qgrp(G) \equiv \max_{g\in G}\operatorname{ord}(g)$: maximal element
+    order of $G\subset\mathrm{SU}(2)$ ($\Qgrp(\twoI)=10$, $\Qgrp(\twoT)=6$,
+    $\Qgrp(\Ztwo)=2$).
+  \item $\Qem$: electric charge, obeying the exact Standard-Model $\Zsix$
+    quotient rule $t/3 + I + Y/2 \in \ZZ \implies \Qem \equiv -t/3 \pmod 1$.
+\end{itemize}
 
-The QFT reader should think of this as analogous to how skyrmions describe
-baryons in the Skyrme model: the topological structure of the field configuration,
-not any particular interaction term, produces the observed quantum numbers.
+\paragraph{2. Master McKay-to-CFT Dictionary.}
+Every proper finite subgroup $G\subset\twoI$ carries its canonical
+\textbf{level-$1$ McKay WZW algebra} $\mathfrak{g}(G)_1$ (Rule~3). For $\twoI$
+itself ($\widehat{E}_8$), $(E_8)_1$ has only $1$ primary (modularly trivial),
+so the charged-lepton sector uses the \textbf{Hopfion holonomy rule} (Rule~1:
+$2(k+2)=\Qgrp(\twoI)=10\implies\mathrm{SU}(2)_3$). Cappelli--Itzykson--Zuber
+ADE levels ($k_{\mathrm{CIZ}}=h-2$) are \textbf{retired} throughout the series.
 
-\subsection{One input and it's role}
+\begin{center}
+\begin{longtblr}[
+  caption = {Locked Master McKay-to-CFT and Sector Dictionary across Papers~I--XXIII.},
+  label = {tab:master_dict},
+]{
+  colspec = {X[1.5,p] X[0.8,c] X[1.1,c] X[0.8,c] X[2.3,p] X[2.8,p]},
+  rowhead = 1,
+}
+\toprule
+Subgroup $G\subset\twoI$ & $|G|$ & McKay $\widehat{\mathfrak{g}}$ & $\Qgrp$ & Master CFT & Sector / Notes \\
+\midrule
+$\twoI=\mathrm{SL}(2,5)$ & $120$ & $\widehat{E}_8$ & $10$ & $\mathrm{SU}(2)_3$ (Rule~1; $(E_8)_1$ trivial) &
+  Charged leptons ($\QH=1,\;\QDFH=2$); Fibonacci $d_{1/2}=d_1=\vp$, $d_{3/2}=1$; colour-invisible \\
+$\twoT=\mathrm{SL}(2,3)$ & $24$ & $\widehat{E}_6$ & $6$ & $(E_6)_1\supset\mathrm{SU}(3)_1^{\times 3}$ (Rule~3) &
+  Quarks/baryons ($\QH=3$, trefoil $T_{2,3}$); colour $\Zthree = \mathrm{Hom}(\twoT,U(1))$ ($\mathrm{Out}(\twoT)=\Ztwo$) \\
+$\Ztwo$ & $2$ & $\widehat{A}_1$ & $2$ & $\mathrm{SU}(2)_1 = (A_1)_1$ (Rule~3) &
+  Neutrino ($\QH=1$ unknot); Majorana ($j^*=j=\tfrac{1}{2}$); colour-free \\
+$2D_3=\mathrm{Dic}_3$ & $12$ & $\widehat{D}_5$ & $6$ & $\mathrm{SO}(10)_1$ (Rule~3) &
+  Dark sector ($D$-type); $\Zfour$ spinor fusion ($s^*=c$, Dirac); colour-free \\
+$2D_5=\mathrm{Dic}_5$ & $20$ & $\widehat{D}_7$ & $10$ & $\mathrm{SO}(14)_1$ (Rule~3) &
+  Dark sector ($D$-type); $\Zfour$ spinor fusion; $\mathrm{Out}(2D_5)=\Ztwo\times\Ztwo$ \\
+$Q_8=2D_2\subset\twoT$ & $8$ & $\widehat{D}_4$ & $4$ & $\mathrm{SO}(8)_1$ (Rule~3) &
+  Inside $\twoT$ (not an independent sideways branch) \\
+\bottomrule
+\end{longtblr}
+\end{center}
 
-The entire framework takes one measured inputs:
+\subsection{One scale input and its role}
+
+The framework takes a single measured temperature scale:
 \begin{equation}
-  \TCMB = 2.7255\,\text{K}.
+  \TCMB = 2.7255\,\mathrm{K},
+  \qquad
+  \Lcond \;\equiv\; \TCMB\!\left(\frac{\pi^2}{150}\right)^{1/4}
+  \approx 1.1895\times 10^{-4}\,\mathrm{eV}.
 \end{equation}
-$\TCMB$ sets the condensate scale $\mathcal{L}_{\mathrm{cond}}$ via
-$\mathcal{L}_{\mathrm{cond}} = \hbar c / (k_B \TCMB)$ (the de Broglie
-wavelength at the CMB temperature).
-Everything else is derived.
-Paper~XII~\cite{Paper12} (the profile normalisation paper) closes the last logical gap:
-it proves that the condensate's gradient energy density equals the CMB
-photon energy density at thermodynamic equilibrium, which forces
-$m_e/\mathcal{L}_{\mathrm{cond}} = \vp^{20}\,e^{4\pi-3/400 -\alpha/\pi}$
-(residual $0.013\%$).
-The framework therefore reduces to \emph{one} measured input, $\TCMB$,
-with $m_e$ becoming a derived quantity.
+By pure arithmetic, $\rho_{\mathrm{CMB}} = (\pi^2/15)\TCMB^4 = 10\,\Lcond^4$
+with $10=\Qgrp(\twoI)$ (Paper~XII~\cite{Paper12}, Theorem~A). At any
+radiation-dominated epoch of temperature $T$, the temperature-tracking scale
+satisfies $T/\Lcond(T) = (150/\pi^2)^{1/4}\approx 1.974$ identically.
 
-This extreme parsimony is the framework's central claim and its central
-vulnerability: if any single derived prediction is wrong, the framework fails
-as stated. Section~\ref{RG:sec:consistency} catalogues the predictions and their
-current observational status.
+From $\Lcond$, the Hopf-spoke mass formula of Paper~IV~\cite{Paper4} gives
+$m_e = \Lcond\,\vp^{20}e^{4\pi - 3/400} = 0.5121\,\mathrm{MeV}$ ($+0.22\%$
+above the measured $0.5110\,\mathrm{MeV}$) and $\vEW = 247.9\,\mathrm{GeV}$
+($+0.69\%$ above $246.22\,\mathrm{GeV}$). \emph{Audit note:} Earlier claims
+that Paper~XII proved $\vp^9\sqrt{J_{2a}J_4}=10$ via a product energy
+$E_{\mathrm{fb}}=J_{2a}J_4/\vp^5$, that Paper~IV reduced $m_e$ to $0.013\%$ via
+$-\aem/\pi$, and that Paper~XIV closed $\vEW$ to $0.04\%$ via $\chi$-averaging
+have all been \textbf{formally retired}; the $+0.22\%$ ($m_e$) and $+0.69\%$
+($\vEW$) residuals are open quantitative problems.
 
 %═══════════════════════════════════════════════════════════════════════════════
 \section{Reading map: how the papers relate}
@@ -178,186 +273,146 @@ current observational status.
 
 \begin{center}
 \begin{longtblr}[
-  caption = {},
+  caption = {Audited overview of Papers~I--XXIII and the Foundational Companion.},
   label = {tab:paper_relations},
-] {
-  colspec = {X[1,p] X[3.5,p] X[8.5,c]}, % Proportional widths
-  rowhead = 1, % Repeat header on each page
-  %row{1} = {font=\bfseries},
+]{
+  colspec = {X[0.9,p] X[4.2,p] X[5.4,p]},
+  rowhead = 1,
 }
 \toprule
-Paper & Core result & Depends on \\
+Paper & Core surviving result (audited) & Prerequisites / Dependencies \\
 \midrule
-I & Saddle-point, $Q=10$, $k=3$, Koide relation &
+FC & Unified Pentagon Theorem ($k+2=5$): three routes to $k=3$, three lepton
+  generations, $d_{1/2}=d_1=\vp$, contrast with quark Coxeter saturation &
+  $\mathrm{SU}(2)_k$ WZW, Verlinde formula, McKay correspondence \\
+I & Unweighted-$J_4$ continuum 3D local minimum ($\bst=0.6944$, $\varepsilon^*$-lock
+  at $0.6855$); $\twoI\leftrightarrow\widehat{E}_8$, $\Qgrp=10$, $k=3$, Koide &
   Faddeev--Niemi functional; $\twoI$ McKay correspondence \\
-II & Analytic proof of LSC via Pohozaev identity &
+II & Exact Pohozaev--Derrick virial identity and continuum unweighted-$J_4$
+  stability analysis &
   Variational calculus; Derrick scaling \\
-III & LSC closed; $\aem$ two-term formula ($0.004\%$) &
-  Witten non-abelian bosonization; $\mathrm{SU}(2)_3$ WZW \\
-IV & Seven extensions: $\aem$ three-term ($0.0004\%$) and
-  four-term ($5\times10^{-7}\%$); spoke spectrum;
-  mass renormalization &
-  One-loop WZW; Chern--Simons; Verlinde formula \\
-V & Strong-force sector: QCD coupling, quark masses,
-  CKM matrix, CP violation &
-  $\mathbb{CP}^2$ Hopf fibration; semi-Dirac dispersion;
-  $E_8$ Coxeter exponents \\
-VI & Golden-ratio mass tower from RG fixed point;
-  lepton mass formula &
-  Derrick scaling; $k$-essence RG; WZW T-matrix \\
-VII & Gravity from condensate; GR; inflation; dark energy; dark matter;
-  cosmological constant &
-  Scalar-tensor EFT; chameleon mechanism; Starobinsky inflation \\
-VIII & Bell inequality geometry; CHSH from $\sin^4\theta/\vp^6$;
-  Paper~IX~\cite{Paper9} Monte Carlo &
-  Quantum information; Bell inequalities \\
-IX & Born rule from $\HH\to\CC$ projection; Tsirelson bound;
-  Malus interaction Hamiltonian &
+III & Conditional structure of LSC; Route~D Born-partition screening
+  ($k\in\{2,3,4\}$); leading $\aInv = 360/\vp^2 - k/(2\pi)$; Route~C unit-slope
+  falsified &
+  $\mathrm{SU}(2)_3$ WZW; Verlinde S-matrix; TBA boundary RG \\
+IV & Three-term ($0.0004\%$) and four-term ($5\times 10^{-7}\%$) $\aInv$;
+  Hopf-spoke $m_e$ ($+0.22\%$) and $\vEW$ ($+0.69\%$); $\mathrm{SU}(2)_3$
+  modular self-duality (pole-mass $-\alpha/\pi$ retracted) &
+  One-loop WZW; Chern--Simons; Verlinde modular data \\
+V & Strong-force sector \& $2I$ orbifold: $\mathbb{CP}^2$ fibration, semi-Dirac
+  $d_{\mathrm{eff}}=43/14$, $K_{\mathrm{th}}=\sin(\pi/5)$, $\Lambda_{\mathrm{QCD}}$, strong CP
+  ($\theta_{\mathrm{QCD}}=0$), complete $2I$ character table \& orbifold spectrum
+  (earlier $E_8$ quark/CKM §§ retired \& removed) &
+  $\mathbb{CP}^2$ Hopf fibration; semi-Dirac dispersion; $2I$ character theory \\
+VI & Spectral-closure uniqueness of $\vp$-tower ($\sum m_n/m_0=\zeta$);
+  transcendence of $n_e,n_\mu,n_\tau,n_{\mathrm{EW}}$ (Baker); $\Lambda_{\mathrm{UV}}=M_{\mathrm{Pl}}/\vp^6$
+  (Derrick fixed-point claim retracted) &
+  WZW T-matrix phases; Baker's theorem; $k$-essence tower \\
+VII & Newtonian gravity, exact $k$-essence $c_s^2$, frame-robust chameleon
+  Cassini screening, director-strain DM, Starobinsky inflation ($n_s, r$),
+  thawing $w_a=-3(1+w_0)$ (strong-NMC $39\vp+25$ \& CC formula retracted) &
+  Scalar-tensor EFT; chameleon/Vainshtein; Starobinsky inflation; Barriola--Vilenkin \\
+VIII & 3D out-of-plane solid-angle Bell visibility test from $\sin^4\theta/\vp^6$;
+  frozen LHVs obey $\CHSH\le 2$ (old $8/3$ LHV ansatz retired) &
+  Quantum information; Bell--CHSH; Paper~IX~\cite{Paper9} \\
+IX & Exact Fourier/Parseval series for $\xcond(\theta)$; exact $\langle\sin^4\theta\rangle$;
+  diagonal/LHV no-go theorem; bidirectional Malus $\CHSH=\Tsirelson$
+  (old $8/3$, unnormalized Born rule, GHZ claims retracted) &
   Division algebras; Hopf fibration; Fourier analysis on $S^1$ \\
-X & Canonical quantisation; Hilbert space; golden-ratio spectrum;
-  Bekenstein--Hawking &
-  Geometric quantisation; Dirac constraint; spectral zeta function \\
-XI & $\vp$-spiral periodic table; Rydberg as tower level;
-  $Z_{\mathrm{eff}}(\mathrm{O})=2$ proved &
-  Corollary of Papers~III and~IV; HF atomic theory \\
-XII & Profile normalisation conjecture proved; $m_e$ derivable from $\TCMB$ alone &
-  Papers~I--III (energy integrals, virial); thermodynamic equilibrium axiom \\
-XIII & Atomic QM from condensate; Schr\"odinger equation, Pauli exclusion,
-  spin-$\tfrac{1}{2}$, mass anisotropy &
-  Paper~X~\cite{Paper10} (quantisation); Paper~VII~\cite{Paper7} (chameleon); Paper~I~\cite{Paper1} (Hopf charge) \\
-XIV & Thick-torus toroidal correction; Yukawa closure;
-  $\delta\vEW/\vEW$ from $0.69\%$ to $0.04\%$ &
-  Papers~I--III (profile integrals); Paper~IV~\cite{Paper4} (Yukawa formula) \\
-XV & $Q_H=3$ trefoil sector; quark charges from conformal weights;
-  $\lambda_3=\vp^6$ proved; normalisation identity $\vp^9\sqrt{J_{2a}J_4}=3$ &
-  Papers~II--III (LSC, bosonization); McKay correspondence;
-  $\mathrm{SU}(3)_1$ WZW; Verlinde formula; fusion categories \\
-XVI & Quark generation mass hierarchy: systematic survey of six ruled-out
-  mechanisms; Y-junction string-tension energy isolated and computed;
-  one-loop multi-threshold QCD running of the colour-shift prediction &
-  Paper~XV (trefoil sector, colour shift $\delta n^{(C)}=\tfrac12$);
-  Paper~VI (tower incommensurability); Paper~V ($E_8$ Coxeter exponents) \\
-XVII & $Q_H=1$ sector identified as the neutrino: unknotted topology,
-  $\Ztwo\leftrightarrow\widehat{A}_1$ McKay correspondence, $\mathrm{SU}(2)_1$
-  WZW, colour exclusion strengthened; parameter-free mass prediction
-  $m_{\nu_1}\approx42\,\mathrm{meV}$; PMNS matrix as an exact permutation &
-  Papers~XV--XVI (sector-identification method); Paper~VI (tower
-  irrationality); Paper~I (McKay correspondence, Hopf charge) \\
-XVIII & $Q_H=3$ dynamics: confinement from Jones-polynomial arithmetic;
-  forced pion emission ($Q{=}2{+}2\to3{+}1$); process-dependent three-jet
-  $\phi^*$ prediction; tube-mode spectrum &
-  Papers~XV--XVII; Jones/Kauffman invariants at $q_5$; satellite/cable
-  knot constructions; three-jet kinematics \\
-XIX & Dynamical origin of quark masses: $r_0=R_0/C_2^*$ fixed analytically;
-  $\sqrt\vp$ mass ladder ($m_s/m_d\approx20$); two-triplet ratio;
-  multi-component Jones reaction rule (unit-equivalence in $\ZZ[\zeta_5]$) &
-  Papers~XV--XVIII; Bogomolny profile wall width;
-  cyclotomic unit arithmetic \\
-XX & Dynamical layer of the quark sector: $E_6$-native generations
-  ($m_u/m_c=e^{-2\pi}$); isospin mass-scale ($0.189\to0.153$);
-  fractional charge from colour triality; residuals as the dynamical layer &
-  Papers~XV--XIX; $E_6$ Coxeter data; $\mathrm{SU}(3)_1$ triality;
-  WZW T-matrix; confined breathing mode \\
-XXI & Beyond-Standard-Model $D$-type dark sector: the dicyclic ($2D$) McKay
-  slot of $2I$; sterile, Dirac dark-matter candidate; no $E_7$/$2O$ matter
-  ($48\nmid120$) &
-  Papers~XV--XVII (sector-identification method); McKay $D$-series;
-  matter parity; equation-of-state analysis \\
-XXII & Dark Genesis: co-genesis of the baryon asymmetry and the sterile Dirac
-  dark sector at the first-order confinement transition; $\eta$ from the
-  $\sin^4\theta$-suppressed baryon channel; stochastic gravitational-wave
-  background &
-  Paper~XXI (D-type sector); Papers~XVIII--XX (confinement dynamics);
-  Polyakov-loop/Weiss first-order transition; semi-Dirac suppression \\
-XXIII & $Q_H=3$ trefoil field construction at the pion-emission barrier:
-  charge-conserving Brieskorn doublet; existence as the \emph{transition state}
-  (saddle located as the pion-emission mountain pass, not a static minimum);
-  Calugareanu writhe--twist bookkeeping; self-avoiding relaxed trefoil &
-  Papers~XV, XVIII--XX; Calugareanu--White--Fuller theorem;
-  Brieskorn varieties; mountain-pass/saddle existence \\
+X & Collective-coordinate canonical symplectic form; golden-tower spectral zeta
+  $\zeta(s)=E_0^{-s}/(1-\vp^{-2s})$; $q=\vp^2$ Fibonacci $q$-numbers; tree-level
+  Wald entropy (scale-in-$\ker\Omega$, Liouville Born rule, $\delta S_{1\text{-loop}}=0$ retracted) &
+  Canonical quantisation; spectral zeta functions; Wald entropy \\
+XI & $\vp$-spiral periodic table; Rydberg tower index $n(\ERy)=-12.102$;
+  $Z_{\mathrm{eff}}(\mathrm{O})=2$ screening re-parametrisation &
+  Corollary of Papers~III--IV~\cite{Paper3,Paper4}; Hartree--Fock theory \\
+XII & Exact CMB identity $\rho_{\mathrm{CMB}}=10\,\Lcond^4$ (Thm~A), pentagon
+  identities (Thm~B), 1D thin-torus Newton series $b^*=0.06715$ (Thm~C);
+  \emph{product-energy normalisation proof (Thm~E) superseded/retired} &
+  Papers~I--III~\cite{Paper1,Paper2,Paper3}; elementary trigonometry \\
+XIII & Semi-Dirac modified Schr\"odinger equation; atomic chameleon screening
+  ($\varepsilon(a_0)\sim 2\times 10^{-28}$); spin-$\tfrac{1}{2}$/Pauli from
+  $\twoI\subset\mathrm{SU}(2)$ (Penning-trap anisotropy test retracted; $J=Q/4$ conjectural) &
+  Paper~VII~\cite{Paper7} (chameleon); Paper~X~\cite{Paper10}; non-rel.\ QM \\
+XIV & Exact toroidal Laplacian \& covariant no-go (retiring $\chi$-averaging,
+  $C_2^*=3.4318$, $\vp^8+1$, Yukawa $0.04\%$); Model~II WZW Higgs mass
+  $\mH=125.10\,\mathrm{GeV}$ ($-0.08\%$ vs.\ PDG~2024) &
+  Toroidal PDE geometry; KZB/Parseval $\mathrm{SU}(2)_3$ scalar sector \\
+XV & $\QH=3$ trefoil sector: $\twoT\leftrightarrow(E_6)_1\supset\mathrm{SU}(3)_1^{\times 3}$;
+  $\mathrm{Out}(\twoT)\cong\Ztwo$ correction; $|Q_d|=1/3$, $|Q_u|=2/3$; $\lambda_3=\vp^6$;
+  Brieskorn $\Sigma(2,3,5)$ uniqueness (weighted-$J_4$ $C_3^*=2.5062$ retracted) &
+  Level-$1$ WZW; conformal embeddings; Verlinde formula; Brieskorn spheres \\
+XVI & Six ruled-out quark-mass mechanisms; Y-junction energy; one-loop QCD
+  colour-shift running; Sec.~12.4 3D additive+$2I$ relaxation ($N=128$: $\QH=3$
+  ring bound at $E=6765$, trefoil intact at $1.81\times$ higher) &
+  Paper~XV~\cite{Paper15}; one-loop multi-threshold QCD; 3D gradient flow \\
+XVII & $\QH=1$ neutrino sector: unknot topology, $\Ztwo\leftrightarrow\widehat{A}_1\to\mathrm{SU}(2)_1$
+  Majorana self-conjugacy, colour exclusion, genuine GKO coset
+  $(\mathrm{SU}(2)_3\times\mathrm{SU}(2)_1)/\mathrm{SU}(2)_4 = M(5,6)$ ($D_4$ 3-state Potts),
+  $\tan\theta_{12}^{(0)}=1/\vp$ ansatz ($42\,\mathrm{meV}$ \& permutation PMNS retracted) &
+  Papers~XV--XVI~\cite{Paper15,Paper16}; GKO cosets; $A$-type McKay \\
+XVIII & $\QH=3$ preimage dynamics: free trefoil $\mathrm{Norm}(V(q_5))=11$ vs.\
+  2-component satellite norm~$1$; composite reconnection $T(2,2)+T(2,2)\to T(2,3)+U$;
+  $T_{2,3}$ crossing tilt ($23.6^\circ$) \& $\cos(3\phi^*)$ acoplanarity prediction
+  ($\QH=1$ pion conflation retired) &
+  Papers~XV--XVII~\cite{Paper15,Paper16,Paper17}; Jones/Kauffman at $q_5$; three-jet kinematics \\
+XIX & Dynamical quark-mass audit: parametric $r_0=R_0/C_2^*$ benchmark;
+  empirical mixed-scale $\sqrt{\vp}$ ladder observation; exact satellite
+  cyclotomic identities $u_1=1/\vp, u_2=-\vp\zeta_5$ (unit reaction selector \&
+  exact $=20$ retracted) &
+  Papers~XV--XVIII~\cite{Paper15,Paper16,Paper17,Paper18}; cyclotomic units in $\ZZ[\zeta_5]$ \\
+XX & Dynamical quark layer: $E_6$-native Coxeter structure; exact SM $\Zsix$
+  hypercharge rule $t/3+I+Y/2\in\ZZ$ from $\mathrm{SU}(3)_1\subset(E_6)_1$;
+  parity no-go on EM sign; static vs.\ dynamical residual diagnostic
+  ($\mathrm{SU}(3)_1=(E_6)_1$, scale-flat breathing, $A=72$ proof retired/demoted) &
+  Papers~XV--XIX~\cite{Paper15,Paper16,Paper17,Paper18,Paper19}; $E_6$ Coxeter data; SM $\Zsix$ centre \\
+XXI & Beyond-SM $D$-type dark sector: $48\nmid 120$ forbids $2O/E_7$;
+  $2D_n\subset\twoI\iff n\in\{2,3,5\}$; $\mathrm{SO}(10)_1,\mathrm{SO}(14)_1$
+  $\Zfour$ Dirac candidate; exact $T$-closure obstruction for all $r\ge 1$ &
+  Papers~XV--XVII~\cite{Paper15,Paper16,Paper17}; binary dihedral subgroups; $\mathrm{SO}(2r)_1$ WZW \\
+XXII & Dark Genesis: exact $\Zthree$-invariant adjoint-trace semi-Dirac Polyakov
+  potential ($\mathrm{Cl}_3$ closed forms, first-order jump $L=0\to 0.3657$ at
+  $\alpha_c=0.5495$); baryon/dark co-genesis heuristic \& GW background
+  (fundamental trace retired) &
+  Paper~XXI~\cite{Paper21}; Weiss/Polyakov adjoint loop; semi-Dirac thermodynamics \\
+XXIII & Charge-correct projective Brieskorn trefoil map $u=(a^2+cb^3)/a$;
+  Calugareanu writhe--twist bookkeeping; antipodal self-avoidance $2r_0$;
+  \emph{formal retraction of mountain-pass existence proof} (infinity singularity
+  at $s_c=1/4$) &
+  Papers~XV--XVI, XVIII~\cite{Paper15,Paper16,Paper18}; Brieskorn varieties; Calugareanu theorem \\
 \bottomrule
 \end{longtblr}
 \end{center}
 
-The logical spine is I$\to$III$\to$VI$\to$IX$\to$X$\to$XIII$\to$XV. Papers II and IV are
-extensions of I and III respectively; Papers V and VII branch off to the
-strong and gravitational sectors; Paper VIII~\cite{Paper8} provides numerical verification for IX;
-Paper XII closes the proof of the one-parameter chain;
-Paper~XIII~\cite{Paper13} extends the quantum theory to atomic physics;
-Paper~XIV~\cite{Paper14} closes the electroweak residual;
-Paper~XV~\cite{Paper15} extends the framework to the $Q_H=3$ quark sector
-and proves the trefoil Bogomolny parameter $\lambda_3=\vp^6$;
-Paper~XVI~\cite{Paper16} surveys the $Q_H=3$ generation-mass problem opened
-by Paper~XV, ruling out six candidate mechanisms and isolating the
-Y-junction string-tension energy as the remaining candidate source of
-generation-dependence;
-Paper~XVII~\cite{Paper17} completes the sector inventory by identifying
-$Q_H=1$ as the neutrino sector and derives a parameter-free neutrino mass
-prediction testable by Project~8.
-Papers~XVIII--XX~\cite{Paper18,Paper19,Paper20} then develop the $Q_H=3$
-\emph{dynamical} content that Papers~XV--XVI left open:
-Paper~XVIII~\cite{Paper18} derives confinement, forced pion emission, and a
-falsifiable three-jet $\phi^*$ prediction from the Hopf-preimage and
-Jones-polynomial structure;
-Paper~XIX~\cite{Paper19} reframes quark masses as observables of the
-formation-and-decay process rather than static energies, fixing the minor
-radius $r_0=R_0/C_2^*$ and a $\sqrt\vp$ intra-triplet mass ladder;
-and Paper~XX~\cite{Paper20} assembles the sector's dynamical layer ---
-$E_6$-native generations, the isospin mass-scale, fractional charge from
-colour triality --- around the organising diagnostic that the framework's
-residuals are one $\sim\alpha_s$ correction, largest precisely where the
-object (the quark) has no static saddle.
-Papers~XXI--XXII~\cite{Paper21,Paper22} open the beyond-Standard-Model dark
-sector: Paper~XXI~\cite{Paper21} fills the $D$-type (dicyclic) McKay slot of
-$2I$ with a sterile, Dirac dark-matter candidate and forbids $E_7$/$2O$ matter
-($48\nmid120$); Paper~XXII~\cite{Paper22} derives a co-genesis of the baryon
-asymmetry $\eta$ and that dark sector at the first-order confinement
-transition, with a stochastic gravitational-wave signature.
-Paper~XXIII~\cite{Paper23} returns to the $Q_H=3$ trefoil and gives its
-charge-conserving field construction, locating the configuration not as a
-static minimum but as the \emph{transition state} of the forced pion emission
-of Paper~XVIII~\cite{Paper18} --- the precise sense in which the quark ``has no
-static saddle.''
-A reader who wants the cleanest path to the most novel result should read the
-Foundational Companion, then I, III, VI, IX, X, XII, XIII, XIV, XV, XVII in order;
-XVI is best read as a companion to XV for readers specifically interested in
-the quark-mass open problem, and XVIII--XX as the $Q_H=3$ dynamical trilogy that
-carries that problem from "open" to a computed leading order with a bounded,
-sector-characteristic residual.
+The logical spine is $\text{FC}\to\text{I}\to\text{II--III}\to\text{IV}\to\text{VI}\to\text{IX}\to\text{X}\to\text{XIII}\to\text{XIV}\to\text{XV}\to\text{XVII}$.
+Papers~V and~VII branch to the strong and gravitational sectors; Paper~VIII~\cite{Paper8}
+tests Paper~IX~\cite{Paper9} in 3D geometry; Paper~XI~\cite{Paper11} is an atomic
+corollary; Paper~XII~\cite{Paper12} supplies the exact CMB density identity
+(while its product-energy normalisation proof is superseded);
+Papers~XVI and~XVIII--XX~\cite{Paper16,Paper18,Paper19,Paper20} investigate
+quark dynamics and residuals; Papers~XXI--XXII~\cite{Paper21,Paper22} develop
+the $D$-type dark sector and first-order confinement transition; and
+Paper~XXIII~\cite{Paper23} audits the field-level Brieskorn trefoil map.
 
-\paragraph{A recurring constant.} A single modular quantity threads several
-of these results: the WZW virial value $V^* = S_{0,1/2}/S_{0,0} = \vp$,
-proved by three-fermion Witten bosonization (Paper~III~\cite{Paper3}),
-reappears as the fine-structure constant $\aem^{-1} = k|2I|/V^{*2}
-= 360/\vp^2$, as the cosmological-constant normalisation
-$c = \vp^3 + V^{*-2Q_H}$ (Paper~VII~\cite{Paper7}), and as the leading
-solar mixing angle $\tan\theta_{12}^{(0)} = 1/V^*$
-(Paper~XVII~\cite{Paper17}); the vacuum Born weight $p_0 = 1/V^{*2}$ is
-common to all three.  What looks in each sector like an independent
-appearance of the golden ratio is at root the same proved quantum
-dimension $V^* = d_{1/2}$.
+\paragraph{A recurring modular constant.}
+The $\mathrm{SU}(2)_3$ quantum dimension $V^* = S_{0,1/2}/S_{0,0} = d_{1/2} = \vp$
+(with vacuum Born weight $p_0 = 1/V^{*2} = \vp^{-2}$) recurs across three
+distinct sectors: the leading fine-structure constant
+$\aInv = k|\twoI|/V^{*2} = 360/\vp^2$ (Papers~III--IV~\cite{Paper3,Paper4}),
+the unweighted-$J_4$ continuum virial equilibrium $V(\bst) = \vp$
+(Papers~I--II~\cite{Paper1,Paper2}), and the leading solar mixing ansatz
+$\tan\theta_{12}^{(0)} = 1/V^*$ (Papers~XVII, XIX~\cite{Paper17,Paper19}).
 
-\paragraph{A recurring structure: Aharonov--Bohm/holonomy.} The series'
-observables are overwhelmingly \emph{holonomies}---phases and linkings of a
-connection, real where the local field vanishes---of which the Aharonov--Bohm
-effect~\cite{AharonovBohm1959} is the simplest case. The framework's core charge is already of this
-kind: the Hopf invariant $Q$ is the self-linking of the preimage circles, i.e.\
-the Chern--Simons helicity
-$\tfrac{1}{4\pi^2}\!\int\!\mathbf{A}\cdot(\nabla\times\mathbf{A})\,d^3x$ of the
-Hopf fibre's $\mathrm{U}(1)$ connection (Paper~I~\cite{Paper1}). The Bell
-mechanism is the same structure applied to
-correlations: a global, source-fixed connection (the shared orientation
-$\hat n$) fixes the outcome correlation through its holonomy, with no local field
-or signal between the sites (Papers~VIII and IX~\cite{Paper8,Paper9}). And the
-entire charge/coupling sector rides on Wilson-loop/braiding physics, of which
-anyonic braiding is the direct generalisation of Aharonov--Bohm: the
-Chern--Simons terms in $\aem^{-1}$ (the $1/(36\pi\vp^6)$ correction) and in the
-masses (the $e^{8\pi}$ Chern--Simons spoke, Paper~IV~\cite{Paper4}); the
-fractional quark charge from the colour $\ZZ_3$ topological spin $e^{2\pi i h}$
-(Paper~XV~\cite{Paper15}); and the $\mathrm{SU}(2)_3$ Fibonacci braiding with
-$\vp$ as quantum dimension. What looks like disparate topological inputs is one
-physical principle: the connection, not the local field, is the real object, and
-its holonomies are the observables.
+\paragraph{A recurring structure: holonomy and linking.}
+Across the series, topological observables are expressed as \emph{holonomies}
+and linking invariants rather than local potentials --- the Aharonov--Bohm
+effect~\cite{AharonovBohm1959} being the prototype. The true Faddeev--Niemi Hopf
+charge $\QH = \frac{1}{4\pi^2}\int\mathbf{A}\cdot(\nabla\times\mathbf{A})\,d^3x$
+is the Chern--Simons helicity of the Hopf fibre connection (Paper~I~\cite{Paper1});
+fractional quark charges follow from $\mathrm{SU}(3)_1\subset(E_6)_1$ colour
+triality and the SM $\Zsix$ centre (Papers~XV, XX~\cite{Paper15,Paper20}); and
+the Chern--Simons terms in $\aInv$ ($-1/(36\pi\vp^6)$) and the Hopf spoke
+($e^{4\pi}$) arise from WZW/Chern--Simons modular data (Paper~IV~\cite{Paper4}).
 
 %═══════════════════════════════════════════════════════════════════════════════
 \section{Paper-by-paper entry guide}
@@ -368,1164 +423,939 @@ its holonomies are the observables.
 \textit{Prerequisites:} $\mathrm{SU}(2)_k$ WZW models; Verlinde formula;
 McKay correspondence; binary icosahedral group $\twoI$.
 
-The paper proves one main theorem with five items. Items (a)--(c) give three
-independent derivations of $k=3$:
+The Foundational Companion~\cite{PaperFC} isolates the lepton generation
+assignment as an explicit \emph{Physical Identification} ($j_g = g/2$,
+$g=1,2,3$) and proves the Pentagon Theorem from $k+2=5$ via three independent
+routes:
 \begin{itemize}[noitemsep]
-\item \textbf{Route 1 (numerical):} The formula
-  $\aem^{-1} = 360/\vp^2 - k/(2\pi) + 1/(9\vp^6) - 1/(36\pi\vp^6)$ from Paper~IV~\cite{Paper4}
-  gives $137.036$ at $k=3$ and excludes $k=4$ at $1.5\times10^7\,\sigma$.
-\item \textbf{Route 2 (algebraic):} The quantum dimension $d_{1/2} = 2\cos(\pi/(k+2))$
-  equals $\vp = 2\cos(\pi/5)$ if and only if $k+2=5$, i.e.\ $k=3$.
-  This is a bijective proof.
-\item \textbf{Route 3 (algebraic, strongest):} The WZW truncation
-  $j \leq k/2$ allows exactly three non-vacuum primaries at $k=3$
-  and algebraically excludes $j=2$, hence a fourth lepton generation.
-  This is independent of any numerical input.
+  \item \textbf{Route~1 (quantitative):} $\aInv = 360/\vp^2 - k/(2\pi) + O(\vp^{-6})$
+    selects $k=3$ and excludes all other positive integers $k\neq 3$ by QED at
+    $\ge 1.4\times 10^7\,\sigma$ (refined to $5\times 10^{-7}\%$ by Paper~IV's
+    four-term formula).
+  \item \textbf{Route~2 (algebraic):} $d_{1/2}(k) = 2\cos(\pi/(k+2))$ is
+    strictly increasing for $k\ge 1$ and equals $\vp = 2\cos(\pi/5)$ if and
+    only if $k+2=5$, i.e.\ $k=3$ (where $d_{1/2}=d_1=\vp$ and the simple
+    current has $d_{3/2}=1$).
+  \item \textbf{Route~3 (algebraic, strongest):} Unitarity ($2j\le k$) gives
+    exactly three non-vacuum primaries at $k=3$ and algebraically excludes
+    $j_4=2$, independent of numerical inputs.
 \end{itemize}
-Items (d)--(e) add the quark sector: lepton generations use $\mathrm{SU}(2)_3$
-primary truncation; quark generations are fixed by Coxeter-exponent saturation
-of the quark's McKay group. (The Foundational Companion states this through
-$E_8$; Papers~XV and~XX~\cite{Paper15,Paper20} refine the quark group to the
-McKay-direct $E_6$ via $2T\leftrightarrow\hat{E}_6$, with the six Standard-Model
-quarks filling the six $E_6$ Coxeter exponents $\{1,4,5,7,8,11\}$ and a fourth
-generation excluded by $E_6$ saturation.) These are structurally distinct but
-both rooted in the same icosahedral McKay structure.
+It also anchors $\Qgrp(\twoI) = 2(k+2) = 10$ via the Master McKay-to-CFT
+dictionary and contrasts lepton primary truncation with quark Coxeter
+saturation ($E_8$ in Paper~V~\cite{Paper5}, refined to $\twoT\leftrightarrow(E_6)_1$
+in Papers~XV and~XX~\cite{Paper15,Paper20}).
 
-The reader who finishes this paper knows the algebraic skeleton of the series.
-
-\subsection{Paper I: The Hopfion saddle point}
+\subsection{Paper I: The unweighted-$J_4$ continuum Hopfion and $\twoI$ structure}
 
 \textit{Prerequisites:} Faddeev--Niemi functional; Hopf fibration $S^3\to S^2$;
-homotopy theory $\pi_3(S^2)=\ZZ$; McKay correspondence for finite subgroups of
-$\mathrm{SU}(2)$.
+$\pi_3(S^2)=\ZZ$; McKay correspondence for finite subgroups of $\mathrm{SU}(2)$.
 
-Paper~I~\cite{Paper1} establishes that the saddle-point solution of the density-feedback
-functional has topological charge $Q=10$, proves the McKay correspondence
-$\twoI\leftrightarrow\Ehat$, and derives the WZW level $k=3$ from
-$\mathrm{ord}(q_{\twoI}) = 2(k+2) = 10$. This is the foundational algebraic
-identification from which all subsequent results flow.
+Paper~I~\cite{Paper1} introduces the additive, unweighted-$J_4$ density-feedback
+functional~\eqref{RG:eq:E3d} on an unpinned $\mathrm{SO}(2)$-equivariant field
+$\mathbf{m}(r,z)\in S^2$ ($\QH=1$, two-tube label $\QDFH=2$). On a converged
+$256\times 256$ grid, the equilibrium is a verified 3D linear local minimum
+across azimuthal modes $m=0,\dots,5$ at $\bst=0.6944\pm 0.0005$ ($\varepsilon=0$).
+Adding the unique lowest $\twoI$-invariant spherical harmonic $I_6(\mathbf{n})$
+($\ell=6$) gives a simultaneous virial ($V=\vp$) and LSC root at
+$\bst=0.6855$, $\varepsilon^*=1.42\times 10^{-4}$ ($E=2939.8$).
+On the algebraic side, $\twoI\leftrightarrow\widehat{E}_8$ fixes
+$\Qgrp(\twoI)=\max_{g\in\twoI}\mathrm{ord}(g)=10$ and $k=3$ via the holonomy
+rule $2(k+2)=10$, with the Koide relation emerging from $\twoI$ representation
+theory.
 
-Key subtlety for the QFT reader: the Hopfion charge $Q=10$ is not an input.
-It emerges from the discrete icosahedral symmetry of the saddle-point orbit
-under $\twoI\subset\mathrm{SU}(2)$, and from the McKay correspondence.
-The Koide relation for lepton masses is derived as a corollary of the same
-$\twoI$ representation theory.
+\subsection{Papers II--III: Virial identity, LSC, and Route~D screening}
 
-\subsection{Papers II--III: The analytic backbone}
+\textit{Prerequisites:} Pohozaev--Derrick variational identity; $\mathrm{SU}(2)_3$
+WZW modular S-matrix; boundary RG / thermodynamic Bethe ansatz (TBA).
 
-\textit{Prerequisites (II):} Pohozaev--Derrick identity; variational analysis
-of nonlinear elliptic equations.
+Paper~II~\cite{Paper2} proves the exact Pohozaev--Derrick virial identity for
+the unweighted-$J_4$ functional and establishes the continuum stability window.
+Paper~III~\cite{Paper3} analyses the exact conditional structure of the Linking
+Scale Conjecture (LSC) and the leading fine-structure formula
+$\aInv = 360/\vp^2 - k/(2\pi)$ (with the algebraic gap
+$\Delta_1 = (2136\vp - 3392)/5 \approx 12.824$ quarantined as a root open
+question, not RG running).
 
-\textit{Prerequisites (III):} Witten non-abelian bosonization ($\mathrm{SU}(N)_k$
-WZW from $N$ free Dirac fermions); Verlinde formula for fusion multiplicities;
-modular S-matrix.
+\emph{Audit note:} Earlier claims that 1+1D Witten non-abelian bosonization
+directly proves the 3+1D PDE virial $V^*=\vp$ or that a Route~C boundary-RG
+flow achieves unit slope $\gamma_g=1$ are \textbf{formally retired}: exact
+$k=3$ $A_2$ massless TBA gives $\gamma_{g,\max}\approx 0.137\text{--}0.150 \ll 1$,
+and an Abanov--Wiegmann worldsheet no-go leaves the 3D-to-2D $k=3$ zero-mode
+bridge as a root open question. What \emph{survives} is Route~D Born-partition
+screening (restricting $k\in\{2,3,4\}$, with $-0.45\%/-0.69\%$ match at $k=3$)
+together with the exact modular identities.
 
-Paper~III~\cite{Paper3}contains the most important single result for a skeptical reader:
-the identification of the density-feedback condensate as the $\mathrm{SU}(2)_3$
-WZW model of three free Dirac fermions (Witten bosonization, Theorem
-~10.1). It is an exact equivalence
-proved via the LSC (Linking Scale Conjecture, proved as Theorem~2.2).
-The $\alpha$ two-term formula follows from the Verlinde fusion rules as a direct
-consequence: the golden angle $360/\vp^2$ is the geometric attractor of the
-icosahedral condensate, and $k/(2\pi)$ is the WZW anti-screening correction.
+\subsection{Paper IV: Three- and four-term $\aInv$ and the Hopf spoke}
 
-A QFT reader will note that Witten bosonization normally applies in $1+1$ dimensions.
-Paper~III~\cite{Paper3} proves the full 3+1D equivalence in two steps.
-First, Theorem~10.3 establishes via
-explicit Kaluza--Klein reduction that the 3+1D $k$-essence action reduces to the
-2D WZW zero mode at energies $E \ll r_{\mathrm{core}}^{-1}$, with corrections
-bounded by $O(R_0^{-2})$; the Wess--Zumino term descends correctly via the
-Zumino--Faddeev descent equations; and the Hopf charge $Q=10$ is preserved by
-a homotopy argument.
-Second, Theorem~10.1 identifies the 2D zero-mode theory
-as the $\mathrm{SU}(2)_3$ WZW model via the Pohozaev identity and Witten
-non-abelian bosonization.
-The $\alpha$ formula then follows from the $\mathrm{SU}(2)_3$ Verlinde fusion rules.
+\textit{Prerequisites:} One-loop WZW; Chern--Simons amplitudes; modular S and T
+matrices.
 
-\subsection{Paper IV: The three and four-term $\aem^{-1}$ formula and the mass spectrum}
+Paper~IV~\cite{Paper4} establishes two headline results:
+\begin{enumerate}[noitemsep]
+  \item \textbf{Three- and four-term $\aInv$:}
+    $\aInv = 360/\vp^2 - 3/(2\pi) + 1/(9\vp^6) = 137.036\,49$ ($0.0004\%$) and
+    $\aInv = 360/\vp^2 - 3/(2\pi) + 1/(9\vp^6) - 1/(36\pi\vp^6) = 137.035\,998\,486$,
+    matching CODATA~2022 ($137.035\,999\,177(21)$) to $-5.0\times 10^{-7}\%$
+    (residual $-6.9\times 10^{-7}$, well above experimental uncertainty
+    $\sim 1\text{--}2\times 10^{-8}$~\cite{Morel2020} and treated as an open
+    subleading QED/condensate question). The two-loop WZW contribution vanishes
+    identically ($\cos(2\pi\Qgrp T_j)=0$ for $j=1,3/2$ at $k=3,\Qgrp=10$).
+  \item \textbf{Hopf-spoke mass ratios:}
+    From $\Lcond = \TCMB(\pi^2/150)^{1/4}$, the spoke formula yields
+    $m_e = \Lcond\,\vp^{20}e^{4\pi - 3/400} = 0.5121\,\mathrm{MeV}$ ($+0.22\%$
+    residual) and $\vEW = 247.9\,\mathrm{GeV}$ ($+0.69\%$ residual).
+\end{enumerate}
+\emph{Audit note:} An earlier one-loop $-\aem/\pi$ shift (which had moved $m_e$
+to $0.51093\,\mathrm{MeV}$, $0.013\%$) was \textbf{retracted} because QED
+$\overline{\mathrm{MS}}$-to-pole conversion carries the opposite sign
+($+4\aem/(3\pi)$); the $+0.22\%$ residual in $m_e$ remains open.
 
-\textit{Prerequisites:} One-loop WZW mass renormalisation; Chern--Simons amplitude;
-Verlinde formula; modular T-matrix.
+\subsection{Paper V: Colour confinement, the QCD scale, strong CP, and the $2I$ orbifold spectrum}
 
-Paper~IV~\cite{Paper4} extends Paper~III~\cite{Paper3} in seven directions, of which the most significant
-for an independent reader are: (i) the three-term $\alpha$ formula
-($\aem^{-1} = 360/\vp^2 - k/(2\pi) + 1/(9\vp^6) = 137.036\,49$, $0.0004\%$ accuracy,
-Theorem~5.1), which is a one-loop WZW correction to the
-leading-order result of Paper~III; the four-term extension
-($\aem^{-1} = 360/\vp^2 - k/(2\pi) + 1/(9\vp^6) - 1/(36\pi\vp^6) = 137.036\,00$,
-$5\times10^{-7}\%$ accuracy, Theorem~5.3),
-where the fourth term is the Chern--Simons correction to the QED vacuum
-polarisation inside the condensate background; and (ii) the spoke mass spectrum
-(Theorem~6.11), which gives the ratio $m_e/\mathcal{L}_{\mathrm{cond}}
-= \vp^{20}\cdot e^{4\pi}\cdot(1+O(R_0^{-2}))$ from the WZW Chern--Simons
-one-loop amplitude.
+\textit{Prerequisites:} $\mathbb{CP}^2$ Hopf fibration
+$S^1\hookrightarrow S^5\to\mathbb{CP}^2$; semi-Dirac dispersion; QCD running;
+binary icosahedral group $2I$ and $\mathrm{SU}(2)_3/2I$ orbifold CFT.
 
-The reader should verify both formulas directly.
-The three-term formula uses $\vp^2 = (3+\sqrt{5})/2$, so $360/\vp^2 = 720/(3+\sqrt{5})$;
-$k/(2\pi) = 3/(2\pi)$; and $1/(9\vp^6) = 1/(9((1+\sqrt{5})/2)^6)$.
-The fourth term adds $-1/(36\pi\vp^6)$: exactly $T_3/(4\pi)$ with a sign flip,
-where the $4\pi$ is the Chern--Simons coupling normalisation at unit WZW level.
-All four computations are elementary and reproducible.
+Paper~V~\cite{Paper5} introduces the $\mathrm{SU}(3)_C$ colour sector via
+$\pi_5(\mathbb{CP}^2)=\ZZ$, proves the exact semi-Dirac spatial coupling
+exponent $d_{\mathrm{eff}}^{\mathrm{exact}} = 43/14$ and WZW threshold factor
+$K_{\mathrm{th}}=\sin(\pi/5)$ (matching two-loop QCD running at $\Lambda_{\mathrm{UV}}$
+to $2.4\%$), derives the confinement scale $\Lambda_{\mathrm{QCD}} = m_e\,\vp^{5\Qgrp/4}\approx 209\,\mathrm{MeV}$
+(with semi-Dirac bracketing $51\,\mathrm{MeV}<\Lambda_{\mathrm{QCD}}<544\,\mathrm{MeV}$ and
+nucleon chameleon decoupling $\varepsilon\sim 6\times 10^{-51}$), identifies
+the colour Hopf fibre $U(1)$ as $U(1)_{\mathrm{PQ}}$ giving $\theta_{\mathrm{QCD}}=0$,
+and proves the complete character table of $2I$ and the nine-primary
+$\mathrm{SU}(2)_3/2I$ orbifold spectrum.
+\emph{Audit note:} Earlier phenomenological $E_8$-tower quark-mass and CKM
+sections (including the mathematically invalid universal $\delta n^{(C)}=1/2$
+colour-level shift, audited in Paper~XVI~\cite{Paper16}) have been retired and
+removed from Paper~V; the quark sector is instead developed in the
+$\twoT\leftrightarrow(E_6)_1\supset\mathrm{SU}(3)_1^{\times 3}$ framework of
+Papers~XV, XVI, and~XX~\cite{Paper15,Paper16,Paper20}.
 
-Two points about the four-term series are worth holding clearly.
-First, the two-loop WZW correction is \emph{exactly zero}: the WZW beta
-function is one-loop exact (the model is a CFT), and the higher primaries
-$j=1$ and $j=3/2$ both satisfy $\cos(2\pi Q T_j) = 0$ at $k=3$, $Q=10$,
-contributing nothing to the real part of the T-matrix sum.
-The series is genuinely complete at four terms within the WZW framework.
-Second, the convergence ratio $T_4/T_3=1/(4\pi)\approx0.08$; Paper~IV
-estimates a further term at this rate would be $\sim6\times10^{-6}$ in
-$\aInv$ (Paper~IV, Remark 5.4), for illustration of convergence only ---
-the paper states the WZW series itself terminates at four terms
-(two-loop WZW vanishes exactly, as above). The current four-term
-residual, $|137.035\,998\,486-137.035\,999\,177|=6.9\times10^{-7}$, is
-well within experimental reach (current precision
-$\sim1$--$3\times10^{-8}$, e.g.\ Morel et al.\ 2020); Paper~IV
-attributes it to ordinary sub-leading QED physics outside the
-condensate framework with an as-yet-unverified candidate closed form.
+\subsection{Paper VI: The golden-ratio tower and spectral-closure uniqueness}
 
-\subsection{Paper V: The strong force sector}
+\textit{Prerequisites:} Geometric series and spectral closure; WZW modular
+$T$-matrix phases; Baker's theorem on linear forms in logarithms.
 
-\textit{Prerequisites:} $\mathbb{CP}^2$ Hopf fibration $S^1\hookrightarrow S^5\to\mathbb{CP}^2$;
-semi-Dirac anisotropic dispersion; $E_8$ root system and Coxeter exponents;
-CKM matrix; renormalisation group running of $\alpha_s$.
+Paper~VI~\cite{Paper6} analyses the golden-ratio energy tower
+$M_n = \Lcond\,\vp^{2n}$ and its dual fermionic tower $m_n = m_0\,\vp^{-2n}$.
+\emph{Audit note:} Paper~VI explicitly \textbf{retracts} an earlier
+Derrick-scaling derivation of $\zeta=\vp$ (in $d=3$ both gradient sectors scale
+as $\zeta^{+1}$, and mass scales as length$^{-1}$, not length$^{-2}$).
+What \emph{is} proved unconditionally is the \textbf{spectral-closure
+uniqueness theorem}: for any convergent geometric tower $m_n = m_0\,\zeta^{-pn}$
+($\zeta>1,p>0$), imposing $\sum_{n=0}^\infty m_n/m_0 = \zeta$ forces $\zeta=\vp$
+uniquely when $p=2$, and conversely forces $p=2$ uniquely when $\zeta=\vp$ is
+supplied by $d_{1/2}(\mathrm{SU}(2)_3)=\vp$.
 
-Paper~V~\cite{Paper5} is the most technically involved paper in the series. It derives the
-QCD coupling $\alpha_s(M_Z)$, the quark mass ratios, the CKM matrix, and the CP
-violation phase from the same condensate structure, using the $\mathrm{SU}(3)$
-colour gauge group arising from the homotopy group $\pi_5(\mathbb{CP}^2)=\ZZ$.
+Using the level-$k_g$ ($k_g=1,2,3$) modular $T$-matrix phases
+$T_g = (6-k_g)/[8(k_g+2)]$, Paper~VI derives the upward-tower lepton levels
+$n_e=23.049 < n_\mu=28.490 < n_\tau=31.754 < n_{\mathrm{EW}}=36.650$
+(reproducing $m_\mu/m_e$ to $0.22\%$ and $m_\tau/m_e$ to $0.34\%$), proves all
+four levels \emph{transcendental} via Baker's theorem (inclusive of the
+$-3/800$ modular shift), and fixes the UV cutoff via the exact three-step tower
+relation $\Lambda_{\mathrm{UV}} = M_{\mathrm{Pl}}/\vp^6 \approx 0.05573\,M_{\mathrm{Pl}}
+\approx 6.80\times 10^{17}\,\mathrm{GeV}$.
 
-The central claim that requires independent scrutiny: the effective spatial
-dimension $d_{\mathrm{eff}}^{\mathrm{exact}} = 43/14$ (Proposition~5.1).
-This arises from the semi-Dirac anisotropic dispersion ($k_x^2/(2m_*)$ in one
-direction, $|k_y|$ in the perpendicular direction), which gives a density of
-states exponent $d_{\mathrm{eff}} = 1/2 + 3/2 = 2$ at leading order corrected
-to $43/14$ at subleading order. The reader should check this via the explicit
-dispersion integral (equation 9 of Paper~V~\cite{Paper5}).
+\subsection{Paper VII: Gravity, director-strain dark matter, and cosmology}
 
-\subsection{Paper VI: The mass tower and electroweak scale}
+\textit{Prerequisites:} Scalar-tensor gravity; chameleon and Vainshtein
+screening; Barriola--Vilenkin global textures; Starobinsky inflation;
+$k$-essence dark energy.
 
-\textit{Prerequisites:} Derrick scaling; RG fixed-point analysis;
-$k$-essence Lagrangian; WZW T-matrix phases.
-
-Paper~VI~\cite{Paper6} derives the fermion mass formula from first principles. The golden ratio
-is not assumed; it emerges as the \emph{unique} RG fixed point of the condensate
-$k$-essence action under Derrick scaling (Theorem~):
-\begin{equation}
-  \frac{d\mathcal{E}[\rho_\lambda]}{d\lambda}\bigg|_{\lambda=\vp} = 0,
-  \quad
-  \frac{d^2\mathcal{E}[\rho_\lambda]}{d\lambda^2}\bigg|_{\lambda=\vp} > 0,
-\end{equation}
-where $\rho_\lambda(x) = \lambda^d\rho(\lambda x)$ is the Derrick dilation.
-The mass tower $m_n = m_0\,\vp^{-2n}$ follows as the spectrum of stable bound
-states at the fixed point. The WZW T-matrix phases then place each lepton at a
-precise irrational position between tower rungs via the two-clock structure
-(Sections 4--5 of Paper~VI).
-
-\subsection{Paper VII: Gravity, cosmology, inflation}
-
-\textit{Prerequisites:} Scalar-tensor gravity; Brans--Dicke theory; chameleon
-mechanism; Vainshtein screening;
-Starobinsky inflation; $k$-essence dark energy; Cassini PPN constraint.
-
-Paper~VII~\cite{Paper7} asks: what does the condensate action~\eqref{RG:eq:action}, now in $3+1$
-dimensions with non-minimal curvature coupling, predict for cosmology?
-The effective scalar-tensor action in the Jordan frame is
-\begin{equation}
-  S_{\mathrm{eff}} = \int d^4x\,\sqrt{-g}\,
-  \Bigl[\frac{F(\rho)}{2}R - \frac{|\nabla\rho|^2}{\vp^6(1+\bst|\nabla\rho|^2)}\Bigr],
-  \label{RG:eq:Seff}
-\end{equation}
-where $F(\rho_\infty) = M_{\mathrm{Pl}}^2(39\vp+25)/2$ at the attractor density
-(an exact golden-ratio identity from $\vp^2=\vp+1$, Theorem \texttt{thm:einstein}).
-Energy-momentum conservation $\nabla^\mu T_{\mu\nu}=0$ is derived, not assumed
-(Theorem \texttt{thm:conservation}).
-
-\textbf{Scalar-tensor and chameleon structure.}
-The denominator $1/(1+\bst\rho)$ in the kinetic term plays a dual role.
-At \emph{cosmological} densities $\rho\sim\rho_\infty=\vp/\bst$:
-the effective coupling $\beta_{\mathrm{eff}}(\rho) = \bst/(1+\bst\rho)^2$
-is suppressed, screening the scalar from gravitational coupling at large scales
-(the chameleon mechanism (Khoury--Weltman 2004)).
-At \emph{Solar System} densities $\rho\gg\rho_\infty$:
-the nonlinear kinetic term produces a large self-coupling that suppresses
-scalar fifth forces inside the Vainshtein radius
-$r_V \approx 9.3\times10^6\,\mathrm{AU}$ (Theorem~6.9,
-Corollary~6.12).
-The Vainshtein radius scales as
-$r_V \propto (G_N M_\odot / m_\xi^2)^{1/3}$
-with $m_\xi \sim H_0$ the physical (Einstein-frame) condensate mass.
-Its golden-ratio scaling in $\vp$ is a Jordan-frame quantity, not a
-frame-invariant ``topological invariant'', so the Cassini resolution is
-secured frame-robustly by the \emph{chameleon} channel rather than by that
-scaling.
-These two mechanisms operate at different scales and are not competing:
-the chameleon accounts for screening at $r\gg r_V$; the Vainshtein
-radius suppresses fifth forces at $r\ll r_V$.
-Remark~\texttt{rem:chameleon} discusses this complementarity explicitly;
-a QFT reader should work through it before accepting Paper~VII's
-Cassini resolution.
-
-\textbf{The cosmological constant.}
-The vacuum energy is not absent but bound inside the condensate. The cosmological constant problem is addressed via the chameleon mechanism
-built into the density-feedback denominator $1/(1+\bst\rho)$: the vacuum energy
-is screened at cosmological densities by the suppression $\Lambda_0 e^{-\vp^7/\beta}$. A canonical leading normalisation $c=\varphi^3$ gives $\sim10^{-118}M_{\mathrm{Pl}}^4$, refined by an anyonic $p_0^2$ correction (the squared vacuum Born weight $p_0=1/\varphi^2$) to $\approx10^{-122}M_{\mathrm{Pl}}^4$, matching the observed $\Lambda_{\mathrm{obs}}$. The relevant attractor density $\rho_\infty = \vp/\beta$ is a fixed point of the
-condensate equation of motion; the screening is not a fine-tuning but
-a saddle-point condition. The leading $c=\varphi^3$ is the kinetic canonical normalisation; the $p_0^2$ refinement is $p_0^{Q_H}$ with $Q_H=2$ the condensate's Hopf charge --- one Chern--Simons monodromy insertion ($p_0=1/V^{*2}=1/\varphi^2$, the same $S$-matrix scalar that carries $\aem^{-1}=k|2I|\,p_0$) per unit of Hopf linking, computed as a Wilson loop in the quantised background (Paper~VII~\cite{Paper7}). The one topological input --- that the self-energy loop's linking equals the Hopf charge --- is the definition of the Hopf invariant, so the derivation stands at the same level as the leading $\aem^{-1}$ cascade.
-
-\textbf{Dark matter.}
-Dark matter is the invisible Frank elastic strain of the condensate
-\emph{director} (its orientation field $\hat{n}=\hat{e}_r$), not a new
-particle and not clustering of the scalar magnitude. The directional
-suppression $S_{\mathrm{eff}}=\sin^4\theta$ is a semi-Dirac dispersion
-anisotropy; its orientation mode is cold ($c_{\mathrm{dir}}\to0$,
-pressureless), splay-unstable, and self-organises into a disclination
-that gives $M_{\mathrm{enc}}\propto r$ and flat rotation curves with no
-fitted halo, tracking the baryons and the radial-acceleration relation
-with a MOND-scale acceleration $a_0\approx cH_0/(2\pi)$ set by the same
-condensate. Being pressureless and comoving with the baryons, it adds
-no acoustic feature and shifts no acoustic scale; recovery of the
-standard $r_s\approx147\,\mathrm{Mpc}$ is contingent on whether the strain
-supplies a cold-matter component at recombination, which is not yet fixed.
-(The relativistic sound speed $c_s=1/\vp$ belongs to the
-dark-\emph{energy} perturbations, not to dark matter.)
-
-\textbf{Inflation.}
-The non-minimal coupling of $\rho$ to curvature gives a Higgs--Starobinsky
-branch with $n_s=0.9654$ ($0.12\sigma$ from Planck 2018),
-$r=0.0036$ (Proposition \texttt{prop:Treh}),
-and $\mathcal{P}_s = 2.10\times10^{-9}$ from gravitational reheating.
-
-\textbf{Thawing dark energy.}
-The most immediately verifiable prediction is the thawing dark-energy relation
-$w_a = -3(1+w_0)$ (Theorem \texttt{thm:thawing}), proved from the $k$-essence
-equation of state in the slowly-rolling limit. This gives a one-parameter
-prediction for the DESI DR2 $(w_0, w_a)$ plane. The DESI DR1 data are
-consistent at $0.80\sigma$; DESI DR2 will confirm or falsify this at the
-few-sigma level.
-
-\subsection{Papers VIII--IX: Bell inequalities and the Born rule}
-
-\textit{Prerequisites:} Bell inequalities; CHSH formalism; division algebras
-$\HH$, $\CC$, $\OO$; Hopf fibration $S^3\to S^2$; Fourier analysis on $S^1$.
-
-These two papers address the most conceptually striking aspect of the series:
-the framework's relationship to quantum mechanics. The suppression law
-$S(\theta) = \sin^4\theta/\vp^6$ is not just a Bell-violation weighting; its
-$\sin^4\theta$ factor is the squared quaternionic norm $|q|^4$ for $q\in S^3$,
-mapped to $S^2$ by the Hopf fibration.
-
-The central results:
+Paper~VII~\cite{Paper7} presents an audited separation between exact
+scalar-tensor derivations and open quantitative gaps:
 \begin{itemize}[noitemsep]
-\item The condensate correlation $\xcond(\theta) = 2\cos\theta/(1+\cos^2\theta)$
-  is the push-forward of $\cos\theta$ under the Hopf map (Paper~IX~\cite{Paper9} Theorem~3.2).
-  The Tsirelson gap $2\sqrt{2} - 2.363$ decomposes exactly into a Fourier harmonic
-  mismatch and a geometric projection error from the $\HH\to\CC$ averaging.
-\item The Born rule $P=|\psi|^2$ emerges from the condensate amplitudes when
-  complexified via the topological winding phase $\Phi = Q\omega$ (Theorem~5.2), proved as a mathematical theorem in Paper~IX~\cite{Paper9} and
-  justified as a physical statement by the canonical quantisation of Paper~X~\cite{Paper10}.
-\item The photon CHSH ceiling is exactly $\Tsirelson$ (Theorem~9.14),
-  reproduced by the Stokes/Malus observable with $m=2$ Fourier mode.
-  The lepton CHSH ceiling is $8/3 \approx 2.667$ (Proposition~8.4),
-  a distinct prediction for loophole-free lepton Bell tests. Both in Paper~IX~\cite{Paper9}.
+  \item \textbf{Gravity and $k$-essence sound speed:} Newtonian $1/r$ gravity
+    arises from gradient flux imbalance ($G_N = G_{\mathrm{src}}^2/(4\pi\vp^6)$).
+    Paper~VII distinguishes the linear-in-$X$ scalar-tensor ansatz ($c_s^2\equiv 1$)
+    from the genuine nonlinear $k$-essence term~\eqref{RG:eq:action}, whose exact
+    sound speed $c_s^2 = (1+\bst X)/(1-3\bst X)$ slows below unity on timelike
+    backgrounds ($X=-\dot\rho^2<0$).
+  \item \textbf{Chameleon Cassini resolution and weak non-minimal coupling:}
+    Under $\Lambda_{\mathrm{UV}} = M_{\mathrm{Pl}}/\vp^6$, the one-loop
+    non-minimal coupling is weak ($\xi\rho_\infty/(M_{\mathrm{Pl}}^2/2) \approx
+    1.59\times 10^{-5}$, explicitly \textbf{retracting} an earlier strong-NMC
+    $1+3\vp^7 = 39\vp+25$ claim). Solar System Cassini bounds are satisfied
+    frame-robustly by chameleon density screening
+    ($\omega_{\mathrm{BD}}^{\mathrm{eff}} = \omega_{\mathrm{BD}}(1+\bst\rho_\odot)\gg 43{,}000$),
+    with dimensionally corrected Vainshtein radii.
+  \item \textbf{Director-strain dark matter:} Dark matter is modelled as the
+    Frank elastic strain of the condensate director $\hat{n}$, incorporating
+    the exact Barriola--Vilenkin result that a static radial texture has
+    $\rho + \sum_i p_i = 0$ (pure deficit lensing) while the comoving kinetic
+    mode supplies positive active gravitational mass $2\chi(\partial_t\hat{n})^2>0$,
+    giving flat rotation curves with $a_0\sim cH_0/(2\pi)$. The exact
+    cutoff-set amplitude and recombination-era dark-matter budget remain open.
+  \item \textbf{Inflation and thawing dark energy:} The Higgs--Starobinsky
+    branch predicts $n_s = 0.9654$ ($0.12\sigma$ from Planck~2018) and
+    $r = 0.0036$. In the slowly rolling $k$-essence limit, the thawing relation
+    $w_a = -3(1+w_0)$ provides a sharp, parameter-free test for DESI~DR2 and
+    Euclid.
 \end{itemize}
+\emph{Audit note:} An earlier cosmological-constant formula
+$c = \vp^3 + V^{*-2\QH}$ and an earlier neutrino-mass estimate
+($\sim 3\times 10^{-3}\,\mathrm{eV}$) were \textbf{retracted} in the audited
+Paper~VII; the cosmological constant magnitude and absolute neutrino masses
+are left as honest open problems.
 
-The Malus interaction Hamiltonian
-$\langle\phi_n|H_{\mathrm{int}}|\alpha\rangle = g_{\mathrm{eff}}\cos(\phi_n-\alpha)$
-with $g_{\mathrm{eff}} \propto \vp^{-6}$ is derived from the Noether current of the
-$k$-essence action (Paper~IX~\cite{Paper9}. Theorem~9.8). Malus's law and the photon winding
-number $m_{\mathrm{phot}}=2$ are theorems, not inputs.
+\subsection{Papers VIII--IX: Bell correlations, LHV no-go, and Malus reconfiguration}
 
-\subsection{Paper X: Canonical quantisation}
+\textit{Prerequisites:} Bell--CHSH inequalities; Hopf fibration $S^3\to S^2$;
+Fourier analysis on $S^1$; quaternionic/octonionic algebra.
 
-\textit{Prerequisites:} Geometric quantisation (Kirillov--Kostant--Souriau);
-Dirac constraint quantisation; spectral zeta functions; Macfarlane--Biedenharn
-$q$-deformed oscillators; Bekenstein--Hawking entropy; Wald entropy formula.
+Paper~IX~\cite{Paper9} establishes the exact algebraic and dynamical
+foundations of optical correlations in the condensate, while companion
+Paper~VIII~\cite{Paper8} applies them to 3D out-of-plane solid-angle Bell
+tests:
+\begin{itemize}[noitemsep]
+  \item \textbf{Exact Fourier/Parseval geometry:} The Hopf push-forward
+    $\xcond(\theta) = 2\cos\theta/(1+\cos^2\theta)$ has exact odd Fourier
+    coefficients $A_{2k+1} = (4-2\sqrt{2})(2\sqrt{2}-3)^k$ and exact
+    directional averages $\langle\sin^4\theta\rangle_{\mathrm{2D}} = 3/8$ and
+    $\langle\sin^4\theta\rangle_{\mathrm{3D}} = 8/15$.
+  \item \textbf{Diagonal/LHV no-go theorem:} Any source-fixed local
+    hidden-variable model or $|\phi\rangle$-diagonal condensate observable
+    strictly obeys $\CHSH\le 2$, regardless of winding phase or angle choice.
+  \item \textbf{Bidirectional Malus reconfiguration:} Global reconfiguration of
+    a shared linked director geometry probed via the Noether-current Malus
+    interaction reproduces the exact quantum correlator
+    $E(\alpha,\beta) = -\cos(2(\alpha-\beta))$, strict no-signaling, and
+    Tsirelson's bound $\CHSH = \Tsirelson$ with zero post-hoc rescaling.
+\end{itemize}
+\emph{Audit note:} Earlier claims of a lepton CHSH ceiling of $8/3\approx 2.667$,
+illegal $\times(8/3)$ / $\times 2$ rescalings, an unnormalized Born-rule proof,
+a Tsirelson-gap decomposition, and flawed GHZ identities were all
+\textbf{formally retracted} in Papers~VIII and~IX.
 
-Paper~X~\cite{Paper10} completes the series by constructing the full quantum theory. The
-parent $k$-essence Lagrangian determines a symplectic structure $\Omega$ on the
-field configuration space. After quotienting by Derrick dilations (the only
-negative-Hessian direction, Theorem~4.2), the reduced space
-admits prequantisation (Theorem~5.1) and geometric quantisation
-(Theorem~5.3).
+\subsection{Paper X: Canonical structure, spectral zeta, and Wald entropy}
 
-The resulting Hilbert space is $\mathcal{H} = L^2(\mathcal{C}_Q^{\mathrm{red}}, d\mu)$,
-the spectrum is $E_n = \vp^{2n}E_0$ (Theorem~6.3), and the
-$q$-deformation parameter is $q=\vp^2$ with $q$-numbers $[n]_{\vp^2} = F_{2n}$
-(the even Fibonacci numbers, Theorem~9.4). Transition amplitudes
-are exact Fibonacci ratios, making the theory exactly solvable.
+\textit{Prerequisites:} Canonical symplectic geometry; spectral zeta functions;
+$q$-deformed oscillators; Wald black-hole entropy.
 
-The Bekenstein--Hawking entropy is derived in two independent steps: the Wald
-entropy formula gives $S_{\mathrm{Wald}} = A_H/(4G_N)$ exactly at tree level
-(Theorem~10.5), and the one-loop correction vanishes exactly
-$\delta S_{1\text{-loop}} = 0$ because the spectral zeta function
-$\zeta_{\mathcal{L}_*}(s) = (\vp^{2s}-1)^{-1}\zeta_{\mathrm{Riemann}}(s)$ gives
-a temperature-independent effective action (Theorem~10.1).
+Paper~X~\cite{Paper10} constructs the audited canonical, spectral, and
+thermodynamic structure of the condensate while explicitly marking
+non-perturbative infinite-dimensional field quantisation as an open problem:
+\begin{itemize}[noitemsep]
+  \item On static backgrounds, $P(X) = X/[\vp^6(1+\bst X)]$ yields a
+    positive-definite momentum weight $W(x) = 2/[\vp^6(1+\bst|\nabla f_*|^2)^2]>0$,
+    a non-degenerate canonical symplectic form
+    $\Omega = \int\delta\pi\wedge\delta\rho\,d^3x$, and a finite-dimensional
+    collective-coordinate phase space in which the Derrick scale mode pairs
+    canonically with its dilation momentum.
+  \item Conditional on Paper~VI's golden tower $E_n = E_0\,\vp^{2n}$, Paper~X
+    proves exact properties of the spectral zeta function
+    $\zeta(s) = E_0^{-s}/(1-\vp^{-2s})$ (simple pole at $s=0$ with residue
+    $1/(2\log\vp)$ and exact Laurent finite part $c_1(E_0)$), $q=\vp^2$
+    Fibonacci $q$-numbers $[n]_{\vp^2} = F_{2n}$, and tree-level Wald entropy
+    $S_{\mathrm{Wald}} = A_H/(4G_N)$.
+\end{itemize}
+\emph{Audit note:} Earlier claims that the Derrick scale mode lies in
+$\ker\Omega$, that infinite-dimensional Liouville quantisation proves the Born
+rule, that $\zeta_{\mathcal{L}_*}(s)$ carries a $\zeta_{\mathrm{Riemann}}(s)$
+factor, and that $\delta S_{1\text{-loop}}=0$ identically for black holes were
+all \textbf{formally retracted} in Paper~X.
 
-\subsection{Paper XI: The $\varphi$-spiral and the periodic table}
+\subsection{Paper XI: The $\vp$-spiral and the periodic table}
 
-\textit{Prerequisites:} Atomic units; Koopmans' theorem; Slater--Condon
-rules; Hartree--Fock theory.
+\textit{Prerequisites:} Atomic units; Koopmans' theorem; Slater--Condon rules;
+Hartree--Fock theory.
 
-Paper~XI~\cite{Paper11} is a corollary of Papers~III and~IV rather than a new physical
-framework. Its central observation: since $\aem$ and $m_e$ are both derived
-from $\TCMB$ alone, the Rydberg energy $E_{\mathrm{Ry}} = \aem^2 m_e/2$
-is a \emph{fixed, calculable tower level} $n(E_{\mathrm{Ry}}) = -12.102$
-with no free parameters. The entire atomic energy scale is therefore a
-prediction of the condensate, not an input.
+Paper~XI~\cite{Paper11} is an atomic-physics corollary of Papers~III--IV~\cite{Paper3,Paper4}.
+Because $\aem$ and $m_e$ derive from $\TCMB$ (up to Paper~IV's $+0.22\%$
+electron-mass residual), the Rydberg energy $\ERy = \aem^2 m_e/2 = 13.6057\,\mathrm{eV}$
+occupies a fixed tower level $n(\ERy) = -12.102$. Placing first ionisation
+energies on the $\vp$-spiral highlights: (i)~the visible spectrum coincides with
+$\Lcond\,\vp^{20} = 1.799\,\mathrm{eV}$; (ii)~H and O are near-degenerate
+($\Delta n = 0.0015$); and (iii)~Goldschmidt substitution pairs cluster within
+$\Delta n < 0.004$. Paper~XI is explicit that $Z_{\mathrm{eff}}(\mathrm{O})=2$
+is a Slater--Condon re-parametrisation of the measured ionisation energy (not
+an independent first-principles prediction), and that its small $O(\aem)$
+excess is ordinary $2p^4$ electron correlation.
 
-Placing all first ionisation energies of the elements on the
-$\vp$-spiral $r = e^{n\ln\vp}$ produces three structural observations:
-(i) the visible electromagnetic spectrum ($1.77$--$3.1\,\mathrm{eV}$)
-coincides with the pure tower level $\mathcal{L}_{\mathrm{cond}}\vp^{20}
-= 1.799\,\mathrm{eV}$ to $1.7\%$, the same index as the electron mass;
-(ii) hydrogen and oxygen are near-degenerate on the spiral
-($\Delta n = 0.0015$, $0.15\%$), a geometric consequence of the Rydberg
-being a fixed tower level;
-(iii) Goldschmidt geochemical substitution pairs cluster within
-$\Delta n < 0.004$ on the spiral.
+\subsection{Paper XII: CMB energy identity (and superseded normalisation proof)}
 
-The paper is explicit about the status of $Z_{\mathrm{eff}}(\mathrm{O})=2$:
-it is a re-parametrisation of the measured oxygen ionisation energy through
-the Slater--Condon angular algebra, not an independent prediction of the
-value (the screening that returns $Z_{\mathrm{eff}}=2$ is fixed by the
-measured energy). The residual $O(\alpha)$ excess is numerically close to
-$3\alpha/8\pi$, but that form is excluded on scaling grounds; it is the
-ordinary $2p^4$ correlation energy, not a condensate correction.
+\textit{Prerequisites:} Papers~I--III~\cite{Paper1,Paper2,Paper3}; elementary
+trigonometry.
 
-\subsection{Paper XII: Profile normalisation and the one-parameter chain}
-
-\textit{Prerequisites:} Papers~I--III (gradient energy integrals $J_{2a}$,
-$J_4$; virial self-consistency $V(b^*)=\vp$; Linking Scale ratio
-$J_4/J_{2a}=2^{4/3}/\vp^5$); thermodynamics of a field in a radiation bath.
-
-Paper~XII~\cite{Paper12} closes the last logical gap in the series by proving the profile
-normalisation conjecture $\vp^9\sqrt{J_{2a}J_4}=10$, the step needed to
-make $m_e$ derivable from $\TCMB$ alone.
-The proof is short and uses no numerical input.
-
-\textbf{The key identity.}
-The condensate scale satisfies $\rho_{\mathrm{CMB}} = 10\,\Lambda_{\mathrm{cond}}^4$
-exactly: from $\Lambda_{\mathrm{cond}} = \TCMB(\pi^2/150)^{1/4}$ and
-$\rho_{\mathrm{CMB}} = (\pi^2/15)\TCMB^4$, the ratio is $150/15=10$,
-a pure arithmetic identity.
-The integer $10 = \mathrm{ord}(q_{2I})$ is therefore literally the CMB
-energy density in natural units.
-
-\textbf{The equivalence.}
-The paper proves that the conjecture is \emph{equivalent} to the thermodynamic
-condition $E_{\mathrm{fb}}/V_{\mathrm{torus}} = \rho_{\mathrm{CMB}}$:
-the condensate's gradient energy density equals the ambient CMB energy density.
-Using the proved ratio $J_4/J_{2a}=2^{4/3}/\vp^5$, both sides reduce to the
-geometric constraint $R_0 C^{*2} = 5/(\vp^{23}\pi^2)$.
-The equilibrium condition holds because the condensate torus adjusts its size
-until its energy density matches the CMB background --- the standard
-thermodynamic condition for a field embedded in a radiation bath.
-Combined with $\rho_{\mathrm{CMB}}=10\,\Lambda_{\mathrm{cond}}^4$, this forces
-the conjecture.
-
-\textbf{The one-parameter chain.}
-\[
-  \TCMB
-  \;\xrightarrow{\Lambda_{\mathrm{cond}}}\;
-  \rho_{\mathrm{CMB}}=10
-  \;\xrightarrow{E_{\mathrm{fb}}/V=\rho_{\mathrm{CMB}}}\;
-  \vp^9\sqrt{J_{2a}J_4}=10
-  \;\xrightarrow{\text{Paper~I~\cite{Paper1}}}\;
-  m_e = \Lambda_{\mathrm{cond}}\,\vp^{20}\,e^{4\pi-3/400}.
-\]
-
-\textbf{Additional results.}
-(i)~Pentagon identities $\vp=2\cos(\pi/5)$, $\sin(\pi/5)=\frac{1}{2}\sqrt{\mu^*}$,
-$\sin(2\pi/5)=\frac{\vp}{2}\sqrt{\mu^*}$ (where $\mu^*=3-\vp$).
-(ii)~Quadratically-convergent Newton--icosahedral series
-$q^*=\pi/5+d_1+d_2+\cdots$, $b^*=\tan^2(q^*)/8$, with first correction
-$d_1=\frac{\vp\sqrt{\mu^*}}{12}\cdot\frac{8\sqrt{\mu^*}-3\pi}{5\vp\sqrt{\mu^*}/4-\pi}$
---- an alternating $(\vp,\pi)$-series structurally parallel to the $\alpha^{-1}$
-formula of Paper~IV~\cite{Paper4}.
-(iii)~Exact toroidal integral
-$I_{\mathrm{tor}}(x)=\frac{2}{15}\,{}_2F_1(2,2;\frac{7}{2};-x^2)$,
-with the exact evaluation $I_{\mathrm{tor}}(1)=\pi-3$ at equal radii $x=1$.
+Paper~XII~\cite{Paper12} has a clean split between exact surviving identities
+and superseded thin-torus/product-energy claims:
+\begin{itemize}[noitemsep]
+  \item \textbf{Surviving exact results:} Theorem~A proves the exact arithmetic
+    identity $\rho_{\mathrm{CMB}} = 10\,\Lcond^4$ ($150/15 = 10 = \Qgrp(\twoI)$);
+    Theorem~B records the exact pentagon identities $\vp = 2\cos(\pi/5)$,
+    $\sin(\pi/5)=\tfrac{1}{2}\sqrt{\mu^*}$, $\sin(2\pi/5)=\tfrac{\vp}{2}\sqrt{\mu^*}$;
+    Theorem~C gives a quadratically convergent Newton series for the 1D
+    thin-torus benchmark equation $q\cot q = 8\vp/15$ ($b^*=\tan^2(q^*)/8
+    \approx 0.067151$).
+  \item \textbf{Superseded / retired results:} Theorem~E and its corollaries
+    (claiming to prove $\vp^9\sqrt{J_{2a}J_4}=10$ and $x^*=R_0/C^*\approx 8.21\times 10^{-10}$
+    from thermodynamic equilibrium) rested on the retired \emph{product energy}
+    $E_{\mathrm{fb}} = J_{2a}J_4/\vp^5$ (geometrically yielding an impossible
+    self-intersecting torus $C^*/R_0\sim 10^9$); Theorem~D's naive
+    $\theta$-averaged toroidal integral was superseded by Paper~XIV's exact
+    unaveraged Laplacian (and its claimed evaluation $I_{\mathrm{tor}}(1)=\pi-3$
+    was an algebraic error, since $\frac{2}{15}\,{}_2F_1(2,2;\frac{7}{2};-1)
+    \approx 0.05806\neq \pi-3$). Similarly, the cited $-\aem/\pi$ ($0.013\%$)
+    electron-mass shift was retracted in Paper~IV.
+\end{itemize}
+Readers should therefore use Paper~XII solely for the exact CMB identity
+(Theorem~A) and trigonometric/Newton identities (Theorems~B--C); all downstream
+papers (Papers~XIV--XXIII) have removed dependencies on Theorem~E.
 
 \subsection{Paper XIII: Atomic quantum mechanics from the condensate}
 
-\textit{Prerequisites:} Paper~X~\cite{Paper10} (canonical quantisation, Hilbert space);
-Paper~VII~\cite{Paper7} (chameleon screening); Paper~I~\cite{Paper1} (Hopf charge $Q=10$, $\twoI$ symmetry);
-non-relativistic quantum mechanics (Schr\"odinger equation, angular momentum,
-Hartree--Fock theory).
+\textit{Prerequisites:} Paper~VII~\cite{Paper7} (chameleon screening);
+Paper~X~\cite{Paper10}; non-relativistic quantum mechanics.
 
-Paper~XIII~\cite{Paper13} proves that standard atomic and molecular quantum mechanics follows
-from the condensate quantum theory (Paper~X) without additional postulates.
-It contains ten main results in three groups.
-
-\textbf{Group 1: The Schr\"odinger equation.}
-The one-particle sector of the Paper~X~\cite{Paper10} Hilbert space, restricted to the
-translation fibration of the condensate, gives the momentum operator
-$\hat{p} = -i\hbar\nabla$ as the Noether current (Lemma \texttt{lem:momentum}).
-Born--Oppenheimer separation of the slow (nuclear) and fast (condensate)
-degrees of freedom yields the time-independent Schr\"odinger equation
-$H\psi = E\psi$ with $H = -\hbar^2\nabla^2/(2m_e) + V(r)$ as a mathematical
-theorem (Theorem~7.4). The non-adiabatic coupling
-vanishes \emph{exactly} (Theorem~7.7), not as an
-approximation --- a consequence of the condensate's spectral gap $\vp^2-1$.
-
-\textbf{Group 2: Spin and statistics.}
-The electron is a $Q=2$ (Paper~I~\cite{Paper1} gradient-knot. Its winding structure
-under $\twoI$ gives $\pi_1(\mathrm{SO}(3)) = \ZZ_2$ holonomy, proving
-spin-$\tfrac{1}{2}$ as a topological theorem (Theorem~8.1).
-Fermi statistics and the Pauli exclusion principle follow as corollaries.
-The complete spin tower $J = Q/4$ (Theorem~8.6) assigns
-$J=0$ to $Q=0$ (vacuum), $J=1/2$ to $Q=2$ (electron), $J=1$ to $Q=4$ (photon),
-$J=3/2$ to $Q=6$ (gravitino), $J=2$ to $Q=8$ (graviton).
-
-\textbf{Group 3: Atomic structure.}
-Chameleon screening (Paper~VII~\cite{Paper7}) at atomic densities exponentially suppresses
-the condensate correction to $O(e^{-\rho_{\rm atom}/\rho_\infty})$, proving
-that the Coulomb potential and spherical harmonics emerge from first principles
-(Paper~XII~\cite{Paper13}~Theorem~4.1). The result extends to
-multi-electron atoms: the Hartree--Fock equations are exact within the
-condensate framework (Paper~XII~\cite{Paper13}, Corollary~4.6).
-
-\textbf{Testable prediction.}
-The free-electron mass anisotropy in the CMB rest frame
-(Proposition~6.1):
+Paper~XIII~\cite{Paper13} derives the condensate-modified hydrogen Hamiltonian
+from the semi-Dirac anisotropic suppression law
+$S_{\mathrm{eff}}(\theta,\rho_E)=\sin^4\theta/[\vp^6(1+\bst\rho_E)]$:
 \begin{equation}
-  \frac{\Delta m}{m_e} = \frac{1}{\vp^8} \approx 2.13\%,
+  H_{\mathrm{eff}} \;=\; -\frac{\hbar^2}{2m_e}\nabla^2 - \frac{e^2}{r}
+  - \frac{\varepsilon(r)}{2m_e r^2}L^2,
+  \qquad
+  \varepsilon(r) = \frac{1}{\vp^6(1+\bst\rho_E(r))}.
 \end{equation}
-measurable via Penning trap cyclotron frequency comparison at
-$\delta\omega/\omega \sim 10^{-4}$.
+Inside atoms, the nuclear Coulomb field energy density drives
+$\bst\rho_{E,\mathrm{atom}}(a_0)\approx 2.80\times 10^{26}$, chameleon-screening
+the anisotropy to $\varepsilon(a_0)\approx 1.99\times 10^{-28}$ so standard
+spherical harmonics and Hartree--Fock atomic structure emerge intact.
+Spin-$\tfrac{1}{2}$, Fermi statistics, Pauli exclusion, and $g=2$ follow from
+the double cover $\twoI\subset\mathrm{SU}(2)$ ($\pi_1(\mathrm{SO}(3))=\Ztwo$).
 
-\subsection{Paper XIV: Thick-torus toroidal correction and electroweak closure}
+\emph{Audit note:} Paper~XIII explicitly separates the $J=Q/4$ spin-tower
+assignment as \emph{conjectural} (keeping $\QH=1$/$\QDFH=2$ notation distinct),
+and \textbf{formally retracts} its earlier Penning-trap free-electron mass
+anisotropy test ($\Delta m/m_e = 1/\vp^8 \approx 2.13\%$).
 
-\textit{Prerequisites:} Papers~I--III (gradient energy integrals $J_{2a}$,
-$J_4$; modified BPS equation; WZW normalization);
-Paper~IV~\cite{Paper4} (Yukawa coupling formula, $\vEW$ prediction);
-toroidal geometry; azimuthal averaging.
+\subsection{Paper XIV: Exact toroidal geometry, covariant no-go, and the Higgs boson mass}
 
-Paper~XIV~\cite{Paper14} closes the last numerical gap in the series: the $0.69\%$
-residual between the predicted and measured electroweak VEV.
-The thin-torus approximation used in Paper~IV~\cite{Paper4} gives
-$\vEW^{\rm pred} = 247.9\,\mathrm{GeV}$ ($+0.69\%$ above the measured
-$246.2\,\mathrm{GeV}$). Paper~XIV~\cite{Paper14} computes the $O(R_0^{-2})$ thick-torus
-correction exactly.
+\textit{Prerequisites:} Papers~I--IV~\cite{Paper1,Paper2,Paper3,Paper4};
+toroidal differential geometry; $\mathrm{SU}(2)_3$ WZW torus conformal blocks
+(KZB monodromy).
 
-\textbf{The exact azimuthal reduction.}
-All $\chi$-integrals on the condensate torus (major radius $R_0=3$,
-minor radius $\rho$) are evaluated in closed form via three identities:
-$\langle r\rangle = R_0$, $\langle 1/r\rangle = 1/\sqrt{R_0^2-\rho^2}$,
-$\langle 1/r^2\rangle = R_0/(R_0^2-\rho^2)^{3/2}$ (Proposition~4.1).
+Paper~XIV~\cite{Paper14} splits cleanly into two audited parts:
+\begin{enumerate}[noitemsep]
+  \item \textbf{Part~I (Exact toroidal Laplacian and covariant no-go):}
+    Derives the exact toroidal Laplacian and proves that while naive
+    $\chi$-averages of $O(1/R_0)$ linear terms vanish, the first-order
+    inner/outer wall distortion $f_1(\rho)\cos\chi$ feeds directly into both
+    $m=0$ and $m=2$ channels at $O(R_0^{-2})$ in a polarized vacuum; moreover,
+    any $\mathrm{SO}(3)$-covariant weight cancels identically in
+    $E_{\mathrm{tor}}/E_{\mathrm{pol}} = (\rho/r)^2$, leaving $C^*$ flexible
+    in unweighted-$J_4$. Consequently, Paper~XIV \textbf{formally retracts} the
+    earlier May~2026 thin-torus $\chi$-averaging patch, the $\vp^8+1$ toroidal
+    factor, the fixed weighted-$J_4$ root $C_2^*=3.4318$, and the Yukawa
+    $0.69\%\to 0.04\%$ closure ($\vEW$ remains $247.9\,\mathrm{GeV}$, $+0.69\%$).
+  \item \textbf{Part~II (Surviving Model~II WZW Higgs boson mass):}
+    From the condensate's scalar breathing sector ($Q_{\mathrm{em}}=0, J=0$),
+    the pentagon Parseval sum $\sum_{n=1}^{k+1}\sin^2(n\pi/(k+2))=(k+2)/2=5/2$
+    (KZB torus conformal-block normalisation) combines with the WZW stiffness
+    ratio $r_{\mathrm{WZW}} = 2^{4/3}/\vp^5$ to give
+    \begin{equation}
+      \lambda_H = \frac{k+2}{2}\,r_{\mathrm{WZW}}^2
+      = \frac{5\cdot 2^{5/3}}{\vp^{10}} = 0.12907,
+      \qquad
+      \mH = \sqrt{k+2}\,r_{\mathrm{WZW}}\,\vEW = 125.10\,\mathrm{GeV},
+    \end{equation}
+    matching the PDG~2024 value $125.20\pm 0.11\,\mathrm{GeV}$ to $-0.08\%$
+    (and ATLAS Run~1+2 $125.11\pm 0.11\,\mathrm{GeV}$ to $0.13\sigma$).
+\end{enumerate}
 
-\textbf{The closed-form toroidal correction.}
-The 3D Faddeev--Niemi integrals decompose as
-(Theorem~4.3):
-\begin{align}
-  J_4^{3D} &= R_0\,I_4 + (\vp^8+1)\,I_{2a}^{\rm tor}, \\
-  J_{2a}^{3D} &= R_0\,I_{2a} + (\vp^8+1)\,I_4^{\rm tor},
-\end{align}
-where $Q_t^2 = \vp^8+1 \approx 47.979$ is the toroidal winding parameter
-and $I_n^{\rm tor}$ are 1D integrals with weight
-$\rho/\sqrt{R_0^2-\rho^2}$. The cross-coupling structure (azimuthal
-winding feeds $J_4$; Hopf density feeds $J_{2a}$, swapped from the
-1D assignment) resolves the factor-of-4.2 discrepancy between thin-torus
-and full 3D computations. At $C^*=3.4318$, $R_0=3$:
-$J_4^{3D}/J_{2a}^{3D} = 0.22717$ versus WZW target $0.22721$ ($0.018\%$).
+\subsection{Paper XV: The $\QH=3$ trefoil sector and quark charges}
 
-\textbf{Yukawa correction and closure.}
-The Paper~I~\cite{Paper1} WZW formula $d\ln y_e/dC^* = 1/(2k) = 1/6$ combined with
-$\delta C^* = C^{*,3D} - C^{*,{\rm thin}} = 3.432 - 3.392 = 0.040$
-gives (Corollary~4.7):
-\begin{equation}
-  \frac{\delta y_e}{y_e} = \exp\!\left[\frac{\delta C^*}{2k}\right] - 1
-  \approx +0.68\%,
-\end{equation}
-which reduces $\delta\vEW/\vEW$ from $+0.69\%$ to $0.04\%$ and
-$\delta\Lambda_{\mathrm{QCD}}/\Lambda_{\mathrm{QCD}}$ from $+0.97\%$
-to $0.04\%$. The toroidal parameter $\vp^8+1$ equals the Paper~XIII~\cite{Paper13}
-tangential mass numerator, connecting the thick-torus geometry to the
-free-electron mass anisotropy.
+\textit{Prerequisites:} Level-$1$ WZW models and conformal embeddings; Verlinde
+formula; McKay correspondence; trefoil knot theory and Brieskorn spheres.
 
-\textbf{The Higgs boson mass.}
-The condensate's $Q=0$, $J=0$ sector (Paper~XIII spin tower $J=Q/4$) is the scalar
-Higgs sector. The condensate fills space as a scalar background whose VEV generates
-fermion masses; the Higgs boson is the radial breathing mode of the condensate around
-this equilibrium, not a topological excitation.
-The quartic self-coupling is (Theorem~6.11):
-\begin{equation}
-  \lambda = \frac{k+2}{2}\,r_{\mathrm{WZW}}^2
-  = \frac{5\cdot 2^{5/3}}{\vp^{10}} = 0.12907,
-\end{equation}
-giving Higgs mass $\mH = \sqrt{k+2}\,r_{\mathrm{WZW}}\,\vEW
-= \sqrt{5}\,(2^{4/3}/\vp^5)\,\vEW = 125.10\,\mathrm{GeV}$,
-which is $0.13\sigma$ from the ATLAS combined Run~1+2 measurement
-$125.11\pm0.11\,\mathrm{GeV}$ (residual $-0.01\%$).
-The derivation involves two layers.
-The \emph{profile layer}: the ratio $r_{\mathrm{WZW}} = J_4/J_{2a} = 2^{4/3}/\vp^5$
-is the same stiffness ratio that governs the Yukawa coupling and the toroidal
-correction; it determines $\lambda \propto r_{\mathrm{WZW}}^2$.
-The \emph{WZW layer}: the normalization factor $(k+2)/2 = 5/2$ equals the
-pentagon Parseval sum $\sum_{n=1}^{k+1}\sin^2(n\pi/(k+2)) = (k+2)/2$
-(a consequence of the $(k+2)$-th roots of unity summing to zero), proved to be
-the correct torus four-point normalization via the KZB $b$-cycle monodromy
-(Falceto--Gaw\c{e}dzki 1996): on the torus, periodic conformal block boundary
-conditions replace the plane OPE weights $(C^j)^2 d_j$ with the modular
-weights $d_j^2\sin^2(\pi/(k+2))$, which sum to $(k+2)/2$ by the Parseval
-identity.
-The plane result $(3-\vp)r_{\mathrm{WZW}}^2$ gives $\mH \approx 93\,\mathrm{GeV}$;
-the torus enhancement $\sqrt{5}\vp/2 \approx 1.809$ lifts this to $125.10\,\mathrm{GeV}$.
+Paper~XV~\cite{Paper15} extends the framework to the $\QH=3$ quark/baryon
+sector (trefoil $T_{2,3}$, binary tetrahedral group $\twoT\subset\twoI$ of
+order~$24$, index~$5$). Four exact algebraic results stand unconditionally:
+\begin{itemize}[noitemsep]
+  \item \textbf{McKay chain and colour $\Zthree$:}
+    $\twoT\leftrightarrow\widehat{E}_6$ gives $(E_6)_1$ ($c=6$, Rule~3), which
+    admits the exact conformal embedding
+    $(E_6)_1\supset\mathrm{SU}(3)_1^{\times 3}$ ($c=6=3\times 2$).
+    Paper~XV corrects an earlier group-theory slip: $\mathrm{Out}(\twoT)\cong\Ztwo$
+    (NOT $\Zthree$); colour $\Zthree$ is the character group
+    $\mathrm{Hom}(\twoT,U(1)) = (\twoT/Q_8)^\wedge \cong \Zthree$ and the
+    affine graph symmetry $\mathrm{Aut}(\widehat{E}_6)\supset\Zthree$, both
+    invisible in $\twoI$ ($\mathrm{Hom}(\twoI,U(1))=\{1\}$,
+    $\mathrm{Aut}(\widehat{E}_8)=\{1\}$).
+  \item \textbf{Quark charges:} From the $\mathrm{SU}(3)_1$ conformal weight
+    $h_{(1,0)} = (\omega_1,\omega_1)_{A_2}/2 = 1/3$ and traceless trinification
+    charge generator, $|Q_d| = h_{(1,0)} = 1/3$ and $|Q_u| = 2h_{(1,0)} = 2/3$
+    (uniquely at $N=3$).
+  \item \textbf{Bogomolny coupling $\lambda_3 = \vp^6$:} Assigning
+    $\QH=3\leftrightarrow j=3/2$ (simple current $d_{3/2}=1$,
+    $\tfrac{3}{2}\otimes\tfrac{3}{2}=0$) yields $\lambda_3=\vp^6$ via Model~II
+    level-$k$ scaling ($r_3(k)/r_2(k)=2^{-1/k}$).
+  \item \textbf{Brieskorn uniqueness:} $\Sigma(2,3,5)$ is the unique coprime
+    Brieskorn sphere satisfying $(p+q)^2-8q=1$ and $\chi(S^2(p,q,p+q))>0$,
+    with $1/\chi = |\pi_1(\Sigma(2,3,5))|/4 = h(E_8) = 30$.
+\end{itemize}
+\emph{Audit note:} All earlier weighted-$J_4$ thin-tube and Paper~XII claims
+($C_3^*=2.5062$, $C_2^*=3.4318$, $3/(4C_3^{*2})$, $\vp^9\sqrt{J_{2a}J_4}=3$,
+$V_3=9/(5\vp^{17})$) are \textbf{formally retracted} in Paper~XV.
 
-\subsection{Paper XV: The $Q_H=3$ trefoil sector and quark charges}
+\subsection{Paper XVI: Quark generation-mass search and 3D $\QH=3$ relaxation}
 
-Paper~XV extends the framework from the $Q_H=2$ lepton sector (torus, $\twoI$,
-$\mathrm{SU}(2)_3$) to the $Q_H=3$ quark sector (trefoil knot $T_{2,3}$,
-binary tetrahedral group $2T$, $\mathrm{SU}(3)_1$).
+\textit{Prerequisites:} Paper~XV~\cite{Paper15}; one-loop multi-threshold QCD
+running; 3D lattice gradient flow on $S^2$.
 
-\textit{QFT/GR prerequisites:} WZW models and conformal field theory at level~1;
-Verlinde formula and modular S-matrix; McKay correspondence for finite
-subgroups of $\mathrm{SU}(2)$; basic knot theory (trefoil, writhe, Hopf invariant);
-fusion categories at level $k=3$.
+Paper~XVI~\cite{Paper16} documents a systematic negative-results survey of the
+six-order-of-magnitude quark mass hierarchy: six candidate mechanisms
+(600-cell vertices, $\twoT$ 1D irreps, $\mathrm{SU}(3)$ level, $\twoT/Q_8$
+coset, generation-dependent colour shift, $E_8$ Coxeter labelling) are each
+ruled out for stated structural reasons. A seventh mechanism --- the
+Y-junction energy --- is computed numerically and found negligible
+($E_\cup/E_{\mathrm{baryon}}\sim 10^{-7}$), while one-loop multi-threshold
+QCD running of Paper~V's retired (and invalidated) $\delta n^{(C)}=1/2$
+colour-shift test ansatz matches $m_s$ to $0.09\%$ but
+undershoots the other five quarks by factors of $1.7$--$49$.
 
-\textbf{The McKay chain.}
-The binary tetrahedral group $2T\subset\twoI$ ($|2T|=24$, index~5)
-has McKay graph $\widehat{E}_6$ (7~nodes), giving $(E_6)_1$ as the
-McKay-direct WZW model ($c=6$).
-The conformal embedding $(E_6)_1\supset\mathrm{SU}(3)_1^{\times 3}$
-via the trinification $E_6\supset\mathrm{SU}(3)_C\times\mathrm{SU}(3)_L\times\mathrm{SU}(3)_R$
-provides an exact central-charge match $c=6=3\times 2$.
-This is mathematically stronger than the pentagon identification
-$k+2=5$ used for $Q_H=2$: the latter has no conformal embedding
-from $(E_8)_1$ to $\mathrm{SU}(2)_3$ (different central charges $c=8$ vs.\ $9/5$).
+\textbf{3D additive+$2I$ relaxation test (Section~12.4).}
+Testing the $\QH=3$ landscape directly on the physical unweighted-$J_4$
+functional~\eqref{RG:eq:E3d} with the $\twoI$-invariant $A_5$ potential
+($\bst=0.6855$, $\varepsilon^*=1.42\times 10^{-4}$, $N=64^3$ and $N=128^3$, verified to
+finite-difference gradient accuracy $2.4\times 10^{-10}$, with exact Gauss
+linking and Alexander determinant $|\Delta_K(-1)|$) yields a sharp contrast:
+\begin{itemize}[noitemsep]
+  \item At $N=128$ ($h_0=0.125$, step~350, zero rejections), the $\QH=3$
+    \emph{unknot ring} ($W=Z_1^3/(Z_2+\delta)$, $|\Delta(-1)|=1$) settles
+    smoothly with zero lattice slip onto a strongly bound plateau ($E=6765$,
+    $V=1.615\approx\vp$, $E_3/E_1 = 2.301$ vs.\ Vakulenko--Kapitansky
+    $3^{3/4}=2.280$, $\sim 23\%$ bound below $3E_1$).
+  \item At $N=128$, the $\QH=3$ \emph{trefoil} ($W=Z_1/(Z_1^2+Z_2^3)$,
+    $|\Delta(-1)|=3$) stays topologically intact through step~350 (establishing
+    that the $N=64$ step-150 pinch was a coarse-grid artifact), yet sits at
+    $E=12{,}219$ ($1.81\times$ above the $\QH=3$ ring and $1.39\times$ above
+    $3E_1$, still relaxing).
+\end{itemize}
+Thus the axial unknot ring is the lower-energy $\QH=3$ state in the additive+$2I$
+functional; longer $N=128$ continuation ($1000+$ steps) is needed to test whether
+the $\QH=3$ trefoil settles into a metastable excited minimum or eventually unknots.
 
-\textbf{Quark charges.}
-The trinification charge generator $Q=T_{3L}+T_{8L}/\!\sqrt{3}$
-is uniquely fixed by $\mathrm{SU}(3)_L$ group theory (tracelessness plus
-$\mathbb{Z}_3$ centre compatibility; no SM hypercharge matching is used).
-The charge-generator direction $\mu=2\omega_1$ and the $\mathrm{SU}(3)_1$
-conformal weight $h_{(1,0)}=(\omega_1,\omega_1)_{A_2}/2=1/3$
-give both quark charges from the single number
-$(\omega_1,\omega_1)_{A_2}=2/3$:
-$|Q_d|=h_{(1,0)}=1/3$, $|Q_u|=2h_{(1,0)}=2/3$.
-This holds only at $N=3$: the unique $N$ with
-$h_{\mathrm{fund}}(\mathrm{SU}(N)_1)=1/N$.
+\subsection{Paper XVII: The $\QH=1$ neutrino sector and the GKO $M(5,6)$ coset}
 
-\textbf{The Bogomolny parameter $\lambda_3=\vp^6$: proved.}
-The $j=3/2$ simple current of $\mathrm{SU}(2)_3$ has quantum dimension~$1$,
-self-fusion $\tfrac{3}{2}\otimes\tfrac{3}{2}=0$ ($N_{\mathrm{fus}}=1$),
-and the sector assignment $Q_H=3\leftrightarrow j=3/2$ is proved
-by three independent arguments:
-(i)~triple-fusion multiplicity plus $\pi_3(S^2)=\mathbb{Z}$
-topological uniqueness;
-(ii)~Verlinde uniqueness ($|S_{j,1/2}/S_{j,0}|=\vp$ only at
-$j=0$ and $j=3/2$);
-(iii)~$\mathbb{Z}_2$ charge parity pre-filtering.
-The LSC formula then gives $s_{\mathrm{opt}}^{2k}=1$,
-hence $\lambda_3=\vp^6$ in three lines.
-All previously conditional results ($r_3=2/\vp^5$,
-$\vp^9\sqrt{J_{2a}J_4}=3$, $V_3=9/(5\vp^{17})$, $C_3^*=2.5062$)
-are now unconditional.
+\textit{Prerequisites:} Papers~XV--XVI~\cite{Paper15,Paper16}; $A$-type McKay
+classification; Goddard--Kent--Olive (GKO) cosets; neutrino mixing.
 
-\textbf{The second-order curvature correction.}
-The leading-order trefoil formula $r_3 = 3/(4C_3^{*2})+\langle\kappa^2\rangle/2$
-gives $C_3^*=2.497$. The $O(\langle\kappa^4\rangle)$ correction is computed
-exactly via Beta-function integration of the BS profile in normalised tube
-coordinates: $\delta r_3^{(\kappa^4)} = 9\langle\kappa^4\rangle/(4 C_3^{*4})
-= 0.000938$ for $T_{2,3}$, shifting the saddle parameter to
-$C_3^*=2.5062$ ($0.392\%$ shift from the leading-order value). This is the
-trefoil-sector analogue of Paper~XIV's thick-torus correction, and likewise
-leaves $\lambda_3$ unaffected: the Bogomolny parameter is fixed independently
-by the sector-assignment proof, while the curvature correction refines only
-the geometric saddle parameter $C_3^*$.
-
-Three exact WRT results provide independent corroboration:
-the framing phase $\theta_{3/2}^3=i$ (primitive 4th root),
-the quantum dimension $\dim_q(3/2;3)=1$ (string tension minimised),
-and the pure-unit-modulus WRT contribution ($|$WRT$|=1$, no
-dimensional renormalisation under trefoil surgery).
-
-\subsection{Paper XVI: The quark generation-mass search}
-
-\textit{Prerequisites:} Everything required for Paper~XV, plus one-loop
-multi-threshold QCD running; basic Beta-function/gradient-flow numerics.
-
-Paper~XV fixes the qualitative quark structure but leaves the
-generation-mass hierarchy open: the inter-generation WZW T-matrix phases
-give only an $O(1)$ correction, so the dominant six-order-of-magnitude
-hierarchy from $m_u$ to $m_t$ needs a mechanism not supplied by Paper~XV.
-Paper~XVI is a systematic negative-results survey: six candidate
-mechanisms are tested and each is ruled out for a specific, stated
-structural reason (wrong order of magnitude, a symmetry that fails to
-supply an independent generation label, a level-rigidity obstruction,
-an asymmetric coset splitting, a residual that is not a smooth function
-of generation index, and so on), rather than a vague failure to match
-data.
-
-\textbf{The Y-junction candidate.} A seventh, qualitatively distinct
-mechanism, motivated by colour confinement, is examined rather than
-ruled out: the trefoil's Y-junction string-tension energy
-$\sigma\cdot3R_0$, present only for $Q_H=3$ and absent for the
-unconfined $Q_H=2$ torus. The chameleon-sector scalar field and the
-Hopf profile function are shown to be the same field under an explicit
-map, removing one possible obstruction to the idea, but the Y-junction
-arms lie off the trefoil's own tube, so the string tension cannot be
-read off existing tube integrals. Both the string-tension energy and
-the junction energy are nevertheless computed --- the former
-analytically, the latter numerically via gradient flow in the junction
-domain --- and the junction energy itself is ruled out as a source of
-generation-dependence ($E_\cup/E_{\mathrm{baryon}}\sim10^{-7}$).
-
-\textbf{QCD running of the colour shift.} Paper~V's proved colour-level
-shift $\delta n^{(C)}=\tfrac12$ is run, for the first time with a
-proper one-loop multi-threshold treatment, from the condensate UV scale
-to the PDG comparison scale. The strange-quark prediction matches
-measurement to $0.09\%$; the other five generation predictions remain
-off by factors of $1.7$ to $49$, in a systematic, generation-growing,
-always-undershooting pattern --- consistent with, but not yet derived
-from, a missing confinement-related energy contribution.
-
-A QFT reader should treat this paper as a record of a genuinely open
-problem, documented so that later work does not re-walk the same ruled-out
-paths; it does not itself close the quark-mass hierarchy.
-
-\subsection{Paper XVII: The $Q_H=1$ sector and the neutrino}
-
-\textit{Prerequisites:} Everything required for Papers~XV--XVI; A-type
-ADE/McKay classification; PMNS mixing formalism.
-
-With $Q_H=3$ (quarks/baryons) and $Q_H=2$ (charged leptons) identified in
-Papers~XV--XVI, Paper~XVII completes the sector inventory by
-characterising $Q_H=1$. Four independent structural results identify it
+Paper~XVII~\cite{Paper17} characterises the minimal unknotted $\QH=1$ sector
 as the neutrino sector:
-
 \begin{itemize}[noitemsep]
-\item \textbf{Topology.} The $Q_H=1$ preimage of a regular value on $S^2$
-  is a single unknotted circle with writhe zero, in contrast to the
-  $Q_H=2$ torus and $Q_H=3$ trefoil.
-\item \textbf{Group theory.} $Q_H=1$ is organised by the cyclic group
-  $\Ztwo$ via the A-type McKay correspondence
-  $\Ztwo\leftrightarrow\widehat{A}_1$, rather than the E-type groups
-  governing the higher sectors. Since $\Ztwo$ and the colour $\Zthree$
-  are coprime, colour exclusion for $Q_H=1$ follows immediately,
-  strengthening the colour-exclusion theorem of Paper~XVI.
-\item \textbf{WZW model.} The associated model is $\mathrm{SU}(2)_1$
-  ($c=1$, two primaries), giving $Q_{\mathrm{group}}=6$ --- the smallest
-  in the sector hierarchy $\{3,6,10\}$ for $\{Q_H=3,Q_H=1,Q_H=2\}$.
-\item \textbf{Quantum dimension.} At $k=3$ the $j=\tfrac12$ primary has
-  $\dim_q=\vp$, matching the $Q_H=2$ sector and confirming $Q_H=1$ is
-  unconfined (a confined sector requires $\dim_q=1$).
+  \item \textbf{Topology and colour exclusion:} Regular preimages are single
+    unknotted circles with writhe zero. Organised by $\Ztwo\leftrightarrow\widehat{A}_1$
+    ($\Qgrp(\Ztwo)=2$), colour exclusion follows immediately since
+    $\mathrm{Aut}(\Ztwo)=\{1\}$, $\mathrm{Hom}(\Ztwo,U(1))\cong\Ztwo$, and
+    $\mathrm{Aut}(\widehat{A}_1)\cong\Ztwo$ are all coprime to~$3$.
+  \item \textbf{$\mathrm{SU}(2)_1$ WZW and Majorana self-conjugacy:} Rule~3
+    assigns $\mathrm{SU}(2)_1$ ($c=1$, primaries $j=0,\tfrac{1}{2}$,
+    $\dim_q=1$). Self-conjugacy ($j^*=j=\tfrac{1}{2}$) predicts Majorana
+    neutrinos.
+  \item \textbf{Genuine GKO coset $M(5,6)$:} Replacing an earlier invalid
+    quotient $\mathrm{SU}(2)_3/\mathrm{SU}(2)_1$, Paper~XVII establishes the
+    exact GKO coset
+    $(\mathrm{SU}(2)_3\times\mathrm{SU}(2)_1)/\mathrm{SU}(2)_4 = M(5,6)$
+    ($c = \tfrac{9}{5}+1-2 = \tfrac{4}{5}$): integer diagonal spin
+    $j_4\in\{0,1,2\}$ uniquely selects the $6$-primary $D_4$ $3$-state Potts
+    $\Zthree$ sector iff $(j_3,j_1)\in\{(0,0),(\tfrac{1}{2},\tfrac{1}{2}),(1,0),(\tfrac{3}{2},\tfrac{1}{2})\}$.
+  \item \textbf{Solar-angle ansatz:} The $\mathrm{SU}(2)_3$ S-matrix yields
+    $\tan\theta_{12}^{(0)} = 1/\vp$ ($\theta_{12}^{(0)}=31.72^\circ$ vs.\
+    measured $33.41^\circ$).
+\end{itemize}
+\emph{Audit note:} Earlier claims of $m_{\nu_1}\approx 42\,\mathrm{meV}$
+(which rested on retracted Paper~XII and violated Planck's
+$\sum m_\nu < 120\,\mathrm{meV}$ bound), an exact permutation PMNS matrix
+($\theta_{23}=90^\circ$), and a $m_{\nu_3}/m_{\nu_2}=5.845$ coset-gap mass
+ratio were \textbf{formally retracted}; absolute neutrino masses and full PMNS
+angles remain open problems.
+
+\subsection{Paper XVIII: Preimage topology, Jones arithmetic, and acoplanarity}
+
+\textit{Prerequisites:} Papers~XV--XVII~\cite{Paper15,Paper16,Paper17}; Jones
+polynomials and Kauffman bracket at $q_5=e^{2\pi i/5}$; satellite knots;
+three-jet kinematics.
+
+Paper~XVIII~\cite{Paper18} develops the preimage topology and experimental
+kinematics of the $\QH=3$ sector, separating exact knot theorems from
+\emph{Physical Identifications} and speculative correspondences:
+\begin{itemize}[noitemsep]
+  \item \textbf{Free trefoil vs.\ satellite Jones invariant:} At $q_5=e^{2\pi i/5}$,
+    the 1-component free trefoil $T_{2,3}$ has algebraic norm
+    $\mathrm{Norm}_{\mathbb{Q}(\zeta_5)/\mathbb{Q}}(V_{\mathrm{free}}(q_5)) = 11$
+    (a non-unit in $\ZZ[\zeta_5]$), whereas the 2-component satellite
+    satisfies $|V_{\mathrm{sat}}(q_5)| = 1/\vp$ (unit norm~$1$, differing from
+    the Hopf link $T(2,2)$ by a single phase). The rational/irrational split
+    tracks strand fusion parity.
+  \item \textbf{Composite reconnection ($\QH$: $2+2\to 3+1$):} Under the Master
+    Charge Dictionary, $T(2,2)+T(2,2)\to T(2,3)+U$ is a composite
+    $\QH$-conserving reconnection between two $\QH=2$ Hopf links producing a
+    $\QH=3$ trefoil and a $\QH=1$ unknotted Majorana twist soliton (distinct
+    from a spin-$0$ $\QH=0$ $q\bar q$ pion; earlier charge-violating particle
+    reactions $e^-+\pi^+\to p$ and $e^-+e^-\to p+\bar\nu$, as well as
+    $\dim_q(\mathrm{SU}(2)_1)=\vp$, are retired).
+  \item \textbf{Exact $T_{2,3}$ crossing geometry and $\phi^*$ prediction:}
+    The three crossing vertices sit $120^\circ$ apart in azimuth with tangent
+    vectors $-3r_0\hat{r}(2t_n)+2R_0\hat{\theta}(2t_n)$, tilted inward by
+    $\delta\approx 23.6^\circ$ (not purely in $z=0$), and lobe elevation angle
+    $\arcsin(0.3206)=18.70^\circ$. Under the baryon fragmentation
+    identification, baryon-initiated $\rho^+\rho^-$ events carry a
+    $\Zthree$-enforced $W(\phi^*)\propto 1+a_3\cos(3\phi^*)$ acoplanarity
+    signature (vs.\ standard $\cos(2\phi^*)$ for photon-initiated control).
+\end{itemize}
+Six-quark midpoint counting ($\binom{3}{1}+\binom{3}{2}=6$), writhe isospin,
+and Kelvin/Casimir tube modes are explicitly quarantined in a Speculative
+Correspondences section, and an earlier impossible positive-$\alpha$ $K_{\min}$
+extrapolation ($\alpha\approx -0.50$) is retracted.
+
+\subsection{Paper XIX: Dynamical quark-mass audit and cyclotomic identities}
+
+\textit{Prerequisites:} Papers~XV--XVIII~\cite{Paper15,Paper16,Paper17,Paper18};
+cyclotomic units in $\ZZ[\zeta_5]$; PDG quark-mass schemes.
+
+Paper~XIX~\cite{Paper19} audits dynamical quark-mass mechanisms in light of
+Paper~XVI's negative results and Paper~XVIII's preimage geometry:
+\begin{itemize}[noitemsep]
+  \item \textbf{Parametric minor-radius benchmark:} With $C_2^*$ flexible in
+    unweighted-$J_4$, $r_0=R_0/C_2^*$ is retained as a parametric thin-torus
+    benchmark (supported by the exact profile lemma $f'(1)=-C$) rather than an
+    exact continuum derivation. Two analytical falsifications (single-loss
+    cascade and uniform $\vp$-tower multiplier) hold unconditionally.
+  \item \textbf{Empirical $\sqrt{\vp}$ ladder (Observation):} The four
+    intra-triplet mass ratios exhibit an empirical mixed-scale $\sqrt{\vp}$
+    pattern anchored near $\sqrt{3/2}\,e^{8\pi/9}\approx 19.99$, explicitly
+    demoted to an \emph{Observation} with the $\overline{\mathrm{MS}}(M_Z)$
+    scheme-split caveat. An earlier open problem asking whether
+    $\sqrt{3/2}\,e^{8\pi/9} = 20$ exactly is retracted (impossible by
+    Gelfond--Schneider transcendence).
+  \item \textbf{Exact satellite cyclotomic identities (and retracted selector):}
+    For the 2-component satellite alphabet, both $\QH=3$ channels satisfy exact
+    identities in $\ZZ[\zeta_5]$ with unit ratios $u_1=1/\vp$ and
+    $u_2=-\vp\zeta_5$. However, the proposed \emph{unit-equivalence reaction
+    selector} is formally retracted: it is vacuous on the unit satellite
+    alphabet, fails (norm~$11$) on the 1-component free trefoil, and
+    $\vp\cdot\vp^{-1}=1$ refutes rationality preservation.
+\end{itemize}
+The leading solar angle $\tan\theta_{12}^{(0)}=1/\vp$ is cross-checked against
+Paper~XVII's genuine GKO coset $M(5,6)$.
+
+\subsection{Paper XX: Dynamical layer of the quark sector and SM $\Zsix$ charge}
+
+\textit{Prerequisites:} Papers~XV--XIX~\cite{Paper15,Paper16,Paper17,Paper18,Paper19};
+$E_6$ Coxeter data; $\mathrm{SU}(3)_1\subset(E_6)_1$ triality; SM centre
+structure.
+
+Paper~XX~\cite{Paper20} synthesises the quark sector's exact group theory and
+its dynamical heuristic layer:
+\begin{itemize}[noitemsep]
+  \item \textbf{Exact SM $\Zsix$ hypercharge rule:} Clarifying that
+    $\mathrm{SU}(3)_1$ ($c=2, h=1/3$) is a conformal subfactor of $(E_6)_1$
+    ($c=6, h=2/3$) --- NOT equal to it --- Paper~XX verifies the exact
+    Standard-Model $\Zsix$ quotient rule $t/3 + I + Y/2 \in \ZZ$ across all
+    seven SM fermion and Higgs multiplets, giving $\Qem \equiv -t/3 \pmod 1$
+    ($\{+\tfrac{2}{3},-\tfrac{1}{3}\}$ for colour triplets, integer charge for
+    colour singlets).
+  \item \textbf{$E_6$-native Coxeter structure and parity no-go:} The six SM
+    quarks occupy the six $E_6$ Coxeter exponents $\{1,4,5,7,8,11\}$, and a
+    parity no-go theorem shows the sign of the generation-1 electromagnetic
+    $u<d$ flip cannot be derived from any parity-even functional (requiring a
+    shared $\mathrm{SU}(3)_1$ Chern--Simons vacuum chirality bit).
+  \item \textbf{Demoted/retired dynamical heuristics:} The scale-flat breathing
+    mode premise ($E=K\cdot J_4$) is retired in favour of additive
+    unweighted-$J_4$, and the up-sector ratio $m_u/m_c = e^{-2\pi}$ ($A=6h(E_6)=72$,
+    mixing $k=3$ with $k=1$) is demoted to a Conjecture alongside the
+    isospin tangent-geometry model ($M_{\mathrm{down}}/M_{\mathrm{up}}\approx 0.189\to 0.153$).
+    The organising diagnostic remains: static-saddle sectors (leptons, $\aem$,
+    $\mH$) hit sub-percent accuracy while unconfined/transient quark-sector
+    estimates carry $O(\alpha_s)$ ($10$--$30\%$) residuals.
 \end{itemize}
 
-\textbf{Mass prediction.} The parameter-free formula
-$m_{\nu_1} = \TCMB(\pi^2/90)^{1/4}\cdot\vp^{12}\cdot e^{-5/144}
-\approx 42\,\mathrm{meV}$ follows from the same CMB-matching method as
-the electron mass (Paper~XII). It sits within the final target
-sensitivity of the Project~8 experiment ($m_\beta\geq40\,\mathrm{meV}/c^2$
-at $90\%$~CL); a non-detection at that sensitivity would falsify the
-$Q_H=1$ identification. The tower-level bound $n_\nu\geq42.02$ resolves
-a previous unwarranted integer-rounding artefact via Paper~VI's
-irrationality theorem for tower levels. The Wess--Zumino descent forces
-$k=1$ for the $Q_H=1$ condensate, and the resulting self-conjugacy of
-the $j=\tfrac12$ primary predicts Majorana neutrinos.
+\subsection{Paper XXI: The $D$-type dark sector ($2D_3, 2D_5$) and no-$E_7$ exclusion}
 
-\textbf{PMNS matrix.} The PMNS mixing matrix is derived exactly as a
-permutation, and $Q_{\mathrm{eff}}$ is derived from Brieskorn geometry.
-The remaining open problem is the $q$-series resummation converting
-branching functions into physical mixing angles beyond the coset
-structure (deferred to Paper~XX~\cite{Paper20}).
+\textit{Prerequisites:} Papers~XV--XVII~\cite{Paper15,Paper16,Paper17}; finite
+subgroups of $\mathrm{SU}(2)$; $\mathrm{SO}(2r)_1$ WZW models.
 
-\subsection{Paper XVIII: Preimage topology and confinement}
+Paper~XXI~\cite{Paper21} classifies every remaining finite subgroup of the
+$\twoI$ vacuum beyond the Standard-Model chain ($\Ztwo,\twoI,\twoT$), proving
+four exact algebraic theorems:
+\begin{enumerate}[noitemsep]
+  \item \textbf{No $E_7/2O$ matter:} Since $|2O|=48$ does not divide
+    $|\twoI|=120$, the binary octahedral group $2O$ ($\widehat{E}_7$) cannot
+    embed in $\twoI$.
+  \item \textbf{Exact binary dihedral classification:} $2D_n\subset\twoI$ if
+    and only if $n\in\{2,3,5\}$ (retracting an earlier list that included
+    $n=6,10,15,30$). Since $2D_2=Q_8\subset\twoT$, the only independent
+    sideways $D$-type branches are $2D_3$ ($\widehat{D}_5$, order~$12$) and
+    $2D_5$ ($\widehat{D}_7$, order~$20$, with $\mathrm{Out}(2D_5)\cong\Ztwo\times\Ztwo$).
+  \item \textbf{Sterile Dirac candidate via $\mathrm{SO}(2r)_1$:} Under
+    Master Rule~3, $2D_3\to\mathrm{SO}(10)_1$ ($r=5$) and
+    $2D_5\to\mathrm{SO}(14)_1$ ($r=7$). Both have odd $r$, so their spinor
+    primaries carry $\Zfour$ fusion ($s^*=c$, $s^4=1$) --- predicting a
+    \emph{Dirac} (non-Majorana) dark-matter candidate --- and colour neutrality
+    follows from $\mathrm{Hom}(2D_n,U(1))\cong\Zfour$ ($\gcd(4,3)=1$).
+  \item \textbf{Exact $T$-closure obstruction:} Across all $\mathrm{SO}(2r)_1$
+    ($r\ge 1$), the spinor and vacuum modular phases obey $T_s = -2T_0$
+    identically, obstructing odd-quarter $T$-matrix closure for every $r\ge 1$.
+    (Paper~XXI also corrects $j^*=j$ in $\mathrm{SU}(2)_k$ since $S^2=I$, and
+    formally retires CIZ $k=h-2$ levels.)
+\end{enumerate}
 
-\textit{Prerequisites:} Everything required for Papers~XV--XVII; Jones
-polynomials and the Kauffman bracket at roots of unity; satellite/cable
-(companion) knot constructions and the Temperley--Lieb algebra; three-jet
-event kinematics and the acoplanarity angle.
+\subsection{Paper XXII: First-order adjoint Polyakov transition and Dark Genesis}
 
-Paper~XVIII~\cite{Paper18} opens the \emph{dynamical} treatment of the $Q_H=3$
-sector, taking the trefoil's Hopf-preimage topology as the starting point and
-deriving three results, each stated with its epistemic status made explicit.
+\textit{Prerequisites:} Paper~XXI~\cite{Paper21}; Weiss/Polyakov effective
+potential; Clausen functions $\mathrm{Cl}_3$; semi-Dirac thermal integrals.
 
-\textbf{Confinement from Jones-polynomial arithmetic.}
-The satellite Jones invariant of the trefoil, computed by the $(2,3)$-cable
-construction, satisfies $|V_{\mathrm{sat}}(q_5)|=1/\vp$ at $q_5=e^{2\pi i/5}$
---- the \emph{same modulus} as the Hopf link, related by the single phase
-$V_{\mathrm{sat}}=q_5^{-1}V_{T(2,2)}$, not by a golden-ratio inversion. A
-satellite twist family locates the rational/irrational split: it tracks the
-\emph{fusion} of the cable strands (odd half-twist count irrational, even
-rational), not which $Q_H$ sector is involved. Whether the physical formation
-path passes through the rational unfused configuration, and whether the family's
-period~$10$ coincides with $Q_{\mathrm{gr}}=2(k+2)$, are flagged as open
-conjectures --- the paper is careful to label them as such.
-
-\textbf{Forced pion emission.}
-The reaction $Q_H{=}2+Q_H{=}2\to Q_H{=}3+Q_H{=}1$ is topologically forced:
-charge conservation ($2+2=3+1$) together with the component structure of the
-satellite construction means that of the four initial preimage circles three
-fuse into the trefoil and one cannot be absorbed, producing a $Q_H=1$ spectator.
-Pion emission in baryon formation is therefore a topological necessity, not a
-dynamical accident.
-
-\textbf{Process-dependent $\phi^*$ prediction.}
-The three crossing vertices of $T_{2,3}$ are $120°$ apart in azimuth with
-tangent vectors in the $z=0$ plane. When a baryon fragments to $\rho^+\rho^-$
-the relative decay-plane angle follows $W(\phi^*)\propto1+a_3\cos(3\phi^*)$,
-peaked at $2\pi/3$ with $a_1=a_2=0$ enforced by $\Zthree$ symmetry;
-photon-initiated $\rho^+\rho^-$ (no $Q_H=3$ parent) carries the standard
-helicity $a_2\cos(2\phi^*)$ form instead. The process-dependence is
-parameter-free and falsifiable.
-
-The paper also derives the tube excitation spectrum (a linear ``Kelvin'' mode
-$\omega=c_s k$, a Casimir zero-point, and a twist sine-Gordon kink) and records
-two further correspondences --- a six-quark counting from
-$\binom31+\binom32=6$ midpoint-breaking combinations, and an isospin assignment
-from the trefoil's $\Ztwo$ writhe asymmetry --- explicitly as conjectures.
-A reader should treat XVIII as the sector's dynamical scaffolding: sharp,
-falsifiable results (pion emission, $\phi^*$) alongside clearly-labelled open
-conjectures.
-
-\subsection{Paper XIX: The dynamical origin of quark masses}
-
-\textit{Prerequisites:} Everything required for Paper~XVIII; the Bogomolny
-profile function of the $Q_H=2$ sector; multi-component Jones polynomials
-(disjoint-union formula); arithmetic of cyclotomic units in $\ZZ[\zeta_5]$.
-
-Paper~XIX~\cite{Paper19} confirms and sharpens Paper~XVI's negative-results
-picture. Two facts established in Paper~XVIII change what the calculation is:
-the trefoil's $\Zthree$ symmetry is broken from the outset by the single
-perturbation site of the formation event, and the $Q_H=3$ configuration is
-transient and unstable --- so its observables are properties of the
-formation-and-decay \emph{process}, not of a static geometry. Quark masses are
-therefore characteristic scales of how a single incoming perturbation partitions
-across the trefoil during transit. The paper derives:
-
+Paper~XXII~\cite{Paper22} studies thermal confinement and baryon/dark-matter
+co-genesis in the early universe, cleanly separating exact thermal calculations
+from cosmological heuristics:
 \begin{itemize}[noitemsep]
-\item \textbf{The minor radius, fixed:} $r_0=R_0/C_2^*$, from the wall width
-  $\Delta\rho=1/C_2^*$ of the $Q_H=2$ Bogomolny profile via the satellite
-  embedding --- closing an open problem shared by Papers~XV and~XVIII.
-\item \textbf{Two hypotheses falsified analytically:} the single-loss-coefficient
-  cascade model, and the uniform $\vp$-tower generation multiplier (which misses
-  the observed intra-triplet ratios by orders of magnitude).
-\item \textbf{The $\sqrt\vp$ mass ladder:} the four intra-triplet generation
-  gaps form a geometric sequence of ratio $\sqrt\vp$, anchored at
-  $m_s/m_d=\sqrt{k/2}\,e^{8\pi/9}=19.99\approx n_e=20$ (the lepton CMB tower
-  level), giving $m_b$ to $0.7\%$, $m_t/m_c$ to $6\%$, and $m_c/m_u$ to $19\%$
-  --- the same always-positive, generation-growing residual pattern as
-  Paper~XVI.
-\item \textbf{The two-triplet mass-scale ratio:}
-  $M_{\mathrm{down}}/M_{\mathrm{up}}\approx0.189$ versus observed $0.157$, a
-  parameter-free consequence of the site-tangent geometry (refined to $0.153$
-  in Paper~XX).
-\item \textbf{The reaction rule:} multi-component Jones equivalence is
-  \emph{unit-equivalence} in $\ZZ[\zeta_5]$, not numerical equality of Jones
-  products; both $Q_H=3$ production channels are verified with explicit unit
-  factors ($1/\vp$ and $-\vp\zeta_5$).
+  \item \textbf{Exact $\Zthree$-invariant adjoint-trace Polyakov potential:}
+    Retiring an earlier fundamental-trace potential that explicitly broke
+    $\Zthree$, Paper~XXII evaluates the $\Zthree$-invariant adjoint-trace
+    semi-Dirac thermal potential in closed form via the Clausen function
+    $\mathrm{Cl}_3$, proving exact expansion coefficients
+    $a_1 = 0$, $a_2 = -9\ln 3$, $a_3 = 9\ln 3 - 3$, and
+    $a_4 = 9 - \frac{81}{4}\ln 3$. Combined with the gluon/gauge Haar
+    potential, this yields a genuine \emph{first-order} confinement transition
+    with Polyakov-loop jump $L: 0 \to 0.3657$ at
+    $\alpha_c = 0.54947 < \alpha_{\mathrm{sp}} = \frac{2}{3\ln 3} = 0.60683$.
+  \item \textbf{Scale caveat and co-genesis heuristic:} Paper~XXII explicitly
+    notes that $T/\Lcond(T) = (150/\pi^2)^{1/4}\approx 1.974$ holds identically
+    at every radiation-dominated epoch (so $T/\Lcond\approx 2$ never by itself
+    locates $T_c$). The $\sin^4\theta$-suppressed baryon asymmetry $\eta$
+    co-generated alongside the Paper~XXI sterile Dirac sector and its
+    stochastic gravitational-wave signature are presented as clearly scoped
+    phenomenological models anchored on the proved first-order transition.
 \end{itemize}
-A cross-sector aside establishes the leading solar mixing angle
-$\tan\theta_{12}^{(0)}=1/\vp$ via the $\mathrm{SU}(2)_3$ S-matrix; that this
-equals $|V_{T(2,2)}(q_5)|$ is recorded as a numerical coincidence, not a
-derivation.
 
-\subsection{Paper XX: The dynamical layer of the quark sector}
+\subsection{Paper XXIII: Brieskorn trefoil map, framing audit, and retraction of mountain-pass existence}
 
-\textit{Prerequisites:} Everything required for Papers~XV--XIX; $E_6$ and
-$E_8$ Coxeter exponents; the WZW T-matrix and $\mathrm{SU}(3)_1$ triality;
-one-loop QCD mass running; Airy quantisation of a linear potential.
+\textit{Prerequisites:} Papers~XV--XVI, XVIII~\cite{Paper15,Paper16,Paper18};
+Brieskorn varieties; Calugareanu--White--Fuller theorem.
 
-Paper~XX~\cite{Paper20} assembles the $Q_H=3$ dynamical content into a single
-picture and, in doing so, sharpens what the framework claims: the
-static/topological layer is the exact leading order, and the residuals are one
-dynamical correction whose size tracks the sector's coupling. It records six
-results and one organising principle.
-
-\textbf{$E_6$-native generations, $E_8$-bridge anchor.}
-The quark's own group is $E_6$ ($2T\leftrightarrow\hat{E}_6$); $E_8$ enters only
-as the charged-lepton bridge anchoring the down sector (strange$=$muon).
-Generation is the per-strand $E_6$ ribbon twist, the up/down tower-steepness
-asymmetry is the WZW phase-unit ratio $(\pi/4)/(\pi/9)=9/4$ (matching the
-measured $\approx2.1$ to $6\%$), and the first-to-second up-generation ratio is
-parameter-free: $m_u/m_c=e^{-2\pi}$.
-
-\textbf{Isospin mass-scale, and its residual computed.}
-The up/down geometric-mean ratio is fixed by the crossing/midpoint tangent
-orientation, $M_{\mathrm{down}}/M_{\mathrm{up}}\approx0.189$ at leading order.
-The generation-universal correction is \emph{computed}, not posited: the Faddeev
-energy is scale-invariant, so the trefoil's size is a flat breathing mode that
-confinement's tube tension quantises (Airy against the shared-jam wall); the
-more sharply-curved up (crossing) network is held more stiffly, giving
-$0.189\to0.153$ against the measured $0.157$ ($\approx2\%$), from the same
-tangent geometry. This correction is RG-invariant --- it cannot be running,
-which cancels in mass ratios --- so it and the down-sector over-prediction are
-one dynamical layer.
-
-\textbf{Fractional charge from colour triality.}
-The $\Zthree$ centre of $\mathrm{SU}(3)_1=(E_6)_1$ forces
-$Y\equiv\mathrm{triality}/3$, giving $Q=\{+\tfrac23,-\tfrac13\}$ for the colour
-triplet and integer charge for the colour-singlet leptons --- deriving from the
-colour CFT what Paper~XVIII assigned by writhe.
-
-\textbf{The generation-1 electromagnetic flip.}
-A charge-linear coupling $\delta m=-Q\Phi$ with $\Phi\approx2.2$~MeV flips the
-$u<d$ ordering at generation~1 while leaving $c>s$, $t>b$ intact; its
-\emph{magnitude} is compositional (a product of $\aem$ and the jam scale) but
-its \emph{sign} is the $\mathrm{SU}(3)_1$ Chern--Simons level --- one shared
-vacuum-chirality bit that a parity no-go forbids deriving from the parity-even
-sector.
-
-\textbf{The doublet sum rule and the constituent scale.}
-The confined doublets obey $m_{\mathrm{up}}+m_{\mathrm{down}}=C\,m_\ell$ with
-$C\approx13$; the constituent scale is derived,
-$m_{\mathrm{const}}=\Lambda_{\mathrm{cond}}^{\mathrm{baryon}}\vp^6 e^{8\pi}
-\approx237\,\mathrm{MeV}$, reducing $C$ to the single $E_6$-native tower level.
-
-\textbf{Residuals as the dynamical layer.}
-A diagnostic across all sectors shows static-saddle sectors (charged leptons,
-gauge couplings) are exact to $\lesssim0.5\%$ while the dynamical sectors
-(quarks, neutrino) carry $\sim\alpha_s$ residuals ($20$--$30\%$). The mechanism
-behind the split is the density feedback itself: responsive for the spread
-lepton torus (a genuine saddle, mass to $0.013\%$), saturated for the sharp
-trefoil tube (no stable isolated saddle, an algebraic mass). A QFT reader should
-read XX as the paper that turns Paper~XVI's ``open problem'' into a computed
-leading order plus a bounded, sector-characteristic residual --- while retaining
-its honest open items: the absolute anchor of the $E_6$ tower, the explicit
-Chern--Simons/Hall form of the generation-1 coupling, and a first-principles
-derivation of the tangent-fraction functional from the density-feedback action.
+Paper~XXIII~\cite{Paper23} constructs the $\QH=3$ trefoil at the explicit
+3D field level and performs a rigorous topological and variational audit:
+\begin{itemize}[noitemsep]
+  \item \textbf{Singularity-free projective Brieskorn map:} The rational map
+    $u = (a^2 + c\,b^3)/a$ on $S^3\subset\CC^2$ carries exact Hopf charge
+    $\QH=3$ with a trefoil core, obeys exact Calugareanu writhe--twist
+    bookkeeping ($\mathrm{slk}=\mathrm{Wr}+\mathrm{Tw}$), and satisfies exact
+    antipodal self-avoidance $|G(t)-G(t+\pi)| = 2r_0$ on the tubular trefoil.
+  \item \textbf{Formal retraction of the mountain-pass existence proof:}
+    An earlier claim (`s* = 0.40`) that the $\QH=3$ trefoil exists as a
+    mountain-pass transition-state saddle for pion emission is \textbf{formally
+    retracted}: the deformation family hits an exact spatial-infinity
+    singularity at $(a,b)=(0,-1)$, $s_c = 1/4$, breaking smooth path
+    continuity. Combined with Paper~XVI Section~12.4's $N=128$ 3D additive+$2I$
+    relaxation (where the $\QH=3$ unknot ring is bound at $E=6765$ while the
+    $\QH=3$ trefoil stays intact through step~350 at $E=12{,}219$, $1.81\times$
+    higher and still relaxing), long-time metastability of a $\QH=3$ trefoil on
+    the additive unweighted-$J_4$ functional remains an open PDE question.
+\end{itemize}
 
 %═══════════════════════════════════════════════════════════════════════════════
-\section{Does this framework contradict established physics?}
+\section{Audited predictions, non-predictions, and open questions}
 \label{RG:sec:consistency}
 %═══════════════════════════════════════════════════════════════════════════════
 
-\subsection{The short answer}
+\subsection{Does this framework contradict established physics?}
 
-No. The framework as constructed \emph{reproduces} established observations,
-and does not replace them. Every SM observation it addresses is reproduced to at least
-the accuracy quoted in Papers~I--XVII. No observed quantity is contradicted.
+No. Every Standard Model and Solar System observable addressed by the audited
+papers is reproduced within the stated order of the calculation, with no
+experimentally excluded prediction surviving after the 2026 retractions (e.g.\
+retiring $m_{\nu_1}\approx 42\,\mathrm{meV}$ removed a tension with Planck's
+$\sum m_\nu < 120\,\mathrm{meV}$ bound, and retiring the $8/3$ lepton CHSH
+ceiling removed an unphysical LHV rescaling).
 
-The framework's novelty is not contradiction but compression: it reduces the
-Standard Model's $\sim30$ free parameters to one measured input.
+\subsection{Audited quantitative summary}
 
-\subsection{Particle physics: what is derived vs measured}
-
-The table below gives the main SM-sector derivations and their residuals.
+Table~\ref{tab:particle_physics} lists the surviving quantitative derivations
+and predictions across Papers~I--XXIII (all retired claims omitted), together
+with their epistemic tier.
 
 \begin{center}
 \begin{longtblr}[
-  caption = {},
+  caption = {Audited quantitative results across Papers~I--XXIII.
+    \emph{Tier}: \texttt{D} = derived under stated Physical Identification;
+    \texttt{H} = heuristic/ansatz/observation.},
   label = {tab:particle_physics},
-] {
-  colspec = {X[2,p] X[3.5,p] X[1,c] X[1,c]}, % Proportional widths
-  rowhead = 1, % Repeat header on each page
+]{
+  colspec = {X[2.2,p] X[2.8,p] X[1.6,c] X[1.6,c] X[0.6,c]},
+  rowhead = 1,
 }
 \toprule
-Observable & Source in series & Derived & Residual \\
+Observable & Source in series & Derived & Residual / Status & Tier \\
 \midrule
-+$\aem^{-1}$ (three-term) & P4, Thm~5.1 & 137.036\,49 & $0.0004\%$ \\
-+$\aem^{-1}$ (four-term) & P4, Thm~5.3 & 137.036\,00 & $5\times10^{-7}\%$ \\
-$m_e$ & P12, profile norm & 0.511 MeV & $0.013\%$ \\
-$m_\mu/m_e$ & P6, WZW T-phase $T_1,T_2$ & 206.77 & $0.22\%$ \\
-$m_\tau/m_e$ & P6, WZW T-phase $T_3$ & 3477 & $0.34\%$ \\
-Koide sum rule & P1, $\twoI$ characters & exact & --- \\
-$\alpha_s(M_Z)$ & P5, semi-Dirac $d_{\mathrm{eff}}$ & 0.1185 & $2.4\%$ \\
-$m_u/m_d$ & P5, $E_8$ Coxeter exponents & within 1-loop & $<1\%$ \\
-CP phase $\delta_{\mathrm{CP}}$ & P5, holonomy & $71.2°$ & --- \\
-$|V_{cb}|$ & P5, WZW fusion & $0.04068$ & $0.4\%$ \\
-$n_s$ (CMB) & P7, Starobinsky branch & 0.9654 & $0.12\sigma$ \\
-$r$ (tensor-to-scalar) & P7, reheating & 0.0036 & --- \\
-$w_a$ (dark energy) & P7, thawing & $-3(1+w_0)$ & $0.80\sigma$ (DR1) \\
-$Z_{\mathrm{eff}}(\mathrm{O})$ & P11, Koopmans & $2.00087$ & $0.003\%$ \\
-Rydberg tower index & P11, corollary & $n(E_{\mathrm{Ry}})=-12.102$ & exact \\
-Schr\"odinger eqn & P13, Thm & derived & --- \\
-Spin-$\frac{1}{2}$ & P13, Thm & $J=Q/4$ & --- \\
-$\Delta m/m_e$ (anisotropy) & P13, Prop & $1/\vp^8 \approx 2.13\%$ & untested \\
-$\vEW$ & P14, Cor & $246.3\,\mathrm{GeV}$ & $0.04\%$ \\
-$\Lambda_{\mathrm{QCD}}$ & P14, tower & $208.0\,\mathrm{MeV}$ & $0.04\%$ \\
-$\mH$ ($\vEW$ measured) & P14, Thm & $125.10\,\mathrm{GeV}$ & $0.13\sigma$ \\
-$\mH$ (1-input) & P14, Thm & $125.11\,\mathrm{GeV}$ & $0.08\sigma$ \\
-$|Q_d|$ (down-quark charge) & P15, trinification & $1/3$ & exact \\
-$|Q_u|$ (up-quark charge) & P15, trinification & $2/3$ & exact \\
-$m_s$ (strange quark) & P16, colour-shift QCD running & matched & $0.09\%$ \\
-$m_\nu$ tower bound & P17, irrationality theorem & $n_\nu\geq42.02$ & margin $0.37$ \\
-$m_{\nu_1}$ (neutrino mass) & P17, CMB matching & $42\,\mathrm{meV}$ & untested (Project~8) \\
-$m_u/m_c$ (up-tower ratio) & P20, $E_6$ tower T-phases & $e^{-2\pi}=1.87\times10^{-3}$ & $5\%$ \\
-$M_{\mathrm{down}}/M_{\mathrm{up}}$ & P19--XX, tangent $+$ breathing & $0.153$ & $2\%$ \\
-$m_s/m_d$ & P19, $\sqrt\vp$ ladder anchor & $\sqrt{k/2}\,e^{8\pi/9}=19.99$ & $0.05\%$ ($n_e{=}20$) \\
-$\phi^*$ peak (baryon$\to\rho\rho$) & P18, crossing geometry & $2\pi/3$, $\cos3\phi^*$ & untested \\
+$\aInv$ (two-term) & P3, FC & $137.0303$ & $-0.0042\%$ & \texttt{D} \\
+$\aInv$ (three-term) & P4, Thm~5.1 & $137.036\,49$ & $+0.0004\%$ & \texttt{D} \\
+$\aInv$ (four-term) & P4, Thm~5.3 & $137.035\,998\,5$ & $-5.0\times 10^{-7}\%$ & \texttt{D} \\
+$m_e$ (from $\TCMB$) & P4, P6, P12 Thm~A & $0.5121\,\mathrm{MeV}$ & $+0.22\%$ (open) & \texttt{D} \\
+$m_\mu/m_e$ & P6, WZW $T$-phases & $206.3$--$206.8$ & $0.22\%$ & \texttt{D} \\
+$m_\tau/m_e$ & P6, WZW $T$-phases & $3477$ & $0.34\%$ & \texttt{D} \\
+Koide sum rule & P1, $\twoI$ characters & exact & --- & \texttt{D} \\
+$\vEW$ (spoke) & P4, P6 & $247.9\,\mathrm{GeV}$ & $+0.69\%$ (open) & \texttt{D} \\
+$\mH$ (Model~II WZW) & P14, Thm (KZB/Parseval) & $125.10\,\mathrm{GeV}$ & $-0.08\%$ (PDG~2024) & \texttt{D} \\
+$|Q_d|,\;|Q_u|$ & P15, P20 ($\Zsix$/triality) & $1/3,\; 2/3$ & exact & \texttt{D} \\
+$\alpha_s(M_Z)$ & P5, semi-Dirac $d_{\mathrm{eff}}$ & $0.1185$ & $\sim 0.4$--$2.4\%$ & \texttt{H} \\
+$\theta_{12}^{(0)}$ (solar) & P17, P19 ($\arctan(1/\vp)$) & $31.72^\circ$ & vs.\ $33.41^\circ$ & \texttt{H} \\
+$n_s$ (CMB) & P7, Starobinsky branch & $0.9654$ & $0.12\sigma$ (Planck) & \texttt{D} \\
+$r$ (tensor-to-scalar) & P7, Starobinsky branch & $0.0036$ & untested (CMB-S4) & \texttt{D} \\
+$w_a$ (dark energy) & P7, thawing $k$-essence & $-3(1+w_0)$ & $0.80\sigma$ (DESI~DR1) & \texttt{D} \\
+Rydberg tower index & P11, corollary & $n(\ERy)=-12.102$ & exact (up to $m_e$) & \texttt{D} \\
+Atomic screening $\varepsilon(a_0)$ & P13, chameleon & $1.99\times 10^{-28}$ & consistent with QED & \texttt{D} \\
+Polyakov jump $\alpha_c$ & P22, adjoint $\mathrm{Cl}_3$ & $0.5495$ ($L\to 0.3657$) & exact 1st-order & \texttt{D} \\
+$m_u/m_c$ & P20, $E_6$ conjecture & $e^{-2\pi}=1.87\times 10^{-3}$ & $\sim 5\%$ & \texttt{H} \\
+$M_{\mathrm{down}}/M_{\mathrm{up}}$ & P19--XX, tangent model & $0.189\to 0.153$ & vs.\ $0.157$ & \texttt{H} \\
+$\phi^*$ peak (baryon$\to\rho\rho$) & P18, crossing geometry & $2\pi/3$, $\cos 3\phi^*$ & untested & \texttt{D} \\
 \bottomrule
 \end{longtblr}
 \end{center}
 
-The residuals are not zero. The framework states this explicitly: at $k=3$
-the formula gives $\aem^{-1} = 137.036$, not $137.03599908\ldots$; the
-$5\times10^{-7}\%$ residual is acknowledged as a beyond-one-loop WZW correction not
-yet computed. Similarly for lepton masses. These are genuine open questions,
-not mismatches: the series never claims exact agreement beyond the order at
-which the calculation is performed.
-
 \subsection{What the framework does not predict (and why this is consistent)}
 
-\textbf{Neutrino masses.} The condensate framework predicts a normal hierarchy
-with lightest neutrino mass $\sim3\times10^{-3}$\,eV (Paper~VII~\cite{Paper7}, Proposition
-12.1), but the absolute mass scale requires input from
-cosmological data not yet available at the sensitivity needed.
+\begin{itemize}[noitemsep]
+  \item \textbf{Absolute neutrino masses and full PMNS angles.}
+    Following Paper~XVII's retraction of $m_{\nu_1}\approx 42\,\mathrm{meV}$
+    and the permutation PMNS matrix, the series predicts Majorana character
+    ($\mathrm{SU}(2)_1$), colour neutrality, the GKO $M(5,6)$ Potts coset, and
+    the leading solar ansatz $\theta_{12}^{(0)}=31.72^\circ$, but does
+    \emph{not} currently fix absolute neutrino masses or the full PMNS matrix.
+  \item \textbf{Dark-matter direct detection.}
+    Director-strain dark matter (Paper~VII) and the sterile $\mathrm{SO}(10)_1/\mathrm{SO}(14)_1$
+    $D$-type sector (Paper~XXI) carry no electromagnetic or colour charge,
+    predicting null results in standard WIMP direct-detection searches.
+  \item \textbf{Laboratory/Solar-System deviations from GR.}
+    Chameleon density screening (Paper~VII) suppresses scalar fifth forces
+    far below Cassini PPN bounds inside the Solar System and inside atoms
+    (Paper~XIII).
+  \item \textbf{New resonances at the LHC.}
+    No new electroweak-scale particle is predicted below the UV cutoff
+    $\Lambda_{\mathrm{UV}} = M_{\mathrm{Pl}}/\vp^6 \approx 6.8\times 10^{17}\,\mathrm{GeV}$.
+\end{itemize}
 
-\textbf{Dark matter direct detection.} The condensate acts as dark matter via
-the invisible elastic strain of its director field, not through a new particle
-and not through any electromagnetically coupled state. It therefore predicts
-\emph{null results} in all dark-matter direct-detection experiments, consistent
-with all existing constraints.
+\subsection{The four root open questions and active open problems}
 
-\textbf{Deviation from GR at laboratory scales.} The Vainshtein mechanism
-(Paper~VII~\cite{Paper7}, Theorem~6.9) suppresses scalar fifth-force
-corrections to Newtonian gravity at Solar System scales to below Cassini bounds.
-At laboratory scales the condensate is effectively GR.
+In the machine-verified derivation graph, \emph{all} logical
+dependencies trace back to \textbf{four core root open questions} (alongside
+two sector-specific open questions on the $\twoI$ flavour filter and screened
+Bell decoherence):
+\begin{enumerate}[noitemsep]
+  \item \textbf{Scale postulate $\lambda = \vp^6$ (and continuum $\tilde\beta^*/V^*$):}
+    Why the unweighted-$J_4$ Skyrme coupling takes $\lambda=\vp^6$ and why the
+    continuum PDE virial selects $V(\bst)=\vp$ from first principles (Papers~I--III).
+  \item \textbf{Icosahedral $A_5$ potential amplitude $\varepsilon^*$:}
+    First-principles origin of the $\ell=6$ icosahedral harmonic coupling
+    $\varepsilon^* = 1.42\times 10^{-4}$ that locks $V=\vp$ and LSC
+    simultaneously (Paper~I).
+  \item \textbf{Worldsheet $k=3$ zero-mode derivation (3D$\to$2D bridge):}
+    Constructing an explicit derivation of the effective $\mathrm{SU}(2)_3$
+    worldsheet WZW theory from the 3+1D unweighted-$J_4$ Hopfion action,
+    bypassing the Abanov--Wiegmann no-go and retired 1+1D Witten bosonization
+    claim (Paper~III).
+  \item \textbf{The $\aInv$ algebraic gap $\Delta_1$:}
+    First-principles derivation of $\Delta_1 = (2136\vp - 3392)/5 \approx 12.824$
+    (and the $-6.9\times 10^{-7}$ four-term residual) in the $\aInv$ cascade
+    (Papers~III--IV).
+\end{enumerate}
 
-\textbf{New particles at the LHC.} The framework does not predict any new
-resonance below the condensate UV cutoff $\Lambda_{\mathrm{UV}} \approx
-0.0557\,M_{\mathrm{Pl}} \approx 10^{17}$\,GeV. The LHC energy scale is many
-orders of magnitude below this threshold.
-
-\subsection{The genuine tensions and open questions}
-
-Being precise about what is unresolved matters for a fair evaluation.
-
-\textbf{The $5\times10^{-7}\%$ residual in $\aem$.} The three-term formula is a
-one-loop WZW result. The four-term formula (Paper~IV~\cite{Paper4}, Theorem~5.3)
-reduces the residual from $0.0004\%$ to $5\times10^{-7}\%$
-($\alpha^{-1} = 137.036\,00$ vs measured $137.036\,00$).
-The fourth term $-1/(36\pi\vp^6) = -T_3/(4\pi)$ is the Chern--Simons
-correction to the QED vacuum polarisation inside the condensate background:
-the SU(2)$_3$ magnetic flux threads the QED loop, suppressing it by
-the CS coupling $1/(4\pi)$ per unit WZW level.
-The series $T_4/T_3 \approx 1/(4\pi) \approx 0.08$ converges geometrically;
-Paper~IV estimates a further term at this rate would be
-$\sim6\times10^{-6}$ in $\alpha^{-1}$ (Paper~IV, Remark 5.4), for
-illustration of convergence only --- the WZW series itself terminates
-at four terms (two-loop WZW vanishes exactly). The current four-term
-residual, $6.9\times10^{-7}$, is well within experimental reach
-(current precision $\sim1$--$3\times10^{-8}$, e.g.\ Morel et al.\ 2020);
-Paper~IV attributes it to ordinary sub-leading QED physics outside the
-condensate framework, and separately treats it as an open question with
-an as-yet-unverified candidate closed form.
-
-\textbf{The $\sigma_{\mathrm{xc}}$ derivation (equation 25) in Paper~XI~\cite{Paper11}.} The exchange shielding constant
-$\sigma_{\mathrm{xc}} = 1.55$ for the oxygen 2p orbital is confirmed by the
-Clementi--Raimondi Hartree--Fock table but is not derived from first principles
-within the framework. The formula is correct; its derivation is incomplete. This
-is acknowledged in Paper~XI~\cite{Paper11}.
-
-
-\textbf{The lepton CHSH ceiling.} The prediction $\CHSH_{\mathrm{lepton}} = 8/3$
-for loophole-free lepton Bell tests has not yet been tested. No existing Bell
-experiment uses lepton spin in the geometry required.
-
-\textbf{The dark-matter strain magnitude.} The director-strain mechanism gives
-flat rotation curves and a MOND-scale $a_0\approx cH_0/(2\pi)$ of the right
-order, but the exact coefficient (the cutoff-to-crossover ratio, of order
-$\vp^6$) and whether the strain also supplies the recombination-era matter
-budget are set by the condensate cutoff and not yet fixed. The sector is
-pressureless and comoving with the baryons, so it shifts no acoustic scale and
-makes no BAO-shift prediction.
-
-\textbf{The WZW bosonization in 3+1D.}
-Paper~III~\cite{Paper3}, Theorem~10.3
-proves the 3+1D extension of the bosonization equivalence with explicit
-error bounds. The effective $\mathrm{SU}(2)_3$ WZW action arises from the
-zero mode of the Kaluza--Klein reduction at energies $E\ll r_{\mathrm{core}}^{-1}$,
-with corrections $O(R_0^{-2})$ matching the rate established independently
-by Proposition~8.3.
-The Wess--Zumino term descends correctly via the Zumino--Faddeev descent
-equations, the Hopf charge $Q=10$ is preserved by a homotopy argument,
-and the $\mathrm{SU}(2)$ 't~Hooft anomaly matches at level $k=3$.
-The remaining open item (noted in Remark~10.5)
-is the convergence of the KK mode expansion for non-static configurations;
-this affects the $O(R_0^{-2})\approx0.22\%$ subleading corrections
-but not the leading-order SM predictions.
+Alongside these four root questions, six downstream physical/numerical problems
+remain explicitly open:
+\begin{itemize}[noitemsep]
+  \item \textbf{$\QH=3$ trefoil metastability in 3D:} Longer $N=128$
+    ($1000+$ steps) continuation to determine whether the $\QH=3$ trefoil
+    settles into a high-lying metastable excited minimum or unknots into the
+    bound $\QH=3$ ring ($E=6765$ vs.\ $12{,}219$, Paper~XVI Sec.~12.4), given
+    Paper~XXIII's retraction of the mountain-pass proof.
+  \item \textbf{Sub-percent lepton/EW residuals:} Closing the $+0.22\%$
+    residual in $m_e$ (Paper~IV) and $+0.69\%$ residual in $\vEW$ (Paper~XIV)
+    without the retired $-\aem/\pi$ shift or $\chi$-averaging.
+  \item \textbf{Quark generation mass hierarchy:} First-principles dynamical
+    derivation beyond the empirical mixed-scale $\sqrt{\vp}$ observation and
+    $E_6$ conjectures (Papers~XVI, XIX, XX).
+  \item \textbf{Neutrino masses and full PMNS angles:} Beyond $\mathrm{SU}(2)_1$
+    Majorana character and $\theta_{12}^{(0)}=\arctan(1/\vp)$ (Paper~XVII).
+  \item \textbf{Dark-matter strain normalisation and cosmological constant:}
+    Fixing the director-strain amplitude at recombination and the cosmological
+    constant scale (Paper~VII).
+  \item \textbf{Non-perturbative field quantisation:} Extending Paper~X's
+    finite-dimensional collective-coordinate quantisation to the full
+    infinite-dimensional condensate field theory.
+\end{itemize}
 
 %═══════════════════════════════════════════════════════════════════════════════
 \section{Technical prerequisites: a compact reading list}
 %═══════════════════════════════════════════════════════════════════════════════
 
-A reader with standard QFT/GR training will be comfortable with the following
-material and can enter the series at the level stated.
+A reader with standard QFT/GR training can enter the series with the following
+targeted references.
 
 \begin{center}
 \begin{longtblr}[
-  caption = {},
+  caption = {Compact prerequisite reading list across Papers~I--XXIII.},
   label = {tab:reading_list},
-] {
-  colspec = {X[3.8,p] X[5.5,p] X[3.5,p]}, % Proportional widths
-  rowhead = 1, % Repeat header on each page
+]{
+  colspec = {X[3.8,p] X[3.2,p] X[4.2,p]},
+  rowhead = 1,
 }
-%\begin{tabular}{p{3.8cm}p{5.5cm}p{3.5cm}}
 \toprule
 Topic & Needed for & Standard reference \\
 \midrule
-Faddeev--Niemi functional & Papers I, II & Faddeev--Niemi (1997) \\
-WZW models and $\mathrm{SU}(N)_k$ & Papers I, III, IV, VI & Di~Francesco et~al.\ (CFT book) \\
-Verlinde formula & Papers I, III, IV, V & Verlinde (1988) \\
-Derrick--Pohozaev identity & Papers II, VI & Derrick (1964) \\
-Non-abelian bosonization & Paper III & Witten (1984) \\
-Modular T-matrix / T-phases & Papers IV, VI & Di~Francesco et~al.\ \\
-McKay correspondence & Papers I, FC & McKay (1980) \\
-$k$-essence / scalar-tensor & Papers VI, VII & Armendariz-Picon et~al.\ (2001) \\
-Chameleon / Vainshtein & Paper VII & Khoury--Weltman (2004) \\
-Starobinsky inflation & Paper VII & Starobinsky (1980) \\
-Bell inequalities / CHSH & Papers VIII, IX & Bell (1964); CHSH (1969) \\
-Division algebras ($\HH$, $\CC$, $\OO$) & Papers IX, FC & Baez (2002) \\
-Geometric quantisation & Paper X & Woodhouse (1992) \\
-Spectral zeta functions & Paper X & Berger--Gauduchon--Mazet \\
-Wald entropy & Paper X & Wald (1993) \\
-HF theory / Slater rules & Paper XI & Condon--Shortley (1935) \\
-Goldschmidt geochemistry & Paper XI & Goldschmidt (1926) \\
-Non-rel.\ quantum mechanics & Paper XIII & Griffiths (2018) \\
-Born--Oppenheimer approx.\ & Paper XIII & Born--Oppenheimer (1927) \\
-Toroidal geometry & Paper XIV & do Carmo (1976) \\
-KZB equation on tori & Paper XIV & Falceto--Gaw\c{e}dzki (1996) \\
-Trefoil knot theory & Paper~XV & Rolfsen (1976); Adams (1994) \\
-Fusion categories / modular data & Paper~XV & Kitaev (2006); Di~Francesco et~al.\ \\
-Conformal embeddings & Paper~XV & Di~Francesco et~al.\ Ch.~18; Bais--Bouwknegt (1987) \\
-WRT knot invariants & Paper~XV & Witten (1989); Reshetikhin--Turaev (1991) \\
-One-loop multi-threshold QCD running & Paper~XVI & Peskin--Schroeder Ch.~17 \\
-ADE / McKay classification (A-series) & Paper~XVII & McKay (1980); Kac (1990) \\
-PMNS matrix / neutrino mixing & Paper~XVII & Pontecorvo (1957); Maki--Nakagawa--Sakata (1962) \\
-Jones polynomials at roots of unity & Papers~XVIII--XIX & Jones (1985); Kauffman (1987) \\
-Satellite/cable knots; Temperley--Lieb & Paper~XVIII & Rolfsen (1976); Lickorish (1997) \\
-Multi-component Jones; cyclotomic units & Paper~XIX & Lickorish (1997) \\
-$E_6$ Coxeter data; $\mathrm{SU}(3)_1$ triality & Paper~XX & Di~Francesco et~al.\ Ch.~14,~18 \\
+Faddeev--Niemi functional & Papers~I, II, XVI & Faddeev--Niemi (1997); Battye--Sutcliffe (1998) \\
+WZW models and $\mathrm{SU}(N)_k$ & Papers~FC, I, III, IV, VI & Di~Francesco et~al.\ Ch.~14--16 \\
+Verlinde formula & Papers~FC, I, III, IV, XV & Verlinde (1988) \\
+Derrick--Pohozaev identity & Papers~II, VI & Derrick (1964) \\
+Boundary RG / TBA & Paper~III & Zamolodchikov; Affleck--Ludwig \\
+Modular T-matrix / T-phases & Papers~IV, VI, XXI & Di~Francesco et~al.\ Ch.~10, 14 \\
+McKay correspondence & Papers~FC, I, XV, XVII, XXI & McKay (1980); Kac (1990) \\
+$k$-essence / scalar-tensor & Papers~VI, VII, X & Armendariz-Picon et~al.\ (2001) \\
+Chameleon / Vainshtein / textures & Paper~VII & Khoury--Weltman (2004); Barriola--Vilenkin (1989) \\
+Starobinsky inflation & Paper~VII & Starobinsky (1980) \\
+Bell inequalities / CHSH & Papers~VIII, IX & Bell (1964); CHSH (1969) \\
+Division algebras ($\HH,\CC,\OO$) & Papers~FC, IX & Baez (2002) \\
+Spectral zeta functions & Paper~X & Elizalde; Hawking (1977) \\
+Wald entropy & Paper~X & Wald (1993) \\
+HF theory / Slater rules & Paper~XI & Condon--Shortley (1935) \\
+Non-rel.\ QM / screening & Paper~XIII & Griffiths (2018) \\
+Toroidal PDE geometry; KZB & Paper~XIV & do~Carmo (1976); Falceto--Gaw\c{e}dzki (1996) \\
+Conformal embeddings; WRT & Paper~XV & Di~Francesco et~al.\ Ch.~18; Witten (1989) \\
+Multi-threshold QCD running & Paper~XVI & Peskin--Schroeder Ch.~17 \\
+GKO cosets; PMNS mixing & Paper~XVII & Goddard--Kent--Olive (1986); PDG \\
+Jones polynomials; satellites & Papers~XVIII--XIX & Jones (1985); Kauffman (1987); Lickorish (1997) \\
+$E_6$ Coxeter data; SM $\Zsix$ & Paper~XX & Di~Francesco et~al.\ Ch.~14, 18; Tong (2017) \\
+Binary dihedral groups; $\mathrm{SO}(2r)_1$ & Paper~XXI & Coxeter; Di~Francesco et~al.\ Ch.~14 \\
+Weiss/Polyakov loop; $\mathrm{Cl}_3$ & Paper~XXII & Weiss (1981); Fukushima--Skokov (2017) \\
+Brieskorn maps; Calugareanu & Paper~XXIII & Milnor (1968); Calugareanu (1959) \\
 \bottomrule
 \end{longtblr}
 \end{center}
 
-A reader who is unfamiliar with WZW models but strong in standard QFT should
-read Di~Francesco et~al.\ Chapters~14--16 (the $\mathrm{SU}(2)_k$ WZW model,
-the Kac--Moody algebra, the Verlinde formula, and the modular S and T matrices)
-before Papers~III--IV. This takes roughly two days and unlocks $\sim$70\% of the
-series.
-
-A reader new to Paper~XV who is comfortable with Papers~III and~IV needs additionally:
-Di~Francesco et~al.\ Chapter~18 (conformal embeddings, $E_6\supset\mathrm{SU}(3)^3$),
-and the basic theory of fusion categories at $k=3$ (Kitaev 2006, Section~12).
-The WRT invariant computation requires only the Verlinde S-matrix already used
-in Paper~III; no additional background in knot theory is strictly needed to
-follow the proofs, which reduce to combinatorial statements about fusion multiplicities.
+A reader unfamiliar with WZW models but strong in standard QFT should read
+Di~Francesco et~al.\ Chapters~14--16 ($\mathrm{SU}(2)_k$, Kac--Moody algebras,
+Verlinde formula, modular S and T matrices) before Papers~III--IV. Roughly two
+days of preparation unlocks most of the series; adding Chapter~18 (conformal
+embeddings and GKO cosets) unlocks Papers~XV, XVII, XX, and~XXI.
 
 %═══════════════════════════════════════════════════════════════════════════════
 \section{Questions a QFT reader will ask: direct answers}
 %═══════════════════════════════════════════════════════════════════════════════
 
 \textbf{Is the condensate a physical field or a mathematical convenience?}
-It is treated as physical: a topological soliton configuration of the vacuum
-scalar sector. Paper~X~\cite{Paper10} constructs its quantum theory rigorously, with a Hilbert
-space and a self-adjoint Hamiltonian. Whether the physical identification is
-correct is an experimental question, not a mathematical one.
+It is treated as physical: a topological soliton vacuum of a nonlinear $S^2$
+(Faddeev--Niemi) field whose long-wavelength density mode acts as a $k$-essence
+scalar. Whether the physical identifications match nature is an experimental
+question, not a mathematical one.
 
 \textbf{Does it break Lorentz invariance?}
-No. The condensate has a preferred direction only locally (the icosahedral
-orientations of $\twoI$), and these average to an isotropic distribution
-over macroscopic scales. The action~\eqref{RG:eq:action} is Lorentz-covariant
-in $3+1$D; the density-feedback structure breaks Lorentz invariance only
-in the sense that any non-trivial vacuum does.
+No. The parent $k$-essence action~\eqref{RG:eq:action} is Lorentz-covariant in
+$3+1$D; local icosahedral director orientations average isotropically on
+macroscopic scales, and the cosmological background breaks boost symmetry only
+in the standard sense of any FRW/CMB rest frame.
 
-\textbf{Is the bosonization in Paper~III~\cite{Paper3} rigorous?}
-The Witten bosonization equivalence $\mathrm{SU}(N)_k\,\mathrm{WZW}
-\leftrightarrow N$ free Dirac fermions is a proved theorem for $1+1$D QFT.
-Paper~III applies it at the 2D cross-section of the condensate (Theorem
-~10.1), proved rigorously via the LSC and Pohozaev identity.
-The 3+1D extension uses dimensional reduction and is not proved with the same
-rigour. A critical reader should treat the SM-sector predictions as conditional
-on this extension being valid.
+\textbf{Is the 3+1D WZW bosonization bridge in Paper~III rigorous?}
+No --- and the audited series says so explicitly. Earlier claims that 1+1D
+Witten non-abelian bosonization proves the 3+1D PDE virial $V^*=\vp$ or that a
+Route~C boundary-RG flow achieves unit slope have been \textbf{retracted}.
+Deriving the effective $\mathrm{SU}(2)_3$ worldsheet zero modes directly from
+the 3+1D unweighted-$J_4$ Hopfion action is one of the four root open questions
+of the derivation graph. A critical reader should treat WZW-downstream
+predictions as conditional on that bridge.
 
 \textbf{Why does $\vp$ appear everywhere?}
-The Foundational Companion answers this cleanly: all appearances of $\vp$
-are consequences of $k+2=5$. This is not a coincidence or a design choice;
-it is a theorem. The pentagon diagonal-to-side ratio is $\vp$ precisely
-because $5$ is the number of sides, and $k=3$ forces $k+2=5$ through the
-three routes described in Section~3.1.
+The Foundational Companion~\cite{PaperFC} (Section~4.1 of this guide) answers
+this cleanly: $k+2=5$ is the pentagon number, forcing $d_{1/2}=d_1=2\cos(\pi/5)=\vp$
+in $\mathrm{SU}(2)_3$ and fixing the spectral-closure tower spacing $\vp^{-2}$
+(Paper~VI~\cite{Paper6}).
 
-\textbf{Are the SM numerical predictions genuine predictions or fits?}
-The framework takes one inputs ($\TCMB$) and derives the rest.
-There are no fitted parameters. However, the framework does make choices
-(using the Witten bosonization dictionary, using the $E_8$ Coxeter assignment
-for quarks, using the Starobinsky inflationary potential) that could in
-principle be made differently. The correct way to think about this is:
-the framework is a specific theoretical construction that makes definite,
-falsifiable predictions. Its predictions agree with observation to the
-accuracy computed. Whether a different construction with the same inputs
-could also agree is a separate question.
+\textbf{Are the SM numerical values genuine predictions or fits?}
+There are no continuously fitted free parameters --- $\TCMB$ is the sole
+measured scale input --- \emph{but} the framework makes discrete structural
+choices (the $19$ \texttt{DEFINED} / \emph{Physical Identification} bridges in
+the derivation graph, such as $\twoI$ vacuum symmetry, $\lambda=\vp^6$, and the
+subgroup-to-sector dictionary). A fair evaluation weighs those discrete
+structural premises against the number of independent observables reproduced
+and the sharpness of the falsifiable predictions below.
 
-\textbf{What would falsify it?}
-The framework is falsifiable at multiple scales simultaneously:
+\textbf{What would falsify the framework?}
+The audited series makes six concrete, falsifiable predictions:
 \begin{enumerate}[noitemsep]
-\item $w_a \neq -3(1+w_0)$ at DESI DR2 or Euclid at $>3\sigma$.
-\item Dark matter detected as a new particle (direct detection or collider); the framework predicts strictly null.
-\item Loophole-free lepton Bell test giving $\CHSH > 8/3$ at $>5\sigma$.
-\item CMB-S4 tensor-to-scalar ratio $r \gg 0.0036$.
-\item A new SM-sector resonance at energies accessible to current experiments.
-\item Free-electron mass anisotropy $\Delta m/m_e \neq 1/\vp^8$ in a Penning trap.
-\item Baryon-initiated three-jet events \emph{lacking} the $\cos(3\phi^*)$,
-  $2\pi/3$-peaked acoplanarity structure predicted by Paper~XVIII~\cite{Paper18}
-  (photon-initiated $\rho^+\rho^-$ showing instead the standard $\cos(2\phi^*)$
-  helicity form is the control).
+  \item \textbf{Thawing dark energy:} $w_a \neq -3(1+w_0)$ at DESI~DR2 or
+    Euclid at $>3\sigma$ (Paper~VII~\cite{Paper7}).
+  \item \textbf{Dark-matter direct detection:} Detection of an
+    electromagnetically or colour-coupled WIMP dark-matter particle; the
+    framework predicts null results (Papers~VII, XXI~\cite{Paper7,Paper21}).
+  \item \textbf{Primordial tensor modes:} CMB-S4 measuring $r$ substantially
+    incompatible with the Starobinsky branch $r \approx 0.0036$
+    (Paper~VII~\cite{Paper7}).
+  \item \textbf{Collider resonances:} A new electroweak-scale particle
+    resonance below $\Lambda_{\mathrm{UV}}\sim 6.8\times 10^{17}\,\mathrm{GeV}$
+    (Papers~VI--VII~\cite{Paper6,Paper7}).
+  \item \textbf{Baryon fragmentation acoplanarity:} Baryon-initiated
+    $\rho^+\rho^-$ events lacking the $\cos(3\phi^*)$, $2\pi/3$-peaked
+    acoplanarity contrast against photon-initiated $\cos(2\phi^*)$ control
+    (Paper~XVIII~\cite{Paper18}).
+  \item \textbf{Neutrino character:} Definitive exclusion of Majorana
+    neutrinos (e.g.\ if Dirac character were established, contradicting
+    $\mathrm{SU}(2)_1$ self-conjugacy in Paper~XVII~\cite{Paper17}).
 \end{enumerate}
-Item 1 will be resolved within the next two to three years by DESI DR2.
+\emph{(Note: Earlier falsifiers based on a lepton CHSH ceiling of $8/3$, a
+$2.13\%$ Penning-trap electron mass anisotropy, and $m_{\nu_1}\approx 42\,\mathrm{meV}$
+at Project~8 were retired with their respective source derivations.)}
 
 %═══════════════════════════════════════════════════════════════════════════════
 \section{Summary: how to evaluate the series}
 %═══════════════════════════════════════════════════════════════════════════════
 
-The density-feedback Hopfion series is a self-consistent, internally rigorous
-attempt to derive the observed structure of particle physics and cosmology from
-a single topological field configuration with one experimental input.
-Paper~XII~\cite{Paper12} reduces the input to: $\TCMB$ alone, with $m_e$ following from
-the profile normalisation proof. Papers~XIII and~XIV extend the framework to atomic quantum mechanics and close the electroweak residual to $0.04\%$.
+After the 2026 series-wide audit, the density-feedback Hopfion programme is
+structurally leaner and substantially more transparent than its first drafts.
+Retracting flawed shortcuts (weighted-$J_4$ roots, the $E=K\cdot J_4$ product
+energy, Paper~XII's Theorem~E normalisation proof, Paper~XIV's $\chi$-averaging
+Yukawa closure, 3+1D Witten bosonization, the $-\aem/\pi$ electron-mass sign
+flip, the $8/3$ LHV rescaling, $m_{\nu_1}\approx 42\,\mathrm{meV}$, the
+unit-equivalence reaction selector, and Paper~XXIII's mountain-pass proof) did
+not collapse the algebraic core; instead, it isolated the verified spine cleanly.
 
-It succeeds, within the accuracy of the computations performed, at reproducing:
-the fine structure constant, the three charged lepton masses and their Koide
-relation, the QCD coupling, the quark mass hierarchy, the CKM matrix, the CP
-phase, the CMB spectral observables, the dark energy equation of state,
-the Schr\"odinger equation, spin-$\tfrac{1}{2}$, the Pauli exclusion
-principle, the electroweak VEV to $0.04\%$, the QCD scale, and the Higgs boson mass
-to $0.13\sigma$ ($125.10\,\mathrm{GeV}$, residual $-0.01\%$).
-It does not contradict any established SM or GR observation.
+What \emph{stands} across Papers~I--XXIII and the $161$-node derivation graph
+($126$ \texttt{PROVEN}, $0$ \texttt{FAIL}):
+\begin{itemize}[noitemsep]
+  \item A converged 3D local minimum on the physical unweighted-$J_4$
+    density-feedback functional ($\bst=0.6944$, and $\twoI$-locked at
+    $\bst=0.6855,\;\varepsilon^*=1.42\times 10^{-4}$; Papers~I--II).
+  \item A unified McKay-to-CFT and SM-charge architecture under $\twoI$:
+    $\mathrm{SU}(2)_3$ charged leptons (three generations from $k+2=5$,
+    four-term $\aInv$ to $5\times 10^{-7}\%$, Model~II Higgs mass
+    $\mH=125.10\,\mathrm{GeV}$ to $-0.08\%$);
+    $\twoT\leftrightarrow(E_6)_1\supset\mathrm{SU}(3)_1^{\times 3}$ quarks
+    (exact $|Q_d|=1/3,\;|Q_u|=2/3$ and SM $\Zsix$ rule);
+    $\Ztwo\leftrightarrow\mathrm{SU}(2)_1$ Majorana neutrinos and the genuine
+    GKO $M(5,6)$ Potts coset; and $2D_3,2D_5\to\mathrm{SO}(10)_1,\mathrm{SO}(14)_1$
+    sterile Dirac dark matter with $48\nmid 120$ forbidding $E_7/2O$ matter
+    (Papers~FC, I, IV, VI, XIV, XV, XVII, XX, XXI).
+  \item Exact thermal and geometric theorems: the $\Zthree$-invariant adjoint
+    $\mathrm{Cl}_3$ first-order Polyakov transition (Paper~XXII), exact
+    Fourier/LHV no-go and Malus reconfiguration (Paper~IX), golden-tower
+    spectral-closure uniqueness and Baker transcendence (Paper~VI), chameleon
+    atomic/Solar-System screening and thawing $w_a=-3(1+w_0)$ (Papers~VII, XIII),
+    and exact $T_{2,3}$ crossing kinematics and projective Brieskorn maps
+    (Papers~XVIII, XXIII).
+\end{itemize}
 
-Its primary open vulnerabilities, for a rigorous evaluator, are: the $3+1$D
-bosonization extension (not fully rigorous), the subleading WZW corrections
-to $\aem$ (computed to one loop, not two), the experimental status of the
-DESI thawing dark-energy prediction (awaiting DR2), the dark-matter strain
-magnitude (cutoff-set), and the free-electron mass anisotropy prediction
-($\Delta m/m_e = 1/\vp^8$, untested).
-
-The most important single result, in the view of this guide, is Paper~X's
-canonical quantisation. If the Hilbert space, Born rule, and Fibonacci spectrum
-of Paper~X~\cite{Paper10} are accepted as the quantum theory of the condensate, then every
-prediction of Papers~I--XI follows as consequences of a single, mathematically
-well-defined quantum field theory. Paper~XII~\cite{Paper12} then closes the chain: the condensate
-scale, and through it the electron mass, is fixed by $\TCMB$ alone via the
-thermodynamic equilibrium of the condensate with the CMB photon bath.
-Paper~XIII~\cite{Paper13} shows that standard quantum mechanics (the Schr\"odinger equation,
-spin, and the Pauli principle) follows from the condensate without additional
-postulates. Paper~XIV~\cite{Paper14} closes the electroweak residual to $0.04\%$ via the
-exact toroidal correction and derives the Higgs boson mass
-$\mH = \sqrt{k+2}\,r_{\mathrm{WZW}}\,\vEW = 125.10\,\mathrm{GeV}$
-($0.13\sigma$ from ATLAS combined) from the condensate's scalar sector, using the
-pentagon Parseval sum $(k+2)/2$ and the KZB torus conformal-block monodromy.
-Paper~XV~\cite{Paper15} extends the framework to the $Q_H=3$ quark sector via
-the McKay chain $2T\leftrightarrow(E_6)_1\supset\mathrm{SU}(3)_1^{\times 3}$,
-derives both quark charges ($|Q_d|=1/3$, $|Q_u|=2/3$) from the trinification
-conformal embedding with no Standard Model input, and proves $\lambda_3=\vp^6$
-via the triple-fusion multiplicity argument and the $j=3/2$ simple-current
-sector assignment (three independent proofs).
-Papers~XVIII--XX~\cite{Paper18,Paper19,Paper20} carry the $Q_H=3$ sector from
-static structure to dynamics: confinement, forced pion emission, and a
-falsifiable three-jet $\phi^*$ prediction (XVIII); quark masses as
-formation-process observables with a $\sqrt\vp$ intra-triplet mass ladder
-(XIX); and the dynamical layer proper --- $E_6$-native generations with the
-parameter-free $m_u/m_c=e^{-2\pi}$, the isospin mass-scale ($0.189\to0.153$),
-fractional charge from colour triality, and the organising diagnostic that the
-framework's residuals are one $\sim\alpha_s$ correction concentrated where the
-object has no static saddle (XX).
-These are the claims the series ultimately makes, and they are the claims that
-warrant the most careful scrutiny.
+For a rigorous evaluator, the decisive scrutiny should focus on the **four root
+open questions** of the derivation graph ($\lambda=\vp^6$ and $\tilde\beta^*/V^*$;
+$\varepsilon^*$; the 3+1D$\to$2D $k=3$ worldsheet zero-mode bridge; and
+$\Delta_1$ in $\aInv$), together with the 3D $\QH=3$ trefoil stability problem
+(Papers~XVI, XXIII) and the upcoming DESI~DR2 test of $w_a = -3(1+w_0)$.
 
 %─── References ───────────────────────────────────────────────────────────────
 \begin{thebibliography}{99}
+
+\bibitem{PaperFC}
+F.~Manfredi,
+\textit{The Pentagon Number: A Unified Proof that the FN Hopfion Condensate Has
+  Exactly Three Lepton Generations (Foundational Companion)},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.20173651}{doi:10.5281/zenodo.20173651}
 
 \bibitem{Paper1}
 F.~Manfredi,
@@ -1557,8 +1387,8 @@ Zenodo (2026).
 
 \bibitem{Paper5}
 F.~Manfredi,
-\textit{Colour Confinement, the QCD Scale, and Hadronic Structure
-  from the Density-Feedback Hopfion},
+\textit{Colour Confinement, the QCD Scale, Strong CP, and the $2I$ Orbifold Spectrum
+  from the Hopfion Condensate},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.19638857}{doi:10.5281/zenodo.19638857}
 
@@ -1604,8 +1434,8 @@ Zenodo (2026).
 
 \bibitem{Paper12}
 F.~Manfredi,
-\textit{The Profile Normalisation Conjecture ---
-  Proof via CMB Energy Identity and Two-Route Equivalence},
+\textit{The CMB Energy Identity, Pentagon Identities, and the Icosahedral
+  Newton Series (Revised)},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.20210460}{doi:10.5281/zenodo.20210460}
 
@@ -1617,7 +1447,7 @@ Zenodo (2026).
 
 \bibitem{Paper14}
 F.~Manfredi,
-\textit{The Thick-Torus Profile Correction to the Density-Feedback Hopfion},
+\textit{Exact Toroidal Geometry, Polarized Vacuum, and Level-$k$ Higgs Scaling},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.20479790}{doi:10.5281/zenodo.20479790}
 
@@ -1644,13 +1474,13 @@ Zenodo (2026).
 \bibitem{Paper18}
 F.~Manfredi,
 \textit{Preimage Topology and Confinement: The $Q_H=3$ Sector of the Density-Feedback Hopfion},
-Zenodo (2026) - DRAFT.
+Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.21047750}{doi:10.5281/zenodo.21047750}
 
 \bibitem{Paper19}
 F.~Manfredi,
 \textit{Dynamical Origin of Quark Masses in the Density-Feedback Hopfion},
-Zenodo (2026) - DRAFT.
+Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.21225452}{doi:10.5281/zenodo.21225452}
 
 \bibitem{Paper20}
@@ -1658,7 +1488,7 @@ F.~Manfredi,
 \textit{The Dynamical Layer of the Quark Sector: $E_6$-Native
 Generations, the Isospin Mass-Scale, and Static Residuals as Strong
 Dynamics},
-Zenodo (2026) - DRAFT.
+Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.23047960}{doi:10.5281/zenodo.23047960}
 
 \bibitem{Paper21}
@@ -1677,9 +1507,8 @@ Zenodo (2026).
 
 \bibitem{Paper23}
 F.~Manfredi,
-\textit{The Pion-Emission Barrier of the $Q_H=3$ Trefoil: Writhe--Twist
-Bookkeeping, Torsion Energetics, and the Density-Feedback Saturation of the
-Density-Feedback Hopfion},
+\textit{Writhe--Twist Bookkeeping, Torsion Energetics, and Field-Level
+Diagnostics of the $Q_H=3$ Trefoil in the Density-Feedback Hopfion},
 Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.23427691}{doi:10.5281/zenodo.23427691}
 
@@ -1687,6 +1516,12 @@ Zenodo (2026).
 Y.~Aharonov and D.~Bohm,
 \textit{Significance of Electromagnetic Potentials in the Quantum Theory},
 Phys.\ Rev.\ \textbf{115}, 485 (1959).
+
+\bibitem{Morel2020}
+L.~Morel, Z.~Yao, P.~Clad\'e, and S.~Guellati-Kh\'elifa,
+\textit{Determination of the fine-structure constant with an accuracy of 81 parts per trillion},
+Nature \textbf{588}, 61--65 (2020).
+\href{https://doi.org/10.1038/s41586-020-2964-7}{doi:10.1038/s41586-020-2964-7}
 
 \end{thebibliography}
 

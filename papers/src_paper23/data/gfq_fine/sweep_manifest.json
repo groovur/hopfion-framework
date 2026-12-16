@@ -1,0 +1,32 @@
+{
+  "q_list": [
+    2.25,
+    2.3,
+    2.35
+  ],
+  "n_steps": 2000,
+  "total_min": 5.7,
+  "slices": [
+    {
+      "q": 2.25,
+      "outdir": "data/gfq_fine/q2.25",
+      "ok": true,
+      "minutes": 1.81,
+      "final_line": "Final: E=8.7235e+05  K=1719.65  J4=507.28  J4/K=0.2950  r_bar=3.223"
+    },
+    {
+      "q": 2.3,
+      "outdir": "data/gfq_fine/q2.3",
+      "ok": true,
+      "minutes": 1.79,
+      "final_line": "Final: E=1.1214e+06  K=1944.28  J4=576.77  J4/K=0.2966  r_bar=3.225"
+    },
+    {
+      "q": 2.35,
+      "outdir": "data/gfq_fine/q2.35",
+      "ok": true,
+      "minutes": 2.09,
+      "final_line": "Final: E=1.2988e+06  K=2099.43  J4=618.66  J4/K=0.2947  r_bar=3.211"
+    }
+  ]
+}

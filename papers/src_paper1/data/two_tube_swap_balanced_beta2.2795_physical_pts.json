@@ -1,0 +1,49 @@
+{
+ "field": "data/two_tube_swap_balanced_beta2.2795.npz",
+ "beta_eff": 2.2795,
+ "fb_aniso": false,
+ "E_s": 2150.561023972337,
+ "e_core_solver": 2.7492527591539413,
+ "l0_m": 1.2871975581333332e-13,
+ "Lambda_cond_eV": 0.00011895097604734201,
+ "rho_cond_eV_m3": 260562.93018456837,
+ "e_core_eV_m3": 3.0630020377424977e+41,
+ "rho_cond_over_e_core": 8.506782789364684e-37,
+ "scan": [
+  {
+   "rho0_over_e_core": 0.441037,
+   "negatives": 0,
+   "unconstrained": [
+    {
+     "eig": 1.9119525457491258e-07,
+     "omega_R0_over_c": 0.0013117763876416642,
+     "torus_share": 2.168101743851011e-09
+    },
+    {
+     "eig": 8.505898501152613e-07,
+     "omega_R0_over_c": 0.0027668228441729606,
+     "torus_share": 6.3381303163417376e-09
+    },
+    {
+     "eig": 9.970647319119475e-07,
+     "omega_R0_over_c": 0.0029955938621928587,
+     "torus_share": 1.0552008518516898e-08
+    },
+    {
+     "eig": 1.8995947809985662e-06,
+     "omega_R0_over_c": 0.004134773636970601,
+     "torus_share": 1.7602525989962468e-08
+    }
+   ],
+   "volume_exchange": {
+    "kappa": -4.583178758185121,
+    "lambda_c": 0.3918566315725417,
+    "omega_R0_over_c": 1.877953589456586,
+    "vCv": 3.3588051024386037e-10,
+    "torus_share": 0.9986730556199732
+   },
+   "c_vac_over_c": 0.999997773534066
+  }
+ ],
+ "note": "rho_cond/e_core (T_CMB value) is ~1e-36: the vacuum inertia is effectively zero there and the mass matrix is numerically singular; the scan starts at 1e-12 and the T_CMB answer is the rho0 -> 0 limit of the trend"
+}

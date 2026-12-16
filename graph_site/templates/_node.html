@@ -1,0 +1,29 @@
+{% macro card(nd) %}
+<section class="node kind-{{ nd.kind|lower|replace('-', '') }} st-{{ nd.status|lower }}" id="{{ nd.name }}">
+  <div class="nhead">
+    <a class="nname" href="#{{ nd.name }}">{{ nd.name }}</a>
+    <span class="badge status">{{ nd.status }}</span>
+    <span class="badge kind">{{ nd.kind }}</span>
+    {% if nd.tuned %}<span class="badge tuned">TUNED</span>{% endif %}
+    <span class="hash" title="node hash (name, statement, check, parents)">{{ nd.hash }}</span>
+  </div>
+  {% if nd.tex %}
+  <div class="tex">{{ nd.tex|render_tex }}</div>
+  <details class="plain"><summary>plain statement</summary><p>{{ nd.statement }}</p></details>
+  {% else %}
+  <p class="stmt">{{ nd.statement }}</p>
+  {% endif %}
+  {% if nd.derivation %}<div class="deriv"><h4>Derivation</h4><ol>{% for st in nd.derivation %}<li>{{ st.tex|render_tex }}{% if st.ok %} <span class="ok" title="checked by the build ({{ st.how }})">✓</span>{% endif %}</li>{% endfor %}</ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>{% endif %}
+  {% if nd.notes %}<div class="notes"><h4>Notes</h4>{% for para in nd.notes.split('\n\n') %}<p>{{ para }}</p>{% endfor %}</div>{% endif %}
+  {% if nd.questions %}<div class="open">{% for q in nd.questions %}<p><b>Open:</b> {{ q }}</p>{% endfor %}</div>{% endif %}
+  <dl class="meta">
+    {% if nd.parent_links %}<dt>Depends on</dt><dd>{% for p in nd.parent_links %}<a href="{{ p.file }}#{{ p.name }}">{{ p.name }}</a><span class="lay">{{ p.label }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+    {% if nd.child_links %}<dt>Used by</dt><dd>{% for c in nd.child_links %}<a href="{{ c.file }}#{{ c.name }}">{{ c.name }}</a><span class="lay">{{ c.label }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+    {% if nd.source %}<dt>Source</dt><dd>{{ nd.source }}</dd>{% endif %}
+    <dt>Check</dt><dd class="check">{{ nd.check }}</dd>
+    {% if nd.check_file %}<dt>Proof</dt><dd><code>{{ nd.check_file }}:{{ nd.check_line }}</code>{% if nd.check_name and nd.check_name != '<lambda>' %} · <code>{{ nd.check_name }}()</code>{% endif %}
+      <details class="code"><summary>show the check code</summary><pre>{{ nd.check_code }}</pre></details></dd>{% endif %}
+  </dl>
+</section>
+{% endmacro %}

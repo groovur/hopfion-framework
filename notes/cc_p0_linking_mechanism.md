@@ -83,6 +83,8 @@ STATUS: sketch only; the Ward-identity derivation is the open work.
 
 ## CLOSED: the derivation ingredients are proved in Paper III (author was right)
 
+> **[RETRACTED 2026-12]:** The section below is historical and **RETRACTED** by the 2026 audit: (1) Paper III's earlier 3+1D Witten bosonization "proof" of $V^* = \varphi$ was formally retracted and replaced by the worldsheet Abanov–Wiegmann / Goldstone–Wilczek anomaly route (`P3:prop:abanov_wiegmann`, `P3:prop:hopf_flux_gw`, `P3:prop:two_condensate_hrel`), while deriving $V^* = \varphi$ ($\tilde\beta^*$) from the 3D action remains Open Root #1; (2) Paper VII's $10^{-122}$ CC derivation was formally retracted (`P7:rem:cc_norm_status`: misses by 42 orders of magnitude at continuum $\beta^* = 0.6944$ and conflated $Q_{\mathrm{DFH}} = 2$ with $Q_H = 1$). Only the purely algebraic $k=3$ identity $p_0 = 1/V^{*2} = 1/\varphi^2$ stands.
+
 The 'hard PDE step' (modular covariance / the Ward identity) is NOT open -- it is
 PROVED in Paper III via three-fermion Witten bosonization. Paper III proof chain
 (P3:eq:chain_full):

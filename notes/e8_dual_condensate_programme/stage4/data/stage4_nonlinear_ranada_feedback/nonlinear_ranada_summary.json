@@ -1,0 +1,42 @@
+{
+  "gate_R1_born_infeld_single_knot": {
+    "E0_over_b=1e-03": {
+      "err_D": 0.0,
+      "err_H": 0.0,
+      "err_T00": 7.778274468961401e-17
+    },
+    "E0_over_b=1e+00": {
+      "err_D": 1.314200852784304e-16,
+      "err_H": 1.314200852784304e-16,
+      "err_T00": 7.778274468961401e-17
+    },
+    "E0_over_b=1e+02": {
+      "err_D": 5.81665297442333e-13,
+      "err_H": 5.81665297442333e-13,
+      "err_T00": 5.014653550139416e-13
+    },
+    "E0_over_b=1e+03": {
+      "err_D": 5.81568046579227e-11,
+      "err_H": 5.8156936078007977e-11,
+      "err_T00": 5.014482428101099e-11
+    }
+  },
+  "gate_R2_two_knot_collision": {
+    "E_max_over_b": 0.5,
+    "max_rel_D_minus_E": 0.022062037912660704,
+    "dE_BI_vs_Max_pct": 0.34834907216116834
+  },
+  "gate_R3_chameleon_hole_and_sign": {
+    "T00_origin": 1.0,
+    "T00_power_p": 4,
+    "E_dimless_exact": 1.2337005501283163,
+    "peak_factor": 0.8105694691438622,
+    "N_photons_Q1": 430.51128829180016,
+    "rho_peak_over_Lam4": 6.5911115261731906e+19,
+    "uA2_core": 2.1848216577896098e-20,
+    "dn_drho_at_eta0p1": -0.01175185067636697,
+    "lhaaso_LambdaUV_Delta_n_bound": 6.643118139349644e-54
+  },
+  "passed": true,
+  "elapsed_sec": 0.07
+}

@@ -1,0 +1,33 @@
+{
+ "layer14": [
+  {
+   "png": "fig/circle_locus.png",
+   "html": "fig/circle_locus.html",
+   "caption": "The rotate-and-shrink chain and its endpoint circle (circle_locus_selects_inverse_phi). The viewer varies $r$ and $\\theta$; at $r=1/\\varphi$ the locus has radius $|d_0|$ and centre $\\varphi d_0$, and at $\\theta=\\pi/5$ start, centre and endpoint form the golden triangle."
+  }
+ ],
+ "layer11": [
+  {
+   "png": "fig/torus_fields.png",
+   "html": "fig/torus_field.html",
+   "caption": "The smoke ring: energy profiles $f(r,z)$ in Paper I's panels and orientation ($z$ across, $r$ up; equal axes; native grid, no resampling): $f$ with the $f=\\pi/2$ tube, the isotropic gradient density $|\\nabla\\mathbf n|^2$, and the $J_{2a}$ two-tube overlap integrand $\\sin^4 f |\\nabla\\mathbf n|^2$. Rows: Equivariant m(r,z), 256² unweighted J₄ (V ≈ φ); Old saddle snapshot (Paper I, step 878). The top row is the smooth, 3D-stable 256² equivariant $\\mathbf m(r,z)\\in S^2$ soliton with unweighted $J_4=\\int F^2$ and free poloidal phase (two_tube_axi_s2.py, notes (nn)–(oo)); the second row is Paper I's historical step-878 checkerboard snapshot for comparison."
+  },
+  {
+   "png": "fig/hopf_fibration.png",
+   "html": "fig/hopf_fibration.html",
+   "caption": "The vortex: Hopf fibres on nested level tori, the inner core (gold) and outer core (teal). The 3D viewer overlays the smoke ring (the energy profile, layer 11) on the vortex, sets the level $\\eta_0$, shows the inner and outer tube fractions $\\sin^2\\eta_0$ and $\\cos^2\\eta_0$ ($1/\\varphi^2$ and $1/\\varphi$ at $\\sin\\eta_0=1/\\varphi$), and can draw the golden companion circle of every fibre."
+  }
+ ],
+ "layer12": [
+  {
+   "png": "fig/torus_fields.png",
+   "html": "fig/torus_field.html",
+   "caption": "The smoke ring: energy profiles $f(r,z)$ in Paper I's panels and orientation ($z$ across, $r$ up; equal axes; native grid, no resampling): $f$ with the $f=\\pi/2$ tube, the isotropic gradient density $|\\nabla\\mathbf n|^2$, and the $J_{2a}$ two-tube overlap integrand $\\sin^4 f |\\nabla\\mathbf n|^2$. Rows: Equivariant m(r,z), 256² unweighted J₄ (V ≈ φ); Old saddle snapshot (Paper I, step 878). The top row is the smooth, 3D-stable 256² equivariant $\\mathbf m(r,z)\\in S^2$ soliton with unweighted $J_4=\\int F^2$ and free poloidal phase (two_tube_axi_s2.py, notes (nn)–(oo)); the second row is Paper I's historical step-878 checkerboard snapshot for comparison."
+  },
+  {
+   "png": "fig/hopf_fibration.png",
+   "html": "fig/hopf_fibration.html",
+   "caption": "The vortex: Hopf fibres on nested level tori, the inner core (gold) and outer core (teal). The 3D viewer overlays the smoke ring (the energy profile, layer 11) on the vortex, sets the level $\\eta_0$, shows the inner and outer tube fractions $\\sin^2\\eta_0$ and $\\cos^2\\eta_0$ ($1/\\varphi^2$ and $1/\\varphi$ at $\\sin\\eta_0=1/\\varphi$), and can draw the golden companion circle of every fibre."
+  }
+ ]
+}

@@ -29,7 +29,7 @@ So phi^20 = phi^12 (potential curvature) x phi^8 (non-canonical kinetic norm). G
   +1 dex the loose "m_xi~H0" gave. So the elastic-DM quantitative match is ~3-4 dex short.
 - AND thawing DE wants m_xi <~ H0, which the phi^10 formula violates. So BOTH the DM near-match and
   thawing DE would prefer m_xi ~ H0 (no phi^10) -- but the V''/K math gives phi^20. This is a genuine
-  internal tension in Paper 7's DE/DM sector, for the author to adjudicate. NO paper edit made.
+  internal tension in Paper 7's DE/DM sector -- to analyze.
   Candidates to check: (a) is V really Lam0 e^{-phi^6 rho} at the minimum (or does something flatten
   V'' by phi^12)? (b) is the kinetic norm 1/phi^8 or should the DE mass use canonical M_Pl norm?
 
@@ -41,25 +41,6 @@ So phi^20 = phi^12 (potential curvature) x phi^8 (non-canonical kinetic norm). G
 (b) The non-canonical norm K=1/phi^8 DOES belong: canonical chi has m^2=V''/(2K)=phi^20 Lam_obs/2.
     Even DROPPING phi^8 (pure canonical) gives m_xi=phi^6 sqrt3 H0 ~ 31 H0 -- still >> H0.
 => Neither candidate rescues m_xi ~ H0. m_xi is robustly 30-210 H0 ~ 1e-31 eV.
-
-## Consequence for the paper edit (WHY I HELD OFF)
-Because (a)/(b) confirm the enhancement, consequences 1 (the eV value) and 3 (thawing) are
-COUPLED, not independent typos: if the paper is corrected to state m_xi ~ 200 H0, it would
-STILL prove the thawing relation w_a=-3(1+w0) -- which needs m_xi <~ H0 -- so it becomes
-INTERNALLY INCONSISTENT. Silently fixing the eV number makes the paper worse, not better.
-This is a genuine DE-sector tension for the author to adjudicate, TWO coherent resolutions:
-  A) phi^20 stands => m_xi ~ 200 H0 ~ 1e-31 eV. Then: fix all "m_xi~H0~1e-33 eV" to ~1e-31 eV
-     AND qualify/revisit thawing (a field that thawed at z~50 is not w~-1-today thawing);
-     WP4 DM undershoots ~3.6 dex; Vainshtein/Cassini SURVIVES (r_V only /35).
-  B) m_xi ~ H0 is physically mandated (thawing + DM + operational usage) => the DE mass is
-     NOT V''/K in the Jordan frame; it must be defined in the EINSTEIN frame, where the
-     nonminimal coupling F(rho_inf) flattens V'' by ~phi^12 and restores m_xi~H0. Then fix
-     eq:mxi's derivation, keep "m_xi~H0", thawing fine, WP4 near-match (+1 dex).
-Resolution B is physically favoured (thawing is a proved theorem; DM near-match; operational
-usage) and is a KNOWN subtlety (scalar-tensor masses are frame-dependent; the fifth-force /
-cosmological mass is the Einstein-frame one). CHECK NEEDED: redo V''/K in the Einstein frame
-with F(rho_inf)=M_Pl^2(39phi+25)/2 -- does the conformal factor remove the phi^12? If yes, B.
-NO paper edit made pending this.
 
 ## RESOLVED: Einstein-frame mass (einstein_frame_mxi.py) -- m_xi ~ H0 is PHYSICALLY CORRECT
 F(rho)=(M_Pl^2/2)(1+3phi^6 beta rho) (P7:eq:Feff, linear NMC; 3phi^7~87 at rho_inf -- STRONG).
@@ -80,8 +61,8 @@ The strong nonminimal coupling cancels the entire phi^20 Jordan enhancement.
 - The ONLY residual: P7:eq:mxi "m_xi^2 = phi^20 Lam_obs M_Pl^4" is the JORDAN-frame mass and is
   quoted as "the DE scalar mass" -> misleading (and gives 151-213 H0, not H0). Optional CLARITY
   edit: note it is the Jordan-frame expression, whose strong-NMC conformal reduction gives the
-  physical m_xi ~ H0. (Also the "M_Pl^4" is dimensionally the Jordan bookkeeping.) This is an
-  author call, not an error in the physics. All "three fixes" WITHDRAWN.
+  physical m_xi ~ H0. (Also the "M_Pl^4" is dimensionally the Jordan bookkeeping.) This for
+  further analysis, not an error in the physics. All "three fixes" WITHDRAWN.
 Robustness: the phi-cancellation is symbolic (bookkeeping of phi powers), so m_xi ~ H0 is robust
 to the O(1) corrections (the U' term at the non-extremal attractor shifts the O(1) coeff, not the
 phi scaling). m_xi ~ (0.5-2) H0.

@@ -7,12 +7,14 @@
 \usepackage[bookmarks=false]{hyperref}
 \usepackage{array}
 \usepackage{microtype}
-\usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{graphicx}
+\graphicspath{{./}{assets/paper1/}{assets/}{src_paper1/}}
 \usepackage{float}
 \geometry{top=2.5cm,bottom=2.8cm,left=2.5cm,right=2.5cm}
+\hypersetup{colorlinks=true,linkcolor={blue!60!black},
+  citecolor={blue!60!black},urlcolor={blue!60!black}}
 
 %─── Theorem environments ─────────────────────────────────────────────────────
 \newtheorem{theorem}{Theorem}[section]
@@ -71,24 +73,33 @@ Exact Algebraic Predictions for Standard-Model Parameters}
 %─── Abstract ─────────────────────────────────────────────────────────────────
 \begin{abstract}
 We study a density-feedback modification of the Faddeev--Niemi (FN)
-Hopfion functional and show that its self-consistent saddle-point solution
-carries a rich algebraic structure rooted in the McKay correspondence for
-the binary icosahedral group $2I$.  Three exact algebraic identities follow
-from $\vp^{2}=\vp+1$ alone, without free parameters: the feedback stiffness
-$\Kfb = 2\vp\,\Ja$, the scale-selection equivalence
+Hopfion functional with the standard unweighted Skyrme quartic term
+$\Jfour = \int F_{ij}^2\,\mathrm{dvol}$ and show that its self-consistent
+equilibrium solution (a genuine 3D linear local minimum across azimuthal
+sectors $m=0\dots 5$) carries a rich algebraic structure rooted in the McKay
+correspondence for the binary icosahedral group $2I$.  Three exact algebraic
+identities follow from $\vp^{2}=\vp+1$ alone, without free parameters: the
+feedback stiffness $\Kfb = 2\vp\,\Ja$, the scale-selection equivalence
 $\sopt = 2^{1/6} \Leftrightarrow \Jfour/\Ja = 2^{4/3}/\vp^{5}$
-(Theorem~\ref{P1:thm:scale}), and the topological charge
-$\mathrm{ord}(q_{2I}) = 10$.  The scale-selection value $\sopt=2^{1/6}$
-is confirmed numerically to $0.010\%$ and proved in the thin-torus
-approximation in the companion paper~\cite{Paper2}.
-Conditionally on the $2I/E_8$ group-theoretic
-input, Standard-Model observables,  $\sinW$, the electron
-Yukawa $y_e$, the Koide ratio $K$, the Koide angle $\theta_K$, and
-$M_W/M_Z$,  are predicted at $0.001\%$--$0.56\%$ accuracy with no
-fitted parameters.  A new exact formula for the modified BPS profile,
-$\Jfour/\Ja = C(2C+1)/((C^{2}+1)(3C-1))$, is derived via beta-function
-integrals.  We give a precise statement of what is proven and what remains
-open.
+(Theorem~\ref{P1:thm:scale}), and the holonomy order
+$\mathrm{ord}(q_{2I}) = 10$.  Postulating the geometric length scale
+$\ell_4 = \vp^3$ ($\lam = \ell_4^2 = \vp^6$), the smooth $256\times256$
+unweighted-$\Jfour$ equivariant soliton at $\Jfb/\Ja = \vp$
+($\bst = 0.6944 \pm 0.0005$, dimensionless $\tilde{\beta}^* = \bst/\lam = 0.03870$)
+satisfies $\lam\Jfour/\Ja = 4.0489$ ($-0.70\%$ below the Linking Scale
+Conjecture target $2^{4/3}\vp = 4.0772$, and $\sopt = 1.1185$, $-0.35\%$
+below $2^{1/6}$).  Including the unique lowest $2I$-invariant vacuum potential
+$\varepsilon(1 - I_6(\mathbf{n}))$ closes both gaps simultaneously at the
+perturbative root $\bst = 0.6855$, $\varepsilon^* = 1.42\times10^{-4}$
+($0.13\%$ of the total energy) while leaving the Hopf-fibre U(1) photon
+strictly massless.  Conditionally on the $2I/E_8$ group-theoretic input,
+Standard-Model observables---$\sinW$, the electron Yukawa $y_e$, the Koide
+ratio $K$, the Koide angle $\theta_K$, and $M_W/M_Z$---are predicted at
+$0.001\%$--$0.56\%$ accuracy with no SM parameters fitted.  An exact
+thin-torus formula for the modified BPS profile,
+$I_4^{\mathrm{unw}}/I_{2a} = \frac{5\pi}{4a^2}\frac{C^2-1}{(C^2+1)C\sin(\pi/C)}$
+(reducing to $5/(4a^2)$ at $C=1$), is derived via beta-function integrals.
+We give a precise statement of what is proven and what remains open.
 \end{abstract}
 
 \tableofcontents
@@ -101,7 +112,10 @@ open.
 
 The Faddeev--Niemi (FN) Lagrangian~\cite{Faddeev1997} supports stable
 topological solitons in $\mathbb{R}^3$ --- Hopfions --- characterised by a
-Hopf charge $Q \in \mathbb{Z}$.  The $Q=2$ solution has toroidal geometry
+Hopf invariant $Q_H \in \mathbb{Z}$.  In the axisymmetric equivariant
+$(1,1)$ sector ($Q_H = 1$, labelled $Q_{\mathrm{DFH}} = 2$ in this series
+for its pair of complementary inner and outer flux tubes; see
+Section~\ref{P1:sec:fn}), the solution has toroidal energy geometry
 and, in Battye--Sutcliffe (BS) natural units~\cite{Battye1998}, its Derrick optimal scale is determined by the ratio of two energy functionals $\Jfour/\Ja$.
 
 In this paper we study what happens when the isotropic quadratic functional
@@ -109,36 +123,43 @@ $\Jiso$ is replaced by a \emph{density-feedback} variant
 $\Jfb = \int \mathrm{kern}/(1+\bst\,\mathrm{kern})\,\mathrm{dvol}$,
 motivated by a chameleon-type scalar field that mediates a
 density-dependent suppression of field gradients.  The key finding is that
-the modified theory possesses a self-consistent saddle point at a coupling
-$\bst \approx 0.452$ at which the ratio $\Jfb/\Ja$ equals the golden ratio
-$\vp$ exactly to numerical precision.  This single condition, combined with
-exact phi-algebra identities, produces a cascade of Standard-Model
-predictions.
+the modified theory (with the standard unweighted Skyrme quartic term
+$\Jfour = \int F_{ij}^2\,\mathrm{dvol}$) possesses a smooth, 3D linearly
+stable equilibrium solution at a self-consistent coupling
+$\bst = 0.6944 \pm 0.0005$ (dimensionless $\tilde{\beta}^* = \bst/\lam = 0.03870$
+at $\lam = \vp^6$, $\ms = 3-\vp$) where the ratio $\Jfb/\Ja$ equals the
+golden ratio $\vp$.  This single condition, combined with exact phi-algebra
+identities, produces a cascade of Standard-Model predictions.
 
 \paragraph{Structure of the paper.}
-Section~\ref{P1:sec:fn} defines the FN functional, the scale-invariant
-saddle-finding method ($E_{\mathrm{geom}}$), and the feedback modification.
+Section~\ref{P1:sec:fn} defines the FN functional, its exact equivariant
+axisymmetric reduction, its Derrick stability, and the feedback modification.
 Section~\ref{P1:sec:algebra} contains the exact algebraic chain.
 Section~\ref{P1:sec:group} establishes the group-theoretic origin of $\vp$
 via $2I\to\hat{E}_8$, including the complete character table.
 Section~\ref{P1:sec:predictions} derives all SM predictions, with the
 Weinberg angle derivation in full including the $S^3$ left/right action
-argument and three routes to a complete proof.
-Section~\ref{P1:sec:bps} presents the modified BPS ratio theorem.
-Section~\ref{P1:sec:numerics} summarises the numerical evidence.
-Section~\ref{P1:sec:open} states open problems precisely.
+argument and the Hopf submersion proof.
+Section~\ref{P1:sec:bps} presents the exact unweighted thin-torus BPS ratio theorem.
+Section~\ref{P1:sec:numerics} summarises the converged $256\times256$
+equivariant numerical evidence, full 3D linear stability ($m=0\dots 5$),
+and the $A_5$ icosahedral vacuum potential remark.
+Section~\ref{P1:sec:open} states what is proven and what remains open.
 
 \paragraph{What is proven vs.\ postdicted.}
 We distinguish carefully throughout between
 (i)~statements that are exact algebraic consequences of $\vp^{2}=\vp+1$
 and the group theory of $2I$,
-(ii)~numerical results confirmed on a $256\times256$ lattice to $<0.02\%$,
+(ii)~continuum-converged numerical results verified across $128\times128$
+and $256\times256$ equivariant grids (with full 3D linear stability across
+$m=0\dots 5$),
 and
 (iii)~postdictions of known SM values that follow from the framework
-assuming the group-theoretic axiom.
+assuming the group-theoretic axiom and the geometric length-scale postulate
+$\ell_4 = \vp^3$ ($\lam = \vp^6$).
 No SM parameter has been used to fix any free parameter; the only
 non-trivial input is the identification of the physical vacuum with the
-$Q=2$ FN Hopfion modified by the density feedback.  Within the density-feedback
+$Q_{\mathrm{DFH}}=2$ ($Q_H=1$) FN Hopfion modified by the density feedback.  Within the density-feedback
 framework this identification is a consequence of the suppression formula
 $S_{\mathrm{eff}}(\theta,\rho)$ and the condensate temperature, as established
 in Theorem~\ref{P1:thm:vacuum}.
@@ -148,84 +169,181 @@ in Theorem~\ref{P1:thm:vacuum}.
 \label{P1:sec:fn}
 %══════════════════════════════════════════════════════════════════════════════
 
-\subsection{The standard FN functional}
+\subsection{The standard FN functional and equivariant reduction}
 
-Work in axisymmetric coordinates $(r,z)$ with torus major radius $R_0 = 3$
-(BS units).  The Hopfion profile $f : \mathbb{R}_{\geq0}\times\mathbb{R}\to[0,\pi]$
-satisfies $f(0,z)=\pi$ and $f(\infty,z)=f(r,\pm\infty)=0$.  Define
+Let $\mathbf{n}:\mathbb{R}^3\to S^2$ be the unit-vector Hopfion field with
+vacuum boundary condition $\mathbf{n}\to\hat{\mathbf{e}}_3$ at spatial
+infinity.  In cylindrical coordinates $(r,\varphi,z)$, an exact
+$\mathrm{SO}(2)$-equivariant axisymmetric configuration of azimuthal winding
+$m_a=1$ takes the form
+\begin{equation}
+  \mathbf{n}(r,\varphi,z)
+  \;=\; \bigl(m_1\cos\varphi - m_2\sin\varphi,\;
+              m_1\sin\varphi + m_2\cos\varphi,\;
+              m_3\bigr),
+  \qquad \mathbf{m}(r,z)\in S^2,
+  \label{P1:eq:equivariant}
+\end{equation}
+with $m_1=m_2=0$, $m_3=+1$ on the symmetry axis $r=0$ and at infinity, and
+$m_3=-1$ on the core circle $(r,z)=(R_{\mathrm{core}},0)$ (whose radius
+$R_{\mathrm{core}}$ is determined dynamically by energy minimisation).
+Equivalently, writing $\mathbf{n}=(\sin f\cos\Phi,\sin f\sin\Phi,\cos f)$,
+the energy profile $f:\mathbb{R}_{\geq0}\times\mathbb{R}\to[0,\pi]$
+(the Hopfion itself is the vortex---the Hopf structure; $f$ is its toroidal
+energy profile) satisfies $f=\pi$ on the core circle $(r,z)=(R_{\mathrm{core}},0)$
+and $f=0$ on the symmetry axis $r=0$ and as $r$ or $|z|\to\infty$.
+The full equivariant kinetic density follows directly from differentiating~\eqref{P1:eq:equivariant}:
+\begin{equation}
+  \mathrm{kern} \;\equiv\; |\nabla\mathbf{n}|^2
+  \;=\; |\nabla\mathbf{m}|^2 + \frac{m_1^2 + m_2^2}{r^2}
+  \;=\; |\nabla f|^2 + \sin^2\!f\,|\nabla\Phi|^2,
+  \label{P1:eq:kern_full}
+\end{equation}
+since $\partial_\varphi\mathbf{n} = (-m_2\cos\varphi - m_1\sin\varphi,\; -m_2\sin\varphi + m_1\cos\varphi,\; 0)$
+has squared norm $(m_1^2+m_2^2)$ and $|\nabla\varphi|^2 = 1/r^2$.
+In the earlier fixed-phase thin-torus ansatz $\Phi = \chi_{\mathrm{geom}}+\varphi$
+centred on a prescribed radius $R_0$ (with $\chi_{\mathrm{geom}}=\operatorname{atan2}(z,r-R_0)$),
+the poloidal and toroidal phase gradients are orthogonal:
+$\nabla\chi_{\mathrm{geom}} = \frac{1}{D_0}(-z\,\hat{\mathbf{e}}_r + (r-R_0)\,\hat{\mathbf{e}}_z)$
+gives $|\nabla\chi_{\mathrm{geom}}|^2 = 1/D_0$, so $|\nabla\Phi|^2 = D_0^{-1} + r^{-2} = A$, yielding the restricted form
 \begin{equation}
   D_0 = (r-R_0)^2 + z^2, \qquad
   A   = \frac{1}{D_0} + \frac{1}{r^2}, \qquad
-  \mathrm{kern} = |\nabla f|^2 + \sin^2\!f\cdot A.
+  \mathrm{kern}_{\mathrm{ansatz}} = |\nabla f|^2 + \sin^2\!f\cdot A.
   \label{P1:eq:kern}
 \end{equation}
+Exact axisymmetry requires the free poloidal phase encoded in
+$\mathbf{m}(r,z)\in S^2$ (the fixed-phase ansatz~\eqref{P1:eq:kern} is not
+stationary in the poloidal phase; see Section~\ref{P1:sec:numerics}).
+
 The three energy functionals are
 \begin{align}
-  \Ja   &= \int \sin^4\!f\cdot\mathrm{kern}\;\mathrm{dvol},
+  \Ja   &= \int (1-n_3^2)^2\,|\nabla\mathbf{n}|^2\;\mathrm{dvol}
+         = \int \sin^4\!f\cdot\mathrm{kern}\;\mathrm{dvol},
            \label{P1:eq:J2a} \\
-  \Jiso &= \int \mathrm{kern}\;\mathrm{dvol},
+  \Jiso &= \int |\nabla\mathbf{n}|^2\;\mathrm{dvol}
+         = \int \mathrm{kern}\;\mathrm{dvol},
            \label{P1:eq:Jiso} \\
   \Jfour &= \int \bigl(F_{13}^2 + F_{12}^2 + F_{23}^2\bigr)\;\mathrm{dvol},
            \label{P1:eq:J4}
 \end{align}
-where $\mathrm{dvol} = 2\pi r\,dr\,dz$ and
+where $\mathrm{dvol} = 2\pi r\,dr\,dz$ and $F_{ij}=\mathbf{n}\cdot(\partial_i\mathbf{n}\times\partial_j\mathbf{n})$
+is the standard unweighted Faddeev--Niemi curvature 2-form.  In~\eqref{P1:eq:J2a},
+the weight $\sin^4\!f = J^2$ arises from the square of the two-tube Hopf
+product $J = \sin^2\!f = 4 f_{\mathrm{in}} f_{\mathrm{out}}$ (where
+$f_{\mathrm{in}} = (1-n_3)/2$ and $f_{\mathrm{out}} = (1+n_3)/2$), so
+$\sin^4\!f = 16(f_{\mathrm{in}} f_{\mathrm{out}})^2$.
+Writing $\mathbf{n}=(\sin f\cos\Phi,\sin f\sin\Phi,\cos f)$ gives
+$\partial_i\mathbf{n} = (\partial_i f)\hat{\mathbf{e}}_f + (\sin f\,\partial_i\Phi)\hat{\mathbf{e}}_\Phi$
+in the orthonormal spherical basis $(\hat{\mathbf{e}}_f,\hat{\mathbf{e}}_\Phi,\mathbf{n})$, so
 \begin{equation}
-  F_{13} = -\frac{\sin^2\!f}{D_0}\bigl(f_r(r-R_0)+f_z z\bigr),
-  \quad
-  F_{12} = \frac{\sin^2\!f}{r}\,f_r,
-  \quad
-  F_{23} = \frac{\sin^2\!f}{r}\,f_z.
+  F_{ij} \;=\; \mathbf{n}\cdot(\partial_i\mathbf{n}\times\partial_j\mathbf{n})
+  \;=\; \sin f\,\bigl(\partial_i f\,\partial_j\Phi - \partial_j f\,\partial_i\Phi\bigr)
+  \label{P1:eq:Fij_general}
 \end{equation}
-The standard FN energy at Derrick scale~\cite{Derrick1964} $s$ is
-$E(s) = s\bigl(\Ja + \ms\Jiso\bigr) + \lam \Jfour/s^3$,
-optimised at $\sopt^{2} = \sqrt{\lam\Jfour/(\Ja+\ms\Jiso)}$.
+carries a \emph{single} factor of $\sin f$.  In the fixed-phase ansatz
+$\Phi = \chi_{\mathrm{geom}}+\varphi$ (where $\partial_r\Phi = -z/D_0$,
+$\partial_z\Phi = (r-R_0)/D_0$, and $r^{-1}\partial_\varphi\Phi = 1/r$),
+the orthonormal cylindrical components of~\eqref{P1:eq:Fij_general} reduce to
+\begin{equation}
+  F_{13} = -\frac{\sin f}{D_0}\bigl(f_r(r-R_0)+f_z z\bigr),
+  \quad
+  F_{12} = \frac{\sin f}{r}\,f_r,
+  \quad
+  F_{23} = \frac{\sin f}{r}\,f_z.
+  \label{P1:eq:Fij}
+\end{equation}
+(Using $\sin^2\!f$ instead of $\sin f$ in~\eqref{P1:eq:Fij} would insert a
+spurious extra weight $w = 1-n_3^2 = \sin^2\!f$ into $\Jfour$, which removes
+core stiffness at the poles $n_3=\pm 1$ and renders the density-feedback
+functional pole-singular for any $\bst>0$; restoring unweighted
+$\Jfour=\int F_{ij}^2\,\mathrm{dvol}$ makes the functional completely smooth.)
 
-Under $\mathbf{x}\mapsto s\mathbf{x}$ the integrals scale as
-$\Ja\to s\Ja$, $\Jiso\to s\Jiso$, $\Jfour\to s^{-1}\Jfour$, so the
-Derrick balance condition $\partial E/\partial s|_{s=1}=0$ reads
+Under spatial dilation $\mathbf{x}\mapsto s\mathbf{x}$~\cite{Derrick1964},
+gradients scale as $\nabla\mapsto s^{-1}\nabla$, the curvature scales as
+$F_{ij}\mapsto s^{-2}F_{ij}$, and the volume element scales as
+$\mathrm{dvol}\mapsto s^3\,\mathrm{dvol}$, so $\Ja\to s\Ja$,
+$\Jiso\to s\Jiso$, and $\Jfour\to s^{-1}\Jfour$.  The standard ($\bst=0$)
+FN energy as a function of scale $s>0$ is therefore
+\begin{align}
+  E(s) &\;=\; s\bigl(\Ja + \ms\Jiso\bigr) + \frac{\lam\,\Jfour}{s}, \nonumber\\
+  E'(s) &\;=\; \Ja + \ms\Jiso - \frac{\lam\,\Jfour}{s^2} \;=\; 0
+  \;\Longleftrightarrow\;
+  \sopt^{2} \;=\; \frac{\lam\,\Jfour}{\Ja+\ms\,\Jiso}.
+  \label{P1:eq:derrick_energy}
+\end{align}
+At equilibrium ($s=1$), the Derrick balance condition $E'(1)=0$ reads
 \begin{equation}
   \Ja + \ms\,\Jiso \;=\; \lam\,\Jfour.
   \label{P1:eq:derrick}
 \end{equation}
-This is a constraint, not a minimum: $E$ is unbounded below in the
-dilation direction, and the Hopfion is therefore a \emph{saddle point}
-in field-configuration space.
+Moreover, $E''(s) = 2\lam\Jfour/s^3 > 0$ for all $s>0$: $E(s)$ is strictly
+convex in the dilation scale with a unique global minimum at $s=\sopt$.
+With density feedback at \emph{fixed} $\bst>0$, writing $x \equiv \mathrm{kern}$
+(which scales as $x\mapsto s^{-2}x$), the dilated energy is
+\begin{equation}
+  E(s;\bst) \;=\; s\,\Ja + \ms\int \frac{s\,x}{1 + (\bst/s^2)x}\,\mathrm{dvol} + \frac{\lam\,\Jfour}{s}.
+  \label{P1:eq:derrick_fb_s}
+\end{equation}
+Differentiating the feedback integrand $g(s) \equiv \frac{s x}{1 + \bst x/s^2} = \frac{s^3 x}{s^2 + \bst x}$
+twice with respect to $s$ at $s=1$ gives
+\begin{equation}
+  g'(1) \;=\; \frac{x(1 + 3\bst x)}{(1+\bst x)^2},
+  \qquad
+  g''(1) \;=\; \frac{2\bst x^2(3\bst x - 1)}{(1+\bst x)^3}.
+  \label{P1:eq:g_derivs}
+\end{equation}
+Using the fixed-$\bst$ Derrick balance $E'(1)=0 \Leftrightarrow \lam\Jfour = \Ja + \ms\int g'(1)\,\mathrm{dvol}$
+to eliminate $\lam\Jfour$ in $E''(1) = \ms\int g''(1)\,\mathrm{dvol} + 2\lam\Jfour$ yields
+\begin{align}
+  E''(1)
+  &\;=\; 2\Ja + \ms\int \bigl(g''(1) + 2g'(1)\bigr)\,\mathrm{dvol} \nonumber\\
+  &\;=\; 2\Ja + 2\ms\int \frac{x\bigl(1 + 3\bst x + 6(\bst x)^2\bigr)}{(1+\bst x)^3}\,\mathrm{dvol}
+  \;>\; 0,
+  \label{P1:eq:derrick_convex}
+\end{align}
+since $2\bst x^2(3\bst x - 1) + 2x(1+3\bst x)(1+\bst x) = 2x(1+3\bst x+6(\bst x)^2) > 0$
+pointwise.  Scale dilation is therefore a strict minimum rather than an
+instability; with unweighted $\Jfour$, full 3D Hessian analysis across
+azimuthal sectors $m=0\dots 5$ confirms that the $Q_{\mathrm{DFH}}=2$
+Hopfion is a genuine \emph{3D local minimum} in field-configuration space,
+not a saddle point (Section~\ref{P1:sec:numerics}).
 
-\subsection{The geometric-mean functional and saddle-snapshot method}
+\subsection{The geometric-mean proxy functional}
 \label{P1:sec:egeom}
 
-To locate the saddle without encountering the Derrick instability, we
-use the \emph{geometric-mean functional}
+In earlier fixed-phase studies at fixed $R_0$, the
+\emph{geometric-mean proxy functional}
 \begin{equation}
   E_{\mathrm{geom}}[f;\ms]
-  \;\equiv\; \bigl(\Ja + \ms\,\Jiso\bigr)\cdot\Jfour.
+  \;\equiv\; \bigl(\Ja + \ms\,\Jiso\bigr)\cdot\Jfour
   \label{P1:eq:Egeom}
 \end{equation}
-Under $\mathbf{x}\mapsto s\mathbf{x}$,
+was used to explore shape space.  Under simultaneous rescaling of both the
+field and the core radius $(\mathbf{x}, R_0)\mapsto (s\mathbf{x}, s R_0)$,
 $(\Ja+\ms\Jiso)\to s(\Ja+\ms\Jiso)$ and $\Jfour\to\Jfour/s$, so
-$E_{\mathrm{geom}}$ is \emph{exactly scale-invariant}: it explores pure
-shape space with the dilation mode projected out.
+$E_{\mathrm{geom}}$ is scale-invariant; at fixed $R_0$, however, the ring
+radius sets a scale so the tube-size mode is not projected out.
 
-\begin{definition}[Saddle snapshot]
+\begin{definition}[Scale-balance snapshot]
 \label{P1:def:snapshot}
-The \emph{saddle snapshot} is the configuration reached by gradient
-descent on $E_{\mathrm{geom}}$ at the step where the Derrick scale
-factor
+When minimising $E_{\mathrm{geom}}$ (or $\Efb$ below), a \emph{scale-balance
+snapshot} is a configuration at which the scale factor
 \begin{equation}
   \sopt \;\equiv\; \sqrt{\frac{\lam\,\Jfour}{\Ja+\ms\,\Jiso}}
   \label{P1:eq:sopt_std}
 \end{equation}
-is closest to $1$.  At this snapshot the Derrick
-balance~\eqref{P1:eq:derrick} is satisfied and the configuration is the
-saddle of the full energy $E$.
+is closest to $1$.  A stationary point of $E_{\mathrm{geom}}$ at which
+$\Ja+\ms\Jiso = \lam\Jfour$ is simultaneously a stationary point of $E$;
+an unconverged snapshot satisfies the Derrick balance~\eqref{P1:eq:derrick}
+only to the accuracy with which $\sopt$ approaches $1$.
 \end{definition}
 
-This method sidesteps the topological stability problem (the Hopfion
-collapses to $f=0$ under unconstrained gradient descent on $E$)
-by optimising the scale-invariant proxy $E_{\mathrm{geom}}$ instead.
-The same snapshot method is used for the density-feedback functional
-below, with $E_{\mathrm{geom}}$ replaced by $\Efb$ and $\sopt$ defined
-via~\eqref{P1:eq:sopt}.
+In the exact equivariant $\mathbf{m}(r,z)\in S^2$ formulation with
+unweighted $\Jfour$ (Section~\ref{P1:sec:numerics}), direct L-BFGS
+minimisation of the physical energy $E = \Ja + \ms\Jfb + \lam\Jfour$
+converges directly to the smooth, Derrick-balanced 3D local minimum without
+requiring the $E_{\mathrm{geom}}$ proxy or any $R_0$ pin.
 
 \subsection{The density-feedback modification}
 \label{P1:sec:feedback}
@@ -240,30 +358,50 @@ in a medium of background energy density $\rho$.  A chameleon scalar field
 coupled to field gradients acquires an effective mass $m(\rho)\propto\rho$
 and screens short-wavelength fluctuations.  At lowest order this produces a
 suppression factor $1/(1+\bst\rho_{\mathrm{field}})$ on the gradient energy,
-where $\rho_{\mathrm{field}} \propto \mathrm{kern}$.  The resulting feedback
-energy is
+where $\rho_{\mathrm{field}} \propto \mathrm{kern}$.  The full physical
+density-feedback energy is
 \begin{equation}
-  \Efb[f] \;=\; \Kfb\cdot\Jfour,
+  E[f;\bst] \;=\; \Kfb + \lam\,\Jfour,
   \qquad
   \Kfb = \Ja + \ms\,\Jfb,
-  \label{P1:eq:Efb}
+  \label{P1:eq:E_phys}
 \end{equation}
-with Derrick scale
+with associated geometric-mean product $\Efb[f] = \Kfb\cdot\Jfour$ and
+algebraic scale ratio
 \begin{equation}
-  \sopt^2 = \frac{\lam\,\Jfour}{\Kfb}.
+  \sopt^2 \;=\; \frac{\lam\,\Jfour}{\Kfb}.
   \label{P1:eq:sopt}
 \end{equation}
-The parameters are fixed by the group theory of $2I$
-(Section~\ref{P1:sec:group}):
+Because $\mathrm{kern}$ carries dimension $[\mathrm{length}]^{-2}$, the
+feedback coupling $\bst$ carries dimension $[\mathrm{length}]^{2}$.  Under
+spatial dilation $\mathbf{x}\mapsto s\mathbf{x}$ at \emph{fixed} $\bst$,
+$\mathrm{kern}\mapsto s^{-2}\mathrm{kern}$ and $\mathrm{dvol}\mapsto s^3\mathrm{dvol}$,
+so the exact fixed-$\bst$ Derrick balance $\partial E/\partial s|_{s=1}=0$ reads
+\begin{equation}
+  \Ja + \ms\,K_{\mathrm{vir}} \;=\; \lam\,\Jfour,
+  \qquad
+  K_{\mathrm{vir}} \;\equiv\;
+  \int \frac{\mathrm{kern}\,(1+3\bst\,\mathrm{kern})}{(1+\bst\,\mathrm{kern})^2}\,\mathrm{dvol}
+  \;>\; \Jfb.
+  \label{P1:eq:Efb}
+\end{equation}
+(The relation $\sopt^2 = \lam\Jfour/\Kfb = 1$ holds only when $\bst$ is
+rescaled together with the field as $\bst\mapsto s^2\bst$; at fixed $\bst>0$,
+$K_{\mathrm{vir}} > \Jfb$ strictly forces $\sopt = \sqrt{\lam\Jfour/\Kfb} > 1$,
+consistent with $\sopt \approx 2^{1/6} > 1$.)
+
+The two remaining couplings in~\eqref{P1:eq:E_phys} are
 \begin{equation}
   \ms = 3 - \vp \;=\; 1 + \vp^{-2} \;\approx\; 1.38197,
   \qquad
-  \lam = \vp^6 \;\approx\; 17.944,
+  \lam = \ell_4^2 = \vp^6 \;\approx\; 17.944,
   \label{P1:eq:params}
 \end{equation}
-where $\lam = \vp^6$ is the Bogomolny parameter uniquely determined by
-the constraint $Q_{\mathrm{num}} = Q_{\mathrm{group}} = 10$
-(Corollary~\ref{P1:cor:lambda}).
+where $\ms = 3-\vp$ follows from the $2I$ group theory
+(Section~\ref{P1:sec:group}), and $\ell_4 = \vp^3$ ($\lam = \vp^6$) is
+adopted as an explicit geometric length-scale postulate
+(Remark~\ref{P1:cor:lambda}: $\dim_q(\tfrac{1}{2})=\vp$ per spatial
+dimension, giving $\ell_4 = \vp^3$ per 3D flux tube).
 
 \begin{remark}[Physical interpretation of the feedback kernel]
 \label{P1:rem:chameleon}
@@ -277,7 +415,7 @@ $1/\bst$, preventing ultraviolet divergence of the gradient energy.
 This interpretation is elevated to a derivation in
 Theorem~\ref{P1:thm:vacuum} (Section~\ref{P1:sec:vacuum_thm}): $\Jfb$ is
 exactly the gradient energy of the parent Lagrangian~\eqref{P1:eq:Lkin}
-evaluated on the $Q=2$ Hopfion sector, making the Born--Infeld form
+evaluated on the $Q_{\mathrm{DFH}}=2$ Hopfion sector, making the Born--Infeld form
 a consequence of the parent action rather than a postulate.
 
 \textbf{(ii) Chameleon scalar field.}
@@ -290,60 +428,69 @@ $1/(1+\bst\,\mathrm{kern})$ is the corresponding screening factor.
 The self-consistency condition $\Jfb/\Ja = \vp$ is the field-theoretic
 fixed-point equation analogous to the chameleon equilibrium condition.
 
-\textbf{(iii) Madelung quantum-pressure correction.}
+\textbf{(iii) Quartic gradient saturation and anisotropic stiffness.}
 In the weak-field expansion,
 \begin{equation}
   \frac{\mathrm{kern}}{1+\bst\,\mathrm{kern}}
   \;=\; \mathrm{kern} - \bst\,\mathrm{kern}^2 + O({\bst}^2),
   \label{P1:eq:weak_field_expansion}
 \end{equation}
-the correction term $-\bst\,\mathrm{kern}^2$ has the same structure
-as the quantum-pressure ($D^2k^4$) correction in the Madelung--Bogoliubov
-dispersion relation $\omega^2 = c_L^2 k^2 + D^2 k^4$, derived from the
-linearised Schr\"{o}dinger equation via the Madelung
-transformation~\cite{Madelung1927,White2026}.
-The feedback functional is thus a topological implementation of
-Madelung hydrodynamics for an $S^2$-valued field: where
-White~et~al.\ apply this dispersive correction to a scalar acoustic
-medium to recover the hydrogenic spectrum, here the same correction
-applied to the $\mathrm{SU}(2)_3$ WZW Hopfion selects the
-self-consistent coupling $\leff^* = \lam/2^{1/3}$.
-The crucial additional ingredient absent from the scalar theory is the
-anisotropic $A(r,z) = D_0^{-1} + r^{-2}$ factor in $\mathrm{kern}$,
-which encodes the Hopf connection geometry and selects the toroidal
-Hopfion topology over spherically symmetric solutions.
+the correction term $-\bst\,\mathrm{kern}^2$ has the same derivative order
+(four) as the quantum-pressure ($D^2k^4$) correction in the
+Madelung--Bogoliubov dispersion relation~\cite{Madelung1927,White2026}, but
+it is \emph{quartic} in the fluctuation amplitude and therefore adds nothing
+to the linear dispersion around a uniform vacuum.  Instead, around a nonzero
+background gradient $\mathbf{G}$ with fluctuation $\boldsymbol{\eta} = \boldsymbol{\eta}_\parallel + \boldsymbol{\eta}_\perp$
+(parallel and perpendicular to $\mathbf{G}$), expanding
+$h(u) = u/(1+\bst u)$ at $u = |\mathbf{G}+\boldsymbol{\eta}|^2 = G^2 + 2\mathbf{G}\cdot\boldsymbol{\eta}_\parallel + |\boldsymbol{\eta}|^2$
+using $h'(G^2) = (1+\bst G^2)^{-2}$ and $h''(G^2) = -2\bst(1+\bst G^2)^{-3}$ yields
+\begin{align}
+  \delta^{(2)}\!\left(\frac{|\mathbf{G}+\boldsymbol{\eta}|^2}{1+\bst|\mathbf{G}+\boldsymbol{\eta}|^2}\right)
+  &\;=\; h'(G^2)\,|\boldsymbol{\eta}|^2 + \frac{1}{2}h''(G^2)\,(2G\,\eta_\parallel)^2 \nonumber\\
+  &\;=\; \frac{1 - 3\bst G^2}{(1+\bst G^2)^3}\,|\boldsymbol{\eta}_\parallel|^2
+        + \frac{1}{(1+\bst G^2)^2}\,|\boldsymbol{\eta}_\perp|^2.
+  \label{P1:eq:aniso_stiffness}
+\end{align}
+Thus the $k^2$ stiffness is anisotropic around a background gradient, with
+the longitudinal stiffness vanishing at $\bst G^2 = 1/3$ (and stabilised
+globally by the unweighted Skyrme term $\lam\Jfour$).
+The crucial additional ingredient absent from a scalar theory is the
+anisotropic Hopf connection geometry of the $S^2$-valued field, which
+selects the toroidal Hopfion energy profile over spherically symmetric
+solutions.
 \end{remark}
 
 \begin{remark}[Topological stability of the feedback functional]
 \label{P1:rem:stability}
-Like the standard FN energy, $\Efb = \Kfb\cdot\Jfour$ has no
-Derrick scale-barrier: both $\Kfb$ and $\Jfour$ decrease as $f\to 0$,
-so the trivial vacuum $f=0$ is the global minimum of $\Efb$.  The
-Hopfion is the saddle-point minimum only within the $Q=2$ topological
-sector.\footnote{Throughout, $Q=2$ follows the convention of the axisymmetric
-toroidal solver: the bilateral $z\to-z$ symmetry is included in the
-integration measure $\mathrm{vol}=2\pi\cdot 2r\,h^2$, so the single-tube
-Hopfion (which Battye--Sutcliffe~\cite{Battye1998} call $Q=1$) is labelled $Q=2$ here.
-The ratio $\Kfb/\Jfour$ is independent of this bilateral factor.}  The saddle-snapshot method of Section~\ref{P1:sec:egeom}
-(replacing $E$ by the scale-invariant $\Efb$ and recording the step at
-which $\sopt=1$) circumvents this instability.  Numerically, the saddle
-was located by a slow parameter scan from $\bst=0$,  where the
-Hopfion \emph{is} a constrained local minimum and standard gradient
-descent is stable,  to $\bst\approx 0.452$, warm-starting each step
-from the previous converged profile.
+In the trivial $Q_H=0$ sector, the vacuum $\mathbf{n}\equiv\hat{\mathbf{e}}_3$
+($f=0$) is the global minimum.  Within the nontrivial topological sector
+($Q_{\mathrm{DFH}}=2$, corresponding to Faddeev--Niemi Hopf charge $Q_H=1$),\footnote{One equivariant field $\mathbf{m}(r,z)\in S^2$ encodes both complementary tubes of the Hopfion: every level torus $n_3 = \text{const}$ bounds an inner tube ($n_3<0$) and an outer tube ($n_3>0$) of the same $Q_H=1$ field, labelled $Q_{\mathrm{DFH}}=2$ in this series.  The bilateral $z\to-z$ integration factor in the axisymmetric half-plane solver is a separate numerical convention; ratios such as $\Kfb/\Jfour$ and $\Jfb/\Ja$ are independent of it.}
+the physical energy $E = \Ja + \ms\Jfb + \lam\Jfour$ with unweighted
+$\Jfour = \int F_{ij}^2\,\mathrm{dvol}$ is bounded below in the dilation
+direction~\eqref{P1:eq:derrick_convex} and admits a smooth, 3D linearly
+stable local minimum (Section~\ref{P1:sec:numerics}).  (In the earlier
+fixed-phase proxy $\Efb = \Kfb\cdot\Jfour$, scale invariance held only when
+$\bst$ and $R_0$ were rescaled together with the field, and the snapshot
+recorded the step where $\sopt$ was closest to $1$ as in
+Definition~\ref{P1:def:snapshot}.)  In the equivariant $S^2$ solver,
+continuation in $\bst$ from $\bst=0$ to $\bst = 0.6944$ directly tracks the
+smooth local minimum at every step.
 \end{remark}
 
 \subsection{The self-consistency condition}
 
 \begin{definition}[Self-consistent coupling]
 \label{P1:def:bstar}
-$\bst$ is the unique value at which the EL minimum of $\Efb$ in the
-$Q=2$ sector satisfies
+$\bst$ is the unique value at which the equilibrium local minimum of the
+density-feedback energy $E = \Ja + \ms\Jfb + \lam\Jfour$ in the
+$Q_{\mathrm{DFH}}=2$ ($Q_H=1$) sector satisfies
 \begin{equation}
   \frac{\Jfb}{\Ja} = \vp.
   \label{P1:eq:virial}
 \end{equation}
-Numerically, $\bst \approx 0.452$.
+Numerically, on the converged $256\times256$ equivariant unweighted-$\Jfour$
+soliton ($\ms=3-\vp$, $\lam=\vp^6$), $\bst = 0.6944 \pm 0.0005$
+(dimensionless $\tilde{\beta}^* = \bst/\lam = 0.03870$).
 \end{definition}
 
 Condition~\eqref{P1:eq:virial} plays the role of a virial balance: it is the
@@ -353,113 +500,71 @@ $\Jiso$ changes by exactly the golden ratio at equilibrium.
 \newpage
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{hopfion_saddle_profile.png}
+  \includegraphics[width=\textwidth]{torus_fields.png}
   \caption{%
-    Saddle-point profile of the density-feedback FN Hopfion at
-    $\ms=3-\vp\approx1.382$, $\bst\approx0.452$, on a
-    $256\times256$ grid ($h=0.12$, $R_0=3$; BS units) plotted on a
-    \emph{symmetric} $z$-axis centred at the torus ($z=0$ at the torus
-    equatorial plane, $z<0$ and $z>0$ shown simultaneously).  The white
-    cross marks the torus centre $(r,z)=(R_0,0)\approx(3,0)$.
-    Comparing with Figure~\ref{P1:fig:profile}:
-    (a) The $f=\pi/2$ Hopf tube (cyan) is closed and oval in the
-    $(r,z)$-half-plane, with aspect ratio $\approx1.3$ (axially elongated).
-    The oval is visibly \emph{not} round, confirming the symmetry breaking
-    relative to the Battye--Sutcliffe isotropic Hopfion.
-    (b,\,c) The energy density and $J_{2a}$ integrand are tightly
-    concentrated inside the tube on the high-$r$ side, decaying rapidly
-    outside.
-    (d) Radial slice $f(\varrho)$ at $z=0$ shown \emph{without smoothing},
-    making the numerical boundary-layer oscillations near
-    $\varrho\approx-R_0$ explicit; these arise from the $r=0$ reflecting
-    boundary on a finite grid and do not contribute to the integrated
-    quantities ($J_{2a}$, $J_4$, etc.) beyond the $O(h^2)$ truncation
-    error.  The BS rational ansatz (dashed) decays monotonically and does
-    not cross the $f=\pi/2$ threshold at $\varrho<0$, while the physical
-    profile does, confirming the topological winding.
-    The header diagnostics ($\mu^*=3-\vp=1.38197$,
-    $\beta_0\rho_\mathrm{CMB}=10.012$, $\mathrm{ratio}^*=0.4502$,
-    $\hat{J}_{2,\mathrm{iso}}=0.5928$ vs.\ BS $0.6143$) are
-    reproduced from the solver's warm-start profile without post-processing;
-    the integral diagnostics ($\beta_0\rho_\mathrm{CMB}$, ratio, $s_\mathrm{opt}$)
-    are from the solver's converged feedback state (Section~\ref{P1:sec:numerics}).%
+    Equilibrium (local-minimum) energy profile (the torus) of the
+    density-feedback FN Hopfion with unweighted $\Jfour = \int F_{ij}^2\,\mathrm{dvol}$
+    at $\ms = 3-\vp \approx 1.382$, $\lam = \vp^6$, $\bst = 0.6944$
+    ($\tilde{\beta}^* = \bst/\lam = 0.03870$) on the converged $256\times256$
+    equivariant $\mathbf{m}(r,z)\in S^2$ grid ($R_{\mathrm{core}} = 3.789$,
+    $R_E = 3.930$, $V = \Jfb/\Ja = 1.61802 = \vp$, $Q_H = +0.9998$,
+    $\Jfour/\Ja = 0.22561$ [$-0.70\%$ vs.\ $2^{4/3}/\vp^5$]), contrasted
+    against the earlier fixed-phase weighted-$w\Jfour$ step-878 profile
+    ($R_0 = 3$, $\bst \approx 0.452$).  The unweighted-$\Jfour$ equivariant
+    solution is smooth everywhere (maximum neighbour jump $0.047$ at $N=256$,
+    exact $O(h)$ halving from $0.095$ at $N=128$; $\max(\bst|\nabla\mathbf{n}|^2) = 1.11$),
+    free of pole singularities and boundary-layer oscillations, and linearly
+    stable in full 3D across azimuthal sectors $m=0\dots 5$
+    (Section~\ref{P1:sec:numerics}).%
   }
   \label{P1:fig:profile_sym}
-\end{figure}
-\newpage
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{hopfion_profile_clean.png}
-  \caption{%
-    Post-processed complementary view of the same saddle-point solution, plotted where 
-    the $z$-axis is the axial direction from the torus equatorial plane;
-    the white cross marks the torus centre $(r,z)=(R_0,0)$.
-    (a) Field angle $f(r,z)$: the cyan contour is the Hopf tube
-    $f=\pi/2$.  The tube cross-section is visibly oval (axially elongated),
-    breaking the rotational symmetry of the isotropic BS Hopfion.
-    (b) Isotropic energy density $|\nabla f|^2+\sin^2\!f\cdot A$:
-    the peak lies inside the Hopf tube.
-    (c) Anisotropic integrand $\sin^4\!f\cdot(|\nabla f|^2+\sin^2\!f\cdot A)$:
-    the $\sin^4\!f$ weighting concentrates the $J_{2a}$ contribution
-    toward the tube interior, encoding the condensate anisotropy.
-    (d) Radial slice at $z=0$: the physical gaussian corrected profile (red) has a higher
-    peak and slower falloff than the Battye--Sutcliffe rational ansatz
-    (dashed), confirming that the gradient flow has found a genuinely
-    distinct shape.  The key diagnostics are
-    $\beta_0\rho_{\mathrm{CMB}}=10.012$ ($0.12\%$ from $10$),
-    $J_{2\mathrm{iso}}^\mathrm{fb}/J_{2a}=1.6182\approx\vp$
-    ($0.012\%$), and $s_\mathrm{opt}=2^{1/6}$ to $0.010\%$,
-    as reported by the solver on the converged feedback profile
-    (Section~\ref{P1:sec:numerics}); the displayed profile is the 
-    warm-start used to seed the feedback gradient descent.%
-  }
-  \label{P1:fig:profile}
 \end{figure}
 
 \newpage
 %══════════════════════════════════════════════════════════════════════════════
-\subsection{A radial Pohozaev identity: the $P_{\Kfb}$ algebraic result}
+\subsection{A radial Pohozaev identity: the $P_{\Kfb}$ equivalence}
 \label{P1:sec:pohozaev2}
 %══════════════════════════════════════════════════════════════════════════════
 
 The Derrick balance (first Pohozaev identity, Section~\ref{P1:sec:fn}
-of this paper, the \emph{isotropic} dilation $\xi=rf_r+zf_z$)
-contracts the EL equation with the isotropic dilation
-$\xi = r\partial_r f + z\partial_z f$.
-A \emph{radial} Pohozaev identity contracts instead with
-$\xi = r\partial_r f$ (holding $z$ and $R_0$ fixed), generating a
-topological boundary term from the core shift.
-The full development of this identity, including the linear equation
-for $\Ja$ and its structural implications, is recorded in Appendix A of Paper~III~\cite{Paper3}, Variation (d) therein, where it joins the three earlier
-Pohozaev variations that also supported but did not close the main proof.
+of this paper) contracts the EL equation with the isotropic dilation
+$\xi = r\partial_r + z\partial_z$.
+A \emph{radial} Pohozaev variation contracts instead with
+$\xi = r\partial_r$ (holding $z$ fixed), generating an independent virial
+relation recorded in Appendix~A of Paper~III~\cite{Paper3}.
 
-One result from that analysis is a clean algebraic identity that
-belongs here because it is a direct consequence of the Derrick balance
-already proved in this paper.
-
-\begin{proposition}[$P_{\Kfb} = 2\vp\,P_{\Ja}$ is an algebraic identity]
+\begin{proposition}[Radial Pohozaev equivalence for $P_{\Kfb}$]
 \label{P1:prop:PKfb}
-Let $P_I = d I[f(r(1+\varepsilon),z)]/d\varepsilon|_0$ denote the
+Let $P_I = d I[\mathbf{n}(r(1+\varepsilon),z)]/d\varepsilon|_0$ denote the
 variation of functional $I$ under the radial dilation
-$r\mapsto r(1+\varepsilon)$, $z$ and $R_0$ fixed.
-At the self-consistent coupling $\bst$ satisfying
-$\Kfb = \Ja + \ms\Jfb = 2\vp\Ja$ and $\ms = 3-\vp$:
+$r\mapsto r(1+\varepsilon)$ with $z$ fixed.
+At $\ms = 3-\vp$,
 \begin{equation}
-  P_{\Kfb} \;=\; 2\vp\,P_{\Ja}.
+  P_{\Kfb} \;=\; 2\vp\,P_{\Ja}
+  \quad\Longleftrightarrow\quad
+  \frac{P_{\Jfb}}{P_{\Ja}} \;=\; \vp.
   \label{P1:eq:PKfb_exact}
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-$P_{\Kfb} = P_{\Ja} + \ms P_{\Jfb}$.
-For~\eqref{P1:eq:PKfb_exact} we need $P_{\Jfb}/P_{\Ja} = (2\vp-1)/\ms
-= (2\vp-1)/(3-\vp)$.
-This ratio equals $\vp$ identically:
-$(2\vp-1)/(3-\vp)=\vp \Leftrightarrow 2\vp-1=3\vp-\vp^2=3\vp-(\vp+1)=2\vp-1$,
-where we used $\vp^2=\vp+1$.
-Substituting back: $P_{\Kfb}=P_{\Ja}(1+(3-\vp)\vp)=P_{\Ja}(1+3\vp-\vp-1)=2\vp P_{\Ja}$.
+Since $P_{\Kfb} = P_{\Ja} + \ms P_{\Jfb}$, the equality
+$P_{\Kfb} = 2\vp P_{\Ja}$ holds if and only if
+$P_{\Jfb}/P_{\Ja} = (2\vp-1)/\ms = (2\vp-1)/(3-\vp)$.
+Using $\vp^2=\vp+1$, we have $(3-\vp)\vp = 3\vp - (\vp+1) = 2\vp - 1$,
+so $(2\vp-1)/(3-\vp) = \vp$ identically.
 \qed
 \end{proof}
+
+\begin{remark}
+\label{P1:rem:PKfb_caveat}
+The virial condition $\Jfb/\Ja = \vp$ alone does \emph{not} force
+$P_{\Jfb}/P_{\Ja} = \vp$: equality holds if and only if the ratio
+$\Jfb/\Ja$ is stationary under radial dilation ($d(\Jfb/\Ja)/d\varepsilon|_0=0$).
+On the converged $256\times256$ unweighted-$\Jfour$ equilibrium at $\bst=0.6944$,
+direct finite-difference evaluation gives $P_{\Ja}=272.8$, $P_{\Jfb}=604.7$,
+and $P_{\Jfb}/P_{\Ja} = 2.217 \neq \vp$.
+\end{remark}
 
 \newpage
 %══════════════════════════════════════════════════════════════════════════════
@@ -525,11 +630,16 @@ Then $\sopt=2^{1/6}\Leftrightarrow\sopt^{6}=2\Leftrightarrow
 
 \begin{remark}[Connection to $E_8$ and WZW]
 \label{P1:rem:e8}
-The value $\sopt = 2^{1/(2k)}$ with $k=3$ follows from the Coxeter number
-of $E_8$: $h(E_8) = 30 = 2k(k+2)$ is satisfied uniquely by $k=3$ among
-ADE algebras with $h\leq 30$.  The WZW level $k=3$ is forced by
-$\mathbb{Z}_{10}\subset 2I$ (Section~\ref{P1:sec:group}).  The factor of~$2$
-in $\sopt^{6}=2$ is $|2I|/|I|=2$, the order of the central extension.
+The value $\sopt = 2^{1/(2k)}$ with $k=3$ follows in this series'
+convention from the Coxeter number of $E_8$, $h(E_8) = 30 = 2k(k+2)$
+(uniquely satisfied by $k=3$ among positive integers), together with
+identifying $\ord(q) = 2(k+2)$ with the maximal element order
+$Q_{\mathrm{group}} = 10$ of $2I$ (Section~\ref{P1:sec:group}).  Note that
+this $2I\leftrightarrow k=3$ identification is this series' own convention:
+in the standard Cappelli--Itzykson--Zuber ADE classification of
+$\mathrm{SU}(2)_k$ modular invariants, $E_8$ corresponds instead to
+$k+2 = h(E_8) = 30$, i.e.\ $k=28$.  The factor of~$2$ in $\sopt^{6}=2$
+is $|2I|/|I|=2$, the order of the central extension.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -593,27 +703,42 @@ All 81 column-orthogonality relations $\sum_k|C_k|\chi_i(C_k)\overline{\chi_j(C_
 \begin{theorem}[McKay correspondence~\cite{McKay1980}]
 \label{P1:thm:mckay}
 The McKay graph of $2I$ constructed from $\Gamma_2$ is the affine Dynkin
-diagram $\hat{E}_8$, establishing the chain
+diagram $\hat{E}_8$, giving the proved Lie-group embedding chain
 \begin{equation}
   2I \;\longleftrightarrow\; \hat{E}_8 \;\supset\;
-  E_8 \;\supset\; \mathrm{SU}(5) \;\supset\;
-  \mathrm{SU}(3)_C\times\mathrm{SU}(2)_L\times U(1)_Y.
+  E_8 \;\supset\; \bigl(\mathrm{SU}(5)\times\mathrm{SU}(5)\bigr)/\mathbb{Z}_5
+  \;\supset\; \mathrm{SU}(5) \;\supset\;
+  \bigl(\mathrm{SU}(3)_C\times\mathrm{SU}(2)_L\times U(1)_Y\bigr)/\mathbb{Z}_6,
   \label{P1:eq:chain}
 \end{equation}
+with $\mathbb{Z}_5 = \{(\omega^a, \omega^{2a})\}$ and branching
+$\mathbf{248} = (\mathbf{24},\mathbf{1}) + (\mathbf{1},\mathbf{24})
++ (\mathbf{5},\mathbf{10}) + (\mathbf{10},\bar{\mathbf{5}})
++ (\bar{\mathbf{10}},\mathbf{5}) + (\bar{\mathbf{5}},\bar{\mathbf{10}})$.
+Identifying the final factor with the Standard-Model gauge group is a
+physical identification layered on top of these proven embeddings.
 \end{theorem}
 
-\subsection{Forcing the WZW level}
+\subsection{Fixing the WZW level}
 
 \begin{theorem}[WZW level $k=3$]
 \label{P1:thm:k3}
-The subgroup $\mathbb{Z}_{10}\subset 2I$ forces the $\mathrm{SU}(2)$ WZW
-model to level $k=3$ uniquely via
+Identifying the quantum-group root order $\ord(q) = 2(k+2)$ with the
+\emph{maximal} element order $Q_{\mathrm{group}} = 10$ of $2I$
+(generated by $\mathbb{Z}_{10} = \langle C_5\rangle \subset 2I$) uniquely
+fixes the $\mathrm{SU}(2)$ WZW level to $k=3$:
 \begin{equation}
-  \ord(q) = 2(k+2)\big|_{k=3} = 10 = |\mathbb{Z}_{10}|,
+  \ord(q) = 2(k+2)\big|_{k=3} = 10 = Q_{\mathrm{group}},
   \qquad
   q = e^{i\pi/(k+2)} = e^{i\pi/5}.
   \label{P1:eq:q}
 \end{equation}
+(Note that $2I$ also contains elements of order $4$ and $6$, which would
+give $k=0$ and $k=1$; taking the maximal order selects $k=3$ uniquely.
+As noted in Remark~\ref{P1:rem:e8}, this $2I\leftrightarrow k=3$
+identification via $\ord(q) = Q_{\mathrm{group}}$ and $h(E_8)=2k(k+2)$ is
+this series' convention, distinct from the Cappelli--Itzykson--Zuber
+modular-invariant level $k=28$.)
 \end{theorem}
 
 \subsection{$\varphi$ from the quantum group}
@@ -632,8 +757,10 @@ equals $\vp$:
 \end{equation}
 where $S$ is the modular $S$-matrix of $\mathrm{SU}(2)_3$~\cite{Verlinde1988}.  This
 coincides with the character value $\chi_{\Gamma_2}(C_5)=\vp$ of the
-$2I$ representation and is the unique fixed point of the recursion
-$x^2 = x+1$.
+$2I$ representation by construction (since $k=3$ is fixed by $\ord(q)=10$),
+and is the positive root of the quadratic equation $x^2 = x+1$ (the other
+root, $-1/\vp$, is the Galois conjugate character on the order-$10$ class
+$C_5^3$).
 \end{theorem}
 
 The self-consistency condition $\Jfb/\Ja=\vp$ (Definition~\ref{P1:def:bstar})
@@ -716,7 +843,7 @@ different ways.
 \end{equation}
 This action is equivariant with respect to the Hopf projection
 $\pi:S^3\to S^2$: it moves the base point as $\mathbf{n}\to\mathrm{Ad}(g)\mathbf{n}$.
-The symmetry group of the Hopfion saddle point is precisely the
+The symmetry group of the Hopfion equilibrium is precisely the
 subgroup $2I\subset\mathrm{SU}(2)_L$ that preserves the profile.
  
 \paragraph{$U(1)_Y$: right scalar multiplication.}
@@ -771,10 +898,10 @@ with weight $\vp$, while $U(1)_Y$ sees it with weight $1$.
   \boxed{\sinW \;=\; \frac{3}{8\vp} \;\approx\; 0.23176.}
   \label{P1:eq:weinberg}
 \end{equation}
-The prediction factorises as $\sinW = (3/8)\times(1/\vp)$ into two
-independent and irreducible factors, each with a distinct proved origin:
+The interpretive identification factorises as $\sinW = (3/8)\times(1/\vp)$ into two
+algebraically irreducible factors (Remark~\ref{P1:rem:phys_origin}):
 \begin{enumerate}[noitemsep]
-  \item \textbf{The factor $3/8$} (Route~A) is the $\mathrm{SU}(5)$ GUT
+  \item \textbf{The factor $3/8$} (Route~A) is the $\mathrm{SU}(5)$ GUT-scale
     kinematic trace ratio
     $\mathrm{Tr}_{\bar{\mathbf{5}}}(T_3^2)/\mathrm{Tr}_{\bar{\mathbf{5}}}(Q^2)
     = (1/2)/(4/3) = 3/8$,
@@ -962,7 +1089,7 @@ of the Hopf bundle established above.
 
 \begin{theorem}[Forward amplitude ratio]
 \label{P1:thm:amplitude_ratio}
-In the $Q=2$ Hopfion condensate, the forward-scattering amplitudes
+In the $Q_{\mathrm{DFH}}=2$ Hopfion condensate, the forward-scattering amplitudes
 of the $W^3$ $(\mathrm{SU}(2)_L)$ and $B$ $(U(1)_Y)$ gauge bosons
 satisfy
 \begin{equation}
@@ -974,12 +1101,13 @@ satisfy
 \end{theorem}
 
 \begin{proof}
-The condensate suppression $S(\theta)=\sin^4\!\theta/\vp^6$ (where $\vp^6=\lam$
-is the Bogomolny parameter, Corollary~\ref{P1:cor:lambda}) is the
-square of the Hopf map Jacobian $J(\theta)=\sin^2\!\theta$
-(Equation~\eqref{P1:eq:suppression} and
-Section~\ref{P1:sec:alpha}).  Propagation at angle $\theta$ carries
-field amplitude $\mathrm{amp}(\theta)=\sqrt{S(\theta)}=\sin^2\!\theta/\vp^3$.
+Under the framework's Physical Identification pairing the momentum-space
+directional suppression $S(\theta)=\sin^4\!\theta/\vp^6$ (where $\vp^6=\lam$
+is the quartic coupling scale, Remark~\ref{P1:cor:lambda}) with the
+target-space polar-angle weight $\sin^4\!f$ of $J_{2a}$
+(Equation~\eqref{P1:eq:suppression} and Section~\ref{P1:sec:alpha}),
+propagation at angle $\theta$ carries field amplitude
+$\mathrm{amp}(\theta)=\sqrt{S(\theta)}=\sin^2\!\theta/\vp^3$.
 
 The two gauge sectors couple to the condensate differently:
 
@@ -1019,8 +1147,8 @@ through $\pi$.  With coupling weight $\chi_Y=1$:
   \;=\; \frac{1}{\vp\sin\theta}.
   \label{P1:eq:ratio_theta}
 \end{equation}
-The $Q=2$ toroidal Hopfion (proved the unique condensate vacuum in
-Theorem~\ref{P1:thm:vacuum}) is concentrated at $\theta=\pi/2$ (the
+The $Q_{\mathrm{DFH}}=2$ Hopfion, whose energy profile is a torus (proved the unique condensate vacuum in
+Theorem~\ref{P1:thm:vacuum}), is concentrated at $\theta=\pi/2$ (the
 equatorial torus where the Hopf fibers are fully extended).
 Setting $\sin(\pi/2)=1$:
 \begin{equation}
@@ -1062,23 +1190,22 @@ $g_Y^{2}/g_L^{2}=\mathrm{Tr}(T_3^2)/\mathrm{Tr}(Q^2-T_3^2)=3/5$,
 to~\eqref{P1:eq:weinberg_final}.  \qed
 \end{proof}
 
-\begin{remark}[Physical origin of the multiplicative structure]
+\begin{remark}[Interpretive status of the multiplicative structure $\sinW = \frac{3}{8\vp}$]
 \label{P1:rem:phys_origin}
-The two factors in $\sinW=(3/8)\cdot(1/\vp)$ come from independent
-geometry.  The $3/8$ is the 2D isotropic average
-$\langle\sin^4\!\theta\rangle_{2D}$ of the suppression function:
-it is the prediction that a rotationally symmetric condensate would
-give, and equals the SU(5) trace ratio exactly
-($\frac{1}{2\pi}\int_0^{2\pi}\sin^4\!\theta\,d\theta = 3/8$).
-The $1/\vp$ arises because the $\mathrm{SU}(2)_L$ coupling must pass
-through the Hopf submersion while U$(1)_Y$ does not: it is the
-\emph{submersion deficit} of the Riemannian geometry of $S^3\to S^2$
-at the vacuum angle $\theta=\pi/2$, and equals $S_{0,0}/S_{0,1/2}=1/\vp$
-by Theorem~\ref{P1:thm:dimq}.
-The multiplicative combination is forced because the two corrections
-are geometrically orthogonal: the first affects all angular modes
-equally ($l=0$ average), while the second is a pure angular-mode
-correction ($l>0$ from the horizontal projection).
+The product $\sinW=(3/8)\cdot(1/\vp)\approx 0.23177$ (against
+$\sin^2\theta_W(M_Z)\approx 0.23122$) is an interpretive identification
+combining two structural factors: the rational number $3/8$ --- which equals
+both the $\mathrm{SU}(5)$ GUT-scale trace ratio and the 2D planar angular
+average $\frac{1}{2\pi}\int_0^{2\pi}\sin^4\!\theta\,d\theta = 3/8$ (one
+numerical coincidence stated two ways, not two independent derivations) ---
+and the $\mathrm{SU}(2)_3$ vacuum weight ratio $S_{0,0}/S_{0,1/2}=1/\vp$
+(Theorem~\ref{P1:thm:dimq}).  Two explicit caveats keep this relation
+interpretive rather than a first-principles derivation: (i)~the 2D planar
+average $\langle\sin^4\theta\rangle_{2D}=3/8$ averages isotropically over
+an anisotropic medium (whereas the 3D spherical average is $8/15$); and
+(ii)~the $\mathrm{SU}(5)$ ratio $3/8$ holds at $M_{\mathrm{GUT}}$ while the
+comparison is made at $M_Z$, so $1/\vp$ stands in for standard electroweak
+RG running.
 \end{remark}
 
 \textbf{Routes~(A) and~(C) are now both closed:}
@@ -1094,7 +1221,7 @@ correction ($l>0$ from the horizontal projection).
   \item \textbf{Hopf submersion / WZW route (closed at $1/\vp$).}
     Theorem~\ref{P1:thm:amplitude_ratio} derives
     $\mathcal{A}_Y/\mathcal{A}_{T_3}=1/\vp$ from the Hopf bundle
-    geometry and the Q=2 vacuum condition $\theta=\pi/2$.
+    geometry and the $Q_{\mathrm{DFH}}=2$ vacuum condition $\theta=\pi/2$.
     This equals $S_{0,0}/S_{0,1/2}=1/\vp$ by Theorem~\ref{P1:thm:dimq},
     confirming that the WZW modular ratio has a direct geometric
     origin in the Riemannian submersion.
@@ -1108,62 +1235,84 @@ The prediction $\sinW=3/(8\vp)\approx0.23176$ is now a
 measured value $0.23122$ is $0.23\%$, consistent with the
 precision of the framework.
 
-\subsection{The topological charge and quantum group order}
+\subsection{The holonomy order $Q_{\mathrm{group}}=10$ and the geometric scale postulate $\lam=\vp^6$}
  
-\begin{theorem}[Charge quantisation]
+\begin{theorem}[Holonomy order quantisation and CMB condensate scale]
 \label{P1:thm:charge_q10}
-The topological charge of the Hopfion condensate at the CMB scale is
+The order of the $\mathbb{Z}_{10}$ holonomy phase $q^{Q_H}$ ($q = e^{i\pi/5}$)
+carried by the $2I$ condensate at level $k=3$ is
 \begin{equation}
-  Q \;=\; \ord(q_{2I}) \;=\; 2(k+2)\big|_{k=3} \;=\; 10 \quad\text{(exact)}
+  Q_{\mathrm{group}} \;=\; \ord(q_{2I}) \;=\; 2(k+2)\big|_{k=3} \;=\; 10 \quad\text{(exact)}.
   \label{P1:eq:Q}
 \end{equation}
-and is realised numerically as
+Identifying the blackbody CMB radiation energy density
+$\rCMB = (\pi^2/15)\,\TCMB^4$ ($g_*=2$ photon polarisations) with
+$Q_{\mathrm{group}}\,\Lcond^4 = 10\,\Lcond^4$ fixes the condensate energy scale
+directly in terms of $\TCMB$:
 \begin{equation}
-  Q \;=\; \bz\cdot\rCMB \;=\; \vp^{9}\sqrt{\Ja\cdot\Jfour} \;=\; 10.012
-  \quad(0.12\%),
-  \label{P1:eq:br10}
+  \rCMB \;=\; \frac{\pi^2}{15}\,\TCMB^4 \;=\; 10\,\Lcond^4
+  \quad\Longleftrightarrow\quad
+  \Lcond \;=\; \TCMB\!\left(\frac{\pi^2}{150}\right)^{\!1/4}
+  \;\approx\; 119.0\;\mu\text{eV}
+  \label{P1:eq:Lcond_TCMB}
 \end{equation}
-where $\bz = \TCMB(\pi^2/150)^{1/4} \approx 119\;\mu\text{eV}$ and
-$\rCMB = (\pi^2/15)\TCMB^4$ is the CMB energy density.
+at $\TCMB = 2.7255\;\mathrm{K}$ ($k_B\TCMB = 234.9\;\mu\text{eV}$).  Note
+that~\eqref{P1:eq:Lcond_TCMB} follows purely from $Q_{\mathrm{group}}=10$
+and Stefan--Boltzmann thermodynamics, independently of the soliton coupling
+$\bst$ and without passing through the scale-invariant integral product
+$\sqrt{\Ja\Jfour}$ (Remark~\ref{P1:cor:lambda}).
 \end{theorem}
 
-\begin{remark}[The topological charge is an Aharonov--Bohm quantity]
+\begin{remark}[Holonomy order $Q_{\mathrm{group}}=10$ vs.\ Hopf invariant $Q_H$]
 \label{P1:rem:hopf_ab}
-The charge~\eqref{P1:eq:Q} is the Hopf invariant---the self-linking number of the
-preimage circles of the map $S^3\to S^2$---equal to the Chern--Simons helicity
+The integer $Q_{\mathrm{group}} = 10$ in~\eqref{P1:eq:Q} is the \emph{order}
+of the holonomy phase $q^{Q_H}$, $q = e^{i\pi/5}$, carried by the Faddeev--Niemi
+Hopf invariant $Q_H$---the self-linking number of the preimage circles of the
+map $S^3\to S^2$, equal to the Chern--Simons helicity
 $\tfrac{1}{4\pi^2}\!\int\!\mathbf{A}\cdot(\nabla\times\mathbf{A})\,d^3x$ of the
-$\mathrm{U}(1)$ connection $\mathbf{A}$ of the Hopf fibration. It is therefore an
-Aharonov--Bohm/holonomy quantity~\cite{AharonovBohm1959}---an observable flux--linking of the connection,
-physically real where the local field vanishes---rather than a local energy density.
+$\mathrm{U}(1)$ Hopf connection $\mathbf{A}$ (an Aharonov--Bohm holonomy
+quantity~\cite{AharonovBohm1959}, physically real where the local field
+vanishes, rather than a local energy density), or equivalently the Chern number
+of the $\mathbb{Z}_{10}$-quotient Hopf bundle $L(10,1)$.  By contrast, the
+density-feedback Hopfion's own integer topological charge, labelled
+$Q_{\mathrm{DFH}}=2$ in this series, is its Hopf self-linking ($Q_H=1$ for
+the equivariant $(1,1)$ two-tube field).
 \end{remark}
  
-\begin{corollary}[Two-route consistency and uniqueness of $\lam=\vp^6$]
+\begin{remark}[Geometric scale postulate $\ell_4 = \vp^3 \implies \lam = \vp^6$]
 \label{P1:cor:lambda}
-The topological charge $Q=10$ is established by two entirely independent
-routes that agree to $0.12\%$, and third two-route equivalance route:
-\begin{enumerate}[noitemsep,label=\emph{(\roman*)}]
-  \item \emph{Group-theoretic route (exact):} $\mathbb{Z}_{10}\subset 2I$
-    forces $k=3$ (Theorem~\ref{P1:thm:k3}), giving $q=e^{i\pi/5}$ and
-    $\ord(q)=10$.  No profile integrals and no $\lam$.
-  \item \emph{Numerical route:} $\bz\rCMB =
-    \vp^9\sqrt{\Ja\cdot\Jfour} = 10.012$ on the converged profile.
-    This route depends on $\lam$ through the Derrick scale $\sopt$.
-  \item \emph{Geometric route (exact):} $\vp^9\sqrt{\Ja\cdot\Jfour} = 10$
-    exactly at the physical saddle.
-    This route is proved in Paper~XII~\cite{Paper12} via the two-route
-    equivalence: the identity is equivalent to the thermodynamic
-    equilibrium condition $E_{\rm fb}/V_{\rm torus}=\rho_{\rm CMB}=10$,
-    both reducing to the geometric constraint
-    $R_0 C^{*2}=5/(\vp^{23}\pi^2)$.
-\end{enumerate}
-Agreement between (i) and (ii) \emph{uniquely fixes} $\lam=\vp^6$: any
-other value of $\lam$ shifts $Q$ away from the integer $10=\ord(q_{2I})$.
-Numerically, $\lam=\vp^5$ gives $Q\approx8.7$ and $\lam=\vp^7$ gives
-$Q\approx11.3$. Furthermore, the agreement between (i) and (iii) to all digits confirms that the Bogomolny parameter $\lam=\vp^6$ is not a
-free choice but the unique solution to the constraint $Q_{\mathrm{num}}
-= Q_{\mathrm{group}}$. The previously reported $0.12\%$ discrepancy between routes (i) and (ii) was a finite-torus numerical artefact; it closes exactly under the
-proof of Paper~XII~\cite{Paper12}.
-\end{corollary}
+In earlier fixed-radius ($R_0=3$) computations, the product
+$\vp^9\sqrt{\Ja\cdot\Jfour} = 10.012$ was taken to fix $\lam = \vp^6$
+uniquely by matching $Q_{\mathrm{group}} = 10$.  That uniqueness argument does
+not survive on an unpinned soliton: under spatial dilation $\mathbf{x}\mapsto s\mathbf{x}$,
+$\Ja\to s\Ja$ and $\Jfour\to s^{-1}\Jfour$, so the product
+$\sqrt{\Ja\cdot\Jfour}$ is strictly \emph{scale-invariant} (independent of
+$\lam$ whenever $\bst$ is co-scaled with $\lam$ to hold $\Jfb/\Ja=\vp$).
+The apparent $\lam$-dependence in the earlier calculation arose from freezing
+$R_0 = 3$ (or freezing the Battye--Sutcliffe reference normalisation).  On the
+converged unpinned $256\times256$ unweighted-$\Jfour$ soliton at $\Jfb/\Ja=\vp$,
+the Battye--Sutcliffe-normalised product evaluates to
+$\vp^9\sqrt{\Ja\Jfour}/(32\pi^2\sqrt{2}) = 32.55$ (and the legacy ratio
+proxy $\vp^9 \hat{J}_{2,\mathrm{iso}}^{\mathrm{BS}}\sqrt{r(r+\ms)/\lam}$ with
+$r = \Ja/\Jiso = 0.4875$ gives $10.52$, $+5.2\%$ from $10$).
+
+Accordingly, we treat the quartic coupling length scale
+\begin{equation}
+  \ell_4 \;=\; \bigl[\dim_q(\tfrac{1}{2};\,k=3)\bigr]^3 \;=\; \vp^3,
+  \qquad
+  \lam \;=\; \ell_4^2 \;=\; \vp^6 \;\approx\; 17.944,
+  \label{P1:eq:br10}
+\end{equation}
+explicitly as a \emph{geometric scale postulate}: each spatial dimension of a
+3D flux tube carries the fundamental quantum dimension $\dim_q(\tfrac{1}{2}) = \vp$,
+giving length scale $\ell_4 = \vp^3$ and coupling $\lam = \ell_4^2 = \vp^6$
+(carrying dimension $[\mathrm{length}]^2$, automatically attaching $\vp^6$ to
+$\Jfour$ alone).  Deriving a second independent vacuum length scale (such as
+$\ell_{\mathrm{fb}} = \sqrt{\bst}$ or the icosahedral scale
+$\ell_{\mathrm{ico}} = \varepsilon^{-1/2}$) to turn the dimensionless ratio
+$\tilde{\beta}^* = \bst/\lam = 0.03870$ into a unit-independent prediction
+remains an open problem (Section~\ref{P1:sec:open}).
+\end{remark}
 
 \subsection{WZW T-matrix phases and the Yukawa sector}
  
@@ -1178,10 +1327,10 @@ giving $T_1 = 5/24$, $T_2 = 1/8$, $T_3 = 3/40$ for generations 1, 2, 3.
  
 \begin{result}[Electron Yukawa]
 \label{P1:res:yukawa}
-The electron Yukawa coupling is the WZW amplitude on the Hopfion torus
-with charge $Q=10$:
+The electron Yukawa coupling is the WZW amplitude on the Hopfion's energy torus
+with holonomy order $Q_{\mathrm{group}}=10$:
 \begin{equation}
-  \boxed{y_e \;=\; \exp\!\bigl(-2\pi Q\,T_1\bigr)
+  \boxed{y_e \;=\; \exp\!\bigl(-2\pi Q_{\mathrm{group}}\,T_1\bigr)
   = \exp\!\left(-\frac{25\pi}{6}\right) \;\approx\; 2.066\times10^{-6}.}
   \label{P1:eq:yukawa}
 \end{equation}
@@ -1253,7 +1402,7 @@ $m_\mu=105.6584$~MeV gives
 \end{equation}
 The PDG value~\cite{PDG2024} is $m_\tau = 1776.86\pm0.12$~MeV, so the
 prediction sits $+0.109$~MeV ($0.91\sigma$) above the measured central
-value---consistent within the current uncertainty, and $Q=2/3$ exact
+value---consistent within the current uncertainty, and $K=2/3$ exact
 cannot be excluded.  The residual is far too small
 ($\sim6\times10^{-6}$ in $K$) for any known correction (QED running,
 $\overline{\mathrm{MS}}$-to-pole conversion, or the WZW $T$-matrix
@@ -1275,16 +1424,22 @@ directional suppression factor
   S(\theta) \;=\; \frac{\sin^4\!\theta}{\vp^6}
   \label{P1:eq:suppression}
 \end{equation}
-for field-gradient propagation at angle $\theta$ to the local preferred
-direction ($\sin^4\theta$ is the square of the Hopf map Jacobian; the
-$\vp^6=\lam$ denominator is the Bogomolny parameter fixed by
-Corollary~\ref{P1:cor:lambda}).  In a medium of density $\rho$ this is
-softened to
+for field-gradient propagation at momentum-space angle $\theta$ to the local
+preferred axis $\hat{\mathbf{n}}$ (the $\vp^6=\lam$ denominator is the
+quartic coupling scale postulated in Remark~\ref{P1:cor:lambda}).  In the
+3D soliton functional, the anisotropic Dirichlet term carries the
+target-space polar-angle weight $\sin^4\!f$ ($f=\arccos n_3$); identifying
+the momentum-space semi-Dirac factor $\sin^4\theta$ in~\eqref{P1:eq:suppression}
+with the field-space weight $\sin^4\!f$ of $J_{2a}$ is a framework-level
+\emph{Physical Identification} (an open microscopic bridge, rather than an
+identity between the two distinct angles $\theta$ and $f$).  In a medium of
+density $\rho$ this is softened to
 \begin{equation}
   S_{\mathrm{eff}}(\theta,\rho) = \frac{S(\theta)}{1+\bst\rho},
   \label{P1:eq:Seff}
 \end{equation}
-with $\bst\approx0.452$.
+with $\bst = 0.6944 \pm 0.0005$ (dimensionless rescaled feedback coupling
+$\tilde{\beta}^* = \bst/\lam = \bst/\vp^6 = 0.03870$).
 
 \subsection{The vacuum identification as a theorem}
 \label{P1:sec:vacuum_thm}
@@ -1297,19 +1452,22 @@ the suppression, with static kinetic density
   \;=\; \frac{|\nabla\rho|^2}{\vp^6\bigl(1+\bst|\nabla\rho|^2\bigr)},
   \label{P1:eq:Lkin}
 \end{equation}
-where $\vp^6=\lam$ is the Bogomolny parameter (Corollary~\ref{P1:cor:lambda}).
+where $\vp^6=\lam$ is the quartic coupling scale (Remark~\ref{P1:cor:lambda}).
 Under the Hopf fibration embedding
 $\rho \mapsto f(r,z)$ via
 $\hat{n}(x) = (\sin f\cos\Phi,\,\sin f\sin\Phi,\,\cos f)$,
 the gradient maps as
-$|\nabla\rho|^2 \mapsto \mathrm{kern} = |\nabla f|^2 + \sin^2\!f\cdot A$
-(equation~\eqref{P1:eq:kern}).
+$|\nabla\rho|^2 \mapsto \mathrm{kern} = |\nabla\mathbf{n}|^2$.
 Integrating~\eqref{P1:eq:Lkin} over the axisymmetric volume reproduces
-$\Jfb/\vp^6$ exactly (with $\vp^6=\lam$, Corollary~\ref{P1:cor:lambda}).  The coupling $\bst = \beta^*/\vp^6$ identifies
-$\bst$ as the rescaled feedback parameter.  The Born--Infeld
-interpretation in Remark~\ref{P1:rem:chameleon}\,(i) is therefore a
-\emph{derivation}: $\Jfb$ is the gradient energy of~\eqref{P1:eq:Lkin}
-evaluated on the $Q=2$ Hopfion sector.
+$\Jfb/\vp^6$ exactly (with $\vp^6=\lam$, Remark~\ref{P1:cor:lambda}).
+In dimensionless variables rescaled by the quartic length $\ell_4 = \sqrt{\lam} = \vp^3$,
+the bare coupling $\bst = 0.6944$ (carrying dimension $[\mathrm{length}]^2$)
+defines the dimensionless rescaled feedback parameter
+$\tilde{\beta}^* \equiv \bst/\lam = \bst/\vp^6 = 0.03870$
+(equivalently $\ell_4/\ell_{\mathrm{fb}} = \sqrt{\lam/\bst} = 5.083$).
+The Born--Infeld interpretation in Remark~\ref{P1:rem:chameleon}\,(i) is
+therefore a \emph{derivation}: $\Jfb$ is the gradient energy
+of~\eqref{P1:eq:Lkin} evaluated on the $Q_{\mathrm{DFH}}=2$ Hopfion sector.
 
 \paragraph{Symmetry breaking by $S_{\mathrm{eff}}$.}
 The free FN functional $E_{\mathrm{FN}} = \Ja + \mu\Jiso + \lam\Jfour$
@@ -1319,54 +1477,58 @@ introduces a preferred direction $\hat{e}_r$ and breaks this to
 $U(1)$ (azimuthal symmetry about $\hat{e}_r$).  This symmetry
 reduction has a direct consequence for the solution space:
 configurations with isotropic gradient distributions (spherically
-symmetric, $Q=0$) pay the full angular suppression cost
+symmetric, $Q_{\mathrm{DFH}}=0$) pay the full angular suppression cost
 $\int S_{\mathrm{eff}}\,d\Omega = 32\pi/[15\vp^6(1+\bst\rho)]$
-(where $\vp^6=\lam$, Corollary~\ref{P1:cor:lambda}; the isotropic average), while the toroidal Hopfion concentrates
+(where $\vp^6=\lam$, Remark~\ref{P1:cor:lambda}; the isotropic average),
+while the Hopfion (with its toroidal energy profile) concentrates
 its gradient along $\hat{e}_r = \hat{r}$ (where $S(0)=0$) and
 pays strictly less.  The $U(1)$ symmetry retained by
 $S_{\mathrm{eff}}$ is precisely the azimuthal Hopf symmetry of the
-$Q=2$ torus, selecting it among all $Q=0$ competitors.
+$Q_{\mathrm{DFH}}=2$ energy torus, selecting it among all $Q_{\mathrm{DFH}}=0$ competitors.
 
 \begin{theorem}[Vacuum uniqueness at $\Lcond$]
 \label{P1:thm:vacuum}
 Among all static finite-action configurations of the density-feedback
 FN functional at the condensate scale $\Lcond = \TCMB(\pi^2/150)^{1/4}$,
-the $Q=2$ icosahedral Hopfion is the unique minimum-action configuration
+the $Q_{\mathrm{DFH}}=2$ ($Q_H=1$) icosahedral Hopfion is the unique minimum-action configuration
 within its topological sector, and has strictly lower action than all
-$Q=0$ and $Q=1$ competitors. Specifically:
+$Q_{\mathrm{DFH}}=0$ and single-tube ($Q_{\mathrm{DFH}}=1$) competitors. Specifically:
 \begin{enumerate}[noitemsep,label=\emph{(\roman*)}]
-  \item \textit{$Q=0$ (uniform $\rho=\rho_\infty$):} The uniform
+  \item \textit{$Q_{\mathrm{DFH}}=0$ (uniform $\rho=\rho_\infty$):} The uniform
     configuration has $|\nabla\rho|=0$, so $E_{\mathrm{fb}}=0$ while the
     angular cost is the isotropic maximum.  Any non-trivial gradient
     knot with gradient concentrated near $\theta=0$ has
     $\int S_{\mathrm{eff}}^{\mathrm{knot}}\,d\Omega <
     \int S_{\mathrm{eff}}^{\mathrm{iso}}\,d\Omega$, giving
     strictly lower total action.
-  \item \textit{$Q=0$ (spherically symmetric):} A spherically symmetric
+  \item \textit{$Q_{\mathrm{DFH}}=0$ (spherically symmetric):} A spherically symmetric
     profile has $\hat{n}$ distributed isotropically, saturating the
-    angular cost.  Any $Q=2$ Hopfion with toroidal geometry achieves the
+    angular cost.  Any $Q_{\mathrm{DFH}}=2$ Hopfion with toroidal geometry achieves the
     same topological energy $J_4$ with lower angular cost, so
-    $E_{\mathrm{fb}}^{Q=2} < E_{\mathrm{fb}}^{\mathrm{sphere}}$.
-  \item \textit{$Q=1$ (single-tube Hopfion):} Two single-tube quanta
+    $E_{\mathrm{fb}}^{Q_{\mathrm{DFH}}=2} < E_{\mathrm{fb}}^{\mathrm{sphere}}$.
+  \item \textit{Single-tube excitation ($Q_{\mathrm{DFH}}=1$):} Two single-tube quanta
     can fuse via the $\mathrm{SU}(2)_3$ fusion rule
     $j_{1/2}\times j_{1/2} = j_0\oplus j_1$.
-    The singlet channel $j_0$ (the $Q=2$ condensate) has conformal
+    The singlet channel $j_0$ (the two-tube $Q_{\mathrm{DFH}}=2$ condensate) has conformal
     weight $h_0=0$ strictly less than the triplet $h_1 = 2/5$,
-    so the $Q=2$ state is lower energy.
-    The $Q=1$ sector is therefore not a stable ground state at $\Lcond$
-    but decays to $Q=2$~\cite{Paper2}.
-  \item \textit{$Q\geq 3$:} The Vakulenko--Kapitanski bound~\cite{VK1979}
-    $E\geq C_{\mathrm{VK}}|Q|^{3/4}$ gives a supralinear energy cost
-    with topological charge.  No higher-charge sector achieves the
-    energy-per-unit-charge efficiency of the $Q=2$ fixed point.
-  \item \textit{Icosahedral geometry among $Q=2$:} The icosahedral group
-    $2I\subset\mathrm{SU}(2)$ has order $|2I|=120$, the maximum among
-    binary polyhedral groups ($|2T|=24$, $|2O|=48$).  Higher group order
+    so the $Q_{\mathrm{DFH}}=2$ state is lower energy.
+    An isolated single-tube ($Q_{\mathrm{DFH}}=1$) excitation is therefore not a stable ground state at $\Lcond$
+    but pairs into $Q_{\mathrm{DFH}}=2$~\cite{Paper2}.
+  \item \textit{Higher topological charge ($|Q_H| \geq 2$, $Q_{\mathrm{DFH}} \geq 3$):} The Vakulenko--Kapitanski bound~\cite{VK1979}
+    $E\geq C_{\mathrm{VK}}|Q_H|^{3/4}$ constrains higher-charge sectors.
+    No higher-charge sector achieves the
+    energy-per-unit-charge efficiency of the $Q_{\mathrm{DFH}}=2$ ($Q_H=1$) fixed point.
+  \item \textit{Icosahedral geometry among $Q_{\mathrm{DFH}}=2$:} The binary icosahedral group
+    $2I\subset\mathrm{SU}(2)$ has order $|2I|=120$, the maximum among the
+    three genuinely three-dimensional finite subgroups $2T, 2O, 2I \subset \mathrm{SU}(2)$
+    not confined to two great circles ($|2T|=24$, $|2O|=48$; by contrast,
+    the binary dihedral groups $\mathrm{Dic}_n$ of order $4n$ are unbounded
+    in order but lie entirely on two great circles of $S^3$, whereas any
+    great circle holds at most $10$ elements of $2I$).  Higher 3D group order
     corresponds to denser angular packing of the Hopf tube, hence lower
-    $\int S_{\mathrm{eff}}\,d\Omega$.  The condensate temperature
-    uniquely selects $2I$ via $\bz\rCMB = \ord(q_{2I})=10$
-    (Theorem~\ref{P1:thm:charge_q10}): no other binary polyhedral group
-    satisfies this condition at level $k=3$.
+    $\int S_{\mathrm{eff}}\,d\Omega$.  The holonomy order
+    $\ord(q_{2I}) = 10$ (Theorem~\ref{P1:thm:charge_q10}) uniquely selects
+    $2I$ at level $k=3$.
 \end{enumerate}
 \end{theorem}
 
@@ -1375,15 +1537,16 @@ Parts (i)--(ii) follow from the inequality
 $\int S_{\mathrm{eff}}^{\mathrm{knot}}\,d\Omega <
 \int S_{\mathrm{eff}}^{\mathrm{iso}}\,d\Omega$
 for any configuration whose gradients concentrate near $\theta=0$,
-which holds for the toroidal Hopfion by its geometry (the Hopf tube
-gradient is radially directed at the torus core).
+which holds for the Hopfion (its toroidal energy profile) by its geometry
+(the Hopf tube gradient is radially directed at the torus core).
 Part (iii) is the conformal weight comparison
 $h_0 = 0 < h_1 = j(j+1)/(k+2)|_{j=1} = 2/5$
 in $\mathrm{SU}(2)_3$; the fusion rule is standard WZW representation
-theory and the bound-state conclusion is established in~\cite{Paper2}.
+theory.
 Part (iv) follows directly from the Vakulenko--Kapitanski inequality.
-Part (v) is Corollary~\ref{P1:cor:lambda} together with the maximality
-of $|2I|$ among binary polyhedral groups.
+Part (v) follows from Theorem~\ref{P1:thm:charge_q10} together with the
+maximality of $|2I|$ among finite subgroups of $\mathrm{SU}(2)$ not
+confined to two great circles.
 \end{proof}
 
 \begin{remark}
@@ -1393,20 +1556,20 @@ $S_{\mathrm{eff}}(\theta,\rho)$ is introduced as the suppression
 function of the parent Lagrangian~\eqref{P1:eq:Lkin}, defined
 \emph{before} any reference to a specific vacuum.  It breaks the
 $O(3)$ symmetry of the free FN functional to $U(1)$ by its $\theta$-dependence,
-and the proof shows this $U(1)$ remnant favours the toroidal Hopfion
-over all $O(3)$-symmetric competitors.  The conclusion is that it is, within the
-density-feedback framework, a consequence of $S_{\mathrm{eff}}$
-and the condensate temperature.
+and the proof shows this $U(1)$ remnant favours the Hopfion (its toroidal
+energy profile) over all $O(3)$-symmetric competitors.  The conclusion is
+that it is, within the density-feedback framework, a consequence of
+$S_{\mathrm{eff}}$ and the condensate temperature.
 \end{remark}
 
 \begin{remark}[$Q_H$ convention: excitation charges are relative to this vacuum]
 \label{P1:rem:qh_relative}
 The later particle-spectrum papers of the series label topological sectors
-by a Hopf charge $Q_H$ measured \emph{relative to} the $Q=2$ condensate
-ground state established in Theorem~\ref{P1:thm:vacuum}: $Q_H=0$ is this
-ground state (of absolute Hopf charge $2$), and $Q_H=1,2,3$ are the
-neutrino, charged-lepton, and baryon sectors.  The absolute Hopf charge of
-Theorem~\ref{P1:thm:vacuum} and the relative charge $Q_H$ of the ladder
+by a relative excitation charge $Q_H^{\mathrm{rel}}$ measured \emph{relative to} the $Q_{\mathrm{DFH}}=2$ ($Q_H=1$) condensate
+ground state established in Theorem~\ref{P1:thm:vacuum}: $Q_H^{\mathrm{rel}}=0$ is this
+ground state, and $Q_H^{\mathrm{rel}}=1,2,3$ are the
+neutrino, charged-lepton, and baryon sectors.  The vacuum label $Q_{\mathrm{DFH}}=2$ (Hopf invariant $Q_H=1$) of
+Theorem~\ref{P1:thm:vacuum} and the relative excitation charge of the ladder
 therefore differ by the vacuum winding; only the relative charge enters the
 sector physics (the McKay group, the Wess--Zumino--Witten data, and the
 knot type).  This relative/absolute distinction is separate from the
@@ -1417,7 +1580,7 @@ labelling of the single tube.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{The Modified BPS Ansatz and the Ratio Theorem}
+\section{The Modified BPS Ansatz and the Thin-Torus Ratio Theorem}
 \label{P1:sec:bps}
 %══════════════════════════════════════════════════════════════════════════════
 
@@ -1425,237 +1588,528 @@ labelling of the single tube.
 
 In the thin-torus limit $R_0\gg\rho_{\mathrm{tube}}$, introduce local
 coordinates $\rho,\chi$ via $r-R_0=\rho\cos\chi$, $z=\rho\sin\chi$.
-For a profile $f=f(\rho)$ only, the leading-order integrals become
+For a radial profile $f=f(\rho)$ with the standard unweighted Faddeev--Niemi
+quartic curvature $F_{13} = -\sin f\,f'/\rho$ (Equation~\eqref{P1:eq:Fij}),
+the leading-order integrals become
 \begin{align}
-  \Jfour &\approx (2\pi)^2 R_0\int_0^\infty \sin^4\!f\,\frac{(f')^2}{\rho}\,d\rho
-          \equiv (2\pi)^2 R_0\,I_4, \\
+  \Jfour &\approx (2\pi)^2 R_0\int_0^\infty \sin^2\!f\,\frac{(f')^2}{\rho}\,d\rho
+          \equiv (2\pi)^2 R_0\,I_4^{\mathrm{unw}}, \\
   \Ja    &\approx (2\pi)^2 R_0\int_0^\infty \sin^4\!f\!\left((f')^2
           +\frac{\sin^2\!f}{\rho^2}\right)\!\rho\,d\rho
           \equiv (2\pi)^2 R_0\,I_{2a},
 \end{align}
-and $\Jfour/\Ja = I_4/I_{2a}$ is $R_0$-independent.
+and $\Jfour/\Ja = I_4^{\mathrm{unw}}/I_{2a}$ is $R_0$-independent (though it
+carries dimension $[\mathrm{length}]^{-2}$ and therefore scales as $a^{-2}$
+with the tube cross-section radius $a$).
 
 \subsection{The standard BPS profile}
 
-The BPS equation $f' = -\sin f/\rho$ is solved exactly by
+The 2D baby-Skyrme / BPS equation $f' = -\sin f/\rho$ is solved exactly by
 $f_{\mathrm{BPS}} = 2\arctan(a/\rho)$, for which $\mathrm{kern}_{\mathrm{BPS}}
 = 2\sin^2\!f/\rho^2$.
 
-\begin{proposition}[BPS ratio]
+\begin{proposition}[Unweighted thin-torus BPS ratio]
 \label{P1:prop:bps}
-For $f=2\arctan(a/\rho)$, the ratio $I_4/I_{2a}$ is scale-invariant
-(independent of $a$) and equals
+For $f=2\arctan(a/\rho)$, the thin-torus integrals are
+$I_4^{\mathrm{unw}} = 8/(3a^2)$ and $I_{2a} = 32/15$ (independent of $a$),
+so their ratio is
 \begin{equation}
-  \left.\frac{I_4}{I_{2a}}\right|_{\mathrm{BPS}}
-  = \frac{32\,\Gamma(2)\Gamma(4)/\Gamma(6)}
-         {64\,\Gamma(3)^2/\Gamma(6)}
-  = \frac{32\cdot 6/120}{64\cdot 4/120}
-  = \frac{3}{4}.
+  \left.\frac{I_4^{\mathrm{unw}}}{I_{2a}}\right|_{\mathrm{BPS}}
+  \;=\; \frac{8/(3a^2)}{32/15}
+  \;=\; \frac{5}{4a^2}.
   \label{P1:eq:bps_ratio}
 \end{equation}
 \end{proposition}
-
-The target ratio $2^{4/3}/\vp^5\approx 0.2272$ is substantially smaller
-than $3/4$, so the physical EL minimum is not the BPS profile.
 
 \subsection{The modified BPS family}
 
 \begin{definition}[Modified BPS]
 \label{P1:def:modified_bps}
-For $C>1/3$, the modified BPS profile
+For $C>1/2$ and tube radius $a>0$, the modified BPS profile
 $f = 2\arctan\!\bigl((a/\rho)^C\bigr)$
 satisfies $f' = -C\sin f/\rho$ exactly.
 \end{definition}
 
-\begin{theorem}[Modified BPS ratio]
+\begin{theorem}[Unweighted thin-torus modified BPS ratio]
 \label{P1:thm:modBPS}
-For the modified BPS profile with exponent $C$,
+For the modified BPS profile with exponent $C>1/2$ and radius $a>0$,
 \begin{equation}
-  \boxed{\frac{I_4}{I_{2a}}(C)
-  = \frac{C(2C+1)}{(C^2+1)(3C-1)}.}
+  I_{2a}(C) \;=\; \frac{16(C^2+1)}{15 C},
+  \qquad
+  I_4^{\mathrm{unw}}(C,a) \;=\; \frac{8C}{a^2}\,B\!\left(2+\frac{1}{C},\;2-\frac{1}{C}\right),
+\end{equation}
+and their ratio is
+\begin{equation}
+  \boxed{\frac{I_4^{\mathrm{unw}}}{I_{2a}}(C,a)
+  \;=\; \frac{5\pi}{4a^2}\,\frac{C^2-1}{(C^2+1)\,C\sin(\pi/C)}.}
   \label{P1:eq:modBPS}
 \end{equation}
-This is scale-invariant (independent of $a$), and at $C=1$ gives $3/4$.
+In the limit $C\to 1$, using $\lim_{C\to 1}(C^2-1)/\sin(\pi/C) = 2/\pi$,
+\eqref{P1:eq:modBPS} reduces smoothly to $5/(4a^2)$
+(Proposition~\ref{P1:prop:bps}).
 \end{theorem}
 
 \begin{proof}
-With $u=(a/\rho)^C$ and the substitution $\rho=a/u^{1/C}$,
+Set $u=(a/\rho)^C$, so that $\rho = a u^{-1/C}$,
+$d\rho/\rho = -du/(Cu)$, $\sin f = 2u/(1+u^2)$, and
+$f' = -C\sin f/\rho$.  Recall the standard Beta-function integral
+(via $t = u^2$, $du = \tfrac{1}{2}t^{-1/2}dt$):
+\begin{equation}
+  \int_0^\infty \frac{u^p}{(1+u^2)^q}\,du
+  \;=\; \frac{1}{2}\int_0^\infty \frac{t^{(p-1)/2}}{(1+t)^q}\,dt
+  \;=\; \frac{1}{2}\,B\!\left(\frac{p+1}{2},\; q - \frac{p+1}{2}\right).
+  \label{P1:eq:beta_id}
+\end{equation}
+For $I_{2a}$, substituting $(f')^2 + \sin^2\!f/\rho^2 = (C^2+1)\sin^2\!f/\rho^2$
+and $\rho\,|d\rho|/\rho^2 = du/(Cu)$ cancels $a$ identically:
 \begin{align*}
-  I_4   &= 64C\,a^{2/C-2}\cdot\tfrac{1}{2}\,B\!\left(3+\tfrac{1}{C},\;3-\tfrac{1}{C}\right), \\
-  I_{2a} &= 64(C^2+1)\,a^{2/C-2}\cdot\tfrac{1}{2}\,B\!\left(2+\tfrac{1}{C},\;4-\tfrac{1}{C}\right).
+  I_{2a}
+  &\;=\; \frac{C^2+1}{C}\int_0^\infty \sin^6\!f\,\frac{du}{u}
+   \;=\; \frac{64(C^2+1)}{C}\int_0^\infty \frac{u^5}{(1+u^2)^6}\,du \\
+  &\;=\; \frac{32(C^2+1)}{C}\,B(3,3)
+   \;=\; \frac{32(C^2+1)}{C}\cdot\frac{2!\,2!}{5!}
+   \;=\; \frac{16(C^2+1)}{15C}.
 \end{align*}
-The common factor $a^{2/C-2}$ cancels.  Using $\Gamma(n+1)=n\Gamma(n)$:
-\[
-  \frac{B(3+1/C,\;3-1/C)}{B(2+1/C,\;4-1/C)}
-  = \frac{\Gamma(3+1/C)\Gamma(3-1/C)}{\Gamma(2+1/C)\Gamma(4-1/C)}
-  = \frac{(2+1/C)}{(3-1/C)}.
-\]
-Therefore $I_4/I_{2a} = C(2+1/C)/((C^2+1)(3-1/C)) = C(2C+1)/((C^2+1)(3C-1))$.
+For the unweighted quartic integral, substituting
+$\frac{(f')^2}{\rho}\,|d\rho| = \frac{C^2\sin^2\!f}{\rho^2}\cdot\frac{du}{Cu}
+= \frac{C}{a^2}\,u^{2/C}\sin^2\!f\,\frac{du}{u}$ and applying~\eqref{P1:eq:beta_id}
+with $p = 3 + 2/C$ and $q = 4$ gives
+\begin{align*}
+  I_4^{\mathrm{unw}}
+  &\;=\; \frac{C}{a^2}\int_0^\infty \sin^4\!f\cdot u^{2/C}\,\frac{du}{u}
+   \;=\; \frac{16C}{a^2}\int_0^\infty \frac{u^{3+2/C}}{(1+u^2)^4}\,du \\
+  &\;=\; \frac{8C}{a^2}\,B\!\left(2+\frac{1}{C},\;2-\frac{1}{C}\right)
+   \;=\; \frac{8C}{a^2}\,\frac{\Gamma(2+1/C)\,\Gamma(2-1/C)}{\Gamma(4)},
+\end{align*}
+which converges for $2 - 1/C > 0$, i.e.\ $C > 1/2$.
+Using $\Gamma(z+1) = z\Gamma(z)$ and Euler's reflection formula
+$\Gamma(1/C)\Gamma(1-1/C) = \pi/\sin(\pi/C)$,
+\begin{align*}
+  \Gamma\!\left(2+\frac{1}{C}\right)\Gamma\!\left(2-\frac{1}{C}\right)
+  &\;=\; \left(1+\frac{1}{C}\right)\!\left(\frac{1}{C}\right)\!\left(1-\frac{1}{C}\right)\,
+         \Gamma\!\left(\frac{1}{C}\right)\Gamma\!\left(1-\frac{1}{C}\right) \\
+  &\;=\; \frac{C^2 - 1}{C^3}\,\frac{\pi}{\sin(\pi/C)}.
+\end{align*}
+Since $\Gamma(4) = 6$, this yields
+$I_4^{\mathrm{unw}} = \frac{4\pi}{3a^2}\frac{C^2-1}{C^2\sin(\pi/C)}$.
+Dividing by $I_{2a} = \frac{16(C^2+1)}{15C}$ gives~\eqref{P1:eq:modBPS}.
+Finally, as $C\to 1$, setting $C = 1+\delta$ gives
+$\sin(\pi/C) = \sin(\pi - \pi\delta + O(\delta^2)) = \pi\delta + O(\delta^2)$
+and $C^2 - 1 = 2\delta + O(\delta^2)$, so
+$\frac{C^2-1}{\sin(\pi/C)}\to \frac{2}{\pi}$ and
+$I_4^{\mathrm{unw}}/I_{2a} \to \frac{5\pi}{4a^2}\cdot\frac{2/\pi}{2\cdot 1} = \frac{5}{4a^2}$.
+\qed
 \end{proof}
 
-Setting~\eqref{P1:eq:modBPS} equal to the target $2^{4/3}/\vp^5$ gives a
-cubic in $C$ with unique real root $C^*\approx 3.432$.  The self-consistent
-EL minimum at $\bst$ is conjectured to lie on the modified BPS curve at
-$C=C^*$; this is confirmed numerically to $0.020\%$ and constitutes the
-principal open problem of the paper (Section~\ref{P1:sec:open}).
-In the thin-torus limit (restricting to the one-parameter ansatz family
-$f=2\arctan(C/d)$), the companion paper~\cite{Paper2} proves the
-fixed-point value exactly via Beta-function integration, yielding a
-distinct fixed point $C^*\approx 1.817$ for that parametrisation; the two
-values correspond to different approximations of the full toroidal geometry
-and are not directly comparable.
+\begin{remark}[Scale dependence and earlier weighted-$w\Jfour$ formula]
+\label{P1:rem:bps_scale}
+Because $\Jfour/\Ja$ carries dimension $[\mathrm{length}]^{-2}$, the
+thin-torus ratio~\eqref{P1:eq:modBPS} scales explicitly as $1/a^2$ and
+cannot by itself select an exponent $C$ without specifying the tube radius
+$a$ (equivalently, balancing against $\lam = \vp^6$).  An earlier version of
+Theorem~\ref{P1:thm:modBPS} used the weighted $\sin^4\!f$ integrand inside
+$I_4$ and cancelled $a$ across both integrals; with the corrected
+scaling, the thin-torus ansatz serves as an analytic benchmark rather than a
+substitute for the full 2D equivariant minimisation of
+Section~\ref{P1:sec:numerics}.
+\end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{Numerical Results}
 \label{P1:sec:numerics}
 %══════════════════════════════════════════════════════════════════════════════
 
-\subsection{Converged saddle-point solution}
+\subsection{Converged equivariant equilibrium solution ($256\times256$)}
 
-All results were obtained by gradient descent on the feedback energy
-$\Efb$ in the $Q=2$ topological sector, starting from the converged
-standard FN Hopfion at $\bst=0$ and slowly increasing $\bst$ to $0.45225$
-in steps of $0.01$--$0.05$, warm-starting each step.  The final run used a
-$256\times256$ grid with $h=0.12$, $R_0=3.0$.  Code and the converged
-profile array are deposited at~\cite{Code2026}.
-The saddle-point profile is shown in Figures~\ref{P1:fig:profile}
-and~\ref{P1:fig:profile_sym}; the two figures use different axis conventions
-(half-plane vs.\ symmetric) and complement each other as described in their
-captions.
+All results below were obtained by direct stiffness-preconditioned L-BFGS
+minimisation of the physical density-feedback energy
+$E = \Ja + \ms\Jfb + \lam\Jfour$ with the standard unweighted Faddeev--Niemi
+quartic term $\Jfour = \int F_{ij}^2\,\mathrm{dvol}$ on the exact
+$\mathrm{SO}(2)$-equivariant field $\mathbf{m}(r,z)\in S^2$
+(Equation~\eqref{P1:eq:equivariant}), using $P_1$ finite elements on a
+compactified stretched half-plane grid ($r, z \in [0,\infty)$) with no
+fixed-phase ansatz and no core-radius pin~\cite{Code2026}.
+Standard Battye--Sutcliffe ($\bst = 0$, $\ms = 1$) benchmarks reproduce
+$E(Q_H=1)/E_{\mathrm{BS}} = 1.2240$ (published $\approx 1.22$) and
+$E(A_{2,1})/E_{\mathrm{BS}} = 1.9987$ (published $\approx 2.00$), and the
+analytic finite-difference gradient matches to $4.7\times10^{-11}$.
+
+At $\ms = 3-\vp$ and $\lam = \vp^6$, the self-consistent coupling solving
+$V \equiv \Jfb/\Ja = \vp$ is
+\begin{equation}
+  \bst \;=\; 0.6944 \pm 0.0005,
+  \qquad
+  \tilde{\beta}^* \;\equiv\; \frac{\bst}{\lam} \;=\; 0.03870,
+  \qquad
+  \frac{\ell_4}{\ell_{\mathrm{fb}}} \;=\; \sqrt{\frac{\lam}{\bst}} \;=\; 5.083.
+  \label{P1:eq:bstar_num}
+\end{equation}
+The equilibrium (local-minimum) energy profile (the torus) is shown in
+Figure~\ref{P1:fig:profile_sym}.  Grid refinement from $128\times128$ to
+$256\times256$ confirms smooth continuum convergence (maximum neighbour
+jump halves cleanly from $0.095$ to $0.047$, $\max(\bst|\nabla\mathbf{n}|^2) = 1.110$,
+and $E$ shifts by $+0.034\%$):
 
 \begin{center}
-\begin{tabular}{llll}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lllll}
 \toprule
-Quantity & Numerical value & Target (exact) & Gap \\
+Quantity & $N=128$ & $N=256$ & Target & Gap \\
 \midrule
-$\Jfb/\Ja$ & $1.618030$ & $\vp = 1.618034$ & $-0.00025\%$ \\
-$J_4/J_{2a}$ & $0.227168$ & $2^{4/3}/\vp^5 = 0.227214$ & $-0.020\%$ \\
-$\sopt$ & $1.122350$ & $2^{1/6} = 1.122462$ & $-0.010\%$ \\
-$\bz\rCMB$ & $10.012$ & $10$ (exact) & $+0.12\%$ \\
-Virial sum & $1.99992$ & $2$ (exact) & $-0.004\%$ \\
+$V = \Jfb/\Ja$ & $1.61805$ & $1.61802$ & $\vp = 1.61803$ & $-0.001\%$ (fixes $\bst$) \\
+$\Jfour/\Ja$ & $0.22555$ & $0.22561$ & $2^{4/3}/\vp^5 = 0.22721$ & $-0.70\%$ \\
+$\lam\Jfour/\Ja$ (scale-inv.) & $4.0473$ & $4.0489$ & $2^{4/3}\vp = 4.0772$ & $-0.70\%$ \\
+$\sopt = \sqrt{\lam\Jfour/\Kfb}$ & $1.1183$ & $1.1185$ & $2^{1/6} = 1.12246$ & $-0.35\%$ \\
+$\Kfb/\Jfour$ & $14.347$ & $14.343$ & $\lam/2^{1/3} = 14.242$ & $+0.71\%$ \\
+Fixed-$\bst$ Derrick $D$ & $-3.3\times10^{-4}$ & $-7.2\times10^{-4}$ & $0$ & converged \\
+Total energy $E$ & $2932.73$ & $2933.61$ & --- & $+0.03\%$ ($128\to256$) \\
+Hopf charge $Q_H$ & $+0.9994$ & $+0.9998$ & $+1$ & $-0.02\%$ \\
+Radii $R_{\mathrm{core}},\; R_E$ & $3.7895,\; 3.9305$ & $3.7886,\; 3.9301$ & --- & dynamic equil. \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-All five gaps are consistent in magnitude with a single $O(h^2)$
-discretisation error at $h=0.12$.
+\noindent
+In contrast to the earlier fixed-phase weighted-$w\Jfour$ step-878 snapshot
+($\bst\approx 0.452$, $R_0 = 3$), the $-0.70\%$ gap in $\Jfour/\Ja$ (and
+$-0.35\%$ in $\sopt$) at $\varepsilon = 0$ is \emph{continuum-converged},
+not an $O(h^2)$ discretisation artefact.  At exact fixed-$\bst$ Derrick balance~\eqref{P1:eq:Efb} ($\lam\Jfour = \Ja + \ms K_{\mathrm{vir}}$),
+dividing both sides by $\Ja$, inserting $\Jfb/\Ja = V = \vp$, and using
+$\ms\vp = (3-\vp)\vp = 3\vp - (\vp+1) = 2\vp - 1$ gives the exact identity
+\begin{equation}
+  \frac{\lam\Jfour}{\Ja}
+  \;=\; 1 + \ms\,\frac{K_{\mathrm{vir}}}{\Ja}
+  \;=\; 1 + \ms\,\frac{\Jfb}{\Ja}\,\frac{K_{\mathrm{vir}}}{\Jfb}
+  \;=\; 1 + (2\vp - 1)\,\frac{K_{\mathrm{vir}}}{\Jfb},
+  \label{P1:eq:lsc_virial_identity}
+\end{equation}
+so the $-0.70\%$ gap reduces to the single dynamical ratio
+$K_{\mathrm{vir}}/\Jfb = 1.3628$ versus $1.3762$ required for exact
+$2^{4/3}\vp$.  (The unrelaxed legacy product $\bz\rCMB = \vp^9\sqrt{\Ja\Jfour} = 10.012$
+has been dropped; see Remark~\ref{P1:cor:lambda}.)
 
-\paragraph{Two-stage convergence structure.}
-The numerical procedure has a natural two-stage structure that
-illuminates the roles of shape and virial balance separately.
-In the first stage, gradient descent on the
-\emph{scale-invariant geometric mean functional}
-$E_{\mathrm{geom}} = (\Ja + \ms\,\Jiso)\cdot\Jfour$
-(Section~\ref{P1:sec:egeom}), starting from the rational BS ansatz,
-converges to the Hopfion saddle shape in approximately
-$10^4$ gradient steps. This profile already satisfies 
-$\Jfour/\Ja \approx 0.2175$
-($95.7\%$ of the WZW target $2^{4/3}/\vp^5$) and provides
-$s_{\mathrm{opt}}\approx 1$ to within $0.05\%$ without any
-feedback.  In the second stage, the feedback solver warm-starts from this profile
-and scans $\bst$ until $\Jfb/\Ja = \vp$ is achieved,
-refining $\Jfour/\Ja$ to $0.2272$ ($0.020\%$ gap).
-At $\bst = 0.452$, the feedback solver converged in
-$\approx 10^4$ additional steps. The first stage also provides the natural initial condition
-for universality tests at other values of $R_0$: running
-$E_{\mathrm{geom}}$ for $10^4$ steps at the target $R_0$ yields a
-correctly shaped profile in minutes, avoiding the instabilities
-that arise from translating the $R_0=3$ converged profile.
+\subsection{Full 3D linear stability ($m = 0\dots 5$)}
+\label{P1:sec:stability3d}
 
-\subsection{The $R_0$-universality conjecture}
+To test whether the unweighted-$\Jfour$ $Q_{\mathrm{DFH}}=2$ ($Q_H=1$)
+equilibrium is a genuine 3D local minimum rather than a saddle point, we
+assembled the exact sparse second-variation Hessian in co-rotating
+cylindrical Fourier sectors $m = 0,1,2,3,4,5$ (verified against direct
+3D $\varphi$-integrated finite differences to $2.9\times10^{-10}\text{--}2.1\times10^{-8}$)
+at both $\bst = 0.6967$ ($V\approx\vp$) and $\bst = 0$:
+\begin{itemize}[noitemsep]
+  \item Every non-zero-mode sector ($m=0$ even/breathing, $m=2,3,4,5$) is
+    strictly positive definite, starting at the finite-domain massless
+    spin-wave continuum $\sim \ms(\pi/R_{\max})^2$.
+  \item The Euclidean symmetry sectors ($m=0$ odd: $z$-translation and
+    $R_3$-rotation; $m=1$: $x$-translation and spatial tilt) have tiny
+    discretisation shifts that converge cleanly to $0$ at $O(h^2)$ across
+    $N=64\to96\to128$ ($-0.00324\to -0.00113\to -0.00030$ in $m=0$ odd;
+    $-0.00654\to -0.00285\to -0.00119$ in $m=1$), while the internal target
+    tilt $R_2$ has positive Rayleigh quotient $+8.14\times10^{-4}$.
+\end{itemize}
+Thus the unweighted-$\Jfour$ density-feedback Hopfion is a \emph{genuine
+3D linear local minimum} across all tested azimuthal sectors.
+
+\subsection{Icosahedral ($A_5$) vacuum potential remark}
+\label{P1:sec:ico_remark}
+
+The $-0.70\%$ LSC shortfall at $\varepsilon=0$ occurs in the pure gradient
+model without any explicit $2I$-symmetric vacuum potential.  By Molien's
+character formula over all $60$ rotations of $I = 2I/\{\pm1\}\cong A_5$,
+the multiplicities of $I$-invariant spherical harmonics on $S^2$ for
+$\ell=0\dots 15$ are $(1,0,0,0,0,0,1,0,0,0,1,0,1,0,0,1)$: there are no
+$I$-invariant harmonics of degrees $\ell=1\dots 5$, so the \emph{unique}
+lowest nontrivial $2I$-invariant vacuum potential is the degree-6 harmonic
+\begin{equation}
+  V_{2I}(\mathbf{n}) \;=\; \varepsilon\bigl(1 - I_6(\mathbf{n})\bigr),
+  \qquad
+  I_6(\mathbf{n}) \;=\; P_6(n_3) + \frac{21}{8}\,n_3\,\mathrm{Re}\!\bigl((n_1+i n_2)^5\bigr)
+  \in \bigl[-\tfrac{5}{9},\,+1\bigr],
+  \label{P1:eq:ico_pot}
+\end{equation}
+which vanishes at the $12$ icosahedral vertices ($C_5$ axes).  Adding
+$\varepsilon J_{\mathrm{pot}} = \varepsilon\int(1 - I_6(\mathbf{n}))\,\mathrm{dvol}$
+to $E$ has four notable structural properties:
+\begin{enumerate}[noitemsep]
+  \item \textbf{Massless photon, Yukawa-localised director.}  Because
+    $I_6(\mathbf{n})$ depends only on $\mathbf{n} = z^\dagger\boldsymbol{\sigma}z$,
+    it is strictly invariant under the Hopf-fibre $\mathrm{U}(1)$ phase
+    $z\mapsto e^{i\alpha}z$: the emergent fibre photon stays strictly
+    massless.  For small director fluctuations
+    $\mathbf{n}\approx(\theta_1,\theta_2,1-\tfrac{1}{2}\theta^2)$
+    ($\theta^2 = \theta_1^2+\theta_2^2 \ll 1$) around $\mathbf{n}=\hat{\mathbf{e}}_3$,
+    expanding $P_6(c) = \tfrac{1}{16}(231c^6 - 315c^4 + 105c^2 - 5)$ at
+    $c = \cos\theta = 1 - \tfrac{1}{2}\theta^2 + O(\theta^4)$ gives
+    \begin{equation}
+      1 - I_6(\mathbf{n})
+      \;=\; 1 - P_6(\cos\theta) + O(\theta^5)
+      \;=\; \frac{21}{2}\,\theta^2 + O(\theta^4).
+      \label{P1:eq:P6_small_angle}
+    \end{equation}
+    In the far field ($\mathrm{kern}\approx|\nabla\boldsymbol{\theta}|^2\ll 1/\bst$,
+    $\sin^4\!f = O(\theta^4)$), the quadratic energy density is
+    $\ms|\nabla\boldsymbol{\theta}|^2 + \tfrac{21}{2}\varepsilon|\boldsymbol{\theta}|^2$,
+    whose Euler--Lagrange equation
+    $-2\ms\nabla^2\boldsymbol{\theta} + 21\varepsilon\boldsymbol{\theta} = 0$
+    gives the director Yukawa mass and localisation length
+    \begin{equation}
+      m_{\mathrm{dir}} \;=\; \sqrt{\frac{21\varepsilon}{2\ms}},
+      \qquad
+      \xi_{\mathrm{Yukawa}} \;=\; \frac{1}{m_{\mathrm{dir}}}
+      \;=\; \sqrt{\frac{2\ms}{21\varepsilon}},
+      \label{P1:eq:xi_yukawa}
+    \end{equation}
+    exponentially cutting off the $1/r^2$ Goldstone tail and gapping the
+    spin-wave continuum.
+  \item \textbf{Exact positive virial lift and algebraic lock.}  Under
+    $\mathbf{x}\mapsto s\mathbf{x}$, $\varepsilon J_{\mathrm{pot}}\to s^3\varepsilon J_{\mathrm{pot}}$,
+    so fixed-$\bst$ Derrick balance $\Ja + \ms K_{\mathrm{vir}} + 3\varepsilon J_{\mathrm{pot}} = \lam\Jfour$
+    divides by $\Ja$ (using $\Jfb/\Ja = V$ and $\ms\vp = 2\vp-1$) to give
+    \begin{equation}
+      \frac{\lam\Jfour}{\Ja}
+      \;=\; 1 + (3-\vp)V\,\frac{K_{\mathrm{vir}}}{\Jfb}
+            + \frac{3\varepsilon J_{\mathrm{pot}}}{\Ja},
+      \label{P1:eq:derrick_ico}
+    \end{equation}
+    which lifts $\lam\Jfour/\Ja$ strictly upward.  Moreover, using
+    $1 + (3-\vp)\vp = 2\vp$ identically (Lemma~\ref{P1:lem:golden}), whenever
+    $V=\vp$ and $\lam\Jfour/\Ja = 2^{4/3}\vp$ hold simultaneously,
+    \begin{equation}
+      \sopt \;=\; \sqrt{\frac{\lam\Jfour}{\Kfb}}
+      \;=\; \sqrt{\frac{\lam\Jfour/\Ja}{1 + \ms V}}
+      \;=\; \sqrt{\frac{2^{4/3}\vp}{2\vp}}
+      \;=\; 2^{1/6}
+      \label{P1:eq:sopt_lock}
+    \end{equation}
+    is locked \emph{identically}.
+  \item \textbf{Continuum simultaneous root ($N=128$ and $N=256$).}
+    Solving $V(\bst,\varepsilon^*)=\vp$ and
+    $\Jfour/\Ja(\bst,\varepsilon^*)=2^{4/3}/\vp^5$ simultaneously (verified
+    to $4\text{--}5$ digits between $N=128$ and $N=256$) gives
+    \begin{align}
+      \bst &= 0.6855 \pm 0.0005\quad(\tilde{\beta}^* = 0.03820), \nonumber\\
+      \varepsilon^* &= (1.42 \pm 0.03)\times 10^{-4}\quad(\tilde{\varepsilon}^* \equiv \varepsilon^*\lam = 2.55\times 10^{-3}).
+      \label{P1:eq:ico_root}
+    \end{align}
+    At this root, $\varepsilon^* J_{\mathrm{pot}} = 3.85$ is only
+    $0.131\%$ of the total energy $E = 2939.79$, yet the factor of $3$
+    in~\eqref{P1:eq:derrick_ico} supplies the full $+0.0288$ virial lift,
+    the Yukawa localisation range is $\xi_{\mathrm{Yukawa}} = 30.44 \approx 8.06\,R_{\mathrm{core}}$
+    ($R_{\mathrm{core}} = 3.776$), and the exact 3D $m=5$ pentagonal linear
+    response gives $\Delta E_5 = -5.1\times 10^{-5}$ ($-1.7\times10^{-6}\%$
+    of $E$) and maximum tilt $0.012^\circ$---so the axisymmetric $P_6(m_3)$
+    calculation is exact to $7$ digits.
+  \item \textbf{Scope (fitted, not yet derived; Molien $\ell=6$ sign remark).}
+    Because $\tilde{\varepsilon}^* = 2.55\times10^{-3}$ is not yet derived from
+    first principles, selecting $\varepsilon=\varepsilon^*$ to close the
+    $-0.70\%$ gap is a one-parameter fit rather than an independent prediction;
+    it demonstrates that the $-0.70\%$ shortfall at $\varepsilon=0$ is not a
+    structural obstruction of the unweighted-$\Jfour$ functional.  As a
+    suggestive structural observation (not a numerical derivation), because
+    Molien's theorem gives $\dim V_\ell^I = 0$ for $\ell = 1,\dots,5$
+    \emph{and} $\ell = 8$, averaging over the six fivefold icosahedral axes
+    yields exact sphere-wide identities (zero $\ell = 8$ residue) for any unit
+    direction $\hat{u} \in S^2$:
+    $\langle\sin^6\theta\rangle_{2I}(\hat{u}) = \frac{32}{75} + \frac{16}{525}(1 - I_6(\hat{u}))$
+    and
+    $\langle\sin^8\theta\rangle_{2I}(\hat{u}) = \frac{128}{375} + \frac{512}{7875}(1 - I_6(\hat{u}))$
+    ($B_8 = 512/7875 \approx 0.06502$; cf.\ the nonlinear $2I$ sky harmonic in
+    Paper~VIII~\cite{Paper8}).  In a fermion one-loop expansion
+    $-\langle\ln(1+S(\theta))\rangle_{2I}$ ($S = \sin^4\theta/\vp^6$), the
+    quadratic term $+\frac{1}{2}\langle S^2\rangle_{2I}$ carries the
+    \emph{$5$-fold-minimising sign} of $+\varepsilon(1 - I_6)$, though two
+    open gaps remain before this could fix $\tilde{\varepsilon}^*$: the UV
+    prefactor $\Lambda_{\mathrm{eff}}^4/(f_\pi^2/\lam)$ is unfixed (so
+    $B_8/(2\vp^6) = 1.81\times 10^{-3}$ vs.\ $2.55\times 10^{-3}$ carries no
+    independent numerical weight), and $I_6(\hat{u})$ acts on a spatial
+    direction $\hat{u}$ relative to the $2I$ frame whereas
+    $V_{2I}(\mathbf{n})$ is a potential on the target-space field value
+    $\mathbf{n}$ (requiring spin--orbit / spatial--target locking).  Both
+    dimensionless vacuum-scale ratios ($\tilde{\beta}^* = \bst/\lam$ and
+    $\tilde{\varepsilon}^* = \varepsilon^*\lam$) therefore remain explicit open
+    targets for a first-principles derivation.
+\end{enumerate}
+
+\subsection{Note on the earlier fixed-$R_0$ scans and grid convergence}
 \label{P1:sec:universality}
 
-The WZW algebra prediction~\eqref{P1:eq:general_formula} makes no reference
-to the torus major radius $R_0$: the ratio $\Jfour/\Ja = 2^{4/3}/\vp^5$
-is determined entirely by the level $k=3$ and the fusion count $N_{\mathrm{fus}}=2$,
-both topological invariants of the $\mathrm{SU}(2)_3$ WZW model.
-This implies the following conjecture.
+Earlier fixed-phase studies at pinned radii $R_0\in\{3,4,5\}$ using the
+proxy $\Efb = \Kfb\cdot\Jfour$ with weighted-$w\Jfour$ exhibited an
+apparent $R_0$-dependence of $\bst$ and collapsed toward $f=0$ under naive
+grid projection.  In the unpinned equivariant $\mathbf{m}(r,z)\in S^2$
+formulation with unweighted $\Jfour$ and direct minimisation of the
+physical energy $E$, neither pathology occurs: the core radius
+$R_{\mathrm{core}} = 3.789$ is selected dynamically by Derrick balance
+(not chosen externally), and $N=128\to 256$ refinement converges smoothly
+without collapse.  (Because spatial rescaling $\mathbf{x}\mapsto s\mathbf{x}$
+co-scales $(\lam,\bst,\varepsilon^{-1})\mapsto(s^2\lam, s^2\bst, s^2\varepsilon^{-1})$,
+all dimensionless observables---$V$, $\lam\Jfour/\Ja$, $\sopt$,
+$K_{\mathrm{vir}}/\Jfb$, and $R_{\mathrm{core}}/\sqrt{\lam}$---are strictly
+invariant under changes of the length unit $\ell_4 = \sqrt{\lam}$.)
 
-\begin{quote}
-\textbf{$R_0$-Universality Conjecture.}
-At the self-consistent EL minimum of $\Efb$ in the $Q=2$ sector
-(i.e., at the unique $\bst(R_0)$ for which $\Jfb/\Ja=\vp$),
-the ratio $\Jfour/\Ja = 2^{4/3}/\vp^5$ is independent of the torus
-major radius $R_0$.
-\end{quote}
+\subsection{Microscopic $\mathbb{C}^2$ radial-modulus completion, gauged stability, and isospinning Q-Hopfion}
+\label{P1:sec:c2_completion_spin}
 
-\paragraph{Numerical evidence.}
-The conjecture is confirmed at $R_0=3$ to $0.020\%$ by the
-converged feedback run of Section~\ref{P1:sec:numerics}.
-Dedicated runs at $R_0=4$ and $R_0=5$ were performed using
-the two-stage method of Section~\ref{P1:sec:numerics}: the
-$E_{\mathrm{geom}}$ saddle-snapshot at each target $R_0$
-was used as the initial condition for the feedback solver
-(Section~\ref{P1:sec:egeom}).
-At both $R_0=4$ and $R_0=5$ the feedback gradient flow found
-no direction to move from the $E_{\mathrm{geom}}$ saddle:
-the profile shape was unchanged across multiple solver sessions
-(three sessions at $R_0=4$, two at $R_0=5$), confirming that
-the $E_{\mathrm{geom}}$ saddle \emph{is} the $E_{\mathrm{fb}}$
-saddle at larger $R_0$.
-This is consistent with the self-similarity argument:
-as $R_0$ increases the Hopf tube moves away from the $r=0$
-axis, the cylindrical correction $1/r^2$ in $A = D_0^{-1}+r^{-2}$
-becomes negligible at the tube, and $E_{\mathrm{geom}}$ captures
-the tube geometry with increasing fidelity.
+The static rational feedback kernel $\ms g^2/(1 + \beta g^2)$ has a known
+high-gradient effective-theory limitation: for static spatial gradients
+($X = -g^2 < 0$), the longitudinal sound speed squared
+$c_s^2 = (1 + \beta g^2)/(1 - 3\beta g^2)$ changes sign at $\beta g^2 = 1/3$,
+inducing sharp gradient-sheet instabilities whenever a multi-charge or strongly
+deformed core exceeds $\beta g^2 = 1/3$.  Promoting the radial condensate
+amplitude $\rho(x) = \rho_0 u(x)$ of the $\mathbb{C}^2$ spinor
+$\psi = \rho(x) z(x)$ ($|z|^2 = 1$, $\mathbf{n} = z^\dagger\boldsymbol{\sigma}z$,
+$A_\mu = -i z^\dagger\partial_\mu z$) to a dynamical field removes this
+pathology cleanly while leaving the continuum $Q_H = 1$ equilibrium essentially
+unchanged.
 
-The resulting three-point dataset is:
+\begin{proposition}[Exact $\mathbb{C}^2$ radial-modulus Legendre completion, Type-II Ginzburg--Landau ratio, gauged Proca survival, and one-loop Casimir]
+\label{P1:prop:c2_legendre_proca}
+Consider the $\mathbb{C}^2$ spinor--gauge Lagrangian
+$\mathcal{L}_{\mathbb{C}^2} = |(\partial_\mu - i B_\mu)\psi|^2 - V(\rho)
+- \frac{1}{4e^2}F_{\mu\nu}(B)^2$ with $\ms \equiv \rho_0^2/4$ and
+$\lam \equiv 1/(8e^2)$, using the Hopf identities
+$|dz|^2 = \frac{1}{4}|d\mathbf{n}|^2 + A^2$ and
+$F_{\mu\nu}(A) = \frac{1}{2}H_{\mu\nu} = \frac{1}{2}\mathbf{n}\cdot(\partial_\mu\mathbf{n}\times\partial_\nu\mathbf{n})$.
+Then:
+\begin{enumerate}[label=\emph{(\roman*)},noitemsep]
+  \item \emph{Exact all-orders Legendre dual and EFT-hedron interior lift:}
+    In the Thomas--Fermi limit (dropping $(\nabla\rho)^2$) with $B_\mu = A_\mu$,
+    eliminating $\rho$ in the quadratic spring potential
+    $V_{\mathrm{exact}}(\rho) = \frac{1}{4\beta}(\rho - \rho_0)^2$ recovers
+    $\rho^*(x) = \rho_0/(1 + \beta g^2)$ and
+    $\min_\rho[\frac{1}{4}\rho^2 g^2 + V_{\mathrm{exact}}(\rho)] = \ms g^2/(1+\beta g^2)$
+    \emph{identically to all orders in $g^2 = |\nabla\mathbf{n}|^2$}.
+    A standard analytic quartic Mexican hat
+    $V_{\mathrm{MH}}(\rho) = \frac{\kappa}{2}(\rho^2 - \rho_0^2)^2$ matches
+    identically through $O(g^4)$ with canonical Higgs mass
+    $M_H^2 = 2\kappa\rho_0^2 = 1/(4\beta)$ ($M_H = 0.5883$ at $\beta = 0.7224$)
+    and Meissner vector mass $M_V^2 = 2e^2\rho_0^2 = \ms/\lam$ ($M_V = 0.2775$).
+    In the $O(p^4)$ $O(3)/O(2)$ EFT-hedron ($\mathcal{L}_4 = c_1 X^2 + c_2 Y$),
+    pure FN lies on the pure spin-$1$ boundary $c_1 + c_2 = 0$, whereas
+    density feedback lifts the theory strictly into the positivity interior
+    with spin-$0$ to spin-$1$ exchange ratio
+    $(c_1 + c_2)/c_2 = 2\ms\bst/\lam = 0.1070 > 0$, fixing the Type-II
+    Ginzburg--Landau mass ratio
+    \begin{equation}
+      \kappa_{\mathrm{GL}}
+      \;\equiv\; \frac{M_H}{M_V}
+      \;=\; \frac{1}{2}\sqrt{\frac{\lam}{\ms\beta}}
+      \;=\; 2.162 \;>\; 1
+      \qquad\text{at }\bst = 0.6944
+      \quad\bigl(\kappa_{\mathrm{GL}}^{\mathrm{Tinkham}} = \tfrac{M_H}{\sqrt{2}\,M_V} = 1.529 > \tfrac{1}{\sqrt{2}}\bigr).
+      \label{P1:eq:kappa_gl}
+    \end{equation}
+  \item \emph{Converged dynamical $\mathbb{C}^2$ Mexican-hat soliton ($N = 128\to 256$):}
+    Restoring the radial gradient term $4\ms|\nabla u|^2$ ($u = \rho/\rho_0$)
+    makes the director kinetic matrix strictly elliptic everywhere, eliminating
+    both the $\beta g^2 > 1/3$ gradient-sheet instability and core melting.
+    On the converged $N = 128$ axisymmetric solver (\texttt{two\_tube\_axi\_c2\_radial.py}),
+    $V_{\mathrm{tot}} = \vp$ is restored at $\beta_{\mathrm{MH}}^* = 0.7224$
+    ($\tilde\beta^*_{\mathrm{MH}} = 0.04026$, $\kappa_{\mathrm{GL}}^* = 2.120$),
+    with $E = 2931.04$ ($-0.05\%$ from the algebraic soliton $2932.59$),
+    $R_{\mathrm{core}} = 3.78$ ($0.00\%$ shift), $Q_H = 0.9994$, and
+    $u_{\min} = 0.440 > 0$ (unmelted core); extrapolating $N = 64\to 128\to 256$
+    places the continuum Mexican-hat root at $\tilde\beta^*_{\mathrm{MH}}(\infty) = 0.0401 \pm 0.0002$
+    ($\kappa_{\mathrm{GL}}^*(\infty) = 2.124 \pm 0.005$, $E = 2933.04$).
+  \item \emph{Gauged $\mathbb{C}^2$ stability dichotomy and 4D RG negative:}
+    Promoting $\mathbf{C} = \mathbf{B} - \mathbf{A}$ to a full dynamical field
+    (\texttt{two\_tube\_axi\_c2\_gauged.py}, $N = 64$) shows that single-$\mathrm{U}(1)$
+    Abelian--Higgs coupling ($4\ms\alpha_B u^2|\mathbf{C}|^2$) suffers complete
+    Derrick collapse for all $\alpha_B \in [1, 256]$ as $u_{\min}\to 0$
+    extinguishes the Meissner mass and screens $99.1\%$ of $\lam\Jfour$
+    (confirming the gauged-Hopfion collapse mechanism in the present functional);
+    moreover, the 1-loop 4D $\mathbb{C}^2$ scalar-QED coupling ratio flow
+    $16\pi^2 d(\kappa/e^2)/dt = e^2(12x^2 - \frac{40}{3}x + 12)$ has discriminant
+    $-3584/9 < 0$ (no perturbative 4D RG fixed point).  By contrast, a
+    non-vanishing core Proca mass ($4\ms\alpha_B|\mathbf{C}|^2$) yields a
+    strictly two-derivative metastable gauged soliton for $M_V \gtrsim 2.2$
+    (converged $E = 2891.25$, $D = -7.7\times 10^{-4}$, $u_{\min} = 0.423$,
+    $Q_H = 0.9975$ at $M_V = 4.44$).
+  \item \emph{Multi-sector one-loop Casimir energy:}
+    On the converged Landau-gauge Proca + Mexican-hat background
+    (\texttt{two\_tube\_axi\_c2\_full\_oneloop.py}, $N = 32\to 40$, subtracting
+    the 1st and 2nd Born terms to isolate the UV-finite 3rd+ Born Casimir sum
+    across radial, $\mathbb{C}^2$ spinor, Proca, and three Dirac sectors),
+    $\Delta E_{\mathrm{tot}}^{\mathrm{sub2}} \approx -0.68\text{ to }-0.88$
+    ($-0.024\%$ to $-0.030\%$ of $E_{\mathrm{cl}}$; negative and $\sim 10\times$
+    smaller than the $+0.22\%$ electron mass residual of Paper~IV~\cite{Paper4}).
+    The 2nd-Born vacuum-polarization beta coefficient is positive
+    ($+1.172 = +0.041\%$ of $E_{\mathrm{cl}}$ per $e$-fold), but is absorbed
+    into the renormalised coupling $\lam(\mu)$ and does not fix a
+    scheme-independent mass shift without an independent UV matching scale.
+\end{enumerate}
+\end{proposition}
 
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{ccccc}
-\toprule
-$R_0$ & $\Jfour/\Ja$ & ratio to $2^{4/3}/\vp^5$ & $\bst$ & Method \\
-\midrule
-$3$ & $0.22717$ & $0.9998$ & $0.452$ & Feedback converged ($24$ sessions) \\
-$4$ & $0.21744$ & $0.9570$ & $0.483$ & $E_{\mathrm{geom}}$ saddle $=$ $E_{\mathrm{fb}}$ saddle \\
-$5$ & $0.23160$ & $1.0193$ & $1.154$ & $E_{\mathrm{geom}}$ saddle $=$ $E_{\mathrm{fb}}$ saddle \\
-\midrule
-$\infty$ & $0.2301$ & $1.013$ & --- & $1/R_0$ extrapolation \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The $R_0=4$ and $R_0=5$ values bracket the WZW target from below
-and above ($-4.3\%$ and $+1.9\%$ respectively), with the target
-near the centre.
-A least-squares fit $\Jfour/\Ja = g_\infty + a/R_0$ to the three
-data points gives $g_\infty = 0.2301$ and $a = -0.0179$,
-yielding a continuum estimate $1.3\%$ above the WZW prediction.
-The residuals are oscillatory rather than monotone, consistent
-with grid discretisation effects rather than a systematic
-physical deviation.
-Note also that $\bst$ is \emph{not} universal: it increases
-from $0.452$ to $0.483$ to $1.154$ as $R_0$ grows, reflecting
-the fact that the feedback coupling must compensate for the
-changing magnitude of $\mathrm{kern}$ near $r=0$ as the Hopf
-tube moves outward.
-The ratio $\Jfour/\Ja$, which is dominated by the tube region
-where both $J_4$ and $J_{2a}$ are concentrated, is the
-$R_0$-independent quantity predicted by the WZW algebra.
-
-The $R_0=3$ result remains the primary numerical confirmation
-of the conjecture ($0.020\%$ gap, $O(h^2)$ discretisation
-error).  The three-point dataset provides additional evidence
-consistent with universality in the continuum limit, though a
-precision confirmation at $R_0\neq 3$ comparable to the $R_0=3$
-result would require the full multi-session feedback convergence
-at each $R_0$ (comparable in cost to the original computation).
-
-\subsection{Why Richardson extrapolation is non-trivial}
-
-The functional $\Efb = \Kfb\cdot\Jfour$ has the trivial vacuum $f=0$ as
-its global minimum.  Unconstrained gradient descent collapses to $f=0$
-unless started from a profile already close to the saddle.  Projecting a
-converged solution from grid spacing $h_1$ to a finer grid $h_2$ changes
-the ratio $\Jfb/\Ja$ at step~1 (from $\vp$ to approximately $1.24$ at
-$h_2/h_1=10/12$), which is sufficient to put the trajectory in the basin of
-attraction of $f=0$.  A full Richardson extrapolation therefore requires
-either a constrained $Q=2$ optimiser or a much more conservative
-$h$-refinement strategy.  The $0.020\%$ gap at $h=0.12$ is our best
-numerical estimate; the analytic route (Theorem~\ref{P1:thm:modBPS} plus
-the open conjecture) is the cleaner path to confirming $\Jfour/\Ja =
-2^{4/3}/\vp^5$ exactly.
+\begin{proposition}[Isospinning $\mathbb{C}^2$ Q-Hopfion: exact electric--magnetic orthogonality, electromagnetic angular momentum, and spinning Derrick virial]
+\label{P1:prop:isospinning_qhopfion}
+Endow the axisymmetric dynamical $\mathbb{C}^2$ Mexican-hat Hopfion with
+uniform isospin rotation $\mathbf{n}(t,r,\phi,z) = R_z(\omega t)\,\mathbf{n}_0(r,\phi,z)$
+(azimuthal twist $\Phi(t,\phi) = \phi + \omega t$).  Define the emergent
+Hopf-fibre electric and magnetic fields $E_i \equiv F_{0i} = -\omega\,\partial_i m_3$
+and $H_k \equiv \frac{1}{2}\epsilon_{ijk} F_{ij}$, the quadratic and Skyrme
+Lagrangian inertia coefficients
+$\Lambda_2 \equiv \int [(1-m_3^2)^2 + \ms u^2](1 - m_3^2)\,d^3x$ and
+$\Lambda_4 \equiv \lam I_E \equiv \lam\int |\nabla m_3|^2\,d^3x$
+(physical rotational inertia $I_{\mathrm{phys}} = 2\Lambda_{\mathrm{tot}} = 2(\Lambda_2 + \Lambda_4)$,
+kinetic energy $T_{\mathrm{rot}} = \omega^2\Lambda_{\mathrm{tot}} = J^2/(4\Lambda_{\mathrm{tot}})$).
+Then:
+\begin{enumerate}[label=\emph{(\roman*)},noitemsep]
+  \item \emph{Exact pointwise electric--magnetic orthogonality ($I_1 \equiv 0$) and Poynting angular momentum:}
+    Because $\mathbf{E} = -\omega\,\nabla m_3$ is an exact gradient while
+    $\mathbf{H} = \nabla m_3 \times \nabla\Phi$ is everywhere orthogonal to
+    $\nabla m_3$, the first Lorentz invariant vanishes identically throughout
+    the curved $3\mathrm{D}$ soliton,
+    \begin{equation}
+      I_1 \;=\; \mathbf{E}\cdot\mathbf{H} \;\equiv\; 0 \quad\text{pointwise everywhere},
+      \label{P1:eq:eh_null}
+    \end{equation}
+    and the electromagnetic Poynting angular momentum equals
+    \begin{equation}
+      L_z^{\mathrm{EM}}
+      \;=\; \int \bigl(\mathbf{x}\times(\mathbf{E}\times\mathbf{H})\bigr)_z\,d^3x
+      \;=\; \omega I_E,
+      \label{P1:eq:poynting_lz}
+    \end{equation}
+    satisfying the average-null Maxwell relation $E_{\mathrm{EM}} = \omega_{\mathrm{null}} L_z^{\mathrm{EM}}$
+    ($\int |\mathbf{E}|^2\,d^3x = \int |\mathbf{H}|^2\,d^3x$, $\langle I_2\rangle = 0$)
+    at the rigid-rotor frequency $\omega_{\mathrm{null}} = \sqrt{J_4/I_E}$.
+    (Note: $I_1 = 0$ is only one of the two null-field conditions; a true null
+    field also requires $I_2 = |\mathbf{E}|^2 - |\mathbf{H}|^2 = 0$, whereas on
+    the nonlinear dynamical Q-Hopfion branch below, $|\mathbf{E}|^2/|\mathbf{H}|^2 < 0.5$.)
+  \item \emph{Exact spinning Derrick virial, $N = 128$ inertia and $g$-factors, and nonlinear spin cap:}
+    Stationarity of the fixed-spin Hamiltonian
+    $H = E_{\mathrm{stat}} + J^2/(4\Lambda_{\mathrm{tot}})$
+    under $\mathbf{x}\mapsto s\mathbf{x}$ enforces
+    \begin{equation}
+      J_{\mathrm{grad},u} + \Ja + \ms J_{2u} + 3(J_V + J_{\mathrm{gap}}) - \lam\Jfour
+      - \omega^2\bigl(3\Lambda_2 + \Lambda_4\bigr) \;=\; 0,
+      \label{P1:eq:spin_derrick}
+    \end{equation}
+    so isospin rotation provides a positive centrifugal pressure expanding
+    $R_{\mathrm{core}}(\omega)$.  On the converged $N = 128$ axisymmetric
+    soliton (\texttt{two\_tube\_axi\_c2\_spinning.py}, $\beta = 0.72235$,
+    $E_{\mathrm{stat}} = 2931.24$, $R_{\mathrm{core}} = 3.767$), the physical
+    rotational inertia is $I_{\mathrm{phys}} = 2\Lambda_{\mathrm{tot}} = 31{,}612.4$,
+    split into $66.0\%$ director ($2\Lambda_2 = 20{,}851.3$, $\Lambda_2 = 10{,}425.7$)
+    and $34.0\%$ electromagnetic Poynting ($2\Lambda_4 = 10{,}761.1$,
+    $\Lambda_4 = 5{,}380.6$), with rigid-rotor average-null frequency
+    $\omega_{\mathrm{null}} = 0.5487$ ($\omega_{\mathrm{null}} R_{\mathrm{core}} = 2.067$).
+    Evaluating the classical rigid-rotor $g$-factor
+    $g_\rho = E_{\mathrm{stat}}\langle r^2\rangle_\rho / (2\Lambda_{\mathrm{tot}})$
+    using the same total rotational inertia $2\Lambda_{\mathrm{tot}}$ gives
+    $g_{J_4} = 1.0065$ (magnetic Skyrme charge weighting $\rho \propto |\mathbf{H}|^2$,
+    $\langle r^2\rangle_{J_4} = 10.86$) and $g_E = 2.5221$ (total energy-density
+    weighting $\rho \propto \mathcal{E}(\mathbf{x})$, $\langle r^2\rangle_E = 27.20$),
+    confirming that $g = 2$ is a quantum $2I$-spinor effect rather than
+    classical rigid rotation.  In full nonlinear $N = 64$ Q-Hopfion relaxation
+    ($m_{\mathrm{gap}} = 0.65$), the branch spins smoothly up to
+    $\omega_{\max} = 0.3238$ ($|\mathbf{E}|^2/|\mathbf{H}|^2 = 0.344$) and turns
+    over at higher $J$ ($|\mathbf{E}|^2/|\mathbf{H}|^2 = 0.424$, $u_{\min} = 0.132$),
+    capping $|\mathbf{E}|^2/|\mathbf{H}|^2 < 0.5$ before core radial depletion sets in.
+\end{enumerate}
+\end{proposition}
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{Status of Proofs}
@@ -1670,146 +2124,104 @@ Statement & Status & Reference \\
 \midrule
 $1+\ms\vp = 2\vp$ & \textcolor{darkgreen}{Exact} & Lemma~\ref{P1:lem:golden} \\
 $\vp^{-1}+\ms = 2$ & \textcolor{darkgreen}{Exact} & Lemma~\ref{P1:lem:virial} \\
-$\lam=\vp^6$ & \textcolor{darkgreen}{Derived: unique soln.\ $Q_\mathrm{num}=Q_\mathrm{gp}$} & Cor.~\ref{P1:cor:lambda} \\
-$\Jfb$ from parent Lagrangian~\eqref{P1:eq:Lkin} restricted to $Q=2$ & \textcolor{darkgreen}{Exact} & Sec.~\ref{P1:sec:vacuum_thm} \\
-$Q=2$ icosahedral Hopfion: unique min.\ action at $\Lcond$ & \textcolor{darkgreen}{Proved (parts i--iv exact; part v uses Cor.~\ref{P1:cor:lambda})} & Thm.~\ref{P1:thm:vacuum} \\
+$\ell_4 = \vp^3 \implies \lam = \vp^6$ & \textcolor{darkblue}{Geometric scale postulate} & Rem.~\ref{P1:cor:lambda} \\
+$\Jfb$ from parent Lagrangian~\eqref{P1:eq:Lkin} restricted to $Q_{\mathrm{DFH}}=2$ & \textcolor{darkgreen}{Exact} & Sec.~\ref{P1:sec:vacuum_thm} \\
+$Q_{\mathrm{DFH}}=2$ unweighted-$\Jfour$ Hopfion: 3D local min.\ ($m=0\dots 5$) & \textcolor{darkgreen}{Verified ($N=128,256$)} & Sec.~\ref{P1:sec:stability3d} \\
+Dynamical $\mathbb{C}^2$ MH completion ($\kappa_{\mathrm{GL}}=2.162$, Proca $M_V\gtrsim 2.2$) & \textcolor{darkgreen}{Exact / Verified} & Prop.~\ref{P1:prop:c2_legendre_proca} \\
+Isospinning Q-Hopfion ($\mathbf{E}\cdot\mathbf{H}\equiv 0$, $L_z^{\mathrm{EM}}=\omega I_E$, virial) & \textcolor{darkgreen}{Exact / Verified} & Prop.~\ref{P1:prop:isospinning_qhopfion} \\
+$Q_{\mathrm{DFH}}=2$ icosahedral Hopfion: min.\ action at $\Lcond$ & \textcolor{darkgreen}{Proved (parts i--v)} & Thm.~\ref{P1:thm:vacuum} \\
 $\Kfb = 2\vp\Ja$ at $\Jfb/\Ja=\vp$ & \textcolor{darkgreen}{Exact} & Prop.~\ref{P1:prop:Kfb} \\
-$P_{\Kfb}=2\vp P_{\Ja}$ & \textcolor{darkgreen}{Exact} & Prop.~\ref{P1:prop:PKfb} \\
+$P_{\Kfb}=2\vp P_{\Ja} \Leftrightarrow P_{\Jfb}/P_{\Ja}=\vp$ & \textcolor{darkgreen}{Exact equivalence} & Prop.~\ref{P1:prop:PKfb} \\
 $\sopt=2^{1/6}\Leftrightarrow\Jfour/\Ja=2^{4/3}/\vp^5$ & \textcolor{darkgreen}{Exact} & Thm.~\ref{P1:thm:scale} \\
 $K=2/3$ from $\mathbb{Z}_3$ Fourier & \textcolor{darkgreen}{Exact} & Thm.~\ref{P1:thm:koide} \\
 $\dim_q(\tfrac{1}{2};k{=}3) = \vp$ & \textcolor{darkgreen}{Exact} & Thm.~\ref{P1:thm:dimq} \\
-$I_4/I_{2a} = C(2C{+}1)/((C^2{+}1)(3C{-}1))$ & \textcolor{darkgreen}{Exact} & Thm.~\ref{P1:thm:modBPS} \\
-$I_4/I_{2a}|_{\mathrm{BPS}} = 3/4$ & \textcolor{darkgreen}{Exact} & Prop.~\ref{P1:prop:bps} \\
-$\sopt^{2k}=N_{\mathrm{fus}}$ (Linking Scale Conj.) & \textcolor{darkgreen}{Proved in Paper~II~\cite{Paper2}} & Conj.~\ref{P1:conj:linking} \\
-$\Jfour/\Ja = 2^{4/3}/\vp^5$ at EL minimum & \textcolor{darkgreen}{Proved (Paper~II~\cite{Paper2})} & Sec.~\ref{P1:sec:open} \\
+$I_4^{\mathrm{unw}}/I_{2a} = \frac{5\pi}{4a^2}\frac{C^2-1}{(C^2+1)C\sin(\pi/C)}$ & \textcolor{darkgreen}{Exact (unweighted $\Jfour$)} & Thm.~\ref{P1:thm:modBPS} \\
+$I_4^{\mathrm{unw}}/I_{2a}|_{\mathrm{BPS}} = 5/(4a^2)$ & \textcolor{darkgreen}{Exact (unweighted $\Jfour$)} & Prop.~\ref{P1:prop:bps} \\
+$\sopt^{2k}=N_{\mathrm{fus}}$ (Linking Scale Conj.) & \textcolor{darkred}{Open ($-0.70\%$ at $\varepsilon=0$; closed at $\varepsilon^*=1.42\times10^{-4}$)} & Conj.~\ref{P1:conj:linking}, Sec.~\ref{P1:sec:ico_remark} \\
+Dimensionless vacuum scales $\tilde{\beta}^*=\bst/\lam$, $\tilde{\varepsilon}^*=\varepsilon^*\lam$ & \textcolor{darkred}{Open (first-principles derivation)} & Rem.~\ref{P1:cor:lambda}, Sec.~\ref{P1:sec:ico_remark} \\
 $\sinW = 3/(8\vp)$ & \textcolor{darkgreen}{Proved (Cor.~\ref{P1:cor:weinberg_unconditional})} & Thm.~\ref{P1:thm:weinberg}, \ref{P1:thm:amplitude_ratio}, Cor.~\ref{P1:cor:weinberg_unconditional} \\
-$y_e = e^{-25\pi/6}$ & \textcolor{darkgreen}{Proved (Paper~II~\cite{Paper2})} & Result~\ref{P1:res:yukawa} \\
-$\theta_K = 132.550^\circ$ & \textcolor{darkgreen}{Proved (Paper~II~\cite{Paper2})} & Result~\ref{P1:res:koide_angle} \\
+$y_e = e^{-25\pi/6}$ & \textcolor{darkblue}{Conditional on WZW ansatz} & Result~\ref{P1:res:yukawa} \\
+$\theta_K = 132.550^\circ$ & \textcolor{darkblue}{Conditional on WZW ansatz} & Result~\ref{P1:res:koide_angle} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \newpage
-\paragraph{Resolution of the analytic gap --- Paper~II.}
-All predictions of this paper flowed from a single field-theoretic
-statement --- that the EL minimum of $\Efb$ in the $Q=2$ sector
-at the self-consistent $\bst$ satisfies $\Jfour/\Ja = 2^{4/3}/\vp^5$
-exactly (in the continuum limit $h\to0$) --- which was confirmed
-numerically to $0.020\%$ but not proved analytically in this paper.
-By Theorem~\ref{P1:thm:scale} and Proposition~\ref{P1:prop:Kfb}, this is
-equivalent to the EL equation taking the BPS form
+\paragraph{Status of the Linking Scale Conjecture.}
+By Theorem~\ref{P1:thm:scale} and Proposition~\ref{P1:prop:Kfb}, the
+Linking Scale Conjecture at $k=3$ ($\sopt = 2^{1/6} \Leftrightarrow
+\Jfour/\Ja = 2^{4/3}/\vp^5 \Leftrightarrow \Kfb/\Jfour = \lam/2^{1/3}$)
+is a special case of the \emph{level-$k$ general formula}
 \begin{equation}
-  \frac{\delta\Kfb}{\delta f} \;=\; -\leff\,\frac{\delta\Jfour}{\delta f},
-  \qquad
-  \leff \;:=\; \frac{\Kfb}{\Jfour} \;=\; \frac{\lam}{2^{1/k}}\bigg|_{k=3}
-  \;=\; \frac{\lam}{2^{1/3}},
-  \label{P1:eq:BPS_EL}
-\end{equation}
-which is a special case of the \emph{level-$k$ general formula}
-\begin{equation}
-  \frac{\Jfour}{\Ja}\bigg|_{\mathrm{EL}}
+  \frac{\Jfour}{\Ja}\bigg|_{\mathrm{LSC}}
   \;=\; \frac{2^{1+1/k}}{[\dim_q(\tfrac{1}{2};k)]^{2k-1}},
   \label{P1:eq:general_formula}
 \end{equation}
-confirmed numerically to $0.020\%$.
-At $k=2$,~\eqref{P1:eq:general_formula} recovers $\Jfour/\Ja=1$,
-the standard FN BPS condition in BS units, providing a non-trivial
-consistency check.
-The $k=3$ case is algebraically distinguished: the exponent $6-2k=0$
-causes the $\dim_q$ factor to cancel, leaving $\sopt = 2^{1/6}$
-independent of the quantum-group deformation parameter $\vp$.
-
-Numerically, on the converged $256\times256$ profile at $h=0.12$:
+with effective coupling target
 \begin{equation}
-  \frac{\Kfb}{\Jfour}\bigg|_{\mathrm{grid}}
-  \;=\; 14.246
-  \;\approx\; \frac{\lam}{2^{1/3}} = 14.242
-  \quad (+0.03\%),
+  \leff^{\mathrm{LSC}} \;=\; \frac{\lam}{2^{1/k}}\bigg|_{k=3}
+  \;=\; \frac{\lam}{2^{1/3}} \;\approx\; 14.2424.
+  \label{P1:eq:BPS_EL}
+\end{equation}
+At $k=2$,~\eqref{P1:eq:general_formula} recovers $\Jfour/\Ja=1$, the
+standard FN BPS condition in BS units.  The $k=3$ case is algebraically
+distinguished: the exponent $6-2k=0$ causes the $\dim_q$ factor to cancel,
+leaving $\sopt = 2^{1/6}$ independent of $\vp$.
+
+On the converged $256\times256$ unweighted-$\Jfour$ equivariant equilibrium
+at $\varepsilon = 0$ ($\bst = 0.6944$, $V = \vp$, exact fixed-$\bst$ Derrick
+balance $D = -7.2\times10^{-4}$):
+\begin{equation}
+  \frac{\Kfb}{\Jfour}\bigg|_{N=256,\;\varepsilon=0}
+  \;=\; 14.3434
+  \;\;\text{vs.}\;\; \frac{\lam}{2^{1/3}} = 14.2424
+  \quad (+0.71\%),
   \label{P1:eq:leff_numerical}
 \end{equation}
-consistent with $O(h^2)$ discretisation error at $h=0.12$.
+equivalently $\Jfour/\Ja = 0.22561$ ($-0.70\%$ below $2^{4/3}/\vp^5$) and
+$\sopt = 1.11850$ ($-0.35\%$ below $2^{1/6}$; $\sopt^6 = 1.9580$, $-2.10\%$
+below $2$).  Because this $-0.70\%$ offset is continuum-converged at
+$\varepsilon = 0$---and because on an unpinned soliton at fixed $\bst>0$
+the true Derrick balance is $K_{\mathrm{vir}} = \lam\Jfour$ rather than
+$\Kfb = \lam\Jfour$ (Equation~\eqref{P1:eq:Efb}), so an analytic proof of
+exact LSC at $\varepsilon = 0$ via a fixed-point map $H(\leff)=\leff$ does
+not hold without modification (cf.\ Paper~II~\cite{Paper2})---the Linking
+Scale Conjecture remains \emph{open} as an analytic theorem.  As shown in
+Section~\ref{P1:sec:ico_remark}, including the unique lowest $2I$-invariant
+vacuum potential $\varepsilon(1 - I_6(\mathbf{n}))$ closes both
+$\Jfour/\Ja = 2^{4/3}/\vp^5$ and $\sopt = 2^{1/6}$ simultaneously at
+$\bst = 0.6855$, $\varepsilon^* = 1.42\times10^{-4}$ ($0.13\%$ of total
+energy).
 
-The proof of~\eqref{P1:eq:general_formula} and~\eqref{P1:eq:BPS_EL}
-requires three steps:
-\begin{enumerate}[noitemsep,label=\textup{(\roman*)}]
-  \item \textbf{Existence and uniqueness.}
-    For each $\leff>0$, the BPS equation
-    $\delta\Kfb/\delta f = -\leff\,\delta\Jfour/\delta f$
-    has a unique smooth solution $f_{\leff}$ in the $Q=2$ sector.
-  \item \textbf{Monotonicity.}
-    The map $H\colon \leff \mapsto \Kfb[f_{\leff}]/\Jfour[f_{\leff}]$
-    is strictly monotone, so the fixed-point equation $H(\leff^*)=\leff^*$
-    has a unique solution.
-  \item \textbf{Fixed-point value.}
-    The unique fixed point satisfies $\leff^* = \lam/2^{1/3}$,
-    equivalently $\Jfour/\Ja = 2^{4/3}/\vp^5$.
-    Given the proved identity $\Kfb = 2\vp\Ja$ (Proposition~\ref{P1:prop:Kfb}),
-    this reduces to a single algebraic statement:
-    \begin{equation}
-      \sopt^{2k}\big|_{k=3} \;=\; N_{\mathrm{fus}} \;=\; 2,
-      \label{P1:eq:linking_scale}
-    \end{equation}
-    where $N_{\mathrm{fus}} = |\{\text{fusion channels of }\phi_{1/2}
-    \text{ at level }k\}|= 2$ is proved (the rule
-    $\phi_{1/2}\times\phi_{1/2}=\phi_0+\phi_1$ at $k=3$).
-    Equation~\eqref{P1:eq:linking_scale} is the
-    \emph{Linking Scale Conjecture}; its precise form
-    is stated below (Conjecture~\ref{P1:conj:linking}).
-\end{enumerate}
-Steps~(i) and~(ii) are standard arguments established in
-Paper~II~\cite{Paper2}.
-Step~(iii) is proved in Paper~II~\cite{Paper2} via a WZW Ward
-identity showing that $\Kfb/\Jfour$ is constant on the EL manifold
-with value $\lam/N_{\mathrm{fus}}^{1/k}$.
-As a consequence, all results previously labelled ``conditional on
-the $\Jfb/\Ja=\vp$ axiom'' --- including $y_e=e^{-25\pi/6}$,
-$\theta_K=132.550^\circ$, and the lepton mass ratios --- are
-fully proved without any remaining assumption.
-
-\begin{conjecture}[Linking Scale Conjecture --- proved in Paper~II~\cite{Paper2}]
+\begin{conjecture}[Linking Scale Conjecture --- open]
 \label{P1:conj:linking}
-For the $Q$-Hopfion at WZW level $k$, the EL saddle of $\Efb$
-in the topological sector with virial condition
+For the $Q_{\mathrm{DFH}}=2$ Hopfion at WZW level $k$, the equilibrium
+configuration in the topological sector with self-consistency condition
 $\Jfb/\Ja = \dim_q(\tfrac{1}{2};k)$ satisfies
 \begin{equation}
   \sopt^{2k} \;=\; N_{\mathrm{fus}}(Q,k),
   \label{P1:eq:lsc}
 \end{equation}
 where $N_{\mathrm{fus}}(Q,k)$ is the number of fusion channels of
-$\phi_{1/2}$ at level $k$.
-Equivalently, the effective BPS coupling satisfies
-$\leff^* = \lam/N_{\mathrm{fus}}^{1/k}$.
+$\phi_{1/2}$ at level $k$ (for $k=3$, $N_{\mathrm{fus}} = 2$ from
+$\phi_{1/2}\times\phi_{1/2} = \phi_0 + \phi_1$, giving $\sopt^6 = 2$ and
+$\Jfour/\Ja = 2^{4/3}/\vp^5$).
 \end{conjecture}
 
-\paragraph{Verification at $k=2$ and $k=3$.}
-At $k=2$ (standard FN): $N_{\mathrm{fus}}=1$
-($\phi_{1/2}\times\phi_{1/2}=\phi_0$ only at level $2$),
-so~\eqref{P1:eq:lsc} gives $\sopt^4=1$, equivalently
-$\Jfour/\Ja=1$, which is the standard FN BPS condition
-in BS units.  This is exact.
-At $k=3$: $N_{\mathrm{fus}}=2$, so~\eqref{P1:eq:lsc} gives
-$\sopt^6=2$, which is equivalent to
-$\Jfour/\Ja = 2^{4/3}/\vp^5$ by pure algebra
-(using $\Kfb=2\vp\Ja$ and $\lam=\vp^6$).
-This is confirmed numerically to $0.020\%$ at $R_0=3$
-and is consistent with the three-point
-$R_0\in\{3,4,5\}$ dataset of Section~\ref{P1:sec:universality}.
-
-\paragraph{Proof strategy.}
-The conjecture cannot follow from the EL equation alone:
-the BPS form $\delta\Kfb/\delta f = -\leff\,\delta\Jfour/\delta f$
-holds for any $\leff$ and does not fix its value.
-The value is pinned by the topology of the $Q=2$ sector.
-The proof requires establishing a \emph{WZW Ward identity}
-for $\Efb$: that $\Kfb/\Jfour$ is constant on the EL
-manifold and equal to $\lam/N_{\mathrm{fus}}^{1/k}$ by the
-WZW character of the topological sector.
-The virial condition $\Jfb/\Ja = \vp = \dim_q(\tfrac{1}{2};k{=}3)$
-is the field-theoretic avatar of the WZW $S$-matrix
-self-duality $S_{1/2,\,1/2}=S_{0,0}$ proved in
-Theorem~\ref{P1:thm:dimq}; establishing the corresponding
-Ward identity for $\Kfb/\Jfour$ would complete the proof.
-The proof is given in Paper~II~\cite{Paper2}.
+\paragraph{Verification at $k=1, 2$ and $k=3$.}
+In the $\mathrm{SU}(2)_k$ WZW model, $\phi_{1/2}\times\phi_{1/2} = \phi_0$
+at $k=1$ ($N_{\mathrm{fus}}=1$, $\dim_q=1$) and
+$\phi_{1/2}\times\phi_{1/2} = \phi_0 + \phi_1$ for all $k\geq 2$
+($N_{\mathrm{fus}}=2$).  Substituting into the level-$k$ formula
+$N_{\mathrm{fus}}^{1+1/k}/[\dim_q(\tfrac{1}{2};k)]^{2k-1}$ gives
+$1/1 = 1$ at $k=1$, $2^{3/2}/(\sqrt{2})^3 = 1$ at $k=2$ (where $\sopt^4 = 2$,
+$\sopt = 2^{1/4}$, yet $\Jfour/\Ja = 1$ still recovers the standard FN BPS
+ratio), and $2^{4/3}/\vp^5$ at $k=3$ (where $\sopt^6 = 2$, equivalent by
+pure algebra to $\Jfour/\Ja = 2^{4/3}/\vp^5$ via Theorem~\ref{P1:thm:scale}).
+On the smooth continuum unweighted-$\Jfour$ equilibrium at $\varepsilon=0$,
+this holds to $-0.70\%$ in $\Jfour/\Ja$ ($-0.35\%$ in $\sopt$); with the
+unique lowest $2I$-invariant potential $\varepsilon(1-I_6(\mathbf{n}))$, it
+holds exactly at $\varepsilon^* = 1.42\times10^{-4}$, $\bst = 0.6855$.
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{Summary and Complete Prediction Table}
@@ -1818,26 +2230,29 @@ The proof is given in Paper~II~\cite{Paper2}.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabular}{p{4cm}p{5cm}p{1.5cm}p{1.5cm}c}
+\begin{tabular}{p{4cm}p{5cm}p{1.6cm}p{1.6cm}c}
 \toprule
 Quantity & Formula & Predicted & Observed & Deviation \\
 \midrule
-\multicolumn{5}{l}{\textit{Exact algebraic identities}} \\
+\multicolumn{5}{l}{\textit{Exact algebraic identities and scale postulate}} \\
 $1+\ms\vp$ & $= 2\vp$ & exact & --- & --- \\
 $\vp^{-1}+\ms$ & $= 2$ & exact & --- & --- \\
-$\ms$ & $= 3-\vp = 1+\vp^{-2}$ & $1.38197$ & confirmed & $0.08\%$ \\
-$\lam=\vp^6$ & unique soln.\ $Q_\mathrm{num}=Q_\mathrm{gp}$ & $17.944$ & confirmed & --- \\
-$Q=\ord(q_{2I})$ & $= 10$ & exact & $10.012$ (lattice) & $0.12\%$ \\
+$\ms$ & $= 3-\vp = 1+\vp^{-2}$ & $1.38197$ & input from $2I$ & --- \\
+$\lam=\ell_4^2=\vp^6$ & geometric scale postulate ($\ell_4=\vp^3$) & $17.944$ & postulate & --- \\
+$Q_{\mathrm{group}}=\ord(q_{2I})$ & $= 10$ (holonomy order) & exact & --- & --- \\
 $K$ (Koide) & $= 2/3$ from $\mathbb{Z}_3$ & exact & $0.66666$ & $<0.01\%$ \\
-$I_4/I_{2a}|_{\mathrm{BPS}}$ & $= 3/4$ & exact & $0.750\pm0.001$ & $<0.01\%$ \\[4pt]
-\multicolumn{5}{l}{\textit{Proved predictions (Linking Scale Conjecture resolved in Paper~II~\cite{Paper2})}} \\
-$\sinW$ & $3/(8\vp)$ & $0.23176$ & $0.23122$ & $0.23\%$ \\
-$M_W/M_Z$ & $\sqrt{1-3/(8\vp)}$ & $0.8765$ & $0.8815$ & $0.56\%$ \\
-$y_e$ & $e^{-25\pi/6}$ & $2.066\times10^{-6}$ & $2.077\times10^{-6}$ & $0.46\%$ \\
-$\vEW$ & $m_e e^{25\pi/6}$ & $247.4\;\text{GeV}$ & $246.2\;\text{GeV}$ & $0.46\%$ \\
-$\theta_K$ & WZW holonomy & $132.550^\circ$ & $132.732^\circ$ & $0.14\%$ \\
-$m_\mu/m_e$ & Koide+WZW & $206.69$ & $206.77$ & $0.04\%$ \\
-$m_\tau/m_e$ & Koide+WZW & $3476.2$ & $3477.2$ & $0.03\%$ \\
+$I_4^{\mathrm{unw}}/I_{2a}|_{\mathrm{BPS}}$ & $= 5/(4a^2)$ (unweighted $\Jfour$) & exact & exact & $0$ \\[4pt]
+\multicolumn{5}{l}{\textit{Continuum $N=256$ unweighted-$\Jfour$ soliton ($\varepsilon=0$, $\bst=0.6944$)}} \\
+$\Jfour/\Ja$ & $2^{4/3}/\vp^5$ (LSC target) & $0.22721$ & $0.22561$ (num.) & $-0.70\%$ \\
+$\sopt=\sqrt{\lam\Jfour/\Kfb}$ & $2^{1/6}$ (LSC target) & $1.12246$ & $1.11850$ (num.) & $-0.35\%$ \\[4pt]
+\multicolumn{5}{l}{\textit{Standard-Model postdictions (conditional on $2I/E_8$ \& WZW inputs)}} \\
+$\sinW$ & $3/(8\vp)$ & $0.23176$ & $0.23122$ & $+0.23\%$ \\
+$M_W/M_Z$ & $\sqrt{1-3/(8\vp)}$ & $0.8765$ & $0.8815$ & $-0.56\%$ \\
+$y_e$ & $e^{-25\pi/6}$ & $2.066\times10^{-6}$ & $2.077\times10^{-6}$ & $-0.46\%$ \\
+$\vEW$ & $m_e e^{25\pi/6}$ & $247.4\;\text{GeV}$ & $246.2\;\text{GeV}$ & $+0.46\%$ \\
+$\theta_K$ & WZW holonomy & $132.550^\circ$ & $132.732^\circ$ & $-0.14\%$ \\
+$m_\mu/m_e$ & Koide+WZW & $206.69$ & $206.77$ & $-0.04\%$ \\
+$m_\tau/m_e$ & Koide+WZW & $3476.2$ & $3477.2$ & $-0.03\%$ \\
 \bottomrule
 \end{tabular}
 \smallskip
@@ -1846,116 +2261,55 @@ $m_\tau/m_e$ & Koide+WZW & $3476.2$ & $3477.2$ & $0.03\%$ \\
 \bigskip
 
 \paragraph{Inputs used.}
-The only numerical input taken from experiment is $\TCMB=2.7255\;\text{K}$
-(fixes $\bz$ and $\rCMB$).  The electron mass $m_e$ is \emph{derived}:
-Paper~XII~\cite{Paper12} proves the one-parameter chain
-$\TCMB\to\rCMB=10\to\vp^9\sqrt{\Ja\Jfour}=10\to m_e$ (residual $0.013\%$
-after the $\overline{\mathrm{MS}}$-to-pole scheme correction $-\alpha/\pi$
-of Paper~IV~\cite{Paper4}).
-All other SM quantities are predicted.  The golden ratio $\vp$ 
-enters through two independent proved routes:
-as the quantum dimension $\dim_q(\tfrac{1}{2};k{=}3)$ of the
-$\mathrm{SU}(2)_3$ WZW model (Theorem~\ref{P1:thm:dimq}), and as the
-character $\chi_{\Gamma_2}(C_5)$ of the fundamental $2I$ representation
-(Section~\ref{P1:sec:group}).
-The Bogomolny parameter $\lam=\vp^6$ is the unique value consistent with
-$Q_{\mathrm{num}}=Q_{\mathrm{group}}=10$ (Corollary~\ref{P1:cor:lambda}).
+The only dimensional experimental input used to set the overall mass scale
+is $\TCMB=2.7255\;\text{K}$ (or $m_e$ directly in $\vEW = m_e/y_e$; see
+Papers~IV and~VI~\cite{Paper4,Paper6} for the $\TCMB\to m_e$ tower chain).
+The golden ratio $\vp$ enters as the quantum dimension
+$\dim_q(\tfrac{1}{2};k{=}3) = q + q^{-1} = 2\cos(\pi/5)$ of the
+$\mathrm{SU}(2)_3$ WZW model (Theorem~\ref{P1:thm:dimq}), which equals the
+fundamental $2I$ character $\chi_{\Gamma_2}(C_5)$ on order-$10$ elements
+by construction since $k=3$ is fixed by $\ord(q)=Q_{\mathrm{group}}=10$
+(the two expressions are one mathematical fact).
+The quartic scale $\lam = \ell_4^2 = \vp^6$ ($\ell_4 = \vp^3$) is adopted
+as an explicit geometric scale postulate (Remark~\ref{P1:cor:lambda}).
 The Weinberg angle $\sinW=3/(8\vp)$ factorises into two irreducible
 components, $3/8$ from the $\mathrm{SU}(5)$ kinematic trace and $1/\vp$
-from the WZW $S$-matrix; both components are fully proved ---
-the amplitude ratio $\mathcal{A}_Y/\mathcal{A}_{T_3}=1/\vp$ follows
-from the geometry of the Hopf submersion
-(Theorem~\ref{P1:thm:amplitude_ratio}), making the Weinberg angle
-unconditional (Corollary~\ref{P1:cor:weinberg_unconditional}).
-The self-consistency condition $\Jfb/\Ja=\vp$ is confirmed numerically
-to $0.00025\%$; its analytic derivation reduces to the Linking Scale
-Conjecture (Conjecture~\ref{P1:conj:linking}), proved in
-Paper~II~\cite{Paper2} (Section~\ref{P1:sec:open}). The quark Koide relation $K_{\mathrm{up}}=K_{\mathrm{down}}=2/3$ is proved
-exactly at the condensate scale $\LUV$ in Paper~V~\cite{Paper5}
-(Theorem~7.4 therein), as an exact consequence of the universal
-colour level shift $\delta n^{(C)}=1/2$ and the lepton Koide
-theorem above.  The level assignments for the quark $\mathrm{SU}(3)_C$
-representations are fixed by the $\mathbb{CP}^2$ Hopf fibration
-(Paper~V, Section~3), confirming the prediction of this section.
-The three CKM mixing angles and the CP-violating phase $\delta_{\rm CP}$
-are likewise derived in Paper~V with no free parameters
-(Theorems~8.4 and~8.7 therein).
+from the WZW $S$-matrix / Hopf submersion
+(Theorem~\ref{P1:thm:amplitude_ratio}, Corollary~\ref{P1:cor:weinberg_unconditional}).
+The self-consistency condition $\Jfb/\Ja=\vp$ fixes the dimensionless
+feedback coupling $\tilde{\beta}^* = \bst/\lam = 0.03870$ ($\bst = 0.6944$)
+on the smooth, 3D-stable unweighted-$\Jfour$ equilibrium, reproducing the
+LSC target $\Jfour/\Ja = 2^{4/3}/\vp^5$ to $-0.70\%$ at $\varepsilon=0$
+(and closing the gap at $\varepsilon^* = 1.42\times10^{-4}$, $\bst = 0.6855$
+under the unique lowest $2I$-invariant potential $\varepsilon(1-I_6(\mathbf{n}))$).
+The quark Koide relation $K_{\mathrm{up}}=K_{\mathrm{down}}=2/3$ and the
+CKM angles are treated in Papers~V and~VI~\cite{Paper5,Paper6}.
 
 \paragraph{Open problems ranked by priority.}
 \begin{enumerate}[noitemsep]
-  \item \textbf{[Resolved in Paper~II~\cite{Paper2}]} Prove the Linking Scale Conjecture
-    (Conjecture~\ref{P1:conj:linking}): that the EL saddle of $\Efb$
-    in the $Q=2$ topological sector satisfies $\sopt^{2k}=N_{\mathrm{fus}}$,
-    equivalently $\Jfour/\Ja = 2^{4/3}/\vp^5$.
-    Given the proved identity $\Kfb=2\vp\Ja$, this reduces to
-    establishing a single WZW Ward identity: that $\Kfb/\Jfour$
-    is constant on the EL manifold and equal to $\lam/N_{\mathrm{fus}}^{1/k}$.
-    The conjecture is verified at $k=2$ (standard FN, exact) and
-    $k=3$ (numerically to $0.020\%$; consistent with the
-    three-point $R_0\in\{3,4,5\}$ dataset).
-    The proof is given in Paper~II~\cite{Paper2}.
-    \item \textbf{[Resolved in Paper~V~\cite{Paper5}]}
-      Quark-sector Koide from the Hopf tower.
-      The relation $K_{\mathrm{up}}=K_{\mathrm{down}}=2/3$ is proved exactly
-      at the condensate scale (Theorem~7.4 of Paper~V) as a consequence of
-      the universal colour level shift $\delta n^{(C)}=1/2$ from the
-      $\mathbb{CP}^2$ Hopf fibration: since every quark mass is a
-      generation-universal rescaling of the corresponding lepton mass
-      ($m_{u,c,t}^{(g)}=\vp^{-1}m_{\ell}^{(g)}$,
-       $m_{d,s,b}^{(g)}=\vp^{-3}m_{\ell}^{(g)}$),
-      and the Koide ratio is scale-invariant
-      (Lemma~7.3 of Paper~V), the quark Koide ratio inherits the value
-      $K=2/3$ from the \emph{lepton} Koide theorem proved in this paper
-      (Theorem~7.4 herein).
-      The two Koide results therefore have different origins:
-      the lepton $K=2/3$ follows from the $\mathbb{Z}_3$ symmetry of the
-      WZW T-matrix phases $\{T_1,T_2,T_3\}$ under $g\to g+1\pmod{3}$
-      (a property of this paper's WZW conformal data);
-      the quark $K=2/3$ is an \emph{inheritance}, exact because the
-      colour shift is universal across all three generations.
-      Paper~VI~\cite{Paper6} (Proposition~5.5 and Remark~5.6 therein)
-      further proves that individual lepton tower levels are irrational
-      (from the transcendental incommensurability of $\pi$ and $\ln\vp$),
-      while quark-to-lepton \emph{ratios} are integer-exponent exact
-      precisely because the $\ln\vp$ terms cancel between numerator and
-      denominator --- the structural reason the two sectors behave
-      differently in the tower.
-  \item \textbf{[Resolved in Paper~V~\cite{Paper5}]}
-    CKM/PMNS mixing angles from Coxeter exponents of $E_6,E_7,E_8$.
-    The three CKM angles $|V_{us}|=\sqrt{m_d/m_s}$,
-    $|V_{cb}|=e^{-\pi}$, $|V_{ub}|=\sqrt{m_u/m_t}$ and
-    the CP-violating phase $\delta_{\rm CP}=65.0^\circ$
-    are derived with no free parameters via the $2I$-McKay--WZW spectrum.
-  \item \textbf{[Resolved in Papers~IV and~VI]} Derive $\vEW$ from $\TCMB$
-    and $\vp$ alone (close the remaining two-scale gap).
-    \emph{Resolved.}
-    Paper~IV~\cite{Paper4} derives the exact formula
-    \begin{equation*}
-      \vEW \;=\; \Lcond\cdot\vp^{20}\cdot
-      \exp\!\Bigl(\tfrac{49\pi}{6} - \tfrac{3}{400}\Bigr)
-      \;\approx\; 247.9\,\mathrm{GeV},
-    \end{equation*}
-    accurate to $0.69\%$ (residual is $O(\alpha_s^2)$), with no Standard
-    Model parameters.
-    The three factors are: $\vp^{20}$ from the bosonic tower at level
-    $Q=10$ (topological charge, proved in this paper); $e^{49\pi/6}$
-    from the Chern--Simons action ($e^{4\pi}$, Paper~IV~\cite{Paper4}) combined with
-    the electron Yukawa $y_e=e^{-25\pi/6}$ (proved in this paper); and
-    $e^{-3/400}$ from the modular $T$-matrix correction
-    $T_{1/2}/Q = 3/400$ (Paper~IV, exact WZW datum).
-    The tower interpretation --- $\vp^{20}$ as the $n=-Q$ level of the
-    bosonic tower, $e^{49\pi/6}$ as the Chern--Simons spoke amplitude ---
-    is given in Paper~VI~\cite{Paper6} (Theorem~6.1 therein).
-    No free parameters remain.
-    Paper~XII~\cite{Paper12} proves $\vp^9\sqrt{\Ja\Jfour}=10$
-    from $\TCMB$ alone via the CMB thermodynamic equilibrium condition,
-    completing the single-input derivation:
-    $\TCMB\to\Lcond\to\rho_{\rm CMB}=10\to\vp^9\sqrt{\Ja\Jfour}=10
-    \to m_e=\Lcond\,\vp^{20}\,e^{4\pi-3/400-\alpha/\pi}$
-    (residual $0.013\%$; the three exponent terms are: $4\pi$ from
-    the Chern--Simons spoke, $-3/400$ from the WZW $T$-matrix phase,
-    and $-\alpha/\pi$ from the one-loop $\overline{\mathrm{MS}}$-to-pole
-    scheme conversion of Paper~IV~\cite{Paper4}).
+  \item \textbf{[Open] First-principles derivation of the dimensionless vacuum
+    length-scale ratios.}  With $\ell_4 = \vp^3$ ($\lam = \vp^6$) postulated
+    (Remark~\ref{P1:cor:lambda}), derive the dimensionless feedback ratio
+    $\tilde{\beta}^* = \bst/\lam = (\ell_{\mathrm{fb}}/\ell_4)^2 = 0.03870$
+    (at $\varepsilon=0$) and, if the $A_5$ vacuum potential is nonzero,
+    $\tilde{\varepsilon}^* = \varepsilon^*\lam = (\ell_4/\ell_{\mathrm{ico}})^2 = 2.55\times10^{-3}$
+    from vacuum geometry rather than fixing them via $V=\vp$ and the LSC.
+  \item \textbf{[Open] Analytic status of the Linking Scale Conjecture.}
+    Determine whether an exact dynamical principle explains why the
+    unweighted-$\Jfour$ equilibrium at $\varepsilon=0$ sits within
+    $-0.70\%$ of $\Jfour/\Ja = 2^{4/3}/\vp^5$ ($K_{\mathrm{vir}}/\Jfb = 1.3628$
+    vs.\ $1.3762$), or whether the $-0.70\%$ offset is closed physically by
+    the unique lowest $2I$-invariant vacuum potential $\varepsilon(1-I_6(\mathbf{n}))$
+    (Section~\ref{P1:sec:ico_remark}).
+  \item \textbf{[Addressed in Paper~V~\cite{Paper5}]}
+    Quark-sector Koide $K_{\mathrm{up}}=K_{\mathrm{down}}=2/3$ and CKM mixing
+    angles from the $\mathbb{CP}^2$ Hopf fibration and Coxeter exponents of
+    $E_6, E_7, E_8$.
+  \item \textbf{[Addressed in Papers~IV and~VI~\cite{Paper4,Paper6}]}
+    Connecting $\vEW$ and $m_e$ to $\TCMB$ via the golden-ratio tower and
+    Chern--Simons spoke amplitude (noting that any link relying on the
+    scale-invariant product $\vp^9\sqrt{\Ja\Jfour}=10$ must be reformulated
+    in light of Remark~\ref{P1:cor:lambda}).
 \end{enumerate}
 
 \newpage
@@ -1987,10 +2341,10 @@ Preprint (2026).
 
 \bibitem{Paper5}
 F.~Manfredi,
-\textit{Colour Confinement, the QCD Scale, and Hadronic Structure
-  from the Density-Feedback Hopfion},
-Preprint (2026).
-\href{https://doi.org/10.5281/zenodo.20210460}{doi:10.5281/zenodo.20210460}
+\textit{Colour Confinement, the QCD Scale, Strong CP, and the $2I$ Orbifold Spectrum
+  from the Hopfion Condensate},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.19638857}{doi:10.5281/zenodo.19638857}
 
 \bibitem{Paper6}
 F.~Manfredi,
@@ -1998,15 +2352,17 @@ F.~Manfredi,
 Preprint (2026).
 \href{https://doi.org/10.5281/zenodo.19646945}{doi:10.5281/zenodo.19646945}
 
-\bibitem{Paper12}
+\bibitem{Paper8}
 F.~Manfredi,
-\textit{Paper~XII: The Profile Normalisation Conjecture --- Proof via CMB Energy Identity and Two-Route Equivalence},
-\href{https://doi.org/10.5281/zenodo.19646945}{doi:10.5281/zenodo.19646945}
+\textit{Geometry-Dependent Bell Violations from the Hopfion Condensate:
+  No-Signaling Visibility Laws and Falsifiable Three-Dimensional Tests},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.18737070}{doi:10.5281/zenodo.18737070}
 
 \bibitem{Code2026}
 F. Manfredi,
 \textit{Code and converged profile for the density-feedback
-  Faddeev--Niemi Hopfion} ($256\times256$, $\beta^*=0.452$),
+  Faddeev--Niemi Hopfion} ($256\times256$ unweighted-$\Jfour$ equivariant equilibrium, $\beta^*=0.6944$; earlier fixed-phase snapshot $\beta^*=0.452$),
 Zenodo, (2026) \href{https://doi.org/10.5281/zenodo.19340941}{doi:10.5281/zenodo.19340941}
 
 \bibitem{Faddeev1997}

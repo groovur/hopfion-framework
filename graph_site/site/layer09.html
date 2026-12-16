@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 9: E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group here">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 9</p>
+  <h1>Layer 9: E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification</h1>
+<p class="trackline"><span class="track-pill tk-group">Double cover, 2I group theory &amp; particle embeddings</span></p>  <p class="counts">9 nodes —
+<span class="pill st-proven">5 PROVEN</span><span class="pill st-cited">2 CITED</span><span class="pill st-defined">2 DEFINED</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="layer01.html">Layer 1</a> <a href="layer04.html">Layer 4</a> <a href="layer07.html">Layer 7</a> <a href="layer08.html">Layer 8</a></div>
+    <div><b>Used by</b> <a href="layer10.html">Layer 10</a> <a href="layer20.html">Layer 20</a> <a href="layer22.html">Layer 22</a> <a href="layer23.html">Layer 23</a></div>
+  </div>
+  <ol class="toc"><li><a href="#E8_root_system">E8_root_system</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#extended_E8_equals_mckay">extended_E8_equals_mckay</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#E8_contains_A4xA4">E8_contains_A4xA4</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#borel_de_siebenthal">borel_de_siebenthal</a> <span class="mini st-cited">CITED</span></li><li><a href="#E8_248_branching">E8_248_branching</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#E8_group_quotient_Z5">E8_group_quotient_Z5</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#georgi_glashow">georgi_glashow</a> <span class="mini st-cited">CITED</span></li><li><a href="#SM_gauge_group_Z6">SM_gauge_group_Z6</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#chain_is_physical">chain_is_physical</a> <span class="mini st-defined">DEFINED</span></li></ol>
+</div>
+<section class="node kind-definition st-defined" id="E8_root_system">
+  <div class="nhead">
+    <a class="nname" href="#E8_root_system">E8_root_system</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">d5605c86b8bb</span>
+  </div>
+  <div class="tex">$E_8$ roots: $\pm e_i\pm e_j$ (112) and $\tfrac12(\pm1,\dots,\pm1)$ with an even number of minus signs (128); simple roots $\alpha_1,\dots,\alpha_8$ (Bourbaki), highest root $\theta=e_7+e_8$, $\alpha_0=-\theta$.</div>
+  <details class="plain"><summary>plain statement</summary><p>E8 roots: +-e_i +- e_j (112) and (1/2)(+-1, ..., +-1) with an even number of minus signs (128); simple roots a1..a8 (Bourbaki), highest root theta = e7 + e8, a0 = -theta</p></details>
+  <dl class="meta">
+<dt>Used by</dt><dd><a href="layer23.html#e8_two_600cell_galois_chirality_and_2T_fixed_subgroup">e8_two_600cell_galois_chirality_and_2T_fixed_subgroup</a><span class="lay">Layer 23</span>, <a href="layer09.html#extended_E8_equals_mckay">extended_E8_equals_mckay</a><span class="lay">Layer 9</span></dd><dt>Source</dt><dd>standard (citation to be found)</dd>    <dt>Check</dt><dd class="check">240 roots, all of norm^2 2, closed under negation, integral inner products: True</dd>
+<dt>Proof</dt><dd><code>proof/layer9.py:54</code> · <code>chk_roots()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_roots():
+    rs = set(roots)
+    half_int = all((2 * x).denominator == 1 for r in roots for x in r)
+    r2 = [tuple(int(2 * x) for x in r) for r in roots]
+    closed = all(neg(r) in rs for r in roots) and half_int and all(sum(x * x for x in v) == 8 for v in r2)
+    integral = half_int and all(sum(x * y for x, y in zip(u, v)) % 4 == 0 for u in r2 for v in r2)
+    simple_ok = all(r in rs for r in simple) and theta in rs
+    return (True if len(roots) == 240 and closed and integral and simple_ok else False,
+            f&#39;{len(roots)} roots, all of norm^2 2, closed under negation, integral inner products: {closed and integral}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="extended_E8_equals_mckay">
+  <div class="nhead">
+    <a class="nname" href="#extended_E8_equals_mckay">extended_E8_equals_mckay</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">84a9ed56477e</span>
+  </div>
+  <div class="tex">The extended $E_8$ Dynkin diagram from the roots, labelled by the marks of $\theta$ $(1;\,2,3,4,6,5,4,3,2)$, is the McKay graph of $2I$ labelled by the dimensions of its irreducibles: same tree, same labels.</div>
+  <details class="plain"><summary>plain statement</summary><p>the extended E8 Dynkin diagram from the roots, labelled by the marks of theta (1; 2, 3, 4, 6, 5, 4, 3, 2), is the McKay graph of 2I labelled by the dimensions of its irreducibles (layer 7): same tree, same labels</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer09.html#E8_root_system">E8_root_system</a><span class="lay">Layer 9</span>, <a href="layer07.html#mckay_graph_is_affine_E8">mckay_graph_is_affine_E8</a><span class="lay">Layer 7</span></dd><dt>Used by</dt><dd><a href="layer09.html#E8_contains_A4xA4">E8_contains_A4xA4</a><span class="lay">Layer 9</span></dd>    <dt>Check</dt><dd class="check">root diagram: branch mark 6, arms (marks) [[3], [4, 2], [5, 4, 3, 2, 1]]; McKay graph: branch dim 6, arms (dims) [[3], [4, 2], [5, 4, 3, 2, 1]]</dd>
+<dt>Proof</dt><dd><code>proof/layer9.py:88</code> · <code>chk_same_diagram()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_same_diagram():
+    adj_r = [[C[a][b] == -1 for b in range(9)] for a in range(9)]
+    mck = L7.adj
+    adj_m = [[mck[a][b] == L7.Q5(1) for b in range(9)] for a in range(9)]
+    dims_m = [int(d_.a) for d_ in L7.dims]
+    br, ar = arms_with_marks(adj_r, [int(m) for m in marks])
+    bm, am = arms_with_marks(adj_m, dims_m)
+    return (True if (br, ar) == (bm, am) else False,
+            f&#39;root diagram: branch mark {br}, arms (marks) {ar}; McKay graph: branch dim {bm}, arms (dims) {am}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="E8_contains_A4xA4">
+  <div class="nhead">
+    <a class="nname" href="#E8_contains_A4xA4">E8_contains_A4xA4</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">03b7c3ec9b60</span>
+  </div>
+  <div class="tex">Deleting the node of mark 5 ($\alpha_5$) from the extended $E_8$ diagram leaves two orthogonal $A_4$ chains, $\alpha_1$–$\alpha_3$–$\alpha_4$–$\alpha_2$ and $\alpha_6$–$\alpha_7$–$\alpha_8$–$\alpha_0$: $\mathfrak{su}(5)\oplus\mathfrak{su}(5)$ is a subalgebra of $\mathfrak e_8$ of maximal rank ($4+4=8$).</div>
+  <details class="plain"><summary>plain statement</summary><p>deleting the node of mark 5 (a5) from the extended E8 diagram leaves two orthogonal A4 chains, a1-a3-a4-a2 and a6-a7-a8-a0: su(5) + su(5) is a subalgebra of e8 of maximal rank (4 + 4 = 8)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer09.html#extended_E8_equals_mckay">extended_E8_equals_mckay</a><span class="lay">Layer 9</span></dd><dt>Used by</dt><dd><a href="layer09.html#E8_248_branching">E8_248_branching</a><span class="lay">Layer 9</span>, <a href="layer09.html#SM_gauge_group_Z6">SM_gauge_group_Z6</a><span class="lay">Layer 9</span></dd>    <dt>Check</dt><dd class="check">node of mark 5: a5; remaining components [[&#39;a0&#39;, &#39;a6&#39;, &#39;a7&#39;, &#39;a8&#39;], [&#39;a1&#39;, &#39;a2&#39;, &#39;a3&#39;, &#39;a4&#39;]]; both have the A4 Cartan matrix and are mutually orthogonal</dd>
+<dt>Proof</dt><dd><code>proof/layer9.py:109</code> · <code>chk_A4A4()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_A4A4():
+    m5 = [i for i, m in enumerate(marks) if m == 5]
+    rest = [i for i in range(9) if i != m5[0]]
+    seen, comps = set(), []
+    for s in rest:
+        if s in seen:
+            continue
+        comp, dq = [], deque([s]); seen.add(s)
+        while dq:
+            u = dq.popleft(); comp.append(u)
+            for v in rest:
+                if C[u][v] == -1 and v not in seen:
+                    seen.add(v); dq.append(v)
+        comps.append(sorted(names[c] for c in comp))
+    cart_ok = [[cartan(x, y) for y in A_blk] for x in A_blk] == A4 and [[cartan(x, y) for y in B_blk] for x in B_blk] == A4
+    orth = all(dot(x, y) == 0 for x in A_blk for y in B_blk)
+    return (True if len(m5) == 1 and len(comps) == 2 and all(len(c) == 4 for c in comps) and cart_ok and orth else False,
+            f&#39;node of mark 5: {names[m5[0]]}; remaining components {comps}; both have the A4 Cartan matrix and are mutually orthogonal&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-cited st-cited" id="borel_de_siebenthal">
+  <div class="nhead">
+    <a class="nname" href="#borel_de_siebenthal">borel_de_siebenthal</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">46d3bf858afe</span>
+  </div>
+  <div class="tex">Borel–de Siebenthal: deleting from the extended Dynkin diagram a node whose mark is prime gives a MAXIMAL subalgebra of maximal rank.</div>
+  <details class="plain"><summary>plain statement</summary><p>Borel-de Siebenthal: deleting from the extended Dynkin diagram a node whose mark is prime gives a MAXIMAL subalgebra of maximal rank</p></details>
+  <dl class="meta">
+<dt>Used by</dt><dd><a href="layer09.html#E8_248_branching">E8_248_branching</a><span class="lay">Layer 9</span></dd><dt>Source</dt><dd>standard (Borel &amp; de Siebenthal 1949; citation to be found)</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="E8_248_branching">
+  <div class="nhead">
+    <a class="nname" href="#E8_248_branching">E8_248_branching</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">24e9ff7ec887</span>
+  </div>
+  <div class="tex">\[\mathbf{248}=(\mathbf{24},\mathbf1)+(\mathbf1,\mathbf{24})+(\mathbf5,\mathbf{10})+(\mathbf{10},\bar{\mathbf5})+(\overline{\mathbf{10}},\mathbf5)+(\bar{\mathbf5},\overline{\mathbf{10}})\]
+in this labelling (conjugating the second factor gives the equivalent form $(\mathbf5,\overline{\mathbf{10}})+(\mathbf{10},\mathbf5)+(\overline{\mathbf{10}},\bar{\mathbf5})+(\bar{\mathbf5},\mathbf{10})$), from the $SU(5)\times SU(5)$ $N$-ality of every $E_8$ root.</div>
+  <details class="plain"><summary>plain statement</summary><p>248 = (24,1) + (1,24) + (5,10) + (10,5bar) + (10bar,5) + (5bar,10bar) in this labelling (conjugating the second factor gives the equivalent form (5,10bar) + (10,5) + (10bar,5bar) + (5bar,10)), from the SU(5) x SU(5) N-ality of every E8 root</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer09.html#E8_contains_A4xA4">E8_contains_A4xA4</a><span class="lay">Layer 9</span>, <a href="layer09.html#borel_de_siebenthal">borel_de_siebenthal</a><span class="lay">Layer 9</span></dd><dt>Used by</dt><dd><a href="layer09.html#E8_group_quotient_Z5">E8_group_quotient_Z5</a><span class="lay">Layer 9</span></dd><dt>Source</dt><dd>published: arXiv:1503.02683 eq. at yukE8v3.tex l.1562 gives the same set (conjugate-second-factor form); arXiv:1202.1757 l.786 prints (10bar,5bar) where self-conjugacy requires (5bar,10bar) [proof/sources/crosscheck_layer8.txt]</dd>    <dt>Check</dt><dd class="check">(N-ality_A, N-ality_B) over the 240 roots: {(0, 0): 40, (1, 2): 50, (2, 4): 50, (3, 1): 50, (4, 3): 50}; with the 8 Cartan generators, (0,0) holds 48 = (24,1) + (1,24); the four 50s are [&#39;(5, 10)&#39;, &#39;(10, 5bar)&#39;, &#39;(10bar, 5)&#39;, &#39;(5bar, 10bar)&#39;]; total 48 + 4 x 50 = 248</dd>
+<dt>Proof</dt><dd><code>proof/layer9.py:142</code> · <code>chk_branch()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_branch():
+    ok = cnt == Counter({(0, 0): 40, (1, 2): 50, (2, 4): 50, (3, 1): 50, (4, 3): 50})
+    pieces = [f&#39;({REP[p]}, {REP[q]})&#39; for (p, q) in sorted(cnt) if (p, q) != (0, 0)]
+    return (True if ok else False,
+            f&#39;(N-ality_A, N-ality_B) over the 240 roots: {dict(sorted(cnt.items()))}; with the 8 Cartan generators, (0,0) holds &#39;
+            f&#39;48 = (24,1) + (1,24); the four 50s are {pieces}; total 48 + 4 x 50 = 248&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="E8_group_quotient_Z5">
+  <div class="nhead">
+    <a class="nname" href="#E8_group_quotient_Z5">E8_group_quotient_Z5</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">274d8e1bf717</span>
+  </div>
+  <div class="tex">The centre $\mathbb Z_5\times\mathbb Z_5$ of $SU(5)\times SU(5)$ acts on the $\mathbf{248}$ with kernel $\{(\omega^a,\omega^{2a})\}=\mathbb Z_5$ (a diagonal twisted by $\omega\to\omega^2$ on one factor, NOT the literal diagonal $(\omega^a,\omega^a)$): at group level $(SU(5)\times SU(5))/\mathbb Z_5$ sits in $E_8$.</div>
+  <details class="plain"><summary>plain statement</summary><p>the centre Z5 x Z5 of SU(5) x SU(5) acts on the 248 with kernel {(w^a, w^(2a))} = Z5 (a diagonal twisted by w -&gt; w^2 on one factor, NOT the literal diagonal (w^a, w^a)): at group level (SU(5) x SU(5))/Z5 sits in E8</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer09.html#E8_248_branching">E8_248_branching</a><span class="lay">Layer 9</span></dd><dt>Used by</dt><dd><a href="layer09.html#chain_is_physical">chain_is_physical</a><span class="lay">Layer 9</span></dd><dt>Source</dt><dd>published: Yokota, arXiv:0902.0431 Thm 5.12.5, (E8)^z5 = (SU(5) x SU(5))/Z5 with Z5 = {(E,E), (zeta E, zeta^2 E), ...} [proof/sources/crosscheck_layer8.txt]</dd>    <dt>Check</dt><dd class="check">kernel [(0, 0), (1, 2), (2, 4), (3, 1), (4, 3)]</dd>
+<dt>Proof</dt><dd><code>proof/layer9.py:161</code>      <details class="code"><summary>show the check code</summary><pre>             check=lambda: ((True, f&#39;kernel {kernel}&#39;) if kernel == [(0, 0), (1, 2), (2, 4), (3, 1), (4, 3)] else (False, f&#39;kernel {kernel}&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-cited st-cited" id="georgi_glashow">
+  <div class="nhead">
+    <a class="nname" href="#georgi_glashow">georgi_glashow</a>
+    <span class="badge status">CITED</span>
+    <span class="badge kind">CITED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">ff8e5bce8031</span>
+  </div>
+  <div class="tex">$SU(5)$ contains $SU(3)\times SU(2)\times U(1)$ with hypercharge $Y=\mathrm{diag}(-\tfrac13,-\tfrac13,-\tfrac13,\tfrac12,\tfrac12)$; the fermions of one generation are $\bar{\mathbf5}+\mathbf{10}$.</div>
+  <details class="plain"><summary>plain statement</summary><p>SU(5) contains SU(3) x SU(2) x U(1) with hypercharge Y = diag(-1/3, -1/3, -1/3, 1/2, 1/2); the fermions of one generation are 5bar + 10</p></details>
+  <dl class="meta">
+<dt>Used by</dt><dd><a href="layer09.html#SM_gauge_group_Z6">SM_gauge_group_Z6</a><span class="lay">Layer 9</span></dd><dt>Source</dt><dd>H. Georgi and S. L. Glashow, Unity of all elementary-particle forces, Phys. Rev. Lett. 32, 438 (1974)</dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="SM_gauge_group_Z6">
+  <div class="nhead">
+    <a class="nname" href="#SM_gauge_group_Z6">SM_gauge_group_Z6</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">7dc9a7bfe8a2</span>
+  </div>
+  <div class="tex">The map $(g_3,g_2,e^{i\theta})\mapsto\mathrm{diag}(e^{2i\theta}g_3,\ e^{-3i\theta}g_2)$ lands in $SU(5)$ (determinant 1) with kernel $\mathbb Z_6$: the Standard Model subgroup of $SU(5)$ is $S(U(3)\times U(2))=(SU(3)\times SU(2)\times U(1))/\mathbb Z_6$ — the $\mathbb Z_6$ centre structure (fractional charge as a triality quotient).</div>
+  <details class="plain"><summary>plain statement</summary><p>the map (g3, g2, e^{i theta}) -&gt; diag(e^{2i theta} g3, e^{-3i theta} g2) lands in SU(5) (determinant 1) with kernel Z6: the Standard Model subgroup of SU(5) is S(U(3) x U(2)) = (SU(3) x SU(2) x U(1))/Z6 -- the Z6 centre structure (fractional charge as a triality quotient)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer09.html#georgi_glashow">georgi_glashow</a><span class="lay">Layer 9</span>, <a href="layer09.html#E8_contains_A4xA4">E8_contains_A4xA4</a><span class="lay">Layer 9</span></dd><dt>Used by</dt><dd><a href="layer09.html#chain_is_physical">chain_is_physical</a><span class="lay">Layer 9</span>, <a href="layer22.html#cp2_fibre_pq_and_colour_holonomy_identification">cp2_fibre_pq_and_colour_holonomy_identification</a><span class="lay">Layer 22</span>, <a href="layer20.html#trefoil_free_norm11_vs_satellite_unit_and_SM_Z6_charge">trefoil_free_norm11_vs_satellite_unit_and_SM_Z6_charge</a><span class="lay">Layer 20</span></dd><dt>Source</dt><dd>published: Baez and Huerta, arXiv:0904.1556, G_SM/Z6 = S(U(2) x U(3)) in SU(5) [proof/sources/crosscheck_layer8.txt]</dd>    <dt>Check</dt><dd class="check">det of the image = 1; kernel = {theta = 2 pi m/6}, generated by theta = pi/3 of order 6</dd>
+<dt>Proof</dt><dd><code>proof/layer9.py:172</code> · <code>chk_Z6()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_Z6():
+    # (g3, g2, e^{i th}) -&gt; diag(e^{2i th} g3, e^{-3i th} g2) in S(U(3) x U(2)); kernel: g3 = e^{-2i th} 1, g2 = e^{3i th} 1
+    det3 = sp.exp(-6 * sp.I * th)                      # det(e^{-2i th} 1_3) must be 1
+    det2 = sp.exp(6 * sp.I * th)                       # det(e^{3i th} 1_2) must be 1
+    sols = [sp.Rational(m, 6) * 2 * sp.pi for m in range(6)]
+    in_ker = all(sp.simplify(det3.subs(th, s_) - 1) == 0 and sp.simplify(det2.subs(th, s_) - 1) == 0 for s_ in sols)
+    gen = sp.pi / 3
+    order_ = next(n for n in range(1, 13) if sp.simplify(sp.exp(sp.I * n * gen) - 1) == 0
+                  and sp.simplify(sp.exp(-2 * sp.I * n * gen) - 1) == 0 and sp.simplify(sp.exp(3 * sp.I * n * gen) - 1) == 0)
+    image_det = sp.simplify((sp.exp(2 * sp.I * th)) ** 3 * (sp.exp(-3 * sp.I * th)) ** 2)
+    return (True if in_ker and order_ == 6 and image_det == 1 else False,
+            f&#39;det of the image = {image_det}; kernel = {{theta = 2 pi m/6}}, generated by theta = pi/3 of order {order_}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-authordefinition st-defined" id="chain_is_physical">
+  <div class="nhead">
+    <a class="nname" href="#chain_is_physical">chain_is_physical</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">AUTHOR-DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">018be0c17868</span>
+  </div>
+  <div class="tex">If the Hopfion is physical (observed), carries the density-feedback structure, and has the $2I$ attributes above, then the group theory it conforms to is physical too: the chain
+\[E_8\supset(SU(5)\times SU(5))/\mathbb Z_5\supset SU(5)\supset(SU(3)\times SU(2)\times U(1))/\mathbb Z_6\]
+is the gauge structure of matter.</div>
+  <details class="plain"><summary>plain statement</summary><p>if the Hopfion is physical (observed), carries the density-feedback structure, and has the 2I attributes above, then the group theory it conforms to is physical too: the chain E8 &gt; (SU(5) x SU(5))/Z5 &gt; SU(5) &gt; (SU(3) x SU(2) x U(1))/Z6 is the gauge structure of matter</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer09.html#E8_group_quotient_Z5">E8_group_quotient_Z5</a><span class="lay">Layer 9</span>, <a href="layer09.html#SM_gauge_group_Z6">SM_gauge_group_Z6</a><span class="lay">Layer 9</span>, <a href="layer01.html#density_feedback">density_feedback</a><span class="lay">Layer 1</span>, <a href="layer04.html#second_tube_is_complementary">second_tube_is_complementary</a><span class="lay">Layer 4</span>, <a href="layer08.html#level_k3">level_k3</a><span class="lay">Layer 8</span></dd><dt>Used by</dt><dd><a href="layer10.html#flavour_group_is_hopfion_I">flavour_group_is_hopfion_I</a><span class="lay">Layer 10</span></dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<p class="pager"><a href="layer08.html">← Layer 8: Forcing the WZW level k = 3</a><a class="right" href="layer10.html">Layer 10: Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

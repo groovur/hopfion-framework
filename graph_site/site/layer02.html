@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 2: Parent Lagrangian</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root here">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 2</p>
+  <h1>Layer 2: Parent Lagrangian</h1>
+<p class="trackline"><span class="track-pill tk-root">Faddeev–Niemi root &amp; density feedback</span></p>  <p class="counts">4 nodes —
+<span class="pill st-proven">3 PROVEN</span><span class="pill st-defined">1 DEFINED</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="root.html">Root</a> <a href="layer01.html">Layer 1</a></div>
+    <div><b>Used by</b> <a href="layer03.html">Layer 3</a> <a href="layer04.html">Layer 4</a> <a href="layer08.html">Layer 8</a> <a href="layer11.html">Layer 11</a> <a href="layer21.html">Layer 21</a> <a href="layer22.html">Layer 22</a> <a href="layer23.html">Layer 23</a></div>
+  </div>
+  <ol class="toc"><li><a href="#energy_density_sin2">energy_density_sin2</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#parent_lagrangian">parent_lagrangian</a> <span class="mini st-defined">DEFINED</span></li><li><a href="#parent_gives_feedback">parent_gives_feedback</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#parent_born_infeld_bound">parent_born_infeld_bound</a> <span class="mini st-proven">PROVEN</span></li></ol>
+</div>
+<section class="node kind-derived st-proven" id="energy_density_sin2">
+  <div class="nhead">
+    <a class="nname" href="#energy_density_sin2">energy_density_sin2</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">5ecba8423847</span>
+  </div>
+  <div class="tex">For $\mathbf n=(\cos\varphi\sin\theta,\ \sin\varphi\sin\theta,\ \cos\theta)$: $(\partial\mathbf n)^2=|\nabla\theta|^2+\sin^2\theta\,|\nabla\varphi|^2$ — the factor $\sin^2\theta$ of the $S^2$ metric weights the phase winding in the FN energy density.</div>
+  <details class="plain"><summary>plain statement</summary><p>for n = (cos varphi sin theta, sin varphi sin theta, cos theta): (d n)^2 = |grad theta|^2 + sin^2 theta |grad varphi|^2 -- the factor sin^2 theta of the S^2 metric weights the phase winding in the FN energy density</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>Chain rule: $\partial_i\mathbf n=\theta_i\,\partial_\theta\mathbf n+\varphi_i\,\partial_\varphi\mathbf n$, with $|\partial_\theta\mathbf n|^2=1$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$|\partial_\varphi\mathbf n|^2=\sin^2\theta$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>$\partial_\theta\mathbf n\cdot\partial_\varphi\mathbf n=0$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>So $(\partial\mathbf n)^2=|\nabla\theta|^2+\sin^2\theta\,|\nabla\varphi|^2$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="root.html#FN_parametrization">FN_parametrization</a><span class="lay">Root</span></dd><dt>Used by</dt><dd><a href="layer11.html#J2iso_is_FN_E2">J2iso_is_FN_E2</a><span class="lay">Layer 11</span>, <a href="layer02.html#parent_lagrangian">parent_lagrangian</a><span class="lay">Layer 2</span>, <a href="layer04.html#sin2_is_tube_product">sin2_is_tube_product</a><span class="lay">Layer 4</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer2.py:31</code>      <details class="code"><summary>show the check code</summary><pre>              [R.N_param], check=lambda: zero(dn2 - (grad2(th) + sp.sin(th) ** 2 * grad2(vp))))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-authordefinition st-defined" id="parent_lagrangian">
+  <div class="nhead">
+    <a class="nname" href="#parent_lagrangian">parent_lagrangian</a>
+    <span class="badge status">DEFINED</span>
+    <span class="badge kind">AUTHOR-DEFINITION</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">1958a19afa56</span>
+  </div>
+  <div class="tex">A field $\rho$ carries the suppression, with static kinetic density
+\[L_{\mathrm{kin}}=\frac{|\nabla\rho|^2}{c\,(1+\beta|\nabla\rho|^2)},\]
+where $c&gt;0$ is a scale constant; under the Hopf-fibration embedding of $\rho$ into $\mathbf n$ the gradient is identified as $|\nabla\rho|^2\to(\partial\mathbf n)^2$. $\rho$ is a chameleon field (not purely scalar or tensor): $\mathrm{kern}=(\partial\mathbf n)^2$ plays the role of the local field energy density and $1/(1+\beta\,\mathrm{kern})$ is the screening factor.</div>
+  <details class="plain"><summary>plain statement</summary><p>a field rho carries the suppression, with static kinetic density L_kin = |grad rho|^2 / (c (1 + beta |grad rho|^2)), where c &gt; 0 is a scale constant; under the Hopf-fibration embedding of rho into n the gradient is identified as |grad rho|^2 -&gt; (d n)^2. rho is a chameleon field (not purely scalar or tensor): kern = (d n)^2 plays the role of the local field energy density and 1/(1 + beta kern) is the screening factor</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer01.html#density_feedback">density_feedback</a><span class="lay">Layer 1</span>, <a href="layer02.html#energy_density_sin2">energy_density_sin2</a><span class="lay">Layer 2</span></dd><dt>Used by</dt><dd><a href="layer21.html#canonical_kessence_momentum_symplectic_and_wald_entropy">canonical_kessence_momentum_symplectic_and_wald_entropy</a><span class="lay">Layer 21</span>, <a href="layer03.html#feedback_anisotropic_stiffness">feedback_anisotropic_stiffness</a><span class="lay">Layer 3</span>, <a href="layer21.html#hopf_pushforward_frozen_bell_nogo_and_bidirectional_malus">hopf_pushforward_frozen_bell_nogo_and_bidirectional_malus</a><span class="lay">Layer 21</span>, <a href="layer22.html#kessence_sound_speed_scalar_tensor_einstein_and_bianchi">kessence_sound_speed_scalar_tensor_einstein_and_bianchi</a><span class="lay">Layer 22</span>, <a href="layer04.html#numerator_in_tube_variables">numerator_in_tube_variables</a><span class="lay">Layer 4</span>, <a href="layer08.html#parent_coupling_is_lambda">parent_coupling_is_lambda</a><span class="lay">Layer 8</span>, <a href="layer02.html#parent_gives_feedback">parent_gives_feedback</a><span class="lay">Layer 2</span></dd>    <dt>Check</dt><dd class="check">no check</dd>
+  </dl>
+</section>
+<section class="node kind-derived st-proven" id="parent_gives_feedback">
+  <div class="nhead">
+    <a class="nname" href="#parent_gives_feedback">parent_gives_feedback</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">91e5968f2be8</span>
+  </div>
+  <div class="tex">With $|\nabla\rho|^2=(\partial\mathbf n)^2$, $L_{\mathrm{kin}}=\dfrac{1}{c\,g^2}\times$ the layer-1 feedback density $g^2(\partial\mathbf n)^2/(1+\beta(\partial\mathbf n)^2)$: the parent Lagrangian reproduces the invention up to the constant $1/(c\,g^2)$, with the same $\beta$.</div>
+  <details class="plain"><summary>plain statement</summary><p>with |grad rho|^2 = (d n)^2, L_kin = (1/(c g^2)) x the layer-1 feedback density g^2 (d n)^2/(1 + beta (d n)^2): the parent Lagrangian reproduces the invention up to the constant 1/(c g^2), with the same beta</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>With $|\nabla\rho|^2=\kappa=(\partial\mathbf n)^2$: $\ L_{\mathrm{kin}}=\dfrac{\kappa}{c\,(1+\beta\kappa)}=\dfrac{1}{c\,g^2}\cdot\dfrac{g^2\kappa}{1+\beta\kappa}$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer02.html#parent_lagrangian">parent_lagrangian</a><span class="lay">Layer 2</span>, <a href="layer01.html#density_feedback">density_feedback</a><span class="lay">Layer 1</span></dd><dt>Used by</dt><dd><a href="layer02.html#parent_born_infeld_bound">parent_born_infeld_bound</a><span class="lay">Layer 2</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer2.py:50</code>      <details class="code"><summary>show the check code</summary><pre>               [N_parent, L1.N_fb], check=lambda: zero(L_kin - (g ** 2 * k / (1 + b * k)) / (c * g ** 2)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="parent_born_infeld_bound">
+  <div class="nhead">
+    <a class="nname" href="#parent_born_infeld_bound">parent_born_infeld_bound</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">96ede41d0e7d</span>
+  </div>
+  <div class="tex">$L_{\mathrm{kin}}$ is bounded by $1/(c\beta)$ and approaches it as $|\nabla\rho|^2\to\infty$ (Born–Infeld-type saturation, a consequence of the feedback form).</div>
+  <details class="plain"><summary>plain statement</summary><p>L_kin is bounded by 1/(c beta) and approaches it as |grad rho|^2 -&gt; infinity (Born-Infeld-type saturation inherited from layer 1)</p></details>
+<div class="deriv"><h4>Derivation</h4><ol><li>$\dfrac{1}{c\beta}-L_{\mathrm{kin}}=\dfrac{1}{c}\Big(\dfrac1\beta-\dfrac{\kappa}{1+\beta\kappa}\Big)=\dfrac{1}{c\,\beta\,(1+\beta\kappa)}&gt;0$ <span class="ok" title="checked by the build (exact)">✓</span></li><li>As $|\nabla\rho|^2\to\infty$, $L_{\mathrm{kin}}\to\dfrac{1}{c\beta}$ <span class="ok" title="checked by the build (exact)">✓</span></li></ol>
+    <p class="derivnote">Every ✓ step is re-checked in sympy each time the graph is built; a step that fails stops the build.</p></div>  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer02.html#parent_gives_feedback">parent_gives_feedback</a><span class="lay">Layer 2</span>, <a href="layer01.html#fb_saturates">fb_saturates</a><span class="lay">Layer 1</span></dd><dt>Used by</dt><dd><a href="layer23.html#density_feedback_fermion_backreaction_and_born_infeld_null_sign_theorems">density_feedback_fermion_backreaction_and_born_infeld_null_sign_theorems</a><span class="lay">Layer 23</span></dd>    <dt>Check</dt><dd class="check">simplify -&gt; 0</dd>
+<dt>Proof</dt><dd><code>proof/layer2.py:55</code>      <details class="code"><summary>show the check code</summary><pre>            [N_repro, L1.N_sat], check=lambda: zero((1 / (c * b) - L_kin - 1 / (c * b * (1 + b * k))) ** 2
+                                                    + (sp.limit(L_kin, k, sp.oo) - 1 / (c * b)) ** 2))
+</pre></details></dd>  </dl>
+</section>
+<p class="pager"><a href="layer01.html">← Layer 1: Density feedback</a><a class="right" href="layer03.html">Layer 3: Madelung / quantum-pressure comparison →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

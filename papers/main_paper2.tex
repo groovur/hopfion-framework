@@ -1,9 +1,6 @@
-%% semidirac_hopfion_bps.tex
-%% Companion paper to "The Density-Feedback Faddeev--Niemi Hopfion"
-%% Topic: BPS structure, existence, uniqueness, and the fixed-point theorem
-%%        for the generalised functional G[f; lam_eff] = K_fb + lam_eff * J4
 \documentclass[11pt,a4paper]{article}
 
+%─── Packages ─────────────────────────────────────────────────────────────────
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{geometry}
@@ -11,6 +8,8 @@
 \usepackage{enumitem}
 \usepackage[dvipsnames]{xcolor}
 \geometry{top=2.5cm,bottom=2.8cm,left=2.5cm,right=2.5cm}
+\hypersetup{colorlinks=true,linkcolor={blue!60!black},
+  citecolor={blue!60!black},urlcolor={blue!60!black}}
 
 %─── Macros ───────────────────────────────────────────────────────────────────
 \newcommand{\vp}{\varphi}
@@ -64,61 +63,74 @@ Faddeev--Niemi Hopfion Series}
 \paragraph*{Units and conventions.}
 Throughout this paper, functional quantities $\Jfour$, $\Ja$, $\Kfb$,
 and $\G$ are computed in the dimensionless Battye--Sutcliffe normalisation~\cite{Battye1998}
-of~\cite{Paper1} (natural units $\hbar=c=1$; $J_4$, $J_{2a}$ are pure
-numbers whose product $\vp^9\sqrt{\Ja\Jfour}$ is also dimensionless).
+of~\cite{Paper1} (natural units $\hbar=c=1$), with the standard unweighted
+Faddeev--Niemi quartic term $\Jfour = \int F_{ij}^2\,dV$ and the geometric
+scale postulate $\ell_4 = \vp^3 \implies \lam = \ell_4^2 = \vp^6$.
 
 \begin{abstract}
-The companion paper~\cite{Paper1} establishes numerically that the
-Euler--Lagrange (EL) minimum of the density-feedback Faddeev--Niemi
-energy $\Efb = \Kfb\cdot\Jfour$ satisfies
-$\Kfb/\Jfour = \lam/2^{1/3}$ to within $O(h^2)$ discretisation error
-($+0.020\%$ on a $256\times256$ lattice),
-where $\lam=\vp^6$ and $\vp$ is the golden ratio.
-Here we address this analytically in three steps.
+The companion paper~\cite{Paper1} investigates the density-feedback
+Faddeev--Niemi (FN) Hopfion with the standard unweighted Skyrme quartic
+term $\Jfour = \int F_{ij}^2\,dV$ on an unpinned $\mathrm{SO}(2)$-equivariant
+field $\mathbf{m}(r,z)\in S^2$ and establishes numerically on a converged
+$256\times256$ grid that the equilibrium local minimum at $\Jfb/\Ja=\vp$
+($\bst = 0.6944 \pm 0.0005$, $\tilde{\beta}^* = \bst/\lam = 0.03870$)
+satisfies $\Jfour/\Ja = 0.22561$ ($-0.70\%$ below the Linking Scale
+Conjecture target $2^{4/3}/\vp^5 = 0.22721$; equivalently
+$\Kfb/\Jfour = 14.3434$, $+0.71\%$ above $\lam/2^{1/3} = 14.2424$, and
+$\sopt = \sqrt{\lam\Jfour/\Kfb} = 1.11850$, $-0.35\%$ below $2^{1/6}$).
 
-We introduce the generalised functional
-$\G[f;\leff] = \Kfb[f] + \leff\,\Jfour[f]$
-and define the ratio map
-$H(\leff) := \Kfb[f_{\leff}]/\Jfour[f_{\leff}]$
-where $f_{\leff}$ is the critical point of $\G[\,\cdot\,;\leff]$
-in the $Q=2$ topological sector.
+Here we analyse the variational, scaling, and WZW structure of the
+generalised functional $\G[\mathbf{n};\leff] = \Kfb[\mathbf{n}] + \leff\,\Jfour[\mathbf{n}]$
+and the associated ratio map $H(\leff) := \Kfb[\mathbf{n}_{\leff}]/\Jfour[\mathbf{n}_{\leff}]$.
 
 \textbf{Main results.}
 \begin{enumerate}[noitemsep]
-\item \textup{(Existence)} For each $\leff>0$, $\G[\,\cdot\,;\leff]$ has a critical
-  point $f_{\leff}$ in the $Q=2$ sector, via a mountain-pass argument in
-  the energy space $X_2$ (Theorem~\ref{P2:thm:existence}, subject to
-  a concentration-compactness condition).
-\item \textup{(Monotonicity and uniqueness)} $H$ is strictly decreasing
-  with $H(0^+)>0$ and $H(\leff)-\leff\to-\infty$, so the fixed-point
-  equation $H(\leff^*)=\leff^*$ has exactly one solution
-  (Theorem~\ref{P2:thm:mono}, subject to a non-degeneracy condition).
-\item \textup{(Fixed-point value --- proved in 1D, conjectured in 2D)}
-  In the thin-torus approximation, restricting to the
-  Battye--Sutcliffe ansatz family $f=2\arctan(C/d)$, we prove
-  \emph{unconditionally} by Beta-function integration that
-  $\Ib/\Ia = 3/(4C^2)$, from which the self-consistency gives
-  $\Ib/\Ia\big|_{C=C^*} = 2^{4/3}/\vp^5$ (Theorem~\ref{P2:thm:lsl_1d},
-  the main new result of this paper).
-  For the full 2D EL equation, the same fixed-point value
-  $\leff^*=\lam/2^{1/3}$ is the \emph{Linking Scale Conjecture}
-  (Conjecture~\ref{P2:conj:lsl}), confirmed numerically to $0.020\%$;
-  its proof requires a modular Ward identity connecting the PDE virial
-  condition to the WZW $S$-matrix, and is open.
+\item \textup{(Variational structure and Derrick stability)} At fixed
+  $\bst > 0$, the exact fixed-$\bst$ Derrick balance for
+  $\G[\mathbf{n};\leff]$ is $\Ja + \ms K_{\mathrm{vir}} = \leff\Jfour$
+  with $K_{\mathrm{vir}} > \Jfb$ strictly, and the second dilation
+  derivative satisfies $\G''(1) > 0$ pointwise (strict scale convexity).
+  Subject to concentration-compactness in the $Q_H=1$ ($Q_{\mathrm{DFH}}=2$)
+  sector, $\G[\,\cdot\,;\leff]$ attains a critical point supported by the
+  Vakulenko--Kapitanski energy bound $E_{\mathrm{FN}} \geq C_{\mathrm{VK}}|Q_H|^{3/4}$
+  (Theorem~\ref{P2:thm:existence}).  Unlike $\Jfb$ alone (whose longitudinal
+  stiffness turns negative for $\bst|\nabla\mathbf{n}|^2 > 1/3$), full 3D
+  linear stability of $\delta^2\G$ (up to Euclidean zero modes) is provided
+  by the unweighted Skyrme term $\leff\Jfour$ and verified across azimuthal
+  sectors $m=0\dots 5$ (Remark~\ref{P2:rem:nd}).
+\item \textup{(Exact sign identity and unpinned fixed-point obstruction)}
+  At any non-degenerate local minimum $\mathbf{n}_{\leff}$ of
+  $\G[\,\cdot\,;\leff]$, implicit differentiation yields the exact sign
+  identity $\mathrm{d}H/\mathrm{d}\leff = +[(\leff\Jfour+\Kfb)/\Jfour^2]\,
+  \langle\delta\Jfour/\delta\mathbf{n}, (\delta^2\G)^{-1}\delta\Jfour/\delta\mathbf{n}\rangle > 0$:
+  $H(\leff)$ is strictly \emph{increasing}, not decreasing
+  (Theorem~\ref{P2:thm:mono} and Proposition~\ref{P2:prop:sign}).
+  Moreover, on an unpinned soliton at fixed $\bst>0$, exact Derrick balance
+  forces $H(\leff) = \leff\,\Kfb/(\Ja+\ms K_{\mathrm{vir}}) < \leff$ for
+  \emph{all} $\leff>0$ (and $H(\leff)\equiv\leff$ identically at $\bst=0$),
+  so no unpinned fixed point $H(\leff^*)=\leff^*$ exists.  The physical
+  equilibrium must therefore be formulated directly on
+  $E = \Kfb + \lam\Jfour$ at fixed-$\bst$ Derrick balance rather than via
+  $H(\leff^*)=\leff^*$.
+\item \textup{(Unweighted thin-torus benchmark, WZW identities, and open LSC)}
+  In the thin-torus Battye--Sutcliffe ansatz $f(d) = 2\arctan(C/d)$ with
+  the unweighted curvature $F_{13} = -\sin f\,f'/d$, exact Beta-function
+  integration gives $\Ia = 64\pi/15$ ($C$-independent),
+  $\Ib = 16\pi/(3C^2)$, and $\Ib/\Ia = 5/(4C^2)$
+  (Theorem~\ref{P2:thm:lsl_1d}).  We prove three exact
+  $\widehat{\mathfrak{su}(2)}_3$ WZW identities uniquely selecting $k=3$
+  ($S_{1/2,1/2}=S_{0,0}$, $\theta_0\theta_{1/2}=1$, $N_{\mathrm{fus}}=2$;
+  Propositions~\ref{P2:prop:Sselfdual}--\ref{P2:prop:Nfus}) and establish
+  the algebraic equivalence chain
+  $\leff^{\mathrm{LSC}} = \lam/2^{1/3} \Leftrightarrow \Jfour/\Ja = 2^{4/3}/\vp^5
+  \Leftrightarrow \sopt = 2^{1/6} \Leftrightarrow \sopt^6 = 2$ at $V=\vp$.
+  The Linking Scale Conjecture remains \emph{open} as an analytic theorem:
+  it holds to $-0.70\%$ in the continuum at $\varepsilon=0$ and is closed
+  at the perturbative simultaneous root $\bst = 0.6855$,
+  $\varepsilon^* = 1.42\times10^{-4}$ ($0.13\%$ of total energy) by the
+  unique lowest $2I$-invariant $A_5$ vacuum potential
+  $\varepsilon(1-I_6(\mathbf{n}))$.
 \end{enumerate}
-Steps~(i) and~(ii) are proved subject to standard functional-analytic
-conditions (Palais--Smale and non-degeneracy).
-Step~(iii) is the central contribution: proved unconditionally in the
-thin-torus model (Theorem~\ref{P2:thm:lsl_1d}), and conjectured for the
-full 2D EL equation where it is confirmed numerically to $0.020\%$
-at $R_0=3$ and consistent with a three-point $R_0\in\{3,4,5\}$ dataset.
-
-The full 2D case is subsequently proved in Paper~III~\cite{Paper3}
-via three-fermion Witten bosonization: the density-feedback model is
-identified as the $\mathrm{SU}(2)_3$ WZW model, the $Q=2$ Hopfion is
-the $j=0$ singlet, the Verlinde formula gives $V^*=\vp$ exactly in the
-thin-torus, and a Brouwer/Rellich--Kondrachov fixed-point argument
-extends $V^*=\vp$ to all finite $R_0$, closing the LSC completely.
 \end{abstract}
 
 \tableofcontents
@@ -128,94 +140,134 @@ extends $V^*=\vp$ to all finite $R_0$, closing the LSC completely.
 \label{P2:sec:intro}
 %══════════════════════════════════════════════════════════════════════════════
 
-The density-feedback Faddeev--Niemi functional is
+Let $\mathbf{n}\colon\mathbb{R}^3\to S^2$ be the unit-vector Hopfion field
+with vacuum boundary condition $\mathbf{n}\to\hat{\mathbf{e}}_3$ at spatial
+infinity.  The physical density-feedback Faddeev--Niemi energy functional
+and its associated geometric-mean product are
 \begin{equation}
-  \Efb[f] \;=\; \Kfb[f]\cdot\Jfour[f],
+  E[\mathbf{n};\lam] \;=\; \Kfb[\mathbf{n}] + \lam\,\Jfour[\mathbf{n}],
+  \qquad
+  \Efb[\mathbf{n}] \;=\; \Kfb[\mathbf{n}]\cdot\Jfour[\mathbf{n}],
   \label{P2:eq:Efb}
 \end{equation}
-where $f\colon\mathbb{R}^3\to S^2$ is a unit vector field,
+where
 \begin{align}
   \Kfb  &= \Ja + \ms\,\Jfb, &
-  \Ja   &= \int \sin^4\!f\cdot\kk\,dV, \\
+  \Ja   &= \int (1-n_3^2)^2\,\kk\,dV, \\
   \Jfb  &= \int \frac{\kk}{1+\bst\kk}\,dV, &
   \Jfour &= \int (F_{ij})^2\,dV,
 \end{align}
-$\kk = |\nabla f|^2 + \sin^2\!f\cdot A(r,z)$ is the kernel,
-$A = D_0^{-1}+r^{-2}$ with $D_0=(r-R_0)^2+z^2$,
-and $\ms = 3-\vp$, $\lam = \vp^6$, $\bst \approx 0.452$.
-The Hopf curvature components $F_{ij}$ are defined in~\cite{Paper1}.
+$\kk \equiv |\nabla\mathbf{n}|^2$ is the full kinetic density
+($|\nabla\mathbf{m}|^2 + (m_1^2+m_2^2)/r^2$ in the exact $\mathrm{SO}(2)$-equivariant
+reduction $\mathbf{n} = R_3(\varphi)\mathbf{m}(r,z)$ of~\cite{Paper1},
+reducing to $|\nabla f|^2 + \sin^2\!f\cdot A$ only under the fixed-phase
+ansatz $\Phi = \chi_{\mathrm{geom}}+\varphi$), and
+$F_{ij} = \mathbf{n}\cdot(\partial_i\mathbf{n}\times\partial_j\mathbf{n})$
+is the standard \emph{unweighted} Hopf curvature 2-form.  The parameters are
+$\ms = 3-\vp$, $\lam = \ell_4^2 = \vp^6$ (geometric scale postulate of~\cite{Paper1}),
+and $\bst = 0.6944 \pm 0.0005$ ($\tilde{\beta}^* = \bst/\lam = 0.03870$) on
+the converged $256\times256$ unpinned equilibrium at $V = \Jfb/\Ja = \vp$.
 
-The EL equation of~\eqref{P2:eq:Efb} is
+The EL equation of the product functional $\Efb = \Kfb\cdot\Jfour$ is
 \begin{equation}
-  \Jfour\,\frac{\delta\Kfb}{\delta f}
-  + \Kfb\,\frac{\delta\Jfour}{\delta f} = 0.
+  \Jfour\,\frac{\delta\Kfb}{\delta\mathbf{n}}
+  + \Kfb\,\frac{\delta\Jfour}{\delta\mathbf{n}} = 0.
   \label{P2:eq:EL}
 \end{equation}
-At any critical point, writing $\leff := \Kfb/\Jfour$,
-equation~\eqref{P2:eq:EL} is equivalent to
+At any critical point of $\Efb$, writing $\leff := \Kfb/\Jfour$,
+equation~\eqref{P2:eq:EL} takes the linear-combination form
 \begin{equation}
-  \frac{\delta\Kfb}{\delta f} = -\leff\,\frac{\delta\Jfour}{\delta f},
+  \frac{\delta\Kfb}{\delta\mathbf{n}} = -\leff\,\frac{\delta\Jfour}{\delta\mathbf{n}},
   \label{P2:eq:BPS}
 \end{equation}
-i.e., $f$ is a critical point of the \emph{generalised functional}
+i.e., $\mathbf{n}$ is a critical point of the \emph{generalised functional}
 \begin{equation}
-  \G[f;\leff] \;:=\; \Kfb[f] + \leff\,\Jfour[f].
+  \G[\mathbf{n};\leff] \;:=\; \Kfb[\mathbf{n}] + \leff\,\Jfour[\mathbf{n}],
   \label{P2:eq:G}
 \end{equation}
-The value $\leff = \Kfb/\Jfour$ is then determined self-consistently:
-we must find $\leff^*$ such that the critical point $f_{\leff^*}$ of
-$\G[\,\cdot\,;\leff^*]$ satisfies $\Kfb[f_{\leff^*}]/\Jfour[f_{\leff^*}]=\leff^*$.
+with the self-consistency condition $H(\leff^*) = \leff^*$, where
+$H(\leff) := \Kfb[\mathbf{n}_{\leff}]/\Jfour[\mathbf{n}_{\leff}]$.
+A central finding of this revised analysis (Theorem~\ref{P2:thm:mono}) is
+that on an unpinned soliton at fixed $\bst > 0$, exact Derrick balance forces
+$H(\leff) < \leff$ strictly for all $\leff > 0$, so $\Efb$ has no unpinned
+critical point at fixed $\bst > 0$; instead, the physical equilibrium is a
+direct local minimum of the physical energy $E = \G[\,\cdot\,;\lam]$ at
+fixed-$\bst$ Derrick balance $\Ja + \ms K_{\mathrm{vir}} = \lam\Jfour$.
 
-\textbf{Main theorem (conditional).}
-\begin{theorem}[Fixed-point value]
+\textbf{Main structural theorem (reframed).}
+\begin{theorem}[Variational structure, unpinned obstruction, and algebraic LSC equivalence]
 \label{P2:thm:main}
-Subject to the conditions of Theorems~\ref{P2:thm:existence}
-and~\ref{P2:thm:mono}, the self-consistency equation $H(\leff^*)=\leff^*$,
-where $H(\leff):=\Kfb[f_{\leff}]/\Jfour[f_{\leff}]$, has a unique solution.
-Under the Linking Scale Conjecture~\ref{P2:conj:lsl}, that solution satisfies
-\begin{equation}
-  \leff^* \;=\; \frac{\lam}{2^{1/3}} \;=\; \frac{\vp^6}{2^{1/3}}.
-  \label{P2:eq:leffstar}
-\end{equation}
-Consequently, the EL minimum of $\Efb$ in the $Q=2$ sector satisfies
-\begin{equation}
-  \frac{\Jfour}{\Ja}\bigg|_{\mathrm{EL}}
-  \;=\; \frac{2^{4/3}}{\vp^5}.
-  \label{P2:eq:J4J2a}
-\end{equation}
-In the thin-torus approximation (restricting to the BS ansatz family),
-equation~\eqref{P2:eq:J4J2a} is proved unconditionally
-(Theorem~\ref{P2:thm:lsl_1d}).
-For the full 2D EL equation, equation~\eqref{P2:eq:J4J2a} is proved
-in Paper~III~\cite{Paper3} (Theorems~4.3 and~4.4 therein) via
-three-fermion Witten bosonization and the Brouwer/Rellich--Kondrachov~\cite{Evans2010}
-fixed-point argument.
+Let $\G[\mathbf{n};\leff] = \Kfb[\mathbf{n}] + \leff\,\Jfour[\mathbf{n}]$
+at fixed $\bst > 0$ on unpinned finite-energy fields in the
+$Q_{\mathrm{DFH}}=2$ ($Q_H=1$) sector.
+\begin{enumerate}[noitemsep,label=\textup{(\alph*)}]
+  \item Subject to Condition~\ref{P2:cond:ps}, $\G[\,\cdot\,;\leff]$ admits
+    a critical point $\mathbf{n}_{\leff}$ satisfying exact fixed-$\bst$
+    Derrick balance $\Ja + \ms K_{\mathrm{vir}} = \leff\Jfour$ with
+    strict scale convexity $\G''(1) > 0$ (Theorem~\ref{P2:thm:existence}).
+  \item At any non-degenerate local minimum $\mathbf{n}_{\leff}$, the ratio
+    $H(\leff) = \Kfb[\mathbf{n}_{\leff}]/\Jfour[\mathbf{n}_{\leff}]$ is
+    strictly \emph{increasing} ($\mathrm{d}H/\mathrm{d}\leff > 0$) and
+    satisfies $H(\leff) < \leff$ strictly for all $\leff > 0$
+    (Theorem~\ref{P2:thm:mono}), so no unpinned fixed point
+    $H(\leff^*)=\leff^*$ exists at fixed $\bst>0$.
+  \item At the physical equilibrium $\mathbf{n}_{\lam}$ of
+    $E = \G[\,\cdot\,;\lam]$ with $V = \Jfb/\Ja = \vp$ and $\lam = \vp^6$,
+    the Linking Scale target
+    \begin{equation}
+      \frac{\Kfb}{\Jfour} \;=\; \frac{\lam}{2^{1/3}} \;=\; \frac{\vp^6}{2^{1/3}}
+      \label{P2:eq:leffstar}
+    \end{equation}
+    is algebraically equivalent to
+    \begin{equation}
+      \frac{\Jfour}{\Ja} \;=\; \frac{2^{4/3}}{\vp^5}
+      \quad\Longleftrightarrow\quad
+      \sopt \equiv \sqrt{\frac{\lam\Jfour}{\Kfb}} = 2^{1/6}
+      \quad\Longleftrightarrow\quad
+      \sopt^6 = 2.
+      \label{P2:eq:J4J2a}
+    \end{equation}
+    This target remains \emph{open} as an analytic theorem at $\varepsilon=0$
+    (where continuum numerics give a $-0.70\%$ gap in $\Jfour/\Ja$), and
+    is closed simultaneously with $V=\vp$ at the perturbative root
+    $\bst = 0.6855$, $\varepsilon^* = 1.42\times10^{-4}$ when the unique
+    lowest $2I$-invariant $A_5$ vacuum potential $\varepsilon(1-I_6(\mathbf{n}))$
+    is included (Section~\ref{P2:sec:lsl}).
+\end{enumerate}
 \end{theorem}
 
-The proof of Theorem~\ref{P2:thm:main} occupies Sections~\ref{P2:sec:existence}--\ref{P2:sec:lsl}.
-Equation~\eqref{P2:eq:J4J2a} follows from~\eqref{P2:eq:leffstar}
-via the algebraic chain $\Kfb = 2\vp\Ja$ (Proposition~2.4 of~\cite{Paper1}):
+The algebraic equivalence~\eqref{P2:eq:leffstar}$\Leftrightarrow$\eqref{P2:eq:J4J2a}
+follows directly from $\Kfb = \Ja(1+\ms V) = 2\vp\Ja$ (Proposition~3.3 of~\cite{Paper1}):
 \[
   \frac{\Jfour}{\Ja}
-  = \frac{\Kfb}{\Ja\cdot\leff^*}
-  = \frac{2\vp}{\leff^*}
-  = \frac{2\vp\cdot 2^{1/3}}{\lam}
-  = \frac{2^{4/3}\vp}{\vp^6}
-  = \frac{2^{4/3}}{\vp^5}.
+  = \frac{\Kfb}{\Ja\cdot(\Kfb/\Jfour)}
+  = \frac{2\vp}{\lam/2^{1/3}}
+  = \frac{2\vp\cdot 2^{1/3}}{\vp^6}
+  = \frac{2^{4/3}}{\vp^5},
+  \qquad
+  \sopt^2 = \frac{\lam\Jfour}{\Kfb} = 2^{1/3}.
 \]
 
-\paragraph{Numerical evidence.}
-On the converged $256\times 256$ grid ($h=0.12$, $R_0=3$, $\bst=0.452$):
-$\Jfour/\Ja = 0.22717$ vs.\ $2^{4/3}/\vp^5=0.22721$ (gap $-0.020\%$,
-consistent with $O(h^2)$);
-equivalently $\Kfb/\Jfour = 14.246$ vs.\ $\lam/2^{1/3}=14.242$ (gap $+0.03\%$).
-The scan of $\G[\,\cdot\,;\leff]$ across $\leff$ values confirms that
-$s_{\mathrm{opt},F}=\sqrt{\leff\Jfour/\Kfb}=1$ only at
-$\leff=\lam/2^{1/3}$~\cite{Paper1}.
-Numerical experiments at $R_0=4$ and $R_0=5$ give
-$\Jfour/\Ja = 0.217$ and $0.232$ respectively (bracketing the WZW target
-from below and above), consistent with $R_0$-universality in the
-continuum limit~\cite{Paper1}.
+\paragraph{Continuum numerical evidence ($N=128 \to 256$).}
+On the smooth, unpinned equivariant $\mathbf{m}(r,z)\in S^2$ equilibrium
+with unweighted $\Jfour = \int F_{ij}^2\,dV$ ($\ms = 3-\vp$, $\lam = \vp^6$,
+$\bst = 0.6944 \pm 0.0005$, $R_{\mathrm{core}} = 3.789$, fixed-$\bst$
+Derrick residual $D = -7.2\times10^{-4}$~\cite{Paper1}):
+\begin{itemize}[noitemsep]
+  \item $V = \Jfb/\Ja = 1.61802$ ($\vp = 1.618034$);
+  \item $\Jfour/\Ja = 0.22561$ vs.\ $2^{4/3}/\vp^5 = 0.22721$ (continuum-converged
+    gap $-0.70\%$; $N=128\to 256$: $0.22555\to 0.22561$);
+  \item $\Kfb/\Jfour = 14.3434$ vs.\ $\lam/2^{1/3} = 14.2424$ ($+0.71\%$);
+  \item $\sopt = 1.11850$ vs.\ $2^{1/6} = 1.12246$ ($-0.35\%$), and
+    $\sopt^6 = 1.9580$ vs.\ $2$ ($-2.10\%$).
+\end{itemize}
+Because $R_{\mathrm{core}} = 3.789$ is determined dynamically rather than
+frozen at $R_0 = 3$, the $-0.70\%$ offset at $\varepsilon=0$ is genuine
+continuum physics, not $O(h^2)$ discretisation error.  Adding the unique
+lowest $2I$-invariant potential $\varepsilon(1-I_6(\mathbf{n}))$ closes
+the gap at $\bst = 0.6855$, $\varepsilon^* = 1.42\times10^{-4}$
+($\varepsilon^* J_{\mathrm{pot}}/E = 0.131\%$, locking $\sopt^6 = 2$
+identically; Section~\ref{P2:sec:lsl}).
 
 %══════════════════════════════════════════════════════════════════════════════
 \section{The topological sector and function space}
@@ -223,257 +275,288 @@ continuum limit~\cite{Paper1}.
 %══════════════════════════════════════════════════════════════════════════════
 
 \begin{definition}[Function space $X_2$]
-Let $X_2$ denote the set of smooth maps $f\colon\mathbb{R}^3\to[0,\pi]$
-with Hopf charge $Q=2$, satisfying the boundary conditions
-$f\to\pi$ on the symmetry axis ($r=0$) and $f\to 0$ at spatial infinity,
-and with finite $\G$-energy for all $\leff>0$.
+Let $X_2$ denote the space of finite-energy smooth maps
+$\mathbf{n}\colon\mathbb{R}^3\to S^2$ with Faddeev--Niemi Hopf charge
+$Q_H = 1$ (labelled $Q_{\mathrm{DFH}}=2$ in this series, encoding the
+complementary inner $n_3<0$ and outer $n_3>0$ tubes), satisfying the
+boundary conditions $\mathbf{n}\to\hat{\mathbf{e}}_3$ ($f=0$) at spatial
+infinity and on the symmetry axis $r=0$, and $\mathbf{n}=-\hat{\mathbf{e}}_3$
+($f=\pi$) on the dynamically determined core circle $(r,z)=(R_{\mathrm{core}},0)$.
 \end{definition}
 
-The space $X_2$ is non-empty: the rational-map (Battye--Sutcliffe)
-ansatz $f = 2\arctan(C/d)$ with $d=\sqrt{(r-R_0)^2+z^2}$ provides
-explicit elements for all $C>0$.
-
-The Hopf charge $Q=2$ is topologically protected: $X_2$ is a connected
-component of the full map space and cannot be continuously deformed to
-the vacuum $f\equiv 0$.
-
-The topology provides the key compactness substitute for the
-Palais--Smale condition: sequences in $X_2$ with bounded $\G$-energy
-cannot lose mass at infinity without violating the charge constraint.
+The space $X_2$ is non-empty: the stereographic Hopf map (or the
+Battye--Sutcliffe rational-map ansatz $f = 2\arctan(C/d)$ with
+$d=\sqrt{(r-R_0)^2+z^2}$) provides explicit smooth elements for all $C>0$.
+The Hopf charge $Q_H=1$ is topologically protected: $X_2$ is a connected
+component of the finite-energy map space and cannot be continuously
+deformed to the uniform vacuum $\mathbf{n}\equiv\hat{\mathbf{e}}_3$ ($f\equiv 0$).
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{Existence of a critical point}
+\section{Existence, coercivity, and Derrick stability}
 \label{P2:sec:existence}
 %══════════════════════════════════════════════════════════════════════════════
 
-\begin{theorem}[Existence, subject to Condition~\ref{P2:cond:ps}]
+\begin{theorem}[Existence and scale convexity, subject to Condition~\ref{P2:cond:ps}]
 \label{P2:thm:existence}
 Assume the following concentration-compactness condition holds:
-\begin{condition}[Palais--Smale]
+\begin{condition}[Palais--Smale / no splitting]
 \label{P2:cond:ps}
-Every sequence $\{f_n\}\subset X_2$ with $\G[f_n;\leff]\leq M$ and
-$\|\delta\G[f_n;\leff]\|_{H^{-1}}\to 0$ has a strongly convergent
-subsequence in $H^1_{\mathrm{loc}}$.
+Every minimising sequence $\{\mathbf{n}_k\}\subset X_2$ for
+$\G[\,\cdot\,;\leff]$ with bounded energy has a subsequence (up to spatial
+translations) converging strongly in $H^1_{\mathrm{loc}}$ to a limit in $X_2$.
 \end{condition}
-Under Condition~\ref{P2:cond:ps}, for each $\leff>0$,
-$\G[\,\cdot\,;\leff]$ attains a critical point $f_{\leff}\in X_2$.
+Under Condition~\ref{P2:cond:ps}, for each $\leff>0$ and $\bst\geq 0$,
+$\G[\,\cdot\,;\leff]$ attains a minimiser $\mathbf{n}_{\leff}\in X_2$
+satisfying exact fixed-$\bst$ Derrick balance and strict scale convexity:
+\begin{align}
+  \Ja + \ms\,K_{\mathrm{vir}} &\;=\; \leff\,\Jfour,
+  \qquad
+  K_{\mathrm{vir}} \;\equiv\; \int \frac{\kk(1+3\bst\kk)}{(1+\bst\kk)^2}\,dV
+  \;>\; \Jfb,
+  \label{P2:eq:derrick_fixed_beta}\\
+  \G''(1) &\;=\; 2\Ja + 2\ms\int \frac{\kk\bigl(1+3\bst\kk+6(\bst\kk)^2\bigr)}{(1+\bst\kk)^3}\,dV \;>\; 0.
+  \label{P2:eq:derrick_convex}
+\end{align}
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-The proof uses the mountain-pass theorem~\cite{AmbrosettiRabinowitz1973}
-in the Hilbert manifold $X_2$ equipped with the $H^1$-topology.
+\textbf{Step 1: Regularity.}
+Each of $\Ja$, $\Jfb$, and the unweighted quartic term $\Jfour=\int F_{ij}^2\,dV$
+is smooth on finite-energy $H^1$ maps with $F\in L^2$: the feedback kernel
+$\kk/(1+\bst\kk)$ is $C^\infty$ and bounded above by $1/\bst$, while
+$(F_{ij})^2$ is a smooth quartic polynomial in $\mathbf{n}$ and $\nabla\mathbf{n}$.
 
-\textbf{Step 1: $\G$ is $C^1$ on $X_2$.}
-Each of $\Ja$, $\Jfb$, $\Jfour$ is a smooth functional of $f$ and its
-first derivatives.  The feedback term $\kk/(1+\bst\kk)$ is $C^\infty$
-in $\kk$ (bounded and non-degenerate), so $\Jfb$ is $C^\infty$ in $f$.
-The Hopf curvature $(F_{ij})^2$ is a degree-4 polynomial in
-$\sin f$, $\cos f$, and the first derivatives, hence also $C^\infty$.
+\textbf{Step 2: Coercivity via Vakulenko--Kapitanski.}
+The Vakulenko--Kapitanski inequality~\cite{VK1979} bounds the \emph{total}
+standard FN energy,
+\begin{equation}
+  \int |\nabla\mathbf{n}|^2\,dV + \int F_{ij}^2\,dV \;\geq\; C_{\mathrm{VK}}\,|Q_H|^{3/4},
+  \label{P2:eq:vk_sum}
+\end{equation}
+or equivalently, after optimising over spatial dilations $\mathbf{x}\mapsto s\mathbf{x}$,
+the scale-invariant product
+\begin{equation}
+  \sqrt{\Jiso\cdot\Jfour} \;\geq\; \frac{1}{2}\,C_{\mathrm{VK}}\,|Q_H|^{3/4}.
+  \label{P2:eq:vk_prod}
+\end{equation}
+(Note that neither $\Ja$ nor $\Jfour$ has a positive lower bound \emph{individually}:
+under $\mathbf{x}\mapsto s\mathbf{x}$, $\Ja\to s\Ja\to 0$ as $s\to 0$ while
+$\Jfour\to s^{-1}\Jfour\to 0$ as $s\to\infty$; only their sum or product
+is bounded below.)  With density feedback, $\G[\mathbf{n};\leff] \geq \Ja + \leff\Jfour > 0$
+and, by $\Jfb\leq\Jiso$ together with the saturation bound $\kk/(1+\bst\kk) \geq \min(\tfrac{1}{2}\kk,\tfrac{1}{2\bst})$,
+$\G$ is bounded below by a strictly positive constant on $X_2$ whenever
+$\leff > 0$.
 
-\textbf{Step 2: Coercivity on $X_2$.}
-For $f\in X_2$, the topological bound
-$\Jfour \geq C_\mathrm{VK}\,Q^{3/2}$
-(Vakulenko--Kapitanski~\cite{VK1979}) gives
-$\G[f;\leff] \geq \leff\,C_\mathrm{VK}\cdot 4^{3/4}$
-and, via the Hopf fibration geometry,
-$\Ja \geq C_1$ and $\Jfour \geq C_2$ for universal constants $C_1,C_2>0$
-depending only on $Q=2$.
-Thus $\G$ is bounded below and coercive on bounded sublevel sets.
-
-\textbf{Step 3: Palais--Smale condition.}
-Let $\{f_n\}\subset X_2$ be a sequence with $\G[f_n;\leff]\leq M$
-and $\|\delta\G[f_n;\leff]\|_{H^{-1}}\to 0$.
-The coercivity gives a uniform $H^1$ bound on $\{f_n\}$, and the
-$Q=2$ charge constraint (together with the
-concentration-compactness principle~\cite{Lions1984a,Lions1984b})
-prevents loss of mass at spatial infinity.
-By the Rellich--Kondrachov theorem~\cite{Evans2010}, $\{f_n\}$ has a strongly
-convergent subsequence in $L^4_\mathrm{loc}$, whose limit is a
-critical point.
-
-\textbf{Step 4: Mountain-pass geometry.}
-Take $f_0\in X_2$ with $\G[f_0;\leff]=E_0$ (the rational-map ansatz),
-and $f_1\in X_2$ the profile obtained by compressing $f_0$ so that
-$\Jfour[f_1]\gg\leff^*{-1}\Kfb[f_1]$, giving $\G[f_1;\leff]>E_0$.
-The mountain-pass theorem yields a critical point at energy
-$\inf_\gamma\max_t \G[\gamma(t);\leff]$, where the infimum is over
-paths $\gamma$ in $X_2$ from $f_0$ to $f_1$.
+\textbf{Step 3: Direct minimisation and Derrick stability.}
+Under Condition~\ref{P2:cond:ps} (preventing escape to infinity via
+concentration-compactness~\cite{Lions1984a,Lions1984b} and Rellich--Kondrachov
+compactness~\cite{Evans2010}), a minimising sequence converges to a minimiser
+$\mathbf{n}_{\leff}\in X_2$.  Evaluating $\G[\mathbf{n}_{\leff}(\cdot/s);\leff]$
+under spatial dilation $\mathbf{x}\mapsto s\mathbf{x}$ (so $\kk\mapsto s^{-2}\kk$,
+$dV\mapsto s^3\,dV$, $\Ja\mapsto s\Ja$, $\Jfour\mapsto s^{-1}\Jfour$) gives
+\[
+  \G(s) \;=\; s\,\Ja + \ms\int \frac{s^3\,\kk}{s^2 + \bst\kk}\,dV + \frac{\leff\,\Jfour}{s}.
+\]
+Differentiating with respect to $s$ at $s=1$ gives
+$\frac{\mathrm{d}}{\mathrm{d}s}\bigl[\frac{s^3\kk}{s^2+\bst\kk}\bigr]_{s=1}
+= \frac{\kk(1+3\bst\kk)}{(1+\bst\kk)^2}$, so $\G'(1)=0$ yields~\eqref{P2:eq:derrick_fixed_beta}.
+Since $(1+3\bst\kk)/(1+\bst\kk)^2 - 1/(1+\bst\kk) = 2\bst\kk/(1+\bst\kk)^2 > 0$
+for all $\bst,\kk>0$, we have $K_{\mathrm{vir}} > \Jfb$ strictly.
+Differentiating a second time gives
+$\frac{\mathrm{d}^2}{\mathrm{d}s^2}\bigl[\frac{s^3\kk}{s^2+\bst\kk}\bigr]_{s=1}
+= \frac{2\bst\kk^2(3\bst\kk - 1)}{(1+\bst\kk)^3}$; substituting
+$\leff\Jfour = \Ja + \ms K_{\mathrm{vir}}$ into
+$\G''(1) = \ms\frac{\mathrm{d}^2}{\mathrm{d}s^2}\Jfb(s)\big|_{s=1} + 2\leff\Jfour$
+yields~\eqref{P2:eq:derrick_convex} directly, proving strict scale convexity.
 \end{proof}
 
 \begin{remark}
-A full proof of Step~3 requires adapting the concentration-compactness
-argument of Lions~\cite{Lions1984a} to the toroidal geometry with
-fixed $R_0$.  The key point is that $R_0>0$ provides a preferred
-length scale that prevents the profile from escaping to
-$r\to\infty$ while keeping $Q=2$.  We defer the detailed analysis
-to the full version.
+A full analytic proof of Condition~\ref{P2:cond:ps} for the saturated
+functional $\G[\,\cdot\,;\leff]$ on $\mathbb{R}^3$ (extending Lions'
+concentration-compactness argument~\cite{Lions1984a} from standard FN to
+density feedback) remains an open PDE problem.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{Monotonicity and uniqueness of the fixed point}
+\section{Monotonicity of $H(\leff)$ and the unpinned fixed-point obstruction}
 \label{P2:sec:monotone}
 %══════════════════════════════════════════════════════════════════════════════
 
-\begin{theorem}[Monotonicity and uniqueness]
+\begin{theorem}[Monotonicity of $H$ and non-existence of an unpinned fixed point]
 \label{P2:thm:mono}
-The map $H\colon(0,\infty)\to(0,\infty)$ defined by
-$H(\leff) = \Kfb[f_{\leff}]/\Jfour[f_{\leff}]$
-satisfies:
+Let $\mathbf{n}_{\leff}\in X_2$ be a smooth branch of non-degenerate local
+minima (modulo Euclidean symmetries) of $\G[\,\cdot\,;\leff] = \Kfb + \leff\Jfour$
+at fixed $\bst \geq 0$, and define
+$H(\leff) := \Kfb[\mathbf{n}_{\leff}]/\Jfour[\mathbf{n}_{\leff}]$.  Then:
 \begin{enumerate}[label=\textup{(\roman*)}]
-  \item $\dfrac{\mathrm{d}}{\mathrm{d}\leff}\bigl[H(\leff)-\leff\bigr] < 0$
-    for all $\leff>0$, i.e., $H(\leff)-\leff$ is strictly decreasing.
-  \item $H(\leff)-\leff > 0$ for $\leff \ll 1$ and
-    $H(\leff)-\leff < 0$ for $\leff \gg 1$.
-  \item The equation $H(\leff^*)=\leff^*$ has exactly one solution.
+  \item For every $\leff > 0$,
+    \begin{equation}
+      \frac{\mathrm{d}H}{\mathrm{d}\leff}
+      \;=\; +\,\frac{\leff\Jfour + \Kfb}{\Jfour^2}
+            \left\langle \frac{\delta\Jfour}{\delta\mathbf{n}},
+            \left(\frac{\delta^2\G}{\delta\mathbf{n}^2}\right)^{\!-1}
+            \frac{\delta\Jfour}{\delta\mathbf{n}}\right\rangle
+      \;>\; 0,
+      \label{P2:eq:Hdecreasing}
+    \end{equation}
+    i.e., $H(\leff)$ is strictly \emph{increasing} in $\leff$.
+  \item At fixed $\bst > 0$, exact Derrick balance~\eqref{P2:eq:derrick_fixed_beta}
+    implies
+    \begin{equation}
+      H(\leff)
+      \;=\; \leff\,\frac{\Kfb}{\Ja + \ms K_{\mathrm{vir}}}
+      \;<\; \leff
+      \qquad\text{for all }\leff > 0.
+      \label{P2:eq:unpinned_obstruction}
+    \end{equation}
+    At $\bst = 0$, $K_{\mathrm{vir}} = \Jfb = \Jiso$, so $H(\leff) \equiv \leff$
+    identically for all $\leff > 0$.
+  \item Consequently, on unpinned solitons at fixed $\bst > 0$, the
+    fixed-point equation $H(\leff^*) = \leff^*$ has \emph{no solution}
+    in $(0,\infty)$.  (Equivalently, $\Efb = \Kfb\cdot\Jfour$ has no
+    unpinned critical point at fixed $\bst > 0$.)
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \textbf{Part (i).}
-At the critical point $f_{\leff}$ of $\G[\,\cdot\,;\leff]$:
+At the critical point $\mathbf{n}_{\leff}$ of $\G[\,\cdot\,;\leff]$:
 \begin{equation}
-  \frac{\delta\Kfb}{\delta f} + \leff\,\frac{\delta\Jfour}{\delta f} = 0.
+  \frac{\delta\Kfb}{\delta\mathbf{n}} + \leff\,\frac{\delta\Jfour}{\delta\mathbf{n}} = 0.
   \label{P2:eq:crit}
 \end{equation}
 Differentiating implicitly with respect to $\leff$, with
-$\dot{f} := \mathrm{d}f_{\leff}/\mathrm{d}\leff$:
+$\dot{\mathbf{n}} := \mathrm{d}\mathbf{n}_{\leff}/\mathrm{d}\leff$:
 \begin{equation}
-  \frac{\delta^2\G}{\delta f^2}\,\dot{f}
-  = -\frac{\delta\Jfour}{\delta f}.
+  \frac{\delta^2\G}{\delta\mathbf{n}^2}\,\dot{\mathbf{n}}
+  = -\frac{\delta\Jfour}{\delta\mathbf{n}}.
   \label{P2:eq:IFT}
 \end{equation}
-Since $f_{\leff}$ is a critical point (not necessarily a local minimum),
-we assume $\delta^2\G/\delta f^2$ is positive definite at $f_{\leff}$
-(the non-degeneracy condition, verified numerically; see Remark~\ref{P2:rem:nd}).
-Then~\eqref{P2:eq:IFT} has the unique solution
-$\dot{f} = -(\delta^2\G/\delta f^2)^{-1}\,(\delta\Jfour/\delta f)$.
-
-Differentiating $H = \Kfb/\Jfour$ gives
+On the orthogonal complement of the Euclidean zero modes, $\delta^2\G/\delta\mathbf{n}^2$
+is positive definite at a non-degenerate local minimum (Remark~\ref{P2:rem:nd}),
+so~\eqref{P2:eq:IFT} inverts uniquely to
+$\dot{\mathbf{n}} = -(\delta^2\G/\delta\mathbf{n}^2)^{-1}(\delta\Jfour/\delta\mathbf{n})$.
+Note immediately that
 \begin{equation}
-  \frac{\mathrm{d}H}{\mathrm{d}\leff}
-  = \frac{1}{\Jfour^2}
-    \left[
-      \left\langle \frac{\delta\Kfb}{\delta f}, \dot{f}\right\rangle \Jfour
-      - \Kfb\left\langle \frac{\delta\Jfour}{\delta f}, \dot{f}\right\rangle
-    \right].
-  \label{P2:eq:dHdlam}
-\end{equation}
-Using~\eqref{P2:eq:crit} to substitute
-$\delta\Kfb/\delta f = -\leff\,\delta\Jfour/\delta f$:
-\begin{align}
-  \frac{\mathrm{d}H}{\mathrm{d}\leff}
-  &= \frac{1}{\Jfour^2}
-    \left[
-      -\leff\left\langle \frac{\delta\Jfour}{\delta f},\dot{f}\right\rangle\Jfour
-      - \Kfb\left\langle \frac{\delta\Jfour}{\delta f},\dot{f}\right\rangle
-    \right] \notag\\
-  &= -\frac{\leff\Jfour + \Kfb}{\Jfour^2}
-    \left\langle \frac{\delta\Jfour}{\delta f}, \dot{f}\right\rangle.
-  \label{P2:eq:dHdlam2}
-\end{align}
-Substituting $\dot{f} = -(\delta^2\G)^{-1}\,(\delta\Jfour/\delta f)$:
-\begin{equation}
-  \left\langle \frac{\delta\Jfour}{\delta f}, \dot{f}\right\rangle
-  = -\left\langle \frac{\delta\Jfour}{\delta f},
-    \left(\frac{\delta^2\G}{\delta f^2}\right)^{-1}
-    \frac{\delta\Jfour}{\delta f}\right\rangle.
+  \frac{\mathrm{d}\Jfour}{\mathrm{d}\leff}
+  \;=\; \left\langle \frac{\delta\Jfour}{\delta\mathbf{n}}, \dot{\mathbf{n}}\right\rangle
+  \;=\; -\left\langle \frac{\delta\Jfour}{\delta\mathbf{n}},
+        \left(\frac{\delta^2\G}{\delta\mathbf{n}^2}\right)^{\!-1}
+        \frac{\delta\Jfour}{\delta\mathbf{n}}\right\rangle
+  \;<\; 0,
   \label{P2:eq:quad}
 \end{equation}
-Since $\delta^2\G/\delta f^2$ is positive definite, the right-hand
-side of~\eqref{P2:eq:quad} is $\leq 0$ with equality only if
-$\delta\Jfour/\delta f = 0$.  For a non-trivial topological soliton,
-$\delta\Jfour/\delta f\neq 0$ everywhere, so the inner product
-in~\eqref{P2:eq:quad} is strictly negative, i.e.,
-$\langle\delta\Jfour/\delta f, \dot{f}\rangle > 0$.
+since $\delta\Jfour/\delta\mathbf{n} \neq 0$ for any nontrivial topological
+soliton (increasing the penalty $\leff$ on $\Jfour$ strictly \emph{decreases}
+$\Jfour$).  Now differentiate $H = \Kfb/\Jfour$ and substitute
+$\delta\Kfb/\delta\mathbf{n} = -\leff\,\delta\Jfour/\delta\mathbf{n}$
+from~\eqref{P2:eq:crit}:
+\begin{align}
+  \frac{\mathrm{d}H}{\mathrm{d}\leff}
+  &\;=\; \frac{1}{\Jfour^2}
+    \left[
+      \left\langle \frac{\delta\Kfb}{\delta\mathbf{n}}, \dot{\mathbf{n}}\right\rangle \Jfour
+      - \Kfb\left\langle \frac{\delta\Jfour}{\delta\mathbf{n}}, \dot{\mathbf{n}}\right\rangle
+    \right]
+    \label{P2:eq:dHdlam}\\
+  &\;=\; -\frac{\leff\Jfour + \Kfb}{\Jfour^2}
+    \left\langle \frac{\delta\Jfour}{\delta\mathbf{n}}, \dot{\mathbf{n}}\right\rangle.
+    \label{P2:eq:dHdlam2}
+\end{align}
+Substituting the strictly \emph{negative} value~\eqref{P2:eq:quad} into~\eqref{P2:eq:dHdlam2}
+cancels the leading minus sign and yields~\eqref{P2:eq:Hdecreasing}:
+$\mathrm{d}H/\mathrm{d}\leff > 0$.
 
-Substituting back into~\eqref{P2:eq:dHdlam2}, using
-$\leff\Jfour + \Kfb > 0$:
-\begin{equation}
-  \frac{\mathrm{d}H}{\mathrm{d}\leff} < 0.
-  \label{P2:eq:Hdecreasing}
-\end{equation}
-Since $\mathrm{d}H/\mathrm{d}\leff < 0$ and $\mathrm{d}\leff/\mathrm{d}\leff = 1$:
-\begin{equation}
-  \frac{\mathrm{d}}{\mathrm{d}\leff}[H(\leff) - \leff] < 0,
-\end{equation}
-establishing part~(i).
-
-\textbf{Part (ii).}
-As $\leff\to 0^+$: the critical point $f_0$ of $\G[\,\cdot\,;0]=\Kfb$
-in $X_2$ has $\Kfb[f_0]/\Jfour[f_0] > 0$, so
-$H(0^+)=\Kfb[f_0]/\Jfour[f_0] > 0 = \leff$, giving $H(0^+)-0 > 0$.
-
-As $\leff\to\infty$: the critical point $f_\infty$ of
-$\G[\,\cdot\,;\leff]\approx \leff\Jfour$ in $X_2$ minimises $\Jfour$
-subject to $Q=2$.  By the Vakulenko--Kapitanski bound,
-$\Jfour[f_\infty]\geq C\,4^{3/4}>0$, and $\Kfb[f_\infty]$ is bounded,
-so $H(\infty) = \Kfb[f_\infty]/\Jfour[f_\infty] < \infty$.
-Thus $H(\leff)-\leff\to -\infty < 0$.
-
-\textbf{Part (iii).}
-By parts~(i) and~(ii), $D(\leff):=H(\leff)-\leff$ is a strictly
-decreasing continuous function with $D(0^+)>0$ and $D(\infty)<0$.
-By the intermediate value theorem, $D$ has exactly one zero
-$\leff^*$, i.e., $H(\leff^*)=\leff^*$.
+\textbf{Parts (ii)--(iii).}
+From~\eqref{P2:eq:derrick_fixed_beta}, every unpinned critical point of
+$\G[\,\cdot\,;\leff]$ at fixed $\bst > 0$ satisfies
+$\leff\Jfour = \Ja + \ms K_{\mathrm{vir}}$.  Dividing $\Kfb = \Ja + \ms\Jfb$
+by $\Jfour = (\Ja + \ms K_{\mathrm{vir}})/\leff$ gives
+\[
+  H(\leff) \;=\; \frac{\Kfb}{\Jfour}
+  \;=\; \leff\,\frac{\Ja + \ms\Jfb}{\Ja + \ms K_{\mathrm{vir}}}
+  \;<\; \leff,
+\]
+since $K_{\mathrm{vir}} > \Jfb$ strictly whenever $\bst > 0$ and $\kk\not\equiv 0$.
+Hence $H(\leff) - \leff < 0$ everywhere on $(0,\infty)$, precluding any
+unpinned fixed point $H(\leff^*) = \leff^*$.  At $\bst = 0$,
+$K_{\mathrm{vir}} = \Jfb = \Jiso$, so $H(\leff) = \leff$ identically.
 \end{proof}
 
-\begin{remark}[Non-degeneracy]
-\label{P2:rem:nd}
-The assumption that $\delta^2\G/\delta f^2$ is positive definite at
-$f_{\leff}$ is equivalent to $f_{\leff}$ being a non-degenerate
-local minimum of $\G$.
-Numerically, gradient descent on $\G[\,\cdot\,;\leff]$ converges
-stably for $\leff$ near $\leff^*$, with no zero modes observed.
+\begin{remark}[Correction to earlier draft and physical reformulation]
+\label{P2:rem:sign_correction}
+An earlier version of Theorem~\ref{P2:thm:mono} flipped the sign
+of~\eqref{P2:eq:quad} in prose, concluding $\mathrm{d}H/\mathrm{d}\leff < 0$,
+and invoked limiting critical points $f_0$ of $\Kfb$ alone and $f_\infty$ of
+$\Jfour$ alone (neither of which exists in $X_2$ by Derrick scaling).
+On unpinned solitons, the apparent fixed point $H(\leff^*)=\leff^*$ arose
+only when an artificial radius pin $R_0 = 3$ prevented dilation balance.
+In the unpinned theory, the physical equilibrium is simply the direct
+minimiser of $E[\mathbf{n};\lam] = \Kfb + \lam\Jfour$ at $\lam = \vp^6$,
+where fixed-$\bst$ Derrick balance enforces $\Kfb/\Jfour < \lam$
+(equivalently $\sopt = \sqrt{\lam\Jfour/\Kfb} = \sqrt{(\Ja+\ms K_{\mathrm{vir}})/\Kfb} > 1$,
+matching $\sopt \approx 2^{1/6} > 1$).
+\end{remark}
 
-The argument for non-degeneracy proceeds in two steps.
-\emph{Step 1.}  The feedback functional
-$\Jfb = \int \kk/(1+\bst\kk)\,dV$ is strictly convex as a functional
-of $f$: the integrand $x/(1+\bst x)$ is strictly concave in $x=\kk$,
-and $\kk$ is a strictly convex function of the first derivatives of $f$,
-so $\Jfb$ inherits strict convexity.
-Consequently $\Kfb = \Ja + \ms\Jfb$ is strictly convex.
-\emph{Step 2.}  The Hopf curvature $\Jfour$ is bounded below on $X_2$
-by the Vakulenko--Kapitanski bound $\Jfour \geq C_{\mathrm{VK}}\cdot4^{3/4}$,
-so the Hessian $\delta^2\Jfour/\delta f^2$ cannot degenerate
-in the $Q=2$ sector.
-Together these give $\delta^2\G/\delta f^2 = \delta^2\Kfb/\delta f^2
-+ \leff\,\delta^2\Jfour/\delta f^2 > 0$
-at the mountain-pass critical point, where both terms are non-negative
-and the first is strictly positive.
-A complete rigorous proof, handling the boundary terms from integration
-by parts in the second variation, is deferred to the full version.
+\begin{remark}[Non-degeneracy and full 3D linear stability]
+\label{P2:rem:nd}
+The positive-definiteness of $\delta^2\G/\delta\mathbf{n}^2$ (modulo the
+five Euclidean translation/rotation zero modes) does \emph{not} follow from
+convexity of $\Jfb$: although $h(x) = x/(1+\bst x)$ is concave in
+$x = \kk$ and $\kk$ is convex in $\nabla\mathbf{n}$, a concave function of a
+convex function is \emph{not} convex.  Indeed, expanding
+$|\mathbf{G}+\boldsymbol{\eta}|^2/(1+\bst|\mathbf{G}+\boldsymbol{\eta}|^2)$
+to quadratic order around a background gradient $\mathbf{G}$ gives
+longitudinal stiffness $(1-3\bst G^2)/(1+\bst G^2)^3$, which turns
+\emph{negative} whenever $\bst G^2 > 1/3$ (and on the converged soliton,
+$\max(\bst\kk) = 1.11 > 1/3$~\cite{Paper1}).
+
+Instead, positive-definiteness of the total Hessian $\delta^2\G$ comes from
+the \emph{unweighted} Skyrme quartic term $\leff\Jfour = \leff\int F_{ij}^2\,dV$,
+which supplies uniform core stiffness at all values of $n_3\in[-1,1]$.
+(By contrast, the earlier weighted-$w\Jfour$ variant $\int(1-n_3^2)F_{ij}^2\,dV$
+lost core stiffness at the poles $n_3=\pm 1$ and became pole-singular for
+$\bst > 0$.)  On the smooth unweighted-$\Jfour$ equilibrium at $\lam=\vp^6$,
+$\bst = 0.6944$, exact sparse 3D cylindrical Hessian analysis across all
+azimuthal sectors $m = 0,1,2,3,4,5$ confirms strict linear stability:
+$m=0$ (even/breathing) and $m=2,3,4,5$ are strictly positive definite,
+while the Euclidean zero-mode shifts in $m=0$ (odd) and $m=1$ converge
+cleanly to $0$ at $O(h^2)$ across $N=64\to 96\to 128$~\cite{Paper1}.
 \end{remark}
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{The fixed-point value and the Linking Scale Conjecture}
+\section{The Linking Scale Conjecture, thin-torus benchmark, and WZW identities}
 \label{P2:sec:lsl}
 %══════════════════════════════════════════════════════════════════════════════
 
-Theorems~\ref{P2:thm:existence} and~\ref{P2:thm:mono} establish that a
-unique fixed point $\leff^*$ exists.  The remaining task is to
-identify its value.  We first derive the equivalent formulations,
-then state the conjecture in its cleanest form, and finally provide
-the algebraic context.
+Theorem~\ref{P2:thm:mono} shows that on unpinned solitons at fixed $\bst>0$,
+the physical equilibrium is the direct minimiser $\mathbf{n}_{\lam}$ of
+$E[\mathbf{n};\lam] = \Kfb + \lam\Jfour$ at $\lam = \vp^6$, rather than a
+fixed point of $H(\leff)=\leff$.  We now record the exact algebraic
+equivalences of the Linking Scale Conjecture, the corrected unweighted
+thin-torus Beta-function benchmark, the three exact $\widehat{\mathfrak{su}(2)}_3$
+WZW identities, and the $A_5$ icosahedral vacuum potential closure.
 
-\subsection{Equivalent formulations of the fixed-point value}
+\subsection{Equivalent formulations of the Linking Scale target}
 \label{P2:sec:equiv}
 
-At the fixed point $H(\leff^*)=\leff^*$, the virial
-self-consistency condition $\Jfb/\Ja=\vp$ holds, and by
-Proposition~2.4 of~\cite{Paper1} this gives $\Kfb = 2\vp\Ja$.
-Therefore:
+At the physical equilibrium $\mathbf{n}_{\lam}$ satisfying the virial
+self-consistency condition $V \equiv \Jfb/\Ja = \vp$ and $\ms = 3-\vp$,
+Proposition~3.3 of~\cite{Paper1} gives $\Kfb = \Ja(1+\ms V) = 2\vp\Ja$.
+Defining the effective ratio $\leff^{\mathrm{eq}} := \Kfb/\Jfour$ at
+equilibrium:
 \begin{equation}
-  \leff^* \;=\; \frac{\Kfb}{\Jfour} \;=\; \frac{2\vp\Ja}{\Jfour}
+  \leff^{\mathrm{eq}} \;=\; \frac{\Kfb}{\Jfour} \;=\; \frac{2\vp\Ja}{\Jfour}
   \;=\; \frac{2\vp}{\Jfour/\Ja}.
   \label{P2:eq:leff_from_ratio}
 \end{equation}
-The following four statements are mutually equivalent:
+The following four target statements are mutually equivalent by pure algebra:
 \begin{align}
-  \leff^* &= \frac{\lam}{2^{1/k}}\bigg|_{k=3} = \frac{\lam}{2^{1/3}},
+  \leff^{\mathrm{eq}} &= \frac{\lam}{2^{1/k}}\bigg|_{k=3} = \frac{\lam}{2^{1/3}},
   \label{P2:eq:leffstar_v1}\\
-  \frac{\Jfour}{\Ja}\bigg|_{\mathrm{EL}} &= \frac{2^{4/3}}{\vp^5},
+  \frac{\Jfour}{\Ja}\bigg|_{\mathrm{eq}} &= \frac{2^{4/3}}{\vp^5},
   \label{P2:eq:leffstar_v2}\\
-  {\sopt}^2 &= 2^{1/3} \qquad\text{(i.e.\ }\sopt = 2^{1/6}\text{)},
+  {\sopt}^2 &= 2^{1/3} \qquad\text{(i.e.\ }\sopt = \sqrt{\frac{\lam\Jfour}{\Kfb}} = 2^{1/6}\text{)},
   \label{P2:eq:leffstar_v3}\\
   {\sopt}^{2k} &= 2 \qquad\text{at }k=3.
   \label{P2:eq:leffstar_v4}
@@ -483,59 +566,50 @@ follows from~\eqref{P2:eq:leff_from_ratio} and $\lam=\vp^6$.
 The chain~\eqref{P2:eq:leffstar_v2}$\Leftrightarrow$\eqref{P2:eq:leffstar_v3}
 is Theorem~3.4 of~\cite{Paper1}.
 The chain~\eqref{P2:eq:leffstar_v3}$\Leftrightarrow$\eqref{P2:eq:leffstar_v4}
-is immediate: $(\sopt^2)^k = (\sopt^2)^3 = (2^{1/3})^3 = 2$.
-
-Form~\eqref{P2:eq:leffstar_v4} is the most transparent: the feedback
-raises $\sopt$ from its standard-FN value of $1$ to the $(2k)$-th
-root of $2$.
-
-\paragraph{A numerical check.}
-On the converged $256\times256$ profile at $R_0=3$:
-$\Jfour/\Ja = 0.22717$ vs.\ target $2^{4/3}/\vp^5=0.22721$ (gap $-0.020\%$),
-and $\sopt^6 = 1.987$ vs.\ target $2$ (gap $-0.65\%$),
-both consistent with $O(h^2)$ discretisation error at $h=0.12$.
-A half-domain test (integrating over $z\geq 0$ only) gives identical
-values to six significant figures, confirming the results are
-intrinsic to the profile shape rather than integration-domain artefacts.
-
-\paragraph{Half-domain verification.}
-The profile $f(r,z)$ is symmetric under $z\mapsto-z$ by construction
-of the axisymmetric solver.  The bilateral factor of $2$ in the
-volume element $\mathrm{dvol} = 2\pi\cdot 2r\,\mathrm{d}r\,\mathrm{d}z$
-accounts for both $z>0$ and $z<0$ halves of the torus.
-Removing this factor (integrating over $z\geq 0$ only) halves
-all extensive quantities:
+is immediate: $(\sopt^2)^3 = (2^{1/3})^3 = 2$.
+Moreover, because fixed-$\bst$ Derrick balance gives
+$\lam\Jfour = \Ja + \ms K_{\mathrm{vir}}$ (Theorem~\ref{P2:thm:existence}),
+we have at $\varepsilon = 0$:
 \begin{equation}
-  \Ja^{(+)} = \tfrac{1}{2}\Ja, \quad
-  {\Jfb}^{(+)} = \tfrac{1}{2}\Jfb, \quad
-  \Jfour^{(+)} = \tfrac{1}{2}\Jfour, \quad
-  \Kfb^{(+)} = \tfrac{1}{2}\Kfb,
+  \sopt^2 \;=\; \frac{\lam\Jfour}{\Kfb}
+  \;=\; \frac{\Ja + \ms K_{\mathrm{vir}}}{\Ja + \ms\Jfb}
+  \;=\; \frac{1 + (2\vp-1)(K_{\mathrm{vir}}/\Jfb)}{2\vp}
+  \;>\; 1,
+  \label{P2:eq:sopt_from_vir}
 \end{equation}
-exactly, since the integrand has no $z$-asymmetry.
-The ratios $\Jfour/\Ja$ and $\sopt^6 = (\lam\Jfour/\Kfb)^3$
-are therefore \emph{identical} on the full and half domains:
+showing explicitly why density feedback ($\bst > 0 \implies K_{\mathrm{vir}} > \Jfb$)
+raises $\sopt$ above its $\bst = 0$ value of $1$.
+
+\paragraph{Continuum numerical check and half-domain invariance.}
+On the converged unpinned $256\times256$ unweighted-$\Jfour$ equivariant
+equilibrium ($\ms = 3-\vp$, $\lam = \vp^6$, $\bst = 0.6944$, $R_{\mathrm{core}} = 3.789$):
+\begin{itemize}[noitemsep]
+  \item $\Jfour/\Ja = 0.22561$ vs.\ target $2^{4/3}/\vp^5 = 0.22721$ (gap $-0.70\%$);
+  \item $\Kfb/\Jfour = 14.3434$ vs.\ target $\lam/2^{1/3} = 14.2424$ ($+0.71\%$);
+  \item $\sopt = 1.11850$ vs.\ $2^{1/6} = 1.12246$ ($-0.35\%$);
+  \item $\sopt^6 = 1.9580$ vs.\ target $2$ ($-2.10\%$).
+\end{itemize}
+By $z\mapsto -z$ equivariant symmetry ($m_1, m_3$ even and $m_2$ odd in $z$),
+every energy density is strictly even in $z$; integrating over the upper
+half-plane $z\geq 0$ halves all extensive integrals identically
+($\Ja^{(+)} = \tfrac{1}{2}\Ja$, ${\Jfb}^{(+)} = \tfrac{1}{2}\Jfb$,
+$\Jfour^{(+)} = \tfrac{1}{2}\Jfour$, $\Kfb^{(+)} = \tfrac{1}{2}\Kfb$), so
+the dimensionless ratios $\Jfour/\Ja$, $\Kfb/\Jfour$, and $\sopt^6$ are
+identically invariant under the bilateral half-domain factor:
 \begin{equation}
-  \frac{\Jfour^{(+)}}{\Ja^{(+)}}
-  = \frac{\tfrac{1}{2}\Jfour}{\tfrac{1}{2}\Ja}
-  = \frac{\Jfour}{\Ja},
+  \frac{\Jfour^{(+)}}{\Ja^{(+)}} = \frac{\Jfour}{\Ja} = 0.22561,
   \qquad
-  \sopt^{6,(+)} = \left(\frac{\lam\,\Jfour^{(+)}}{\Kfb^{(+)}}\right)^3
-  = \left(\frac{\lam\,\Jfour}{\Kfb}\right)^3 = \sopt^6.
+  \sopt^{6,(+)} = \left(\frac{\lam\,\Jfour^{(+)}}{\Kfb^{(+)}}\right)^3 = \sopt^6 = 1.9580.
 \end{equation}
-Numerically, $\Jfour^{(+)}/\Ja^{(+)} = 0.22716825$ and
-$\sopt^{6,(+)} = 1.99828$, matching the full-domain values
-to $>12$ significant figures (limited only by floating-point
-precision), confirming that the results are intrinsic to the
-profile shape and not an artefact of how the bilateral symmetry
-is counted.
 
-\subsection{The Linking Scale Conjecture}
+\subsection{The Linking Scale Conjecture and the $A_5$ vacuum potential}
 \label{P2:sec:lslc}
 
-\begin{conjecture}[Linking Scale --- proved in Paper~III~\cite{Paper3}]
+\begin{conjecture}[Linking Scale --- open]
 \label{P2:conj:lsl}
 For the density-feedback FN Hopfion at WZW level $k\geq 2$,
-the unique fixed point of $H$ satisfies
+the equilibrium configuration satisfying the virial condition
+$\Jfb/\Ja = \dim_q(\tfrac{1}{2};k)$ obeys
 \begin{equation}
   {\sopt}^{2k} \;=\; N_{\mathrm{fus}},
   \qquad
@@ -545,7 +619,7 @@ the unique fixed point of $H$ satisfies
   \tfrac{1}{2}\times\tfrac{1}{2}\text{ at level }k\}\bigr|,
   \label{P2:eq:lsl_conj}
 \end{equation}
-equivalently $\leff^* = \lam_k/N_{\mathrm{fus}}^{1/k}$.
+equivalently $\Kfb/\Jfour = \lam_k/N_{\mathrm{fus}}^{1/k}$.
 \end{conjecture}
 
 The fusion product $\frac{1}{2}\times\frac{1}{2}$ in the
@@ -572,104 +646,123 @@ non-trivial correction.
 \begin{remark}[Level $k=2$]
 At $k=2$: $N_{\mathrm{fus}}=2$, $\dim_q(\frac{1}{2};2)=\sqrt{2}$,
 $\lam_2 = (\sqrt{2})^6 = 8$.
-The conjecture gives $\leff^* = 8/\sqrt{2} = 4\sqrt{2}$ and
+The conjecture gives $\leff^{\mathrm{LSC}} = 8/\sqrt{2} = 4\sqrt{2}$ and
 $\sopt = 2^{1/4}$.
 Inserting into the general formula $\Jfour/\Ja = 2^{1+1/k}/\dim_q^{2k-1}$
 at $k=2$ gives $\Jfour/\Ja = 2^{3/2}/(\sqrt{2})^3 = 2^{3/2}/2^{3/2} = 1$,
 recovering the standard FN BPS condition in BS units.  This $k=2$
 consistency check is non-trivial: the feedback at level $k=2$ shifts
-$\sopt$ from $1$ to $2^{1/4}$, but the ratio $\Jfour/\Ja$ remains
-$1$, which is the original BS value.
+$\sopt$ from $1$ to $2^{1/4}$, while $\Jfour/\Ja$ remains $1$.
 \end{remark}
 
 \begin{remark}[Why $k=3$ is algebraically special]
-The exponent $6-2k = 0$ at $k=3$ causes $\dim_q(\frac{1}{2};k)$ to
-cancel from $\leff^* = \lam_k/2^{1/k}$:
-\[
-  \leff^*\big|_{k=3}
-  = \frac{[\dim_q(\tfrac{1}{2};3)]^6}{2^{1/3}}
-  = \frac{\vp^6}{2^{1/3}}\cdot\vp^{6-2\cdot 3}
-  = \frac{\lam}{2^{1/3}},
-\]
-where we used $\vp^0=1$.  For $k\neq 3$, the fixed-point value
-$\leff^*$ depends explicitly on $\vp=\dim_q(\frac{1}{2};k)$.
-At $k=3$ it does not: only the integer $2^{1/3}$ appears.
+With $\lam_k = [\dim_q(\tfrac{1}{2};k)]^6$ (matching $\lam = \vp^6$ at $k=3$),
+the ratio $\sopt^{2k} = 2$ gives $\sopt = 2^{1/(2k)}$, independent of
+$\dim_q$, and at $k=3$ the exponent $2k-1 = 5$ in
+$\Jfour/\Ja = 2^{1+1/k}/[\dim_q(\tfrac{1}{2};k)]^{2k-1}$ cancels against
+$\lam_3 = \vp^6$ to leave $\Kfb/\Jfour = 2\vp/(\Jfour/\Ja) = \vp^6/2^{1/3} = \lam/2^{1/3}$.
 \end{remark}
 
-\begin{theorem}[Linking Scale Lemma --- thin-torus case]
+\begin{remark}[Closure of the $-0.70\%$ gap via the unique lowest $2I$-invariant $A_5$ potential]
+\label{P2:rem:a5_closure}
+At $\varepsilon = 0$, the smooth continuum unweighted-$\Jfour$ equilibrium
+sits $-0.70\%$ below $\Jfour/\Ja = 2^{4/3}/\vp^5$ ($-0.35\%$ below
+$\sopt = 2^{1/6}$).  Adding the unique lowest nontrivial $2I$-invariant
+vacuum potential on $S^2$ (Molien's theorem on $I\cong A_5$: $\dim V_\ell^I = 0$
+for $\ell=1\dots 5$, $\dim V_6^I = 1$),
+$V_{2I}(\mathbf{n}) = \varepsilon(1 - I_6(\mathbf{n}))$, adds $+3\varepsilon J_{\mathrm{pot}}$
+to the fixed-$\bst$ Derrick balance~\eqref{P2:eq:derrick_fixed_beta}:
+\[
+  \frac{\lam\Jfour}{\Ja}
+  \;=\; 1 + (3-\vp)V\,\frac{K_{\mathrm{vir}}}{\Jfb} + \frac{3\varepsilon J_{\mathrm{pot}}}{\Ja}.
+\]
+Because $1+(3-\vp)\vp = 2\vp$ identically, closing $\Jfour/\Ja = 2^{4/3}/\vp^5$
+at $V=\vp$ simultaneously locks $\sopt = \sqrt{(\lam\Jfour/\Ja)/(2\vp)} = 2^{1/6}$
+and $\sopt^6 = 2$ \emph{identically}.  Solving $(V=\vp,\; \Jfour/\Ja = 2^{4/3}/\vp^5)$
+simultaneously across $N=128$ and $N=256$~\cite{Paper1} yields
+$\bst = 0.6855 \pm 0.0005$, $\varepsilon^* = (1.42 \pm 0.03)\times10^{-4}$
+($\tilde{\varepsilon}^* = \varepsilon^*\lam = 2.55\times10^{-3}$, fitted
+rather than derived; $\varepsilon^* J_{\mathrm{pot}} = 3.85 = 0.131\%$ of
+$E = 2939.8$, Yukawa range $\xi_{\mathrm{Yukawa}} = \sqrt{2\ms/(21\varepsilon^*)} = 30.44 \approx 8.06\,R_{\mathrm{core}}$,
+3D $m=5$ pentagonal tilt $0.012^\circ$, Hopf-fibre U(1) photon strictly massless).
+\end{remark}
+
+\begin{theorem}[Unweighted thin-torus Beta-function ratio]
 \label{P2:thm:lsl_1d}
-In the thin-torus approximation, restrict to profiles of the form
+In the thin-torus approximation, restrict to radial tube profiles of the form
 $f(d) = 2\arctan(C/d)$ where $d = \sqrt{(r-R_0)^2+z^2}$ and $C>0$
-is the tube-width parameter.  Define the 1D functionals
+is the tube-width parameter.  Define the 1D thin-torus integrals
 \begin{align}
   \Ia   &:= \int_0^\infty \sin^4\!f\cdot\kk\cdot 2\pi d\,\mathrm{d}d,
   &
   \Ib   &:= \int_0^\infty F_{13}^2\cdot 2\pi d\,\mathrm{d}d,
 \end{align}
-where $\kk = (f')^2 + \sin^2\!f/d^2$ and $F_{13} = -\sin^2\!f\cdot f'/d$
-in the thin-torus limit $A\approx d^{-2}$.
-
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item $\Ib/\Ia = 3/(4C^2)$ exactly.
-\item The self-consistent fixed point satisfying $V=\vp$ and
-  $\leff = \Kfb/\Ib$ has
-  \[
-    C^{*2} = \frac{3\vp^5}{8\cdot 2^{1/3}}, \qquad
-    \frac{\Ib}{\Ia}\bigg|_{C=C^*} = \frac{2^{4/3}}{\vp^5}.
-  \]
-\end{enumerate}
+where $\kk = (f')^2 + \sin^2\!f/d^2$ and $F_{13} = -\sin f\cdot f'/d$ is the
+standard \emph{unweighted} Hopf curvature in the thin-torus limit $A\approx d^{-2}$.
+Then:
+\begin{equation}
+  \Ia \;=\; \frac{64\pi}{15}\quad\text{(independent of $C$)},
+  \qquad
+  \Ib \;=\; \frac{16\pi}{3C^2},
+  \qquad
+  \frac{\Ib}{\Ia} \;=\; \frac{5}{4C^2}.
+  \label{P2:eq:unw_1d_ratio}
+\end{equation}
 \end{theorem}
 
 \begin{proof}
-\textbf{Part (i).}
-Substitute $u = C/d$ (so $d = C/u$, $\mathrm{d}d = C\,\mathrm{d}u/u^2$,
-and the measure $2\pi d\,\mathrm{d}d = 2\pi C^2\,\mathrm{d}u/u^3$).
-Under this substitution, $f = 2\arctan(u)$, so
-$\sin f = 2u/(1+u^2)$, $\sin^2\!f = 4u^2/(1+u^2)^2$,
-$f'(d) = -2u^2/(C(1+u^2))$, and
+Substitute $u = C/d$, so $d = C/u$, $\mathrm{d}d = -C\,\mathrm{d}u/u^2$,
+and the measure is $2\pi d\,|\mathrm{d}d| = 2\pi C^2\,\mathrm{d}u/u^3$.
+For $f(d) = 2\arctan(u)$ we have
 \[
-  \kk = (f')^2 + \tfrac{\sin^2\!f}{d^2}
-  = \frac{8u^4}{C^2(1+u^2)^2},
-  \qquad
-  F_{13} = -\frac{\sin^2\!f}{d}\cdot f' = \frac{8u^5}{C^2(1+u^2)^3}.
+  \sin f = \frac{2u}{1+u^2}, \qquad
+  \sin^2\!f = \frac{4u^2}{(1+u^2)^2}, \qquad
+  f'(d) = -\frac{2C}{d^2 + C^2} = -\frac{2u^2}{C(1+u^2)}.
 \]
-After collecting factors:
+Hence
 \[
-  \Ia = 2\pi C^2 \int_0^\infty \frac{256\,u^5}{(u^2+1)^6}\,\mathrm{d}u,
-  \qquad
-  \Ib = 2\pi \int_0^\infty \frac{128\,u^7}{(u^2+1)^6}\,\mathrm{d}u.
+  \kk \;=\; (f')^2 + \frac{\sin^2\!f}{d^2}
+  \;=\; \frac{4u^4}{C^2(1+u^2)^2} + \frac{4u^4}{C^2(1+u^2)^2}
+  \;=\; \frac{8u^4}{C^2(1+u^2)^2},
 \]
-By the standard beta-function identity
+and the unweighted curvature component is
+\[
+  F_{13} \;=\; -\frac{\sin f}{d}\,f'
+  \;=\; \frac{2u}{1+u^2}\cdot\frac{u}{C}\cdot\frac{2u^2}{C(1+u^2)}
+  \;=\; \frac{4u^4}{C^2(1+u^2)^2}.
+\]
+Collecting factors in $\Ia$ and $\Ib$:
+\begin{align*}
+  \Ia &\;=\; \int_0^\infty \frac{16u^4}{(1+u^2)^4}\cdot\frac{8u^4}{C^2(1+u^2)^2}\cdot\frac{2\pi C^2}{u^3}\,\mathrm{d}u
+       \;=\; 2\pi \int_0^\infty \frac{128\,u^5}{(1+u^2)^6}\,\mathrm{d}u, \\
+  \Ib &\;=\; \int_0^\infty \frac{16u^8}{C^4(1+u^2)^4}\cdot\frac{2\pi C^2}{u^3}\,\mathrm{d}u
+       \;=\; \frac{2\pi}{C^2}\int_0^\infty \frac{16\,u^5}{(1+u^2)^4}\,\mathrm{d}u.
+\end{align*}
+Applying the standard Beta-function identity
 $\int_0^\infty u^{2m-1}/(1+u^2)^n\,\mathrm{d}u = \Gamma(m)\Gamma(n-m)/(2\Gamma(n))$:
 \begin{align*}
-  \int_0^\infty \frac{256\,u^5}{(u^2+1)^6}\,\mathrm{d}u
-  &= 256\cdot\frac{\Gamma(3)\Gamma(3)}{2\,\Gamma(6)}
-  = 256\cdot\frac{2!\cdot 2!}{2\cdot 5!} = \frac{64}{15},\\
-  \int_0^\infty \frac{128\,u^7}{(u^2+1)^6}\,\mathrm{d}u
-  &= 128\cdot\frac{\Gamma(4)\Gamma(2)}{2\,\Gamma(6)}
-  = 128\cdot\frac{3!\cdot 1!}{2\cdot 5!} = \frac{16}{5}.
+  \Ia &= 2\pi\cdot 128\cdot\frac{\Gamma(3)\Gamma(3)}{2\,\Gamma(6)}
+       = 2\pi\cdot 128\cdot\frac{2!\cdot 2!}{2\cdot 5!}
+       = \frac{64\pi}{15}, \\
+  \Ib &= \frac{2\pi}{C^2}\cdot 16\cdot\frac{\Gamma(3)\Gamma(1)}{2\,\Gamma(4)}
+       = \frac{2\pi}{C^2}\cdot 16\cdot\frac{2!\cdot 0!}{2\cdot 3!}
+       = \frac{16\pi}{3C^2}.
 \end{align*}
-Therefore $\Ib/\Ia = (16/5)/(C^2\cdot 64/15) = 3/(4C^2)$.
-
-\textbf{Part (ii).}
-By Proposition~2.4 of~\cite{Paper1} ($\Kfb = 2\vp\Ja$ at $V=\vp$),
-the virial condition $V=\Jfb/\Ja=\vp$ implies $\Kfb = 2\vp\Ja$.
-In the 1D setting this gives $\leff(C) = 2\vp/g_{1\mathrm{D}}(C) = 8\vp C^2/3$.
-Setting $\leff(C^*) = \lam/2^{1/3} = \vp^6/2^{1/3}$:
-\[
-  \frac{8\vp C^{*2}}{3} = \frac{\vp^6}{2^{1/3}}
-  \implies
-  C^{*2} = \frac{3\vp^5}{8\cdot 2^{1/3}}.
-\]
-Substituting into part~(i):
-\[
-  \frac{\Ib}{\Ia}\bigg|_{C=C^*}
-  = \frac{3}{4C^{*2}}
-  = \frac{3}{4}\cdot\frac{8\cdot 2^{1/3}}{3\vp^5}
-  = \frac{2\cdot 2^{1/3}}{\vp^5}
-  = \frac{2^{4/3}}{\vp^5}. \qedhere
-\]
+Dividing gives $\Ib/\Ia = (16\pi/(3C^2))/(64\pi/15) = 5/(4C^2)$.
 \end{proof}
+
+\begin{remark}[Correction to earlier weighted-$w\Jfour$ thin-torus claim]
+\label{P2:rem:lsl_1d_correction}
+An earlier version of Theorem~\ref{P2:thm:lsl_1d} used the weighted
+integrand $F_{13} = -\sin^2\!f\,f'/d$ (giving $3/(4C^2)$ instead of
+$5/(4C^2)$, with misplaced $C^2$ and factor-of-2 typos in the intermediate
+integrals) and added a second part that assumed $\leff(C^*) = \vp^6/2^{1/3}$
+(the LSC itself) to solve for $C^*$ before substituting $C^*$ back to
+recover $\Ib/\Ia = 2^{4/3}/\vp^5$.  Because that second step is circular,
+it has been removed:~\eqref{P2:eq:unw_1d_ratio} is a clean exact analytic
+benchmark for the unweighted Skyrme functional (matching Proposition~7.1
+of~\cite{Paper1} with $a=C$), not a proof of the Linking Scale Conjecture.
+\end{remark}
 
 \subsection{Three WZW identities at $k=3$ and the proof strategy}
 \label{P2:sec:wzw}
@@ -808,45 +901,33 @@ It is precisely this coincidence that makes the $6-2k=0$ cancellation
 at $k=3$ algebraically clean, and distinguishes $k=3$ from all
 other WZW levels.
 
-Theorem~\ref{P2:thm:lsl_1d} establishes the Linking Scale Conjecture
-exactly within the thin-torus ansatz family $f=2\arctan(C/d)$.
-The 2D case --- allowing the full space of profiles $f(r,z)$ satisfying
-the EL equation --- is proved in Paper~III~\cite{Paper3}
-(Theorems~4.3, 4.4, and~5.7 therein) via three-fermion Witten
-bosonization and the Brouwer/Rellich--Kondrachov fixed-point argument.
-The thin-torus proof of this paper does not extend directly to 2D because
-the full toroidal geometry introduces additional Hopf curvature
-components ($F_{12}$ and $F_{23}$, contributing approximately 30\%
-of $\Jfour$ in the converged profile) that vanish in the thin-torus
-limit; Paper~III shows these contribute an exact cancellation in
-$J_4/J_{2a}$, restoring the WZW target value.
+Theorem~\ref{P2:thm:lsl_1d} establishes the exact unweighted thin-torus
+ratio $\Ib/\Ia = 5/(4C^2)$ within the Battye--Sutcliffe ansatz family
+$f = 2\arctan(C/d)$.  In the full 2D equivariant geometry, the additional
+Hopf curvature components $F_{12}$ and $F_{23}$ and the free poloidal phase
+of $\mathbf{m}(r,z)\in S^2$ enter dynamically; the continuum $N=256$
+unweighted-$\Jfour$ equilibrium yields $\Jfour/\Ja = 0.22561$ ($-0.70\%$
+below $2^{4/3}/\vp^5$ at $\varepsilon=0$, closed at $\varepsilon^* = 1.42\times10^{-4}$
+by the unique lowest $2I$-invariant $A_5$ potential;
+Remark~\ref{P2:rem:a5_closure}).
 
 %══════════════════════════════════════════════════════════════════════════════
-\section{Proof of the Main Theorem}
+\section{Proof of the Main Structural Theorem}
 \label{P2:sec:proof}
 %══════════════════════════════════════════════════════════════════════════════
 
 \begin{proof}[Proof of Theorem~\ref{P2:thm:main}]
-Combine Theorems~\ref{P2:thm:existence} and~\ref{P2:thm:mono} to obtain a
-unique fixed point $\leff^*$ of $H$.
-Conditional on Conjecture~\ref{P2:conj:lsl}, Theorem~\ref{P2:thm:lsl_1d}
-gives $\leff^* = \lam/2^{1/3}$.
-Equation~\eqref{P2:eq:J4J2a} then follows via the algebraic chain
-recalled in Section~\ref{P2:sec:intro}.
-
-\textit{Status of each component.}
-Theorem~\ref{P2:thm:existence} is proved subject to the
-concentration-compactness condition noted in the remark
-following its proof.
-Theorem~\ref{P2:thm:mono} is proved subject to the non-degeneracy
-assumption of Remark~\ref{P2:rem:nd}.
-The identification $\leff^* = \lam/2^{1/3}$ is:
-\begin{itemize}[noitemsep]
-  \item \emph{proved unconditionally} within the thin-torus ansatz
-    family (Theorem~\ref{P2:thm:lsl_1d}), and
-  \item \emph{proved for the full 2D EL equation} in
-    Paper~III~\cite{Paper3} (Theorems~4.3 and~4.4 therein).
-\end{itemize}
+Part~(a) is Theorem~\ref{P2:thm:existence} (existence under
+Condition~\ref{P2:cond:ps}, together with the exact fixed-$\bst$ Derrick
+balance~\eqref{P2:eq:derrick_fixed_beta} and strict scale
+convexity~\eqref{P2:eq:derrick_convex}).
+Part~(b) is Theorem~\ref{P2:thm:mono} (exact sign identity
+$\mathrm{d}H/\mathrm{d}\leff > 0$ at any non-degenerate local minimum and
+the unpinned Derrick obstruction $H(\leff) < \leff$ for all $\leff > 0$
+at fixed $\bst > 0$).
+Part~(c) is the exact algebraic equivalence chain of
+Section~\ref{P2:sec:equiv} together with the continuum numerical status
+and $A_5$ vacuum potential closure of Remark~\ref{P2:rem:a5_closure}.
 \end{proof}
 
 %══════════════════════════════════════════════════════════════════════════════
@@ -854,102 +935,104 @@ The identification $\leff^* = \lam/2^{1/3}$ is:
 \label{P2:sec:sign}
 %══════════════════════════════════════════════════════════════════════════════
 
-The central calculation of Section~\ref{P2:sec:monotone} yields a
-clean sign identity that deserves emphasis:
+The implicit-differentiation calculation of Section~\ref{P2:sec:monotone}
+yields an exact sign identity that deserves emphasis:
 
 \begin{proposition}[Sign identity]
 \label{P2:prop:sign}
-At a non-degenerate critical point $f_{\leff}$:
+At a non-degenerate local minimum $\mathbf{n}_{\leff}$ (modulo Euclidean
+symmetries) of $\G[\mathbf{n};\leff] = \Kfb + \leff\Jfour$:
 \begin{equation}
   \frac{\mathrm{d}H}{\mathrm{d}\leff}(\leff)
   \;=\;
-  -\,\frac{\leff\Jfour + \Kfb}{\Jfour^2}
-  \left\langle \frac{\delta\Jfour}{\delta f},
-  \left(\frac{\delta^2\G}{\delta f^2}\right)^{-1}
-  \frac{\delta\Jfour}{\delta f}\right\rangle.
+  +\,\frac{\leff\Jfour + \Kfb}{\Jfour^2}
+  \left\langle \frac{\delta\Jfour}{\delta\mathbf{n}},
+  \left(\frac{\delta^2\G}{\delta\mathbf{n}^2}\right)^{\!-1}
+  \frac{\delta\Jfour}{\delta\mathbf{n}}\right\rangle
+  \;>\; 0.
   \label{P2:eq:sign}
 \end{equation}
-Since the inner product is strictly positive (positive-definiteness
-of $\delta^2\G$), and $\leff\Jfour+\Kfb>0$, the right-hand side
-is strictly negative: $\mathrm{d}H/\mathrm{d}\leff < 0$.
 \end{proposition}
 
 \paragraph{Geometric interpretation.}
-The quantity $(\delta^2\G)^{-1}(\delta\Jfour/\delta f)$ is the
-\emph{response} of the profile to the perturbation $\delta\Jfour/\delta f$
-under the $\G$-dynamics.  The inner product in~\eqref{P2:eq:sign} measures
-how much $\Jfour$ changes when $\leff$ is increased and the profile
-self-consistently adjusts.  That it is always positive means: increasing
-$\leff$ always increases $\Jfour$ at the self-consistent profile, which
-in turn decreases the ratio $H = \Kfb/\Jfour$.
+Because $\dot{\mathbf{n}} = -(\delta^2\G)^{-1}(\delta\Jfour/\delta\mathbf{n})$
+and $\delta^2\G > 0$ on the complement of zero modes, increasing the
+quartic stiffness coupling $\leff$ always \emph{decreases} $\Jfour$
+($\mathrm{d}\Jfour/\mathrm{d}\leff = -\langle\delta\Jfour/\delta\mathbf{n},
+(\delta^2\G)^{-1}\delta\Jfour/\delta\mathbf{n}\rangle < 0$: the soliton
+expands to relieve its Skyrme energy), while $\Kfb$ increases
+($\mathrm{d}\Kfb/\mathrm{d}\leff = -\leff\,\mathrm{d}\Jfour/\mathrm{d}\leff > 0$).
+Both effects act in the same direction, forcing the ratio
+$H = \Kfb/\Jfour$ to \emph{increase} strictly with $\leff$.  Together with
+the Derrick bound $H(\leff) < \leff$ at fixed $\bst>0$
+(Theorem~\ref{P2:thm:mono}), this rules out any unpinned fixed point of
+$H(\leff)=\leff$ and confirms that the physical equilibrium is governed
+directly by fixed-$\bst$ Derrick balance on $E = \Kfb + \lam\Jfour$.
 
-This is the precise mathematical content of the physical statement:
-``as the topological charge coupling $\leff$ increases, the profile
-concentrates more, $J_4$ grows, and $K_\mathrm{fb}/J_4$ falls.''  The sign identity
-makes this rigorous and quantitative.
-
--%══════════════════════════════════════════════════════════════════════════════
+%══════════════════════════════════════════════════════════════════════════════
 \section{Summary and open problems}
 \label{P2:sec:summary}
 %══════════════════════════════════════════════════════════════════════════════
 
 \paragraph{What is proved.}
 \begin{enumerate}[noitemsep]
-  \item For each $\leff>0$, $\G[\,\cdot\,;\leff]$ has a critical point
-    in $X_2$ (Theorem~\ref{P2:thm:existence}, subject to
-    concentration-compactness in the toroidal geometry).
-  \item The map $H(\leff)=\Kfb/\Jfour$ at the critical point is
-    strictly decreasing, so the self-consistency equation $H(\leff^*)=\leff^*$
-    has a unique solution (Theorem~\ref{P2:thm:mono}, subject to non-degeneracy).
-  \item Within the thin-torus ansatz family $f=2\arctan(C/d)$:
-    $\Ib/\Ia = 3/(4C^2)$ exactly (by Beta-function integration), and
-    the self-consistent fixed point gives
-    $\Ib/\Ia\big|_{C=C^*} = 2^{4/3}/\vp^5$ by pure algebra
-    (Theorem~\ref{P2:thm:lsl_1d}, unconditional).
-  \item For the full 2D EL equation, the unique fixed point is
-    $\leff^*=\lam/2^{1/3}$, giving $\Jfour/\Ja = 2^{4/3}/\vp^5$,
-    proved in Paper~III~\cite{Paper3} via three-fermion Witten bosonization
-    (Theorem~\ref{P2:thm:main}, now fully proved).
+  \item \textbf{Derrick stability and coercivity}
+    (Theorem~\ref{P2:thm:existence}): at fixed $\bst>0$, every unpinned
+    critical point of $\G[\,\cdot\,;\leff] = \Kfb + \leff\Jfour$ obeys
+    exact fixed-$\bst$ Derrick balance $\Ja + \ms K_{\mathrm{vir}} = \leff\Jfour$
+    with $K_{\mathrm{vir}} > \Jfb$ and strict scale convexity $\G''(1) > 0$.
+    Full 3D linear stability across $m=0\dots 5$ is supplied by the
+    unweighted Skyrme term $\leff\Jfour$ (Remark~\ref{P2:rem:nd}).
+  \item \textbf{Sign identity and unpinned fixed-point obstruction}
+    (Theorem~\ref{P2:thm:mono} and Proposition~\ref{P2:prop:sign}):
+    $\mathrm{d}H/\mathrm{d}\leff > 0$ strictly at any non-degenerate local
+    minimum, and $H(\leff) < \leff$ for all $\leff > 0$ at fixed $\bst > 0$
+    (while $H(\leff)\equiv\leff$ at $\bst=0$), proving that no unpinned
+    fixed point $H(\leff^*)=\leff^*$ exists.
+  \item \textbf{Unweighted thin-torus benchmark}
+    (Theorem~\ref{P2:thm:lsl_1d}): for $f(d)=2\arctan(C/d)$ with
+    unweighted $F_{13} = -\sin f\,f'/d$, exact Beta-function integration
+    gives $\Ia = 64\pi/15$, $\Ib = 16\pi/(3C^2)$, and $\Ib/\Ia = 5/(4C^2)$.
+  \item \textbf{Exact $\widehat{\mathfrak{su}(2)}_3$ WZW identities and
+    algebraic LSC equivalences}
+    (Section~\ref{P2:sec:equiv} and
+    Propositions~\ref{P2:prop:Sselfdual}--\ref{P2:prop:Nfus}):
+    $S_{1/2,1/2} = S_{0,0}$, $\theta_0\theta_{1/2} = 1$, $N_{\mathrm{fus}} = 2$,
+    and the equivalence
+    $\Kfb/\Jfour = \lam/2^{1/3} \Leftrightarrow \Jfour/\Ja = 2^{4/3}/\vp^5
+    \Leftrightarrow \sopt = 2^{1/6} \Leftrightarrow \sopt^6 = 2$ at $V=\vp$.
 \end{enumerate}
-
-\paragraph{Relationship to Paper~I and Paper~III open problems.}
-Paper~I~\cite{Paper1} lists the Linking Scale Conjecture as its
-principal open problem and marks it ``[Resolved in Paper~II]''.
-That resolution refers to the thin-torus case
-(Theorem~\ref{P2:thm:lsl_1d}): all of Paper~I's conditional predictions
-flow from the self-consistent fixed-point value $\leff^*=\lam/2^{1/3}$,
-which Theorem~\ref{P2:thm:lsl_1d} establishes unconditionally within
-the thin-torus ansatz.
-Paper~III~\cite{Paper3} subsequently proves the full 2D case:
-the density-feedback model is the $\mathrm{SU}(2)_3$ WZW model,
-the Verlinde formula gives $V^*=\vp$ exactly (thin-torus), and
-Brouwer/Rellich--Kondrachov extends this to all finite $R_0$.
-The LSC is therefore completely proved across Papers~II and~III.
 
 \paragraph{Open problems.}
 \begin{enumerate}[noitemsep]
-  \item \textbf{[Resolved in Paper~III~\cite{Paper3}]}
-    Prove the Palais--Smale condition (concentration-compactness)
-    in the toroidal geometry with fixed $R_0$
-    (completing Theorem~\ref{P2:thm:existence}).
-    Resolved via Rellich--Kondrachov compactness in the proof of
-    Theorem~9.4 of Paper~III~\cite{Paper3}.
-  \item \textbf{[Resolved in Paper~III~\cite{Paper3}]}
-    Prove Conjecture~\ref{P2:conj:lsl} for the full 2D EL equation.
-    Proved via three-fermion bosonization and the Brouwer/Rellich--Kondrachov
-    fixed-point argument (Theorems~9.3, 9.4, 10.1 of Paper~III).
-  \item \textbf{[Partially resolved --- not needed for main results]}
-    Prove non-degeneracy:
-    $\delta^2\G/\delta f^2$ is positive definite at $f_{\leff}$
-    for all $\leff$ near $\leff^*$ (completing Theorem~\ref{P2:thm:mono}).
-    Existence of the fixed point is proved in Paper~III; uniqueness
-    (the Hessian spectral gap condition) is noted in Paper~III as
-    not required for any main result and remains an open PDE problem.
-  \item \textbf{[Open — not required for any result in Papers I–VII]}
-    Extend Theorem~\ref{P2:thm:lsl_1d} to all $k\geq 2$:
-    prove $\leff^*(k) = \lam_k/N_\mathrm{fus}^{1/k}$ within the thin-torus
-    ansatz family at each WZW level.
-    Not addressed in Papers~III--VII. It is a purely mathematical question about the general structure of density-feedback Hopfions at other WZW levels
+  \item \textbf{[Open] Analytic status of the Linking Scale Conjecture
+    (Conjecture~\ref{P2:conj:lsl}).}
+    On the smooth continuum $N=256$ unweighted-$\Jfour$ equilibrium at
+    $\varepsilon=0$, $\Jfour/\Ja = 0.22561$ sits $-0.70\%$ below
+    $2^{4/3}/\vp^5$ ($\sopt = 1.11850$, $-0.35\%$ below $2^{1/6}$;
+    $\sopt^6 = 1.9580$, $-2.10\%$ below $2$).  Whether a dynamical modular
+    Ward identity explains this near-coincidence at $\varepsilon=0$, or
+    whether the $-0.70\%$ offset is closed physically by the unique lowest
+    $2I$-invariant $A_5$ potential $\varepsilon(1-I_6(\mathbf{n}))$ at
+    $\bst = 0.6855$, $\varepsilon^* = 1.42\times10^{-4}$
+    (Remark~\ref{P2:rem:a5_closure}), remains open.
+  \item \textbf{[Open] Concentration-compactness (Condition~\ref{P2:cond:ps})
+    and analytic Hessian positivity for saturated $\G$.}
+    Extending Lions' concentration-compactness proof and an analytic
+    positive-definiteness proof for $\delta^2\G$ (handling the negative
+    longitudinal stiffness of $\Jfb$ for $\bst\kk > 1/3$ balanced by
+    unweighted $\lam\Jfour$) to the unpinned density-feedback functional
+    remains an open PDE problem.
+  \item \textbf{[Open] First-principles derivation of $\tilde{\beta}^* = \bst/\lam$
+    and $\tilde{\varepsilon}^* = \varepsilon^*\lam$.}
+    With $\lam = \ell_4^2 = \vp^6$ postulated in~\cite{Paper1}, deriving
+    the dimensionless ratios $\tilde{\beta}^* = 0.03870$ (at $\varepsilon=0$)
+    and $\tilde{\varepsilon}^* = 2.55\times10^{-3}$ from vacuum geometry
+    remains open.
+  \item \textbf{[Open] Extension of Conjecture~\ref{P2:conj:lsl} to general $k\geq 2$.}
+    Testing whether the density-feedback soliton at other WZW levels $k$
+    tracks $\Jfour/\Ja = N_{\mathrm{fus}}^{1+1/k}/[\dim_q(\tfrac{1}{2};k)]^{2k-1}$
+    remains an open mathematical question.
 \end{enumerate}
 
 \begin{thebibliography}{9}
@@ -960,19 +1043,6 @@ F. Manfredi,
   Exact Algebraic Predictions for Standard-Model Parameters},
   Zenodo (2026)
 \href{https://doi.org/10.5281/zenodo.19342027}{doi:10.5281/zenodo.19342027}
-
-\bibitem{Paper3}
-F.~Manfredi,
-\textit{Two Constants from One Knot: The Fine Structure Constant and
-  the Linking Scale as Exact Predictions of the Icosahedral WZW Condensate},
-Zenodo (2026).
-\href{https://doi.org/10.5281/zenodo.19478629}{doi:10.5281/zenodo.19478629}
-
-\bibitem{AmbrosettiRabinowitz1973}
-A.~Ambrosetti and P.~H.~Rabinowitz,
-\textit{Dual variational methods in critical point theory and applications},
-J.\ Funct.\ Anal.\ \textbf{14}, 349--381 (1973).
-\href{https://doi.org/10.1016/0022-1236(73)90051-7}{doi:10.1016/0022-1236(73)90051-7}
 
 \bibitem{VK1979}
 A.~F.~Vakulenko and L.~V.~Kapitanski,
@@ -1007,12 +1077,6 @@ L.~C.~Evans,
 Graduate Studies in Mathematics \textbf{19},
 American Mathematical Society, Providence, RI (2010).
 ISBN 978-0-8218-4974-3.
-
-\bibitem{EstebanLions1983}
-M.~J.~Esteban and P.-L.~Lions,
-\textit{Existence and non-existence results for semilinear elliptic problems in unbounded domains},
-Proc.\ Roy.\ Soc.\ Edinburgh Sect.~A \textbf{93}, 1--14 (1982/83).
-\href{https://doi.org/10.1017/S0308210500031607}{doi:10.1017/S0308210500031607}
 
 \bibitem{KZ1984}
 V.~G.~Knizhnik and A.~B.~Zamolodchikov,

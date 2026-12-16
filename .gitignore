@@ -1,2 +1,13 @@
-__pycache__
-.venv
+__pycache__/
+*.pyc
+.venv/
+.cache/
+.DS_Store
+*.npy
+*.npz
+*.pt
+*.bin
+*.aux
+*.log
+*.out
+*.toc

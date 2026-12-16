@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Open questions{% endblock %}
+{% block body %}
+<p class="crumbs"><a href="index.html">Index</a> · Open</p>
+<h1>Open questions and exploratory nodes</h1>
+<p class="lead">{{ roots|length }} distinct root open questions (propagating to {{ items|length }} total nodes in the graph).</p>
+<h2>Distinct root open questions ({{ roots|length }})</h2>
+<table class="layers-table">
+  <thead><tr><th>Originating node</th><th>Layer</th><th>Nodes affected</th><th>Open question</th></tr></thead>
+  <tbody>
+  {% for r in roots %}
+  <tr><td><a href="{{ r.layer.file }}#{{ r.node.name }}">{{ r.node.name }}</a></td><td>{{ r.layer.label }}</td>
+      <td>{{ r.count }}</td><td>{{ r.question }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>All dependent nodes ({{ items|length }})</h2>
+<table class="layers-table">
+  <thead><tr><th>Node</th><th>Layer</th><th>Open</th></tr></thead>
+  <tbody>
+  {% for it in items %}
+  <tr><td><a href="{{ it.layer.file }}#{{ it.node.name }}">{{ it.node.name }}</a></td><td>{{ it.layer.label }}</td>
+      <td>{% for q in it.node.questions %}{{ q }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% if it.node.tuned %} TUNED{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,160 @@
+{
+  "task3a": {
+    "table": {
+      "1": {
+        "dim": 1,
+        "eta_D": "1079/720",
+        "rho_APS": "0",
+        "cs_L23": "0",
+        "cs_FS": "0"
+      },
+      "2": {
+        "dim": 2,
+        "eta_D": "73/72",
+        "rho_APS": "-119/60",
+        "cs_L23": "1/120",
+        "cs_FS": "119/120"
+      },
+      "2p": {
+        "dim": 2,
+        "eta_D": "-67/360",
+        "rho_APS": "-191/60",
+        "cs_L23": "49/120",
+        "cs_FS": "71/120"
+      },
+      "3": {
+        "dim": 3,
+        "eta_D": "9/16",
+        "rho_APS": "-59/15",
+        "cs_L23": "1/30",
+        "cs_FS": "29/30"
+      },
+      "3p": {
+        "dim": 3,
+        "eta_D": "-19/80",
+        "rho_APS": "-71/15",
+        "cs_L23": "19/30",
+        "cs_FS": "11/30"
+      },
+      "4": {
+        "dim": 4,
+        "eta_D": "-61/180",
+        "rho_APS": "-19/3",
+        "cs_L23": "5/6",
+        "cs_FS": "1/6"
+      },
+      "4p": {
+        "dim": 4,
+        "eta_D": "29/180",
+        "rho_APS": "-35/6",
+        "cs_L23": "1/12",
+        "cs_FS": "11/12"
+      },
+      "5": {
+        "dim": 5,
+        "eta_D": "-25/144",
+        "rho_APS": "-23/3",
+        "cs_L23": "1/6",
+        "cs_FS": "5/6"
+      },
+      "6": {
+        "dim": 6,
+        "eta_D": "-17/40",
+        "rho_APS": "-113/12",
+        "cs_L23": "7/24",
+        "cs_FS": "17/24"
+      }
+    },
+    "dCS_2_L23": "2/5",
+    "dCS_2_FS": "3/5",
+    "dCS_3_L23": "3/5",
+    "dCS_3_FS": "2/5",
+    "wrt_phase_kplus2": "0",
+    "bare_phase_k3": "1/5",
+    "spinor_diffs": {
+      "4p-2": "3/40",
+      "6-2": "17/60",
+      "2p-2": "2/5",
+      "6-4p": "5/24",
+      "2p-4p": "13/40",
+      "2p-6": "7/60"
+    }
+  },
+  "task3b": {
+    "E_cl_mh": 2910.8488082073154,
+    "hrel_triplet": {
+      "0.5": {
+        "dE_1dof": 0.0009633947848198954,
+        "dE_3dof": 0.002890184354459686,
+        "pct_Ecl": 9.929008838626848e-05
+      },
+      "0.25": {
+        "dE_1dof": 0.0022402597670021446,
+        "dE_3dof": 0.006720779301006434,
+        "pct_Ecl": 0.00023088726841657967
+      },
+      "0.1": {
+        "dE_1dof": 0.00396866321858214,
+        "dE_3dof": 0.011905989655746421,
+        "pct_Ecl": 0.000409021231957385
+      }
+    },
+    "hB_radial": {
+      "64": {
+        "alpha_B": 64.0,
+        "M_HB": 4.706370928916566,
+        "max_C2": 0.009034051492165827,
+        "uB_min": 0.9994975835145238,
+        "dE_hB_sub2": 7.674254864199455e-06,
+        "pct_Ecl": 2.7859352303208606e-07,
+        "portal_virial_bound": 0.00014438399342816036
+      },
+      "phi^12=322": {
+        "alpha_B": 321.996894379985,
+        "M_HB": 10.556549957224275,
+        "max_C2": 0.00017803357084007117,
+        "uB_min": 0.9999984166775749,
+        "dE_hB_sub2": 2.2414040491688196e-06,
+        "pct_Ecl": 7.777163631916027e-08,
+        "portal_virial_bound": 1.8677702114481352e-06
+      }
+    }
+  },
+  "gates": [
+    {
+      "name": "matches_layer23_etaD",
+      "passed": true,
+      "detail": "eta_D(1)=1079/720, eta_D(2)=73/72, eta_D(2')=-67/360, rho(2)=-119/60, rho(2')=-191/60"
+    },
+    {
+      "name": "orientation_flips_2over5_to_3over5",
+      "passed": true,
+      "detail": "+rho/2 gives 2/5 (= h_1), -rho/2 (Fintushel-Stern) gives 3/5 (NOT an SU(2)_3 weight!)"
+    },
+    {
+      "name": "wrt_shifted_phase_trivial_at_k3",
+      "passed": true,
+      "detail": "(k+2)*dCS = 0 mod 1 (trivial), k*dCS = 1/5 / 4/5 mod 1 (!= h_1)"
+    },
+    {
+      "name": "flat_symbol_schrodinger_identity",
+      "passed": true,
+      "detail": "int u_A^2 |grad pi|^2 = int [|grad tpi|^2 + (lap(u_A)/u_A) tpi^2] (exact; zero Lambda^4 divergence!)"
+    },
+    {
+      "name": "sparse_LU_casimir_vs_dense_eigh",
+      "passed": true,
+      "detail": "N=10 m=0 sub2: sparse_LU=-0.000499 vs dense_eigh=-0.000499 (rel=1.87e-04)"
+    },
+    {
+      "name": "hB_loop_completely_decoupled",
+      "passed": true,
+      "detail": "heavy h_B 1-loop shift < 1e-4% of E_cl (decouples completely!)"
+    },
+    {
+      "name": "portal_cannot_close_LSC_gap",
+      "passed": true,
+      "detail": "1-loop portal virial <= O(1e-4) << 2.88e-2 needed for Open #2 (-0.70% LSC gap)"
+    }
+  ]
+}

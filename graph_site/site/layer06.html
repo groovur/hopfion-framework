@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 6: Group-theoretic origin of φ</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']},
+  startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => document.documentElement.classList.add('math-ok'))}
+};
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.documentElement.classList.contains('math-ok')) {
+    const b = document.createElement('div'); b.className = 'mathwarn';
+    b.textContent = 'Math did not render: the MathJax script (cdn.jsdelivr.net) did not load or failed. Check the network / browser shields for this file.';
+    document.body.prepend(b);
+  }
+}, 4000));
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Derivation Graph</a>
+  <nav class="layers">
+<a href="root.html" title="Faddeev &amp; Niemi (root) (Faddeev–Niemi root &amp; density feedback)" class="tk-root">R</a><a href="layer01.html" title="Density feedback (Faddeev–Niemi root &amp; density feedback)" class="tk-root">1</a><a href="layer02.html" title="Parent Lagrangian (Faddeev–Niemi root &amp; density feedback)" class="tk-root">2</a><a href="layer03.html" title="Madelung / quantum-pressure comparison (Faddeev–Niemi root &amp; density feedback)" class="tk-root">3</a><a href="layer04.html" title="Double cover and the two tubes (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">4</a><a href="layer05.html" title="The group 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">5</a><a href="layer06.html" title="Group-theoretic origin of φ (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group here">6</a><a href="layer07.html" title="McKay correspondence (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">7</a><a href="layer08.html" title="Forcing the WZW level k = 3 (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">8</a><a href="layer09.html" title="E8 ⊃ SU(5)×SU(5) ⊃ SU(5) ⊃ SM/Z6, and the physical identification (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">9</a><a href="layer10.html" title="Modular flavour: Γ5 ≅ A5 ≅ I, double cover 2I (Double cover, 2I group theory &amp; particle embeddings)" class="tk-group">10</a><a href="layer11.html" title="The functional (one profile, two tubes) (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">11</a><a href="layer12.html" title="Derrick balance, E_geom, stability (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">12</a><a href="layer13.html" title="The swap: tube exchange, SU(2) path, mixing-angle field (The smoke ring: functional, Derrick balance &amp; swap)" class="tk-smoke">13</a><a href="layer14.html" title="Q_group = 10 as the holonomy order; the two φ routes (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">14</a><a href="layer15.html" title="The WZW level k = 3 and the Pentagon unification (k + 2 = 5) (Holonomy Q_group = 10 &amp; WZW k = 3 synthesis)" class="tk-vortex">15</a><a href="layer16.html" title="Unweighted-J4 equilibrium, thin-torus BPS, CMB scale, and A5 potential (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">16</a><a href="layer17.html" title="Variational bounds, two-of-three LSC algebra, thin-torus virial, Witten/AW embedding &amp; V*(k) k = 3 selection (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">17</a><a href="layer18.html" title="α cascade, radian pairing, Casimir k = 3 uniqueness, generation T-matrix, and CMB ratios (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">18</a><a href="layer19.html" title="Higgs adjoint-gap, C* flexibility, Out(2T)/colour invisibility, Brieskorn Σ(2,3,5), and GKO M(5,6) (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">19</a><a href="layer20.html" title="2D_n/SO(2r)_1 obstruction, semi-Dirac adjoint Cl_3 Polyakov, Brieskorn singularity, norm-11 trefoil &amp; Master Dictionary (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">20</a><a href="layer21.html" title="Bell 3D visibility, Fourier/Parseval/Malus Tsirelson, spectral zeta/q-Fibonacci/3-tier thermal, Rydberg &amp; Newton b* (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">21</a><a href="layer22.html" title="QCD/2I-orbifold core, emergent scalar-tensor gravity/cosmology/Kerr &amp; atomic QM/Hopf-fibre optics (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">22</a><a href="layer23.html" title="Poincaré 2I\S³ &amp; trefoil 2T\S³ chiral spectra, Chern–Simons, Ê₈ Casimir polarity &amp; ℂ² radial-modulus EFT-hedron (Soliton equilibrium, LSC algebra, α, scale ratios &amp; topological sectors)" class="tk-papers">23</a>    <a href="open.html" title="Open questions and exploratory nodes">open</a>
+  </nav>
+</header>
+<main>
+<div class="lhead">
+  <p class="crumbs"><a href="index.html">Index</a> · Layer 6</p>
+  <h1>Layer 6: Group-theoretic origin of φ</h1>
+<p class="trackline"><span class="track-pill tk-group">Double cover, 2I group theory &amp; particle embeddings</span></p>  <p class="counts">4 nodes —
+<span class="pill st-proven">4 PROVEN</span></p>
+  <div class="deps">
+    <div><b>Builds on</b> <a href="layer04.html">Layer 4</a> <a href="layer05.html">Layer 5</a></div>
+    <div><b>Used by</b> <a href="layer07.html">Layer 7</a> <a href="layer08.html">Layer 8</a> <a href="layer10.html">Layer 10</a> <a href="layer14.html">Layer 14</a> <a href="layer15.html">Layer 15</a> <a href="layer16.html">Layer 16</a> <a href="layer17.html">Layer 17</a> <a href="layer18.html">Layer 18</a> <a href="layer19.html">Layer 19</a> <a href="layer20.html">Layer 20</a> <a href="layer21.html">Layer 21</a> <a href="layer22.html">Layer 22</a> <a href="layer23.html">Layer 23</a></div>
+  </div>
+  <ol class="toc"><li><a href="#phi_in_2I">phi_in_2I</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#order10_elements_rotate_by_2pi_over_5">order10_elements_rotate_by_2pi_over_5</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#golden_equation">golden_equation</a> <span class="mini st-proven">PROVEN</span></li><li><a href="#galois_pairs">galois_pairs</a> <span class="mini st-proven">PROVEN</span></li></ol>
+</div>
+<section class="node kind-derived st-proven" id="phi_in_2I">
+  <div class="nhead">
+    <a class="nname" href="#phi_in_2I">phi_in_2I</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">319901a876a6</span>
+  </div>
+  <div class="tex">Traces $2\,\mathrm{Re}\,q$: the 24 elements of order 10 have $2\cos(\pi/5)=\varphi$ and $2\cos(3\pi/5)=-1/\varphi$; the 24 of order 5 have $2\cos(2\pi/5)=1/\varphi$ and $2\cos(4\pi/5)=-\varphi$; $\varphi=(1+\sqrt5)/2$ enters $2I$ as the trace of its order-10 elements (order $Q_{group}$).</div>
+  <details class="plain"><summary>plain statement</summary><p>traces 2 Re q: the 24 elements of order 10 have 2cos(pi/5) = phi and 2cos(3pi/5) = -1/phi; the 24 of order 5 have 2cos(2pi/5) = 1/phi and 2cos(4pi/5) = -phi; phi = (1 + sqrt5)/2 enters 2I as the trace of its order-10 elements (order Q_group)</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer05.html#2I_element_orders">2I_element_orders</a><span class="lay">Layer 5</span>, <a href="layer05.html#2I_conjugacy_classes">2I_conjugacy_classes</a><span class="lay">Layer 5</span>, <a href="layer05.html#Q_group">Q_group</a><span class="lay">Layer 5</span></dd><dt>Used by</dt><dd><a href="layer07.html#2I_irreducible_characters">2I_irreducible_characters</a><span class="lay">Layer 7</span>, <a href="layer15.html#alpha_four_term_selects_k3">alpha_four_term_selects_k3</a><span class="lay">Layer 15</span>, <a href="layer06.html#galois_pairs">galois_pairs</a><span class="lay">Layer 6</span>, <a href="layer10.html#golden_angle_from_axes">golden_angle_from_axes</a><span class="lay">Layer 10</span>, <a href="layer06.html#golden_equation">golden_equation</a><span class="lay">Layer 6</span>, <a href="layer06.html#order10_elements_rotate_by_2pi_over_5">order10_elements_rotate_by_2pi_over_5</a><span class="lay">Layer 6</span>, <a href="layer14.html#phi_routes_coincide">phi_routes_coincide</a><span class="lay">Layer 14</span>, <a href="layer08.html#q_matches_2I_trace">q_matches_2I_trace</a><span class="lay">Layer 8</span>, <a href="layer15.html#qdim_phi_only_at_k3">qdim_phi_only_at_k3</a><span class="lay">Layer 15</span></dd>    <dt>Check</dt><dd class="check">order 10: [1/2+-1/2*sqrt5, 1/2+1/2*sqrt5]; order 5: [-1/2+-1/2*sqrt5, -1/2+1/2*sqrt5]</dd>
+<dt>Proof</dt><dd><code>proof/layer6.py:36</code>      <details class="code"><summary>show the check code</summary><pre>             check=lambda: ((True, f&#39;order 10: {sorted(tr10, key=lambda v: v.float())}; order 5: {sorted(tr5, key=lambda v: v.float())}&#39;)
+                            if tr10 == {PHI, -inv_phi} and tr5 == {inv_phi, -PHI} and cos_ok
+                            else (False, f&#39;order 10: {tr10}; order 5: {tr5}; cos identities {cos_ok}&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="order10_elements_rotate_by_2pi_over_5">
+  <div class="nhead">
+    <a class="nname" href="#order10_elements_rotate_by_2pi_over_5">order10_elements_rotate_by_2pi_over_5</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">01e9ec39448a</span>
+  </div>
+  <div class="tex">An order-10 element $q$ of $2I$ rotates $\mathbb R^3$ (through the double cover) about the axis $\mathrm{Im}\,q$, a 5-fold axis of the icosahedron (the rotation has order 5). The 12 with $2\,\mathrm{Re}\,q=\varphi$ have eigenvalues $e^{\pm i\pi/5}$ (half-angle $\pi/5$) and rotate by $2\pi/5$; the other 12 ($2\,\mathrm{Re}\,q=-1/\varphi$, half-angle $3\pi/5$) rotate by $4\pi/5$. The lift halves the angle: $e^{i\pi/5}$ is the eigenvalue of the lift, $e^{2\pi i/5}=(e^{i\pi/5})^2$ the rotation phase.</div>
+  <details class="plain"><summary>plain statement</summary><p>an order-10 element q of 2I rotates R^3 (through the double cover) about the axis Im q, which is a 5-fold axis of the icosahedron (the rotation has order 5). The 12 with 2 Re q = phi have eigenvalues e^{+-i pi/5} (half-angle pi/5) and rotate by 2pi/5; the other 12 (2 Re q = -1/phi, half-angle 3pi/5) rotate by 4pi/5. The lift halves the angle: e^{i pi/5} is the eigenvalue of the lift, e^{2 pi i/5} = (e^{i pi/5})^2 the rotation phase</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer06.html#phi_in_2I">phi_in_2I</a><span class="lay">Layer 6</span>, <a href="layer04.html#double_cover">double_cover</a><span class="lay">Layer 4</span>, <a href="layer05.html#2I_element_orders">2I_element_orders</a><span class="lay">Layer 5</span>, <a href="layer05.html#2I_covers_icosahedral_group">2I_covers_icosahedral_group</a><span class="lay">Layer 5</span></dd><dt>Used by</dt><dd><a href="layer14.html#holonomy_phase_period_10">holonomy_phase_period_10</a><span class="lay">Layer 14</span></dd>    <dt>Check</dt><dd class="check">24 order-10 elements; each rotation fixes the axis Im q and has order 5; trace of the rotation = (2 Re q)^2 - 1: 12 with tr = phi = 1 + 2cos(2pi/5) (2 Re q = phi, half-angle pi/5), 12 with tr = -1/phi = 1 + 2cos(4pi/5) (2 Re q = -1/phi, half-angle 3pi/5)</dd>
+<dt>Proof</dt><dd><code>proof/layer6.py:44</code> · <code>chk_rot10()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_rot10():
+    el10 = [q_ for q_ in G if order(q_) == 10]
+    trs = []
+    for q_ in el10:
+        R_ = L5.rotation(q_)
+        tr = R_[0][0] + R_[1][1] + R_[2][2]
+        if tr != (2 * q_[0]) * (2 * q_[0]) - Q5(1):                   # tr R = 1 + 2cos(alpha) = 4cos^2(alpha/2) - 1
+            return (False, f&#39;trace relation fails for {q_}&#39;)
+        axis = (q_[1], q_[2], q_[3])
+        if tuple(sum((R_[i_][k_] * axis[k_] for k_ in range(3)), Q5(0)) for i_ in range(3)) != axis:
+            return (False, f&#39;axis Im q not fixed for {q_}&#39;)
+        P_ = _I3
+        for _ in range(5):
+            P_ = L5.rmul(P_, R_)
+        if P_ != _I3 or R_ == _I3:
+            return (False, f&#39;rotation of {q_} is not of order 5&#39;)
+        trs.append(tr)
+    n_phi, n_m = sum(1 for t_ in trs if t_ == PHI), sum(1 for t_ in trs if t_ == -inv_phi)
+    cos_rot = (sp.simplify(1 + 2 * sp.cos(2 * sp.pi / 5) - (1 + sp.sqrt(5)) / 2) == 0
+               and sp.simplify(1 + 2 * sp.cos(4 * sp.pi / 5) + (sp.sqrt(5) - 1) / 2) == 0)
+    ok = len(el10) == 24 and n_phi == 12 and n_m == 12 and cos_rot
+    return (True if ok else False,
+            f&#39;24 order-10 elements; each rotation fixes the axis Im q and has order 5; trace of the rotation = (2 Re q)^2 - 1: &#39;
+            f&#39;{n_phi} with tr = phi = 1 + 2cos(2pi/5) (2 Re q = phi, half-angle pi/5), {n_m} with tr = -1/phi = 1 + 2cos(4pi/5) &#39;
+            f&#39;(2 Re q = -1/phi, half-angle 3pi/5)&#39;)
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="golden_equation">
+  <div class="nhead">
+    <a class="nname" href="#golden_equation">golden_equation</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">aa9178dd6c12</span>
+  </div>
+  <div class="tex">$\varphi^2=\varphi+1$; the two roots of $x^2=x+1$ are $\varphi$ and $-1/\varphi$, both traces of order-10 elements.</div>
+  <details class="plain"><summary>plain statement</summary><p>phi^2 = phi + 1; the two roots of x^2 = x + 1 are phi and -1/phi, both traces of order-10 elements</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer06.html#phi_in_2I">phi_in_2I</a><span class="lay">Layer 6</span></dd><dt>Used by</dt><dd><a href="layer08.html#SU2_3_modular_S">SU2_3_modular_S</a><span class="lay">Layer 8</span>, <a href="layer18.html#alpha_cascade_delta1_and_anyonic_monodromy">alpha_cascade_delta1_and_anyonic_monodromy</a><span class="lay">Layer 18</span>, <a href="layer22.html#atomic_chameleon_screening_bo_separation_and_pauli_spin">atomic_chameleon_screening_bo_separation_and_pauli_spin</a><span class="lay">Layer 22</span>, <a href="layer22.html#binary_icosahedral_2I_character_table_and_su2_3_orbifold_spectrum">binary_icosahedral_2I_character_table_and_su2_3_orbifold_spectrum</a><span class="lay">Layer 22</span>, <a href="layer19.html#brieskorn_235_algebraic_uniqueness_and_midpoint">brieskorn_235_algebraic_uniqueness_and_midpoint</a><span class="lay">Layer 19</span>, <a href="layer14.html#circle_locus_selects_inverse_phi">circle_locus_selects_inverse_phi</a><span class="lay">Layer 14</span>, <a href="layer22.html#cosmology_audits_thawing_slope_and_harmonic_kerr_potential">cosmology_audits_thawing_slope_and_harmonic_kerr_potential</a><span class="lay">Layer 22</span>, <a href="layer06.html#galois_pairs">galois_pairs</a><span class="lay">Layer 6</span>, <a href="layer18.html#generation_T_matrix_ordering_and_lucas_identity">generation_T_matrix_ordering_and_lucas_identity</a><span class="lay">Layer 18</span>, <a href="layer21.html#golden_q_oscillator_algebra_coherent_states_and_knot_thermo">golden_q_oscillator_algebra_coherent_states_and_knot_thermo</a><span class="lay">Layer 21</span>, <a href="layer14.html#golden_torus_two_tube_partition">golden_torus_two_tube_partition</a><span class="lay">Layer 14</span>, <a href="layer21.html#golden_tower_binet_lucas_and_rydberg_offset">golden_tower_binet_lucas_and_rydberg_offset</a><span class="lay">Layer 21</span>, <a href="layer18.html#golden_tower_spectral_closure_and_baker_transcendence">golden_tower_spectral_closure_and_baker_transcendence</a><span class="lay">Layer 18</span>, <a href="layer20.html#icosahedral_2I_rank4_isotropy">icosahedral_2I_rank4_isotropy</a><span class="lay">Layer 20</span>, <a href="layer16.html#icosahedral_A5_potential_uniqueness_and_LSC_lock">icosahedral_A5_potential_uniqueness_and_LSC_lock</a><span class="lay">Layer 16</span>, <a href="layer23.html#koide_z3_fourier_identity_and_wzw_angle">koide_z3_fourier_identity_and_wzw_angle</a><span class="lay">Layer 23</span>, <a href="layer17.html#lsc_two_of_three_equivalence_and_gap_cancellation">lsc_two_of_three_equivalence_and_gap_cancellation</a><span class="lay">Layer 17</span>, <a href="layer21.html#pentagon_trig_and_icosahedral_newton_series_1d_bstar">pentagon_trig_and_icosahedral_newton_series_1d_bstar</a><span class="lay">Layer 21</span>, <a href="layer22.html#qcd_tower_cutoff_and_uv_scale_identifications">qcd_tower_cutoff_and_uv_scale_identifications</a><span class="lay">Layer 22</span>, <a href="layer16.html#radial_pohozaev_equivalence">radial_pohozaev_equivalence</a><span class="lay">Layer 16</span>, <a href="layer22.html#semidirac_deff_43_14_and_wzw_qcd_matching">semidirac_deff_43_14_and_wzw_qcd_matching</a><span class="lay">Layer 22</span>, <a href="layer21.html#spectral_zeta_fibonacci_qoscillator_and_three_tier_thermal">spectral_zeta_fibonacci_qoscillator_and_three_tier_thermal</a><span class="lay">Layer 21</span>, <a href="layer19.html#su2_1_majorana_and_model2_k1">su2_1_majorana_and_model2_k1</a><span class="lay">Layer 19</span>, <a href="layer20.html#trefoil_free_norm11_vs_satellite_unit_and_SM_Z6_charge">trefoil_free_norm11_vs_satellite_unit_and_SM_Z6_charge</a><span class="lay">Layer 20</span>, <a href="layer22.html#vainshtein_chameleon_screening_halo_geff_and_scale_modulus">vainshtein_chameleon_screening_halo_geff_and_scale_modulus</a><span class="lay">Layer 22</span>, <a href="layer17.html#vstar_unification_and_multi_mu_k3_selection">vstar_unification_and_multi_mu_k3_selection</a><span class="lay">Layer 17</span></dd>    <dt>Check</dt><dd class="check">phi^2 - phi - 1 = 0 and (-1/phi)^2 + 1/phi - 1 = 0 exactly</dd>
+<dt>Proof</dt><dd><code>proof/layer6.py:81</code>      <details class="code"><summary>show the check code</summary><pre>                [N_phi], check=lambda: ((True, &#39;phi^2 - phi - 1 = 0 and (-1/phi)^2 + 1/phi - 1 = 0 exactly&#39;)
+                                        if PHI * PHI == PHI + 1 and inv_phi * inv_phi == Q5(1) - inv_phi else (False, &#39;no&#39;)))
+</pre></details></dd>  </dl>
+</section>
+<section class="node kind-derived st-proven" id="galois_pairs">
+  <div class="nhead">
+    <a class="nname" href="#galois_pairs">galois_pairs</a>
+    <span class="badge status">PROVEN</span>
+    <span class="badge kind">DERIVED</span>
+    <span class="hash" title="node hash (name, statement, check, parents)">2aef949bd47d</span>
+  </div>
+  <div class="tex">$\sigma:\sqrt5\to-\sqrt5$ is a field automorphism of $\mathbb Q(\sqrt5)$ with $\sigma(\varphi)=-1/\varphi$ and $\sigma(1/\varphi)=-\varphi$; it maps the trace of every class of $2I$ to the trace of a class of the same size and element order, swapping the two order-10 classes and the two order-5 classes.</div>
+  <details class="plain"><summary>plain statement</summary><p>sigma: sqrt5 -&gt; -sqrt5 is a field automorphism of Q(sqrt5) with sigma(phi) = -1/phi and sigma(1/phi) = -phi; it maps the trace of every class of 2I to the trace of a class of the same size and element order, swapping the two order-10 classes and the two order-5 classes</p></details>
+  <dl class="meta">
+<dt>Depends on</dt><dd><a href="layer06.html#phi_in_2I">phi_in_2I</a><span class="lay">Layer 6</span>, <a href="layer06.html#golden_equation">golden_equation</a><span class="lay">Layer 6</span></dd><dt>Used by</dt><dd><a href="layer07.html#2I_irreducible_characters">2I_irreducible_characters</a><span class="lay">Layer 7</span></dd>    <dt>Check</dt><dd class="check">sigma(phi) = 1/2+-1/2*sqrt5, sigma(1/phi) = -1/2+-1/2*sqrt5; every class trace maps to the trace of a class of the same size and order: True</dd>
+<dt>Proof</dt><dd><code>proof/layer6.py:90</code> · <code>chk_galois()</code>      <details class="code"><summary>show the check code</summary><pre>def chk_galois():
+    hom = all(gal(x_ * y_) == gal(x_) * gal(y_) and gal(x_ + y_) == gal(x_) + gal(y_)
+              for x_ in (PHI, inv_phi, Q5(1, 1), Q5(3, -2)) for y_ in (PHI, Q5(2, 1), Q5(-1, 3)))
+    sends = gal(PHI) == -inv_phi and gal(inv_phi) == -PHI
+    pairs = all(any(t2 == gal(t1) and n2 == n1 and o2 == o1 for t2, n2, o2 in cls_tr) for t1, n1, o1 in cls_tr)
+    return (True if hom and sends and pairs else False,
+            f&#39;sigma(phi) = {gal(PHI)}, sigma(1/phi) = {gal(inv_phi)}; every class trace maps to the trace of a class of the same &#39;
+            f&#39;size and order: {pairs}&#39;)
+</pre></details></dd>  </dl>
+</section>
+<p class="pager"><a href="layer05.html">← Layer 5: The group 2I</a><a class="right" href="layer07.html">Layer 7: McKay correspondence →</a></p>
+</main>
+<footer>Generated from <code>proof/</code> by <code>graph_site/build.py</code>. Statuses are the exact checks of the graph engine.</footer>
+</body>
+</html>

@@ -1673,6 +1673,230 @@ N_df_backreaction_bi_signs = Node(
 N_df_backreaction_bi_signs.tex = r'''Exact density-feedback sign theorems for light knots and Jackiw--Rebbi fermions: (i) on the strictly null 3+1D Ra\~nada $(1,1)$ Hopfion ($\mathcal{S}=\mathcal{P}\equiv 0$), full nonlinear Born--Infeld electrodynamics satisfies $\mathbf{D}\equiv\mathbf{E}$ and $\mathbf{H}\equiv\mathbf{B}$ identically even at $E_0=b$ (nonlinearity activates only in multi-knot collisions), while chameleon-screened Hopfield mixing $\eta(\rho)=\eta_0/(1+\beta^*\rho)$ obeys $\partial n_{\mathrm{eff}}/\partial\rho=-\eta_0\beta^*/[2(1+\beta^*\rho)^2 n_{\mathrm{eff}}]<0$ strictly (anti-guiding/defocusing, not Kerr self-focusing); (ii) everywhere inside the two-tube wall ($m_3<0$), $\delta\Delta_{\mathrm{JR}}/\delta u_A(r)<0$ strictly, so variational Yukawa backreaction $\min(E_{\mathrm{bos}}+\gamma_F\Delta_{\mathrm{JR}})$ stiffens $u_A$ and lowers $\Delta_{\mathrm{JR}}$ (self-stabilizing negative feedback), opposite to non-variational scalar density injection $+\rho_\psi$ (wall-melting runaway).'''
 
 
+# ------------------------------------------------------------------ 17. Two-condensate S^3 domain-wall tension, Higgs-to-chiral width & alpha_B exclusion window
+def chk_two_condensate_s3_dw_higgs_and_alphaB():
+    # 1. Exact 6x6 quadratic two-condensate Lagrangian diagonalization for canonical unit-S^3 f_rel
+    vA, vB, eps_l, mA, mR, aB = sp.symbols('v_A v_B eps m_A m_R alpha_B', positive=True)
+    K_mat = sp.diag(2 * vA**2, 2 * vA**2, 2 * vA**2, 2 * vB**2, 2 * vB**2, 2 * vB**2)
+    I3_mat = sp.eye(3)
+    M_mat = 5 * eps_l * sp.BlockMatrix([[I3_mat, -I3_mat], [-I3_mat, I3_mat]]).as_explicit()
+    eigs = (K_mat.inv() * M_mat).eigenvals()
+    f_rel_sq = 2 * vA**2 * vB**2 / (vA**2 + vB**2)
+    m_rel_sq_target = sp.simplify(5 * eps_l / f_rel_sq)
+    ok_diag = (eigs.get(sp.Integer(0)) == 3
+               and any(sp.simplify(ev - m_rel_sq_target) == 0 and mult == 3 for ev, mult in eigs.items()))
+
+    # 2. Exact Higgs-to-3-chiral-Goldstones pair width from L_kin = (v_A + h_A/sqrt(2))^2 |d q_A|^2
+    # s_A = S_cm + (aB/(1+aB)) s_rel, pi = f_rel s_rel => g = (1/(sqrt(2) v_A)) * (aB/(1+aB))
+    g_hpipi = (aB / (1 + aB)) / (sp.sqrt(2) * vA)
+    beta_ph = sp.sqrt(1 - 4 * mR**2 / mA**2)
+    Gamma_3pi = sp.simplify(3 * g_hpipi**2 * mA**3 / (32 * sp.pi) * (1 - 2 * mR**2 / mA**2)**2 * beta_ph)
+    Gamma_expected = 3 * mA**3 / (64 * sp.pi * vA**2) * (aB / (1 + aB))**2 * (1 - 2 * mR**2 / mA**2)**2 * beta_ph
+    ok_width_sym = (sp.simplify(Gamma_3pi - Gamma_expected) == 0)
+    vA_ew = 246.22 / math.sqrt(2.0)
+    Gamma_ew_asymp = 3.0 * (125.10**3) / (64.0 * math.pi * vA_ew**2)
+    ok_width_num = (abs(Gamma_ew_asymp - 0.964) < 0.002)
+
+    # 3. Exact geodesic domain-wall integral J_dw^geod on S^3 (verified = global min by curved-S^3 relaxation)
+    th12 = math.acos(-0.25)
+    ths = np.linspace(0.0, th12, 4001)
+    i3_vals = -np.cos(ths) + 2.0 * np.sin(ths)**2 * np.cos(ths) - (2.0 * math.sqrt(15.0) / 9.0) * np.sin(ths)**3
+    J_geod = float(np.trapezoid(np.sqrt(2.0 * np.maximum(i3_vals + 1.0, 0.0)), ths))
+    c_dw = J_geod / math.sqrt(5.0)
+    # ZKO bound sigma_dw^(1/3) <= 1 MeV vs m_rel >= 62.55 GeV pincer at ew scale (alpha_B = phi^12)
+    phi_f = (1.0 + math.sqrt(5.0)) / 2.0
+    aB_12 = phi_f**12
+    f_rel_ew12 = math.sqrt(2.0 * aB_12 / (1.0 + aB_12)) * vA_ew
+    m_zko_max_GeV = (1e-3)**3 / (c_dw * f_rel_ew12**2)  # ~ 2.61e-14 GeV = 26.1 ueV
+    sigma13_65GeV = (c_dw * 65.0 * f_rel_ew12**2) ** (1.0 / 3.0)
+    dNeff_3_bbn = (4.0 / 7.0) * 3.0 * (10.75 / 10.75)**(4.0 / 3.0)
+    ok_dw = (abs(J_geod - 1.419446) < 1e-5
+             and abs(c_dw - 0.634795) < 1e-4
+             and abs(m_zko_max_GeV - 2.607e-14) < 5e-16
+             and abs(sigma13_65GeV - 135.6) < 0.2
+             and abs(dNeff_3_bbn - 12.0 / 7.0) < 1e-12)
+
+    # 4. 1-loop B_mu + h_B Coleman-Weinberg naturalness at physical cutoff Lambda_UV = M_Pl_full / phi^6
+    # Matches Stage 0 / Stage 5 exact convention: lam_A = 1/(64 mu beta_MH), e^2 = 1/(8 phi^6), v_A_sol = 2*sqrt(mu).
+    lam_f = phi_f**6
+    mu_f = 3.0 - phi_f
+    e2_f = 1.0 / (8.0 * lam_f)
+    lamA_R1 = 1.0 / (64.0 * mu_f * 0.72235)
+    MPl_full = 1.22089e19
+    Lam_UV = MPl_full / lam_f
+    vA_sol = 2.0 * math.sqrt(mu_f)
+    def nat_R1_ew(aB_val):
+        MV_GeV = math.sqrt(2.0 * e2_f * (1.0 + aB_val)) * vA_ew
+        MV0_GeV = math.sqrt(2.0 * e2_f) * vA_ew
+        ln_uv = math.log(Lam_UV / MV_GeV)
+        lamAB = -(12.0 * e2_f**2 / (16.0 * math.pi**2)) * ln_uv + e2_f**2 / (4.0 * math.pi**2)
+        c_w = (3.0 * e2_f / (16.0 * math.pi**2)) * (MV_GeV**2) * (math.log((MV_GeV / Lam_UV)**2) - 1.0 / 3.0)
+        c_wo = (3.0 * e2_f / (16.0 * math.pi**2)) * (MV0_GeV**2) * (math.log((MV0_GeV / Lam_UV)**2) - 1.0 / 3.0)
+        dm2_B = -2.0 * (c_w - c_wo)
+        mA2 = 4.0 * lamA_R1 * (vA_ew**2)
+        mB2 = mA2 * aB_val
+        dm2_hB = (lamAB / (16.0 * math.pi**2)) * mB2 * (math.log(mB2 / (Lam_UV**2)) - 1.0)
+        return abs(dm2_B + dm2_hB) / mA2
+
+    nat_10, nat_12, nat_20 = nat_R1_ew(phi_f**10), nat_R1_ew(phi_f**12), nat_R1_ew(phi_f**20)
+    ok_nat = (abs(nat_10 - 0.5255) < 0.005 and abs(nat_12 - 1.3575) < 0.01 and abs(nat_20 - 60.27) < 0.2)
+
+    # 5. Exact tree-level gamma-B_mu kinetic-mixing diagonalization & 1-loop a_e shift |Delta alpha^-1| < 1e-6
+    eps_km = sp.symbols('eps_km', real=True)
+    K_km = sp.Matrix([[1, eps_km], [eps_km, 1]])
+    M_km = sp.Matrix([[0, 0], [0, 1]])
+    T_km = sp.Matrix([[1, -eps_km / sp.sqrt(1 - eps_km**2)], [0, 1 / sp.sqrt(1 - eps_km**2)]])
+    ok_km_sym = (sp.simplify(T_km.T * K_km * T_km) == sp.eye(2)
+                 and sp.simplify((T_km.T * M_km * T_km)[0, 0]) == 0
+                 and T_km[0, 0] == 1 and T_km[1, 0] == 0)
+    aem_inv = 137.035999177
+    e_em = math.sqrt(4.0 * math.pi / aem_inv)
+    eps_1l = e_em * math.sqrt(e2_f) / (16.0 * math.pi**2) * 10.0
+    m_e_GeV = 0.51099895e-3
+    MV_ew12 = math.sqrt(mu_f * phi_f**12 / lam_f) * (vA_ew / vA_sol)
+    da_inv_ew12_km = aem_inv * (eps_1l**2) * (2.0 / 3.0) * (m_e_GeV / MV_ew12)**2
+    ok_km_num = (da_inv_ew12_km < 1e-14)
+
+    return (ok_diag and ok_width_sym and ok_width_num and ok_dw and ok_nat and ok_km_sym and ok_km_num,
+            f'f_rel^2=2vA^2vB^2/(vA^2+vB^2) & m_rel^2=5eps/f_rel^2 exact; Gamma(hA->3pi)|_ew={Gamma_ew_asymp:.3f} GeV; '
+            f'J_dw^geod={J_geod:.6f}, c_dw={c_dw:.5f}, m_rel^ZKO={m_zko_max_GeV*1e15:.2f} ueV vs sigma13(65GeV)={sigma13_65GeV:.1f} GeV; '
+            f'Regime-I ew nat(phi^10,phi^12,phi^20)=({nat_10:.2f},{nat_12:.2f},{nat_20:.1f}); '
+            f'KM diag Delta alpha^-1(0)=0, |Delta alpha^-1|_KM(ew phi^12)={da_inv_ew12_km:.2e}<<1e-6')
+
+
+N_two_cond_s3_dw_exclusion = Node(
+    'two_condensate_s3_domain_wall_higgs_decay_and_alphaB_exclusion', 'DERIVED',
+    'Exact two-condensate S^3 domain-wall tension, Higgs-to-chiral pair width, 4-field Proca collapse cliff, '
+    'gamma-B_mu kinetic-mixing alpha^-1 bound, and conditional dynamical alpha_B exclusion window: '
+    '(1) direct 6x6 diagonalization of the quadratic two-condensate Lagrangian v_A^2|d q_A|^2 + v_B^2|d q_B|^2 '
+    '- eps_lock(I_3(q_A q_B^-1) + 1) fixes the unique canonical unit-S^3 decay constant '
+    'f_rel^2 = 2 v_A^2 v_B^2 / (v_A^2 + v_B^2) and chiral mass m_rel^2 = 5 eps_lock / f_rel^2; '
+    '(2) the exact radial-to-chiral derivative coupling L = (1/(sqrt(2) v_A))*(alpha_B/(1+alpha_B))*h_A|d pi|^2 '
+    'yields sum_{a=1}^3 Gamma(h_A -> pi_a pi_a) = 3 m_{H,A}^3 / (64 pi v_A^2) * (alpha_B/(1+alpha_B))^2 * '
+    '(1 - 2 m_rel^2/m_{H,A}^2)^2 * sqrt(1 - 4 m_rel^2/m_{H,A}^2) (= 0.964 GeV >> 4.07 MeV at v_A = v_EW/sqrt(2), '
+    'm_{H,A} = 125.1 GeV, alpha_B >> 1, excluding light m_rel < 62.55 GeV whenever h_A is the SM Higgs); '
+    '(3) full 3-component curved-S^3 kink minimization between adjacent regular-4-simplex minima of I_3 '
+    '(Euler-Lagrange residual 6.6e-12) snaps back onto the straight great circle (off-geodesic deviation 1.2e-12), '
+    'proving the straight geodesic is the true minimum-tension S^3 domain wall with exact continuum tension '
+    'sigma_dw^min = (J_dw^geod / sqrt(5)) m_rel f_rel^2 = 0.63480 m_rel f_rel^2 (J_dw^geod = 1.419446; discrete 0.63469); '
+    '(4) 4-field axisymmetric relaxation pins the N = 64 Proca spinodal cliff to alpha_{B,crit}^(64) in (phi^8 = 46.98, 56.0] '
+    '(so bare phi^2, phi^5, phi^6, phi^8 all collapse); at N = 128, alpha_B = 64 fails |D| < 5e-3 even after 3500 iterations '
+    '(u_{A,min} drifts from 0.192 at N=64 to 0.099 at N=128, D = +5.14e-3), leaving alpha_B in {phi^10, phi^12} as the '
+    'sole continuum-verified golden-tower survivors (non-gating screened J_{4,B}/J_{2a} offset -2.46% to -2.61%, Richardson -2.52% to -2.81%); '
+    '(5) exact tree-level gamma-B_mu kinetic-mixing diagonalization leaves Delta alpha^-1(q^2 = 0) = 0 identically '
+    'and gives zero dark-knot millicharge under the massless photon; the 1-loop a_e-extracted shift clears '
+    '|Delta alpha^-1| < 1e-6 by 5-9 orders of magnitude at ew (4.5e-16 to 1.2e-15 KM-only, 1.3e-11 to 3.5e-11 direct; '
+    'cannot supply the -6.9e-7 residual, which would need direct q_A=1 at M_V = 1.62 GeV) while failing at me/hadron; '
+    '(6) across all 2 regimes x 3 energy scales (me, hadron, ew): both me and hadron scales are hard-excluded '
+    'by staying thermally coupled through BBN (T_dec < 1 MeV, Delta N_eff^BBN = 1.71-2.29 >> 0.28) and |Delta alpha^-1| > 1e-6; '
+    'an unconditional native dynamical window is empty everywhere (assuming SM thermal contact, standard cosmology, and ZKO) '
+    'because at ew scale (v_A = 174.10 GeV, f_rel = 245.8 GeV) native ZKO domain-wall safety '
+    '(sigma_dw^(1/3) <= 1 MeV) forces m_rel <= 26.1 ueV while BBN Delta N_eff = 1.71 (T_dec = 1.27-3.41 MeV) and '
+    'invisible-Higgs closure require m_rel >= 10 MeV and > 62.55 GeV respectively (sigma_dw^(1/3) = 135.6 GeV); '
+    'the sole continuum-verified surviving dynamical window is pre-SM ew-scale Regime I at alpha_B in {phi^10, phi^12} '
+    '(M_V = 229-369 GeV, m_{H,B} = 483-782 GeV, 1-loop naturalness 0.53-1.36 at Lambda_UV = M_Pl/phi^6 = 6.80e17 GeV; '
+    'phi^20 fails at 60.3; SM coupling of the 43.6 GeV neutral scalar h_A remains open), '
+    'strictly conditional on eliminating the 5-vacuum domain walls (2I-orbifold gauge identification, v_B > H_inf, or bias >= 1.6e-18 GeV^4)',
+    [N_gauged_c2_proca, N_two_condensate_goldstone, N_e8_cubic_I3_and_wrt],
+    check=chk_two_condensate_s3_dw_higgs_and_alphaB)
+N_two_cond_s3_dw_exclusion.tex = r'''Exact two-condensate $S^3$ domain-wall, Higgs-decay, $\alpha^{-1}$ kinetic-mixing, and $\alpha_B$ exclusion theorem: (i) $6\times 6$ diagonalisation fixes $f_{\mathrm{rel}}^2=\tfrac{2v_A^2 v_B^2}{v_A^2+v_B^2}$ and $m_{\mathrm{rel}}^2=5\varepsilon_{\mathrm{lock}}/f_{\mathrm{rel}}^2$; (ii) $\sum_{a=1}^3\Gamma(h_A\to\pi_a\pi_a)=\tfrac{3 m_{H,A}^3}{64\pi v_A^2}(\tfrac{\alpha_B}{1+\alpha_B})^2(1-\tfrac{2m_{\mathrm{rel}}^2}{m_{H,A}^2})^2\beta$ ($0.964\,\mathrm{GeV}$ at $v_A=v_{\mathrm{EW}}/\sqrt{2}$); (iii) curved-$S^3$ kink minimisation snaps onto the straight great circle ($\sigma_{\mathrm{dw}}^{\min}=0.63480\,m_{\mathrm{rel}}f_{\mathrm{rel}}^2$); (iv) the $N=64$ spinodal cliff sits at $\alpha_{B,\mathrm{crit}}^{(64)}\in(\varphi^8,56]$, while at $N=128$, $\alpha_B=64$ fails $|D|<5\times 10^{-3}$ at $3500$ iters, leaving $\{\varphi^{10},\varphi^{12}\}$ as the sole continuum-verified survivors; (v) exact $\gamma$--$B_\mu$ kinetic-mixing diagonalisation gives $\Delta\alpha^{-1}(0)=0$, zero dark millicharge, and $|\Delta\alpha^{-1}|_{\mathrm{KM}}\sim 10^{-15}\ll 10^{-6}$ at EW while failing at $m_e$/hadron; (vi) $m_e$/hadron scales are excluded by BBN coupling ($\Delta N_{\mathrm{eff}}^{\mathrm{BBN}}=1.71\text{--}2.29$) and $|\Delta\alpha^{-1}|>10^{-6}$, native domain-wall safety ($m_{\mathrm{rel}}\le 26.1\,\mu\mathrm{eV}$) clashes with BBN/Higgs ($m_{\mathrm{rel}}\ge 10\,\mathrm{MeV}/62.55\,\mathrm{GeV}$), leaving pre-SM EW-scale $\alpha_B\in\{\varphi^{10},\varphi^{12}\}$ ($M_V=229\text{--}369\,\mathrm{GeV}$, $|\delta m_A^2|/m_A^2=0.53\text{--}1.36$; $43.6\,\mathrm{GeV}$ $h_A$ SM coupling open) as the sole conditional window (requiring $2I$-orbifold vacuum identification, $v_B>H_{\mathrm{inf}}$, or explicit bias).'''
+
+
+# ------------------------------------------------------------------ 18. Klinkhamer-Volovik q-theory CC audit: Gibbs-Duhem, Starobinsky R^2, fixed-mu_c theorem & CS Maxwell obstruction
+def chk_q_theory_cc_theorems():
+    # 1. Exact covariant 4-form Gibbs-Duhem identity & shifted zero-CC equilibrium
+    q, q0, chi_inv, C_sh, s_g, F_inv = sp.symbols('q q0 chi_inv C s_g F_inv', positive=True)
+    eps_fn = sp.Function('eps')
+    dL_dsg = sp.simplify(sp.diff(-s_g * eps_fn(F_inv / s_g), s_g).subs(F_inv, q * s_g))
+    ok_gd = sp.simplify(-dL_dsg - (eps_fn(q) - q * sp.diff(eps_fn(q), q))) == 0
+    eps_quad = (chi_inv / (2 * q0**2)) * (q - q0)**2 + C_sh
+    sol_q2 = sp.solve(sp.simplify(eps_quad - q * sp.diff(eps_quad, q)), q**2)[0]
+    ok_shift = sp.simplify(sol_q2 - q0**2 * (1 + 2 * C_sh / chi_inv)) == 0
+
+    # 2. Exact algebraic reduction of non-minimal f(q) = M_Pl^2 (1 + k_G dq/q0) to Starobinsky R + R^2/(6 M_S^2)
+    dq, R, Mpl, k_G, H2, dV = sp.symbols('dq R M_Pl k_G H2 dV', positive=True)
+    L_eff = sp.Rational(1, 2) * Mpl**2 * (1 + k_G * dq / q0) * R - (chi_inv / (2 * q0**2)) * dq**2
+    dq_st = sp.solve(sp.diff(L_eff, dq), dq)[0]
+    c_R2 = sp.simplify(sp.diff(L_eff.subs(dq, dq_st), R, 2) / 2)
+    M_S_sq = sp.simplify(Mpl**2 / (12 * c_R2))
+    ok_starob = (sp.simplify(c_R2 - k_G**2 * Mpl**4 / (8 * chi_inv)) == 0
+                 and sp.simplify(M_S_sq - 2 * chi_inv / (3 * k_G**2 * Mpl**2)) == 0)
+
+    # 3. Exact fixed-mu_c de Sitter theorem: H^4 terms cancel identically leaving 3 M_Pl^2 H^2 = dV
+    K_q = Mpl**2 * (q / q0)
+    eps_0 = (chi_inv / (2 * q0**2)) * (q - q0)**2
+    q_H2 = sp.solve(sp.diff(eps_0, q) - 6 * sp.diff(K_q, q) * H2, q)[0]
+    eq_H2 = sp.expand(3 * H2 * K_q.subs(q, q_H2) - (eps_0.subs(q, q_H2) + dV))
+    ok_fixed_mu = sp.simplify(eq_H2 - (3 * Mpl**2 * H2 - dV)) == 0
+
+    # 4. Exact numerical scales at framework chi_inv = (M_Pl_full / phi^6)^4, M_Pl_red = M_Pl_full/sqrt(8 pi), k_G = 1
+    phi_f = (1.0 + math.sqrt(5.0)) / 2.0
+    Mpl_full = 1.22089e19
+    Mpl_red = Mpl_full / math.sqrt(8.0 * math.pi)
+    Lam_UV = Mpl_full / (phi_f**6)
+    M_S_GeV = math.sqrt(2.0 / 3.0) * (Lam_UV**2) / Mpl_red
+    H0_GeV = 1.437e-42
+    rho_rem_H0 = 18.0 * (Mpl_red**4) * (H0_GeV**4) / (Lam_UV**4)
+    ok_num = (abs(M_S_GeV / 1.552e17 - 1.0) < 0.01 and rho_rem_H0 / 2.5e-47 < 1e-115)
+
+    # 5. Composite Chern-Simons 4-form q_CS = E_z B_z / sqrt(-g) isotropic GD vs Maxwell tracelessness & parallel-z stress
+    N_s, a1, a2, a3, E_z, B_z, q_sym = sp.symbols('N a1 a2 a3 E_z B_z q_sym', positive=True)
+    sg = N_s * a1 * a2 * a3
+    q_cs = (E_z * B_z) / sg
+    L_top = -sg * eps_fn(q_cs)
+    T00_t = sp.simplify((N_s / sg) * sp.diff(L_top, N_s))
+    T11_t = sp.simplify((a1 / sg) * sp.diff(L_top, a1))
+    T33_t = sp.simplify((a3 / sg) * sp.diff(L_top, a3))
+    gd_exp = (eps_fn(q_sym) - q_sym * sp.diff(eps_fn(q_sym), q_sym)).subs(q_sym, q_cs)
+    L_max = sg * (sp.Rational(1, 2) * E_z**2 / (N_s**2 * a3**2) - sp.Rational(1, 2) * B_z**2 / (a1**2 * a2**2))
+    s1 = {N_s: 1, a1: 1, a2: 1, a3: 1}
+    T00_m = sp.simplify(((N_s / sg) * sp.diff(L_max, N_s)).subs(s1))
+    T11_m = sp.simplify(((a1 / sg) * sp.diff(L_max, a1)).subs(s1))
+    T22_m = sp.simplify(((a2 / sg) * sp.diff(L_max, a2)).subs(s1))
+    T33_m = sp.simplify(((a3 / sg) * sp.diff(L_max, a3)).subs(s1))
+    trace_m = sp.simplify(T00_m + T11_m + T22_m + T33_m)
+    aniso = sp.simplify(T11_m - T33_m)
+    ok_cs = (sp.simplify(T00_t - T11_t) == 0 and sp.simplify(T11_t - T33_t) == 0
+             and sp.simplify(T00_t + gd_exp) == 0 and trace_m == 0 and sp.simplify(aniso - (E_z**2 + B_z**2)) == 0)
+
+    return (ok_gd and ok_shift and ok_starob and ok_fixed_mu and ok_num and ok_cs,
+            f'Gibbs-Duhem rho_vac=eps-q*eps\' exact (q_new^2=q0^2(1+2C/chi^-1)); '
+            f'non-minimal G(q) -> exact Starobinsky M_S=sqrt(16pi/3)*M_Pl/phi^12={M_S_GeV:.2e} GeV; '
+            f'fixed-mu_c theorem: 3 M_Pl_red^2 H^2 = dV exact; finite-H0 remnant={rho_rem_H0:.2e} GeV^4 (~5e-118 rho_L); '
+            f'pure q_CS isotropic GD, Maxwell traceless (T^mu_mu=0) & parallel-z T11-T33=E_z^2+B_z^2>=2|q_CS|')
+
+
+N_q_theory_cc = Node(
+    'condensate_q_theory_gibbs_duhem_starobinsky_and_fixed_mu_theorems', 'DERIVED',
+    'Exact algebraic and cosmological-audit theorems for coupling a conserved Klinkhamer-Volovik 4-form '
+    'vacuum variable q (F_4 = dA_3 = q sqrt(-g) eps_4) to a non-SUSY condensate EFT [exploratory extension; '
+    'not part of the minimal scalar-tensor vacuum action]: '
+    '(1) exact covariant metric variation yields the Gibbs-Duhem vacuum energy T_mn = -(eps(q) - q eps\'(q)) g_mn, '
+    'so any constant shift C = Lambda_UV^4 + lam_A v_A^4 + lam_B v_B^4 admits a zero-CC equilibrium '
+    'q_new^2 = q_0^2(1 + 2 C / chi^-1) with zero Lagrangian fine-tuning (fractional shifts dq/q_0 = 7.0e-60 '
+    'for EW-scale equal-quartic Path B phi^12, 5.5e-64 for EWSB, 7.5e-75 for QCD at chi^-1 = Lambda_UV^4 = (M_Pl/phi^6)^4); '
+    '(2) non-minimal gravitational coupling f(q) = M_Pl_red^2 (1 + k_G dq/q_0) reduces algebraically and exactly to '
+    'Starobinsky gravity (M_Pl_red^2/2)(R + R^2/(6 M_S^2)) with M_S^2 = 2 chi^-1 / (3 k_G^2 M_Pl_red^2), giving '
+    'M_S = sqrt(16 pi / 3) M_Pl / phi^12 = 1.55e17 GeV at k_G = 1 (Yukawa range 1.3e-33 m, zero shift to flat-space '
+    'Q_H = 1 solitons and Cassini; Planck P_s at k_G ~ 5173); '
+    '(3) exact fixed-mu_c theorem: for a strictly conserved 3-form with mu_c = eps\'(q_0) fixed in a pre-transition '
+    'vacuum, adding a transition shift dV yields exact cancellation of H^4 terms leaving 3 M_Pl_red^2 H_dS^2 = dV '
+    '(proving conserved q-theory does not dynamically wipe out arbitrary later phase transitions at fixed mu_c; '
+    'it reduces Lagrangian fine-tuning to the single global equilibrium condition mu_c = mu_final, '
+    'under which post-transition q-oscillations give negligible Omega_osc/Omega_DM <= 5.4e-47 even in an instant quench); '
+    '(4) finite-H_0 non-equilibrium remnant rho_rem(H_0) = 18 M_Pl_red^4 H_0^4 / Lambda_UV^4 = 1.26e-164 GeV^4 '
+    '(5.0e-118 of rho_Lambda,obs) is far too small to generate Lambda_obs, and scalar thawing mass m_xi = 213 H_0 '
+    'is unaffected (leaving the new CC problem Lambda_obs ~ 10^-122 M_Pl^4 open); '
+    '(5) for a composite Chern-Simons 4-form q_CS = (1/4 sqrt(-g)) eps F F = -E.B, the pure topological action '
+    '-sqrt(-g) eps(q_CS) yields exact isotropic Lorentz-invariant Gibbs-Duhem stress-energy, whereas adding a '
+    'classical Maxwell term -(1/4) F^2 gives a strictly traceless stress tensor (T^mu_mu = 0) with u_EM >= |q_CS| > 0 '
+    '(and specifically for parallel fields along z, anisotropic stress T^1_1 - T^3_3 = E_z^2 + B_z^2 >= 2|q_CS|), '
+    'breaking Lorentz invariance whenever q_CS != 0',
+    [L22.N_scale_ident, L22.N_kessence_einstein, L22.N_cosmo_kerr, N_two_cond_s3_dw_exclusion],
+    check=chk_q_theory_cc_theorems)
+N_q_theory_cc.tex = r'''Exact Klinkhamer--Volovik $q$-theory audit theorems for a non-SUSY condensate EFT (exploratory extension): (i) covariant 4-form variation yields Gibbs--Duhem $\tilde\rho_{\mathrm{vac}}=\epsilon(q)-q\epsilon'(q)$ and exact shifted zero-CC equilibrium $q_{\mathrm{new}}^2=q_0^2(1+2C/\chi^{-1})$ ($\delta q/q_0=7.0\times 10^{-60}$ for EW Path~B $\varphi^{12}$ at $\Lambda_{\mathrm{UV}}=M_{\mathrm{Pl}}/\varphi^6=6.80\times 10^{17}\,\mathrm{GeV}$); (ii) non-minimal $f(q)=M_{\mathrm{Pl,red}}^2(1+k_G\delta q/q_0)$ reduces exactly to Starobinsky $R+R^2/(6M_S^2)$ with $M_S=\sqrt{\tfrac{16\pi}{3}}\,M_{\mathrm{Pl}}/(k_G\varphi^{12})=1.55\times 10^{17}\,\mathrm{GeV}$ at $k_G=1$ ($\lambda_S=1.3\times 10^{-33}\,\mathrm{m}$, zero flat-space soliton shift); (iii) fixed-$\mu_c$ theorem: at pre-transition fixed $\mu_c$, $H^4$ cancels identically leaving $3M_{\mathrm{Pl,red}}^2 H_{\mathrm{dS}}^2=\Delta V$ (reducing fine-tuning to selecting $\mu_c=\mu_{\mathrm{final}}$, under which post-transition $q$-oscillations satisfy $\Omega_{\mathrm{osc}}/\Omega_{\mathrm{DM}}\le 5.4\times 10^{-47}$); (iv) finite-$H_0$ remnant is $5.0\times 10^{-118}\rho_{\Lambda,\mathrm{obs}}$ (new CC problem remains open); (v) pure topological $-\sqrt{-g}\,\epsilon(q_{\mathrm{CS}})$ gives isotropic Gibbs--Duhem $T_{\mu\nu}$, whereas adding $-\tfrac14 F^2$ is strictly traceless ($T^\mu{}_\mu=0$) with $u_{\mathrm{EM}}\ge |q_{\mathrm{CS}}|$ (parallel-$z$ $T^1{}_1-T^3{}_3=E_z^2+B_z^2\ge 2|q_{\mathrm{CS}}|$).'''
+
+
 HEADER = """LEDGER -- root (Faddeev & Niemi) + layers 1-23. Generated by proof/layer23.py.
 CITED = published result quoted from source. DEFINED = definition (AUTHOR-DEFINITION = the author's premise).
 PROVEN = exact check passed. [open: ...] = rests on an author question. fix: = a correction to a paper this node supports.

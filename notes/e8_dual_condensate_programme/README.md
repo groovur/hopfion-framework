@@ -37,7 +37,7 @@
 ### 2.1 Derivation Graph State
 - **Build command:** `python3.11 graph_site/build.py` (takes ~13 s cached)
 - **Query tool:** `python3.11 proof/query_graph.py stats|open|node <name>`
-- **Current totals:** **209 nodes across 24 layers** (`168 PROVEN`, `16 CITED`, `25 DEFINED`, `0 FAIL`, `0` paper leaks; Layer 21 includes Open #6 CPTP decoherence; Layer 23 Nodes 1–16 include Koide $\mathbb{Z}_3$, Gap-1 Tests 1–2, and density-feedback backreaction / Born–Infeld null sign theorems).
+- **Current totals:** **211 nodes across 24 layers** (`170 PROVEN`, `16 CITED`, `25 DEFINED`, `0 FAIL`, `0` paper leaks; Layer 21 includes Open #6 CPTP decoherence; Layer 23 Nodes 1–18 include Koide $\mathbb{Z}_3$, Gap-1 Tests 1–2, density-feedback backreaction / Born–Infeld null sign theorems, Stage 5's $S^3$ domain-wall / Higgs-decay / $\alpha^{-1}$ / $\alpha_B$ exclusion theorem, and the exploratory Klinkhamer–Volovik $q$-theory CC audit).
 - **6 Root Open Questions (`proof/query_graph.py open`):**
   1. **Open #1 (`lambda_geometric_scale_postulate`):** Derive $\tilde\beta^* = \beta^*/\lambda = 0.03870$ (equivalently $V(\tilde\beta^*) = J_{2,\mathrm{iso,fb}}/J_{2a} = \varphi$) from the 3D microscopic action.
   2. **Open #2 (`icosahedral_A5_potential_uniqueness_and_LSC_lock`):** Derive $\tilde\varepsilon^* = \varepsilon^*\lambda = 2.55\times 10^{-3}$ (fitted to close the $-0.70\%$ LSC virial gap).
@@ -80,6 +80,8 @@
         +---> [Stage 2: 3D Q_H = 3 Trefoil Stabilization with (psi_A, psi_B)]
         |
         +---> [Stage 3: Lepton Mass Ratios, Delta CS = 2/5 & 1-Loop Residual]
+        |
+        +---> [Stage 5: alpha_B Ladder vs. Portal/Cosmo — Dynamical vs. Kinematic Verdict]
 
 [Stage 4: Hopf-Fibre Light, Frozen-Light Polaritons & Wave-Particle Duality]  <-- PARALLEL / INDEPENDENT
 ```
@@ -91,6 +93,7 @@
 | **Stage 2** | [02_stage2_qh3_trefoil_stabilization.md](./02_stage2_qh3_trefoil_stabilization.md) | `COMPLETE (Decisive Negative)` | Stage 0 | All 4 gates PASS, 4/4 intact 3D runs (`N=64`, 500 steps): scalar shared-feedback $u_A^2|\nabla H_{\mathrm{rel}}|^2$ + Skyrme $B=1$ + cubic $I_3$ binds more strongly to compact `Q3_ring` (`7160`, `E_H=486`) than `Q3_trefoil` (`12357`, `E_H=601`); `Q3_trefoil` stabilization requires fermion zero-mode / Pauli exclusion or $\mathbb{CP}^2$ colour junctions. |
 | **Stage 3** | [03_stage3_leptons_cs_and_oneloop.md](./03_stage3_leptons_cs_and_oneloop.md) | `COMPLETE + Gap 1–3 Audited` | Stage 0 | 7/7 baseline gates PASS (Fintushel–Stern $\Delta\mathrm{CS}$ sign/trivial phase; 1-loop $h_B, H_{\mathrm{rel}}$ decouple cleanly). Follow-up Gap 1–3 audit (`[E/O]`): cubic $I_3$ ($J=\tfrac{3}{2}$, $\Delta=\tfrac{3}{2}<2$) acts as exact $\mathrm{SU}(2)_3$ simple current (`{0<->3/2}`, `{1/2<->1}`, multiplet-averaged ratios $-\tfrac{1}{18}:-\tfrac{4}{9}:+1$). **Gap 2 resolved (`[E]`):** on converged `N=64` soliton, $+\Delta E_{\mathrm{ws}}>0$ depletes $u_A$ and narrows the 2-tube Jackiw–Rebbi wall, strictly increasing 1D Dirac chiral-flip Yukawa $\Delta_{\mathrm{JR}}$ (inverting repulsion $\to$ attraction; at Koide $K=2/3$, `e`-decoupled `(0,-4/9,+1)` gives $m_\tau/m_\mu = 16.814$ [`-0.02%`]). **Gap 1 Tests 1–3 (`[E]`):** Test 1 rules out $I_3^p \to I_6$ for Open #2 (`~10^4x` too small, wrong cumulant sign); Test 2 proves exact $n_{\mathrm{act}} \leftrightarrow 3-n_{\mathrm{act}}$ selection rule in $\mathrm{SU}(2)_1^{\times 3}$ across BOTH trilinear & all-level diagonal GKO actions (ruling out naive $k_g \equiv n_{\mathrm{act}}$ unification); Test 3 shows $-\tfrac{4}{9}$ holds at IR pole masses, not UV $\overline{\mathrm{MS}}$. Formalized in Layer 23 Nodes 12–13. |
 | **Stage 4** | [04_stage4_light_polaritons_wave_particle.md](./04_stage4_light_polaritons_wave_particle.md) | `COMPLETE (8/8 gates PASS)` | None | 8/8 symbolic+numerical gates PASS: exact composite-FN helical/3D expansion (proving $\mathrm{U}(1)$ gauge protection is essential against PDG $m_\gamma$!), gauge-invariant Hopfield/DSP polariton ($v_g: c\to 0$, zero linear LIV, $\Lambda_{\mathrm{UV}}$ clears LHAASO by $>10^6\times$, forbids $O(1)$ vac mix $< 10^{12}\text{ GeV}$), exact Fock quantization ($\mathcal{H}_{\mathrm{opt}} = \pm\hbar$, $Q_H^{\mathrm{geom}} = \pm\alpha/\pi \Rightarrow \pi/\alpha \approx 430.5$ photons per classical $Q_H=1$ Rañada knot), Mach–Zehnder $G^{(2)}_{+-} = 0$, and exact 3+1D Rañada $(1,1)$ null Hopfion ($v_{\mathrm{CM}} = -c/2$, $M_{\mathrm{inv}} = \frac{\sqrt{3}}{2}E/c^2$, `99.998%` helicity purity). |
+| **Stage 5** | [05_stage5_alphaB_ladder_verdict.md](./05_stage5_alphaB_ladder_verdict.md) | `COMPLETE (VERDICT B: Conditional Regime I ew; me & hadron = C)` | Stages 0, 1, 3 | All `6/6` EFT/cosmo/$S^3$-kink gates + `2/2` $\alpha^{-1}$ kinetic-mixing gates (`5B-7a/b`) + single-script Task 5.1 (`5A-2` & strict `<1e-4` `5A-3` PASS; `5A-1` `max|D|=3.03e-3` vs `2e-3`): `N=64` cliff $\alpha_{B,\mathrm{crit}}^{(64)} \in (\varphi^8=46.98, 56.0]$; at `N=128`, `64` fails `|D|<5e-3` even at `3500` iters (`uA_min` drifts `0.192->0.099`, `D=+5.14e-3`), leaving `{phi^10, phi^12}` as the sole continuum-verified survivors (non-gating LSC `-2.46%..-2.61%`, Rich `-2.52%..-2.81%`); straight great circle proved min-tension $S^3$ domain wall (`EL=6.6e-12`, $\sigma_{\mathrm{dw}} = 0.63480 m_{\mathrm{rel}} f_{\mathrm{rel}}^2$); exact KM diag gives $\Delta\alpha^{-1}(0)=0$, zero dark millicharge, $|\Delta\alpha^{-1}|_{\mathrm{KM}} \sim 10^{-15}\ll 10^{-6}$ at `ew`. **`me` & `hadron` = VERDICT C** (BBN-coupled $T_{\mathrm{dec}}<1\text{ MeV}$, $\Delta N_{\mathrm{eff}}^{\mathrm{BBN}} = 1.71\text{--}2.29$ + $|\Delta\alpha^{-1}| > 10^{-6}$); **Native VERDICT A = EMPTY** (`[E given I]`: ZKO $m_{\mathrm{rel}}\le 26\,\mu\text{eV}$ vs BBN/Higgs $m_{\mathrm{rel}}\ge 10\text{ MeV}/62.55\text{ GeV}$); **sole continuum-verified conditional window = `(Regime I, ew)` at $\alpha_B \in \{\varphi^{10}, \varphi^{12}\}$** (`M_V = 229–369 GeV`, `m_B = 483–782 GeV`, `nat = 0.53–1.36`; `43.6 GeV` $h_A$ SM coupling `[O]`) **conditional on $2I$-orbifold gauge identification of the 5 vacua** (or $v_B > H_{\mathrm{inf}}$ / bias). |
 
 ---
 
@@ -100,7 +103,8 @@
 - **Stage 0 audited EFT script & 4-field solver:**
   - `notes/e8_dual_condensate_programme/stage0/stage0_eft_audit.py`
   - `notes/e8_dual_condensate_programme/stage0/axi_c2_4field_solver.py` (outputs in `stage0/data/axi_c2_4field_solver/`)
-- **Layer 23 proofs (Nodes 1–10):** `proof/layer23.py`
+- **Layer 23 proofs (Nodes 1–18):** `proof/layer23.py`
+- **Exploratory Klinkhamer–Volovik $q$-theory CC audit:** `notes/q_theory_cc_audit/README.md` (`q_theory_cc_audit.py`)
 - **Layer 9 ($E_8 \supset \mathrm{SU}(5)^2$):** `proof/layer9.py`
 - **Layer 20 (binary dihedral $2D_3, 2D_5$):** `proof/layer20.py`
 - **Poincaré sphere / EFT-hedron / gauged $\mathbb{C}^2$ audit:** `notes/poincare_sphere_and_eft_hedron_audit.md`

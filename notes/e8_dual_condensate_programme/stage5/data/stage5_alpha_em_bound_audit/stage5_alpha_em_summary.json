@@ -1,0 +1,166 @@
+{
+  "gate_5B_7a_km_diag_passed": true,
+  "gate_5B_7b_alpha_bound_passed": true,
+  "eps_1loop_ln10": 0.0016005157579006826,
+  "eps_1loop_ln35p5": 0.0056818309405474235,
+  "alpha_B_gauge_inv": 1803.954969807074,
+  "M_V_GeV_for_minus_6p9e_7_direct": 1.6205844124059354,
+  "scales": {
+    "me": [
+      {
+        "label": "64",
+        "alpha_B": 64.0,
+        "M_V_GeV": 3.9059071860838344e-07,
+        "abs_d_alpha_inv_km": 0.000350201207197913,
+        "pass_km_1e_6": false,
+        "abs_d_alpha_inv_direct_qA1": 10.38500496115623,
+        "pass_direct_1e_6": false,
+        "lep2_Lambda_VV_TeV_if_direct": 1.6589556100603896e-08
+      },
+      {
+        "label": "phi^10",
+        "alpha_B": 122.99186938124426,
+        "M_V_GeV": 5.39463225483595e-07,
+        "abs_d_alpha_inv_km": 0.0003498844597864145,
+        "pass_km_1e_6": false,
+        "abs_d_alpha_inv_direct_qA1": 10.37561200827019,
+        "pass_direct_1e_6": false,
+        "lep2_Lambda_VV_TeV_if_direct": 2.2912616754587525e-08
+      },
+      {
+        "label": "phi^12",
+        "alpha_B": 321.996894379985,
+        "M_V_GeV": 8.706917193527867e-07,
+        "abs_d_alpha_inv_km": 0.0003491842527974305,
+        "pass_km_1e_6": false,
+        "abs_d_alpha_inv_direct_qA1": 10.354847793570253,
+        "pass_direct_1e_6": false,
+        "lep2_Lambda_VV_TeV_if_direct": 3.698088161438532e-08
+      },
+      {
+        "label": "phi^16",
+        "alpha_B": 2206.9995468961474,
+        "M_V_GeV": 2.2764846738516924e-06,
+        "abs_d_alpha_inv_km": 0.0003462694255145116,
+        "pass_km_1e_6": false,
+        "abs_d_alpha_inv_direct_qA1": 10.268410353687527,
+        "pass_direct_1e_6": false,
+        "lep2_Lambda_VV_TeV_if_direct": 9.668911320673924e-08
+      },
+      {
+        "label": "phi^20",
+        "alpha_B": 15126.999933893048,
+        "M_V_GeV": 5.958761427667946e-06,
+        "abs_d_alpha_inv_km": 0.0003389838101547748,
+        "pass_km_1e_6": false,
+        "abs_d_alpha_inv_direct_qA1": 10.052359837296295,
+        "pass_direct_1e_6": false,
+        "lep2_Lambda_VV_TeV_if_direct": 2.53086420861743e-07
+      }
+    ],
+    "hadron": [
+      {
+        "label": "64",
+        "alpha_B": 64.0,
+        "M_V_GeV": 0.0007171841920655775,
+        "abs_d_alpha_inv_km": 5.016428291496382e-05,
+        "pass_km_1e_6": false,
+        "abs_d_alpha_inv_direct_qA1": 1.487591465241096,
+        "pass_direct_1e_6": false,
+        "lep2_Lambda_VV_TeV_if_direct": 3.0460957779867762e-05
+      },
+      {
+        "label": "phi^10",
+        "alpha_B": 122.99186938124426,
+        "M_V_GeV": 0.0009905368435174033,
+        "abs_d_alpha_inv_km": 3.310736877159457e-05,
+        "pass_km_1e_6": false,
+        "abs_d_alpha_inv_direct_qA1": 0.9817789941241738,
+        "pass_direct_1e_6": false,
+        "lep2_Lambda_VV_TeV_if_direct": 4.2071062501930034e-05
+      },
+      {
+        "label": "phi^12",
+        "alpha_B": 321.996894379985,
+        "M_V_GeV": 0.0015987229279462297,
+        "abs_d_alpha_inv_km": 1.6381525430201994e-05,
+        "pass_km_1e_6": false,
+        "abs_d_alpha_inv_direct_qA1": 0.4857842273736414,
+        "pass_direct_1e_6": false,
+        "lep2_Lambda_VV_TeV_if_direct": 6.790254463029742e-05
+      },
+      {
+        "label": "phi^16",
+        "alpha_B": 2206.9995468961474,
+        "M_V_GeV": 0.004179973419191618,
+        "abs_d_alpha_inv_km": 3.1258305077509235e-06,
+        "pass_km_1e_6": false,
+        "abs_d_alpha_inv_direct_qA1": 0.09269461287830849,
+        "pass_direct_1e_6": false,
+        "lep2_Lambda_VV_TeV_if_direct": 0.00017753597367539719
+      },
+      {
+        "label": "phi^20",
+        "alpha_B": 15126.999933893048,
+        "M_V_GeV": 0.010941195723850047,
+        "abs_d_alpha_inv_km": 4.967715917756855e-07,
+        "pass_km_1e_6": true,
+        "abs_d_alpha_inv_direct_qA1": 0.014731461054719966,
+        "pass_direct_1e_6": false,
+        "lep2_Lambda_VV_TeV_if_direct": 0.000464705308193675
+      }
+    ],
+    "ew": [
+      {
+        "label": "64",
+        "alpha_B": 64.0,
+        "M_V_GeV": 165.68076495647057,
+        "abs_d_alpha_inv_km": 2.2261741041980867e-15,
+        "pass_km_1e_6": true,
+        "abs_d_alpha_inv_direct_qA1": 6.601584643718623e-11,
+        "pass_direct_1e_6": true,
+        "lep2_Lambda_VV_TeV_if_direct": 7.036957649247487
+      },
+      {
+        "label": "phi^10",
+        "alpha_B": 122.99186938124426,
+        "M_V_GeV": 228.82950261196655,
+        "abs_d_alpha_inv_km": 1.1670226242226629e-15,
+        "pass_km_1e_6": true,
+        "abs_d_alpha_inv_direct_qA1": 3.460734998404695e-11,
+        "pass_direct_1e_6": true,
+        "lep2_Lambda_VV_TeV_if_direct": 9.71907341930635
+      },
+      {
+        "label": "phi^12",
+        "alpha_B": 321.996894379985,
+        "M_V_GeV": 369.33,
+        "abs_d_alpha_inv_km": 4.479960003185652e-16,
+        "pass_km_1e_6": true,
+        "abs_d_alpha_inv_direct_qA1": 1.3285050394635458e-11,
+        "pass_direct_1e_6": true,
+        "lep2_Lambda_VV_TeV_if_direct": 15.686549789164726
+      },
+      {
+        "label": "phi^16",
+        "alpha_B": 2206.9995468961474,
+        "M_V_GeV": 965.6392336183239,
+        "abs_d_alpha_inv_km": 6.553503011640997e-17,
+        "pass_km_1e_6": true,
+        "abs_d_alpha_inv_direct_qA1": 1.943401675665316e-12,
+        "pass_direct_1e_6": true,
+        "lep2_Lambda_VV_TeV_if_direct": 41.01358653920535
+      },
+      {
+        "label": "phi^20",
+        "alpha_B": 15126.999933893048,
+        "M_V_GeV": 2527.5873298950064,
+        "abs_d_alpha_inv_km": 9.565132035692583e-18,
+        "pass_km_1e_6": true,
+        "abs_d_alpha_inv_direct_qA1": 2.836482045267314e-13,
+        "pass_direct_1e_6": true,
+        "lep2_Lambda_VV_TeV_if_direct": 107.354194072672
+      }
+    ]
+  }
+}

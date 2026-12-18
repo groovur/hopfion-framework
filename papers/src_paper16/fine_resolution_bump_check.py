@@ -1,13 +1,13 @@
 import numpy as np
 import sys
 sys.path.insert(0,'.')
-from bishop_frame_compensated import build_compensated_frame
+from bishop_frame_v2 import build_compensated_frame_arclength as build_compensated_frame
 
 print("Building a much finer compensated frame (NT=150000) to test the")
 print("N=81 spatial-grid energy bump for frame-resolution sensitivity...")
 
 # Monkey-patch a finer frame into the perstrand_s3lift_test module
-import perstrand_s3lift_test as mod
+import perstrand_s3lift_v2 as mod
 t_frame_fine, T_frame_fine, N1_frame_fine, N2_frame_fine, H_fine = build_compensated_frame(NT=150000)
 mod.t_frame = t_frame_fine
 mod.N1_frame = N1_frame_fine
@@ -18,7 +18,7 @@ def frame_at_t_fine(t_query):
     return N1_frame_fine[idx], N2_frame_fine[idx]
 mod.frame_at_t = frame_at_t_fine
 
-from perstrand_s3lift_test import Z_perstrand_s3lift, curve_at_t
+from perstrand_s3lift_v2 import Z_perstrand_s3lift_v2 as Z_perstrand_s3lift, curve_at_t
 r0 = 0.874
 t1c = np.pi/6
 p_over = curve_at_t(np.array([t1c]))[0]

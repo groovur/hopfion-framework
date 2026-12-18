@@ -5,7 +5,7 @@ and test smoothness across the crossing midline.
 """
 import numpy as np
 from scipy.spatial import KDTree
-from bishop_frame_compensated import build_compensated_frame
+from bishop_frame_v2 import build_compensated_frame_arclength as build_compensated_frame
 
 R0, r0, C_star = 3.0, 0.874, 2.5062
 

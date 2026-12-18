@@ -1,0 +1,76 @@
+{
+  "Q1_gibbs_duhem_cancellation": {
+    "passed": true,
+    "data": {
+      "ok_gibbs_duhem": true,
+      "ok_exact_shift": true,
+      "rho_vac_quad_formula": "C - chi_inv*q**2/(2*q0**2) + chi_inv/2",
+      "q_new_sq_exact": "q0**2*(2*C + chi_inv)/chi_inv",
+      "Lambda_UV_GeV": 6.803786780112701e+17,
+      "chi_inv_GeV4": 2.1429043192621616e+71,
+      "shifts": {
+        "PathB_phi12_lamBvB4_GeV4": 1491116821395.0176,
+        "PathB_phi12_dq_over_q0": 6.95839197294835e-60,
+        "PathB_phi10_dq_over_q0": 1.0152157069171424e-60,
+        "SM_EWSB_dq_over_q0": 5.5342126969560265e-64,
+        "QCD_dq_over_q0": 7.466502286723224e-75
+      }
+    }
+  },
+  "Q2_starobinsky_R2_and_cassini": {
+    "passed": true,
+    "data": {
+      "dq_star_formula": "M_Pl**2*R*k_G*q0/(2*chi_inv)",
+      "coeff_R2_formula": "M_Pl**4*k_G**2/(8*chi_inv)",
+      "M_S_sq_formula": "2*chi_inv/(3*M_Pl**2*k_G**2)",
+      "M_S_at_kG1_GeV": 1.552026576989803e+17,
+      "M_S_ratio_to_MPl_full_phi12": 4.093306831785953,
+      "Ps_at_kG1_Ne55": 0.051867998092996165,
+      "k_G_needed_for_Planck_Ps": 5173.421923299343,
+      "yukawa_range_m": 1.2714150835143622e-33,
+      "flat_space_soliton_shift": 0.0
+    }
+  },
+  "Q3_dynamical_FRW_and_fixed_mu_theorem": {
+    "passed": true,
+    "data": {
+      "CRITICAL_fixed_mu_c_theorem": "3*H2*M_Pl**2 - dV = 0 => H_dS^2 = dV/(3 M_Pl^2)!",
+      "kv_quartic_rho_at_q_eq": "0",
+      "quench_rho_osc_num_over_analytic": 0.991682111849678,
+      "smooth_tau2_suppression_vs_quench": 0.014016967967725344,
+      "smooth_tau3_suppression_vs_quench": 0.0013661940837837426,
+      "post_PT_relic_worst_case_quench": {
+        "PathB_phi12": {
+          "rho_osc_over_rho_rad_at_PT_quench": 1.3916783945896703e-59,
+          "Omega_osc_over_Omega_DM_quench": 5.434504130872663e-47
+        },
+        "SM_EWSB": {
+          "rho_osc_over_rho_rad_at_PT_quench": 1.1068425393912053e-63,
+          "Omega_osc_over_Omega_DM_quench": 2.2136850787824105e-52
+        },
+        "QCD_PT": {
+          "rho_osc_over_rho_rad_at_PT_quench": 1.4933004573446446e-74,
+          "Omega_osc_over_Omega_DM_quench": 2.986600914689289e-66
+        }
+      }
+    }
+  },
+  "Q4_finite_H_remnant_and_paper7_mxi": {
+    "passed": true,
+    "data": {
+      "rho_rem_today_GeV4": 1.2598627175216646e-164,
+      "rho_rem_over_rho_Lambda_obs": 5.039450870086658e-118,
+      "m_xi_over_H0_paper7_unchanged": 213.02816668618996
+    }
+  },
+  "Q5_composite_CS_4form_and_maxwell_obstruction": {
+    "passed": true,
+    "data": {
+      "pure_topological_CS_4form_isotropic_GD": true,
+      "T00_top": "B_z*E_z*Subs(Derivative(eps(_xi_1), _xi_1), _xi_1, B_z*E_z/(N*a1*a2*a3))/(N*a1*a2*a3) - eps(B_z*E_z/(N*a1*a2*a3))",
+      "maxwell_trace_T_mu_mu": "0",
+      "maxwell_parallel_z_anisotropy_T11_minus_T33": "B_z**2 + E_z**2",
+      "maxwell_obstruction_note": "For any 3D (E, B) with q_CS = -E.B != 0, Maxwell stress is strictly traceless (T^mu_mu = 0) with positive energy density u_EM = (|E|^2 + |B|^2)/2 >= |q_CS| > 0, so it cannot be pure-trace -rho*g_mn; specifically for parallel fields along z, T^1_1 - T^3_3 = E_z^2 + B_z^2 >= 2|q_CS|."
+    }
+  }
+}

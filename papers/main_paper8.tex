@@ -51,9 +51,9 @@
 {\large Companion Paper~VIII to the Density-Feedback
 Faddeev--Niemi Hopfion Series}
 \\[0.6em]
-\large Preprint --- May 2026 (Revised)}
+\large Preprint}
 \author{Frederick Manfredi}
-\date{Updated --- December 2026}
+\date{December 2026}
 %══════════════════════════════════════════════════════════════════════════════
 
 \begin{document}
@@ -234,7 +234,7 @@ Paper~IX~\cite{Paper9}:
 From companion Paper~IX~\cite{Paper9} we import three exact results:
 \begin{enumerate}[label=\emph{(\roman*)},leftmargin=*,itemsep=2pt]
 \item \textbf{Exact planar vs.\ spherical suppression averages}
-  (Paper~IX, Proposition~3.4):
+  (Paper~IX, Proposition~3.4): %\ref{P9:prop:geom_averages}
   \begin{equation}
     \langle\sin^4\theta\rangle_{\mathrm{2D}}
     \;=\; \frac{1}{2\pi}\int_0^{2\pi}\sin^4\phi\,d\phi \;=\; \frac{3}{8},
@@ -254,12 +254,12 @@ From companion Paper~IX~\cite{Paper9} we import three exact results:
     \label{P8:eq:ratio_45_64}
   \end{equation}
 \item \textbf{LHV / diagonal no-go bound}
-  (Paper~IX, Propositions~4.2 and~4.3): if the condensate orientation $\hat{n}$
+  (Paper~IX, Propositions~4.2 and~4.3): if the condensate orientation $\hat{n}$ %\ref{P9:prop:projective} %\ref{P9:prop:phase_invariance}
   remains frozen independently at Alice and Bob with no shared-geometry
   reconfiguration, every bounded local correlator obeys $|\CHSH_{\mathrm{raw}}| \le 2$
   universally, regardless of detector angles, $\bst$, or condensate winding phases.
 \item \textbf{Exact Tsirelson recovery and strict no-signaling}
-  (Paper~IX, Theorems~5.1, 5.2, and~6.1): under the bidirectional
+  (Paper~IX, Theorems~5.1, 5.2, and~6.1): under the bidirectional %\ref{P9:thm:H_int} %\ref{P9:thm:malus} %\ref{P9:thm:stokes}
   condensate--Maxwell action $S = \int\sqrt{-g}[P(X) - \tfrac{1}{4}F^2 + eJ^\mu A_\mu]\,d^4x$,
   optical measurement obeys Malus's law $T(\phi_n,\alpha) = \cos^2(\phi_n-\alpha)$.
   When measurement of outcome $A = \pm 1$ at Alice instantaneously reconfigures
@@ -298,7 +298,7 @@ An earlier draft of this paper (May~2026 preprint) attempted to reproduce Bell
 violations using a local hidden-variable Monte Carlo script
 (\texttt{bell-derivation.py}) with frozen per-pair orientation $\hat{n}$ and
 local density feedback $\delta\rho_{A,B}$.  As documented in Paper~IX
-(Remark~4.4), that earlier ansatz contained three fatal artefacts and is hereby
+(Remark~4.4), that earlier ansatz contained three fatal artefacts and is hereby %\ref{P9:rem:retractions}
 formally retired:
 \begin{enumerate}[label=\emph{(\arabic*)},leftmargin=*,itemsep=2pt]
 \item \emph{Illegal post-hoc amplification:} its unrescaled correlators obeyed
@@ -328,7 +328,7 @@ throughout.
 \label{P8:sec:visibility}
 %══════════════════════════════════════════════════════════════════════════════
 
-Paper~IX's Theorem~6.1 recovers $\CHSH = 2\sqrt{2}$ for ideal planar
+Paper~IX's Theorem~6.1 recovers $\CHSH = 2\sqrt{2}$ for ideal planar %\ref{P9:thm:stokes}
 polarization measurements aligned with the condensate easy plane, where the
 mean directional suppression is $\langle\sin^4\theta\rangle_{\mathrm{2D}} = 3/8$.
 When detector orientations instead sample directions outside that plane, the
@@ -418,7 +418,7 @@ mathematical theorems.  By contrast, Hypothesis~\ref{P8:hyp:visibility} is an
 explicitly \textbf{phenomenological ansatz} (Tier~3 / conjectural): deriving
 the exact functional dependence of $V(\mathcal{G})$ on $\langle S(\theta)\rangle_{\mathcal{G}}$
 from first-principles condensate decoherence dynamics remains an open problem
-(Paper~IX, Section~7).  Its value here is that it makes sharp, parameter-free,
+(Paper~IX, Section~7).  Its value here is that it makes sharp, parameter-free, %\ref{P9:sec:results_table}
 immediately falsifiable predictions.
 \end{remark}
 
@@ -444,7 +444,7 @@ laboratory axis $\hat{e}_r$ and how density feedback $(1+\beta^*\rho)$ enters:
 \item \emph{Conflict with $2I$ orientational averaging:}
   If the laboratory vacuum is averaged over a single fixed-$2I$ orientation or
   over randomly oriented domains, then $\langle\sin^4\theta\rangle = 8/15$
-  identically for \emph{every} detector orientation (Paper~VII, Proposition~5.3).
+  identically for \emph{every} detector orientation (Paper~VII, Proposition~5.3). %\ref{P7:prop:2I_isotropy_semidirac}
   Inserting $\langle\sin^4\theta\rangle = 8/15$ into~\eqref{P8:eq:V_ansatz} gives
   $V = 45/64$ ($\CHSH \approx 1.989 < 2$) everywhere, which every planar Bell
   experiment already contradicts.
@@ -960,9 +960,9 @@ immediate zero-cost test distinguishing case~(a) from case~(b).
 \subsection{Protocol 4: Precision Angular Scans for Nonlinear Post-Quantum Deviations}
 \label{P8:sec:exp_nonlinear}
 
-While Paper~IX's Theorem~6.1 recovers the exact sinusoidal correlator
+While Paper~IX's Theorem~6.1 recovers the exact sinusoidal correlator %\ref{P9:thm:stokes}
 $E(\psi) = -\cos(2\psi)$ ($\psi = |\alpha-\beta|$) in the linear
-electromagnetic coupling regime, Paper~IX (Conjecture~6.3) also identifies a
+electromagnetic coupling regime, Paper~IX (Conjecture~6.4) also identifies a %\ref{P9:conj:angle_doubling}
 strictly conjectural nonlinear regime in which direct quartic condensate
 coupling would replace $-\cos(2\psi)$ by
 $E_{\mathrm{NL}}(\psi) = -\xcond(2\psi) = -2\cos(2\psi)/(1+\cos^2(2\psi))$,
@@ -974,7 +974,7 @@ vs.\ $\cos 60^\circ = 0.50$) and yields $\CHSH_{\mathrm{NL}} = 8\sqrt{2}/3 \appr
   experiments~\cite{Poh2015} already measure $\CHSH = 2.82759 \pm 0.00051$,
   bounding any linear-optics deviation toward $\xcond(2\psi)$ to $< 10^{-3}$.
 \item \textbf{Remaining search window:} Any physical realization of Paper~IX's
-  Conjecture~6.3 would therefore require strongly nonlinear, high-intensity or
+  Conjecture~6.4 would therefore require strongly nonlinear, high-intensity or %\ref{P9:conj:angle_doubling}
   condensate-core regimes beyond linear Hilbert-space quantum mechanics
   (cf.\ Tsirelson~\cite{Tsirelson1980}).
 \end{itemize}
@@ -993,7 +993,7 @@ alternatives:
 \begin{itemize}[leftmargin=*,itemsep=2pt]
 \item \textbf{Local hidden-variable (LHV) theories:} Ruled out by Bell's
   theorem~\cite{Bell1964} and proved explicitly within this framework to obey
-  $\CHSH \le 2$ (Paper~IX, Proposition~4.2).  Our framework is \emph{not} an
+  $\CHSH \le 2$ (Paper~IX, Proposition~4.2).  Our framework is \emph{not} an %\ref{P9:prop:projective}
   LHV theory: entangled pairs share a single linked topological geometry that
   reconfigures globally upon measurement, while strict no-signaling
   ($P(B=+1) = \tfrac{1}{2}$) guarantees that all detectable information travels
@@ -1084,7 +1084,7 @@ One-shot Franck--Condon reading ($c_0$) &
   (propagating $O(1)$ dephasing excluded; microscopic $c_0$ open) &
   \textcolor{darkorange}{Interp.\ / Open} \\
 Nonlinear $\xcond(2\psi)$ window &
-  Paper~IX, Conj~6.3 &
+  Paper~IX, Conj~6.4 &
   $\CHSH_{\mathrm{NL}} = 8\sqrt{2}/3 \approx 3.771$ (beyond linear QM;
   ruled out in linear optics~\cite{Poh2015}) &
   \textcolor{darkorange}{Conjectured} \\

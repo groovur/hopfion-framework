@@ -410,7 +410,7 @@ def task03(U, S, args):
     vals_orb = [f(p) for p in orbit]
     gate('five_degenerate_minima', len(orbit) == 5 and np.ptp(vals_orb) < 1e-12,
          f'twisted orbit of H_rel = 1 has {len(orbit)} global minima (1 per copy of 2T), I_3 = {vals_orb[0]:+.4f}')
-    print('  [E] V_lock = +eps_lock*(I_3(H_rel) + 1) >= 0 gaps all 3 H_rel modes identically (m_rel^2 = 5 eps_lock / f_rel^2).')
+    print('  [E] V_lock = +eps_lock*(I_3(H_rel) + 1) >= 0 gaps all 3 H_rel modes identically (m_rel^2 = 5 eps_lock / f_rel^2; f_rel^2 = 2 v_A^2 v_B^2 / (v_A^2 + v_B^2), Stage 5 §2.3).')
     print('  [E] Delta N_eff = 3 * (4/7) * (10.75 / g*_dec)^(4/3) if H_rel were massless:')
     for gs in (106.75, 61.75, 17.25, 10.75):
         dn = 3 * 4 / 7 * (10.75 / gs) ** (4 / 3)

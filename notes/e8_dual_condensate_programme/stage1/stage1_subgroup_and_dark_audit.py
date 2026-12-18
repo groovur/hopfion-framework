@@ -335,7 +335,7 @@ def task13():
     print("      * u_B radial mode h_B: stiff & massive (M_{H,B} >> H_0; u_{B,min} > 0.99995 at alpha_B >= phi^10),")
     print("        with zero tree-level coupling to SM matter -> drops out of late-time DE thawing, galactic RAR,")
     print("        chameleon screening, and Vainshtein radius r_V.")
-    print("      * H_rel triplet: gapped by V_lock = eps_lock*(I_3 + 1) with common mass m_rel = sqrt(5 eps_lock)/f_rel;")
+    print("      * H_rel triplet: gapped by V_lock = eps_lock*(I_3 + 1) with common mass m_rel = sqrt(5 eps_lock)/f_rel (f_rel^2 = 2 v_A^2 v_B^2/(v_A^2+v_B^2), Stage 5 §2.3);")
     print("        for any m_rel >> H_0 ~ 10^-33 eV (and m_rel >> 1/r_solar ~ 10^-18 eV), H_rel is exponentially")
     print("        Yukawa-suppressed at solar-system, galactic, and cosmological scales.")
     print("      * Paper XXII co-genesis (r = 5/6) & coherent-halo SIDM kernel S_eff: strictly invariant in Q_B = 0 vacuum,")

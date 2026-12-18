@@ -150,4 +150,19 @@ Script: scratchpad/self_energy_linking.py (reality check appended inline).
 Scorecard of CC-work applications to 18/19: solar angle (already in Papers 17/19,
 retracted); quark-mass monodromy (checked, does NOT fit -- dead end); trefoil-departure
 (THIS -- a real result). Genuine outputs of the CC thread: Paper VII (derived CC
-c=phi^3+p0^{Q_H}), Paper III (p0=1/V*^2 line), Paper XVIII (this reality criterion).
+c=phi^3+p0^{Q_H} — **RETRACTED** in Paper VII `P7:prop:cc_norm` / `P7:rem:cc_norm_status`:
+gives $10^{-79.6}\,M_{\mathrm{Pl}}^4$ at continuum $\beta^* = 0.6944$, missing by 42 orders
+of magnitude, and conflated $Q_{\mathrm{DFH}}=2$ with $Q_H=1$), Paper III ($p_0 = 1/V^{*2}$ line),
+Paper XVIII (this reality criterion).
+
+## Addendum (2026-12-17): Exploratory Klinkhamer–Volovik $q$-Theory Audit (`[E/I/O]`)
+See `notes/q_theory_cc_audit/README.md` (and Layer 23 Node 18 `condensate_q_theory_gibbs_duhem_starobinsky_and_fixed_mu_theorems`)
+for the 5-gate algebraic and cosmological audit of coupling a conserved 4-form $q$-field to the condensate EFT:
+reduces the old CC / radiative-stability problem ($\Lambda_{\mathrm{UV}}^4 + \lambda_B v_B^4$) to selecting
+$\mu_c = \mu_{\mathrm{final}}$ via Gibbs–Duhem cancellation and maps non-minimal $G(q)$ to Starobinsky
+$R + R^2/(6 M_S^2)$ ($M_S = 1.55\times 10^{17}\,\mathrm{GeV}$ at $\Lambda_{\mathrm{UV}} = M_{\mathrm{Pl}}/\varphi^6$),
+while proving the exact fixed-$\mu_c$ theorem ($3 M_{\mathrm{Pl,red}}^2 H_{\mathrm{dS}}^2 = \Delta V$), showing the finite-$H_0$
+remnant is $5.0\times 10^{-118}\rho_{\Lambda,\mathrm{obs}}$ (leaving the new CC problem $\Lambda_{\mathrm{obs}} \sim 10^{-122} M_{\mathrm{Pl}}^4$
+open), and proving the Maxwell-kinetic Lorentz-violation obstruction (traceless $T^{\mathrm{Max}\ \mu}{}_\mu = 0$ with
+$u_{\mathrm{EM}} \ge |q_{\mathrm{CS}}|$, and $T^1{}_1 - T^3{}_3 = E_z^2 + B_z^2 \ge 2|q_{\mathrm{CS}}|$ for parallel fields along $z$)
+against a classical Abelian composite Chern–Simons realization.

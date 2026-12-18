@@ -35,9 +35,11 @@
 \newcommand{\bst}{\beta^{*}}
 \newcommand{\rWZW}{r_{\mathrm{WZW}}}
 
-\title{\textbf{The $\QH=3$ Sector of the Density-Feedback Hopfion}}
+\title{\textbf{The $\QH=3$ Sector of the Density-Feedback Hopfion}
+\\[0.6em]
+\large Preprint}
 \author{Frederick Manfredi}
-\date{2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -552,7 +554,7 @@ $V^{(3)}(0)\approx 2.58>\vp=1.618$,
 while $V^{(3)}(\infty)=0<\vp$ trivially.
 By the intermediate value theorem applied to the continuous,
 monotone function $V^{(3)}(b)$ (Paper~III~\cite{Paper3}
-Theorem~3.5), there exists a unique $b^*$ with $V^{(3)}(b^*)=\vp$.
+Corollary~8.8), there exists a unique $b^*$ with $V^{(3)}(b^*)=\vp$. %\ref{P3:cor:fixedpoint_exists}
 This is the same IVT argument as for the elementary torus; the feedback kernel
 depends only on local field magnitudes, not on the topological sector.
 
@@ -750,7 +752,7 @@ Setting $\lam_3 = \vp^6$ gives $r_3 = 2\vp/\vp^6 = 2/\vp^5$.
 \label{P15:rem:tube_separation}
 For the benchmark trefoil $T_{2,3}$ ($R_0 = 3$, $r_0 = 0.874$), the minimum
 inter-strand distance is $d_{\min} = 2r_0 = 1.748$.  As established in
-Paper~XIV~\cite{Paper14} (Proposition~2.1), expanding a thick-tube profile to
+Paper~XIV~\cite{Paper14} (Proposition~2.1), expanding a thick-tube profile to %\ref{P14:prop:laplacian_exact}
 $O(\kappa^2)$ requires retaining the first-order $\cos\chi$ distortion
 $f_1(\rho)\cos\chi$ (which feeds directly into both $m=0$ and $m=2$ channels at
 $O(\kappa^2)$) as well as any polarized-vacuum directional anisotropy; premature
@@ -769,7 +771,7 @@ numerical diagnostics in Paper~XVI~\cite{Paper16} and referenced by Paper~XVII)
 belong naturally with the Frenet--Serret geometry of Section~\ref{P15:sec:geometry}
 and are consolidated here with flexible tube-width scale $C^*$ (decoupled from
 the retired weighted-$\Jfour$ roots $C_2^* = 3.4318$ and $C_3^* = 2.5062$;
-cf.\ Paper~XIV~\cite{Paper14}, Proposition~4.6).
+cf.\ Paper~XIV~\cite{Paper14}, Proposition~4.6). %\ref{P14:prop:multi_mu_c_flex}
 
 \begin{proposition}[Trefoil midpoint tangent angle and sharp golden-ratio condition]
 \label{P15:prop:trefoil_midpoint_geom}
@@ -821,7 +823,7 @@ matching the trefoil writhe so that $\mathrm{Lk} = \mathrm{Wr} + \mathrm{Tw} = 3
     $\chi_i(\mathbf{x})$ around each strand segment using the compensated Bishop
     frame and blending with a smooth radial profile $f(\rho) = 2\arctan((a/\rho)^C)$
     (where $a$ is a \emph{flexible} tube-width scale and $C > \tfrac{1}{2}$ a
-    flexible profile exponent, cf.\ Paper~XIV~\cite{Paper14}, Proposition~4.6,
+    flexible profile exponent, cf.\ Paper~XIV~\cite{Paper14}, Proposition~4.6, %\ref{P14:prop:multi_mu_c_flex}
     replacing the retired fixed $C_3^* = 2.5062$) produces a globally smooth
     $S^3 \to S^2$ map with exact Hopf invariant $\QH = 3$ and finite unweighted
     Faddeev--Niemi energy, providing a clean initial seed for 3D transition-state
@@ -1298,7 +1300,7 @@ Three entries of~\eqref{P15:eq:branching_table} have direct physical content.
 \emph{(i) $j=\tfrac12\to\Gamma_2$:} the $\QH=1$ fundamental maps to
 colour~1. This grounds the worldsheet Abanov--Wiegmann / Goldstone--Wilczek
 $\mathrm{SU}(2)_3$ WZW identification (Paper~III~\cite{Paper3},
-Propositions~10.5--10.7) across both sectors.
+Propositions~10.5--10.7) across both sectors. %\ref{P3:prop:abanov_wiegmann} %\ref{P3:prop:hopf_flux_gw} %\ref{P3:prop:two_condensate_hrel}
 
 \emph{(ii) $j=\tfrac32\to\Gamma_{2\omega}\oplus\Gamma_{2\omega^2}$:}
 the simple current of $\mathrm{SU}(2)_3$ decomposes into
@@ -2341,7 +2343,7 @@ Strategy~2 provides a logically independent route to
 $j=\frac32$ that uses the Cardy/Verlinde formula and
 $V^*=\vp$ without invoking the fusion multiplicity.
 
-The key input is the Verlinde/Cardy formula of Paper~III~\cite{Paper3} Theorem~10.10:
+The key input is the Verlinde/Cardy formula of Paper~III~\cite{Paper3} Theorem~10.12: %\ref{P3:thm:verlinde}
 for a state in sector $j$ of $\mathrm{SU}(2)_3$, the
 vacuum expectation value of the $j=\frac12$ primary is
 \begin{equation}
@@ -2350,7 +2352,7 @@ vacuum expectation value of the $j=\frac12$ primary is
   \;=\; \frac{S_{j,\,1/2}}{S_{j,\,0}}.
   \label{P15:eq:verlinde_ratio_general}
 \end{equation}
-This is the generalisation of Paper~III equation~50
+This is the generalisation of Paper~III~\cite{Paper3} equation~(44) %\ref{P3:eq:verlinde_phi}
 to arbitrary sector $j$; for $j=0$ it reduces to the
 elementary-torus result $V^*(0)=\vp$.
 
@@ -2502,7 +2504,7 @@ All exact algebraic and geometric results established in this paper are:
   correction enters once $f_1(\rho)\cos\chi$ is included
   (Remark~\ref{P15:rem:torsion_scope}; $\langle\kappa^2\tau^2\rangle = 0.00530$,
   developed in Paper~XVI~\cite{Paper16}).  Consistent with Paper~XIV~\cite{Paper14}
-  (Proposition~2.1), any precision trefoil profile must retain the full
+  (Proposition~2.1), any precision trefoil profile must retain the full %\ref{P14:prop:laplacian_exact}
   unaveraged poloidal harmonics (and polarized-vacuum anisotropy) using the
   physical unweighted Skyrme term $\Jfour$, rather than a $\chi$-averaged
   weighted-$\Jfour$ thin-tube ansatz.
@@ -2510,7 +2512,7 @@ All exact algebraic and geometric results established in this paper are:
 \item \textbf{High-resolution 3D continuum unweighted-$\Jfour$ $\QH=3$
   equilibrium and trefoil dynamics.}
   In the physical unweighted-$\Jfour$ additive + $\twoI$ vacuum functional,
-  $N=64$ 3D relaxation (Paper~XVI~\cite{Paper16}, Section~12.4) shows that
+  $N=64$ 3D relaxation (Paper~XVI~\cite{Paper16}, Section~12.4) shows that %\ref{P16:sec:gf_additive_2I}
   the $\QH=3$ unknot ring reaches a strongly bound plateau
   ($E\approx 6599\approx 2.25\,E(\QH=1)$), whereas the $\QH=3$ trefoil
   sits $1.86\times$ higher and is unstable against pinching/unknotting

@@ -324,11 +324,9 @@ def main():
             if m_mode <= 8 or m_mode == 12:
                 print(f"  {m_mode:3d} | {mult*dE_b:+12.5f} | {mult*dE_1:+15.5f} | {mult*dE_2:+15.6f} | {mult*t1_i:+12.5f} | {mult*t2_i:+12.5f}", flush=True)
 
-        # Continuum MS-bar finite 2nd-Born bubble (for a single scalar of mass M_H in 3+1D):
-        #   E_bubble^{MS-bar}(mu_R = M_H) = (1 / (64 pi^2)) * int (Delta_V)^2 d^3x * (ln(M_H^2 / mu_R^2) - 2)?
-        # Wait: exact dim-reg 2nd-Born energy for -(1/2) tr((G_0 V)^2) in d=3+1:
+        # Continuum MS-bar finite 2nd-Born bubble for a single scalar of mass M_H in 3+1D:
         #   In 3D momentum space, Pi(q) = (1/(16 pi^2)) [ 2/eps - gamma + ln(4pi) - ln(M_H^2/mu^2) + 2 - 2*sqrt(1+4M_H^2/q^2)*arsinh(q/(2M_H)) ]
-        #   At mu = M_H (on-shell / MS-bar): the local counterterm leaves the strictly finite O(1) integral!
+        #   At mu = M_H (on-shell / MS-bar), the local counterterm leaves the strictly finite O(1) integral.
         print("  " + "-" * 82)
         print(f"  SUM(m<=12) | bare={tot_bare:+.5f} | sub1={tot_s1:+.5f} | sub2(exact UV-fin)={tot_s2:+.6f} "
               f"({100*tot_s2/E_cl:+.4f}% of E_cl at hbar=1) [{time.time()-t0:.1f}s]")
